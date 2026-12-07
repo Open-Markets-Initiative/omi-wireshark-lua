@@ -519,6 +519,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -535,7 +549,9 @@ end
 -- Euronext Optiq OrderEntryGateway Sbe 2.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Account Number
+
 euronext_optiq_orderentrygateway_sbe_v2_0.account_number = {}
 
 -- Size: Account Number
@@ -574,12 +590,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.account_number.dissect = function(buff
     display = "Account Number: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_number, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account Number Cross
+
 euronext_optiq_orderentrygateway_sbe_v2_0.account_number_cross = {}
 
 -- Size: Account Number Cross
@@ -618,12 +636,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.account_number_cross.dissect = functio
     display = "Account Number Cross: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_number_cross, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_number_cross, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.account_type = {}
 
 -- Size: Account Type
@@ -655,12 +675,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.account_type.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.account_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account Type Cross
+
 euronext_optiq_orderentrygateway_sbe_v2_0.account_type_cross = {}
 
 -- Size: Account Type Cross
@@ -709,12 +731,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.account_type_cross.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.account_type_cross.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.account_type_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_type_cross, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_type_cross, range, value, display)
 
   return offset + length, value
 end
 
--- Account Type Optional
+-- ***********************************************************************
+-- Account Type Optional: accountType
+
 euronext_optiq_orderentrygateway_sbe_v2_0.account_type_optional = {}
 
 -- Size: Account Type Optional
@@ -763,12 +787,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.account_type_optional.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.account_type_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.account_type_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_type_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.account_type_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ack Phase
+
 euronext_optiq_orderentrygateway_sbe_v2_0.ack_phase = {}
 
 -- Size: Ack Phase
@@ -817,12 +843,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ack_phase.dissect = function(buffer, o
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.ack_phase.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.ack_phase.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_phase, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_phase, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ack Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.ack_type = {}
 
 -- Size: Ack Type
@@ -865,12 +893,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ack_type.dissect = function(buffer, of
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.ack_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.ack_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Action Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.action_type = {}
 
 -- Size: Action Type
@@ -897,12 +927,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.action_type.dissect = function(buffer,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.action_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.action_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.action_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.action_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Afq Reason
+
 euronext_optiq_orderentrygateway_sbe_v2_0.afq_reason = {}
 
 -- Size: Afq Reason
@@ -931,12 +963,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.afq_reason.dissect = function(buffer, 
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.afq_reason.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.afq_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.afq_reason, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.afq_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Error Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.bid_error_code = {}
 
 -- Size: Bid Error Code
@@ -962,12 +996,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.bid_error_code.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.bid_error_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.bid_error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_error_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_error_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Order Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.bid_order_id = {}
 
 -- Size: Bid Order Id
@@ -993,12 +1029,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.bid_order_id.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.bid_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.bid_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Px
+
 euronext_optiq_orderentrygateway_sbe_v2_0.bid_px = {}
 
 -- Size: Bid Px
@@ -1024,12 +1062,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.bid_px.dissect = function(buffer, offs
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.bid_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.bid_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Quantity
+
 euronext_optiq_orderentrygateway_sbe_v2_0.bid_quantity = {}
 
 -- Size: Bid Quantity
@@ -1055,12 +1095,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.bid_quantity.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.bid_quantity.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Size
+
 euronext_optiq_orderentrygateway_sbe_v2_0.bid_size = {}
 
 -- Size: Bid Size
@@ -1086,12 +1128,15 @@ euronext_optiq_orderentrygateway_sbe_v2_0.bid_size.dissect = function(buffer, of
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.bid_size.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_size, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the root of the message contained before repeating groups or
+-- variable-length fields
+
 euronext_optiq_orderentrygateway_sbe_v2_0.block_length = {}
 
 -- Size: Block Length
@@ -1112,12 +1157,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.block_length.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.block_length.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length Short
+-- ***********************************************************************
+-- Block Length Short: blockLength
+
 euronext_optiq_orderentrygateway_sbe_v2_0.block_length_short = {}
 
 -- Size: Block Length Short
@@ -1138,12 +1185,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.block_length_short.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.block_length_short.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.block_length_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.block_length_short, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.block_length_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book In
+
 euronext_optiq_orderentrygateway_sbe_v2_0.book_in = {}
 
 -- Size: Book In
@@ -1164,12 +1213,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.book_in.dissect = function(buffer, off
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.book_in.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.book_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.book_in, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.book_in, range, value, display)
 
   return offset + length, value
 end
 
--- Book In Optional
+-- ***********************************************************************
+-- Book In Optional: bookIn
+
 euronext_optiq_orderentrygateway_sbe_v2_0.book_in_optional = {}
 
 -- Size: Book In Optional
@@ -1195,12 +1246,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.book_in_optional.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.book_in_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.book_in_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.book_in_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.book_in_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book Out Time
+
 euronext_optiq_orderentrygateway_sbe_v2_0.book_out_time = {}
 
 -- Size: Book Out Time
@@ -1221,12 +1274,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.book_out_time.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.book_out_time.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.book_out_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.book_out_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.book_out_time, range, value, display)
 
   return offset + length, value
 end
 
--- Book Out Time Optional
+-- ***********************************************************************
+-- Book Out Time Optional: bookOUTTime
+
 euronext_optiq_orderentrygateway_sbe_v2_0.book_out_time_optional = {}
 
 -- Size: Book Out Time Optional
@@ -1252,12 +1307,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.book_out_time_optional.dissect = funct
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.book_out_time_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.book_out_time_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.book_out_time_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.book_out_time_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Breach Action
+
 euronext_optiq_orderentrygateway_sbe_v2_0.breach_action = {}
 
 -- Size: Breach Action
@@ -1288,12 +1345,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.breach_action.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.breach_action.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.breach_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.breach_action, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.breach_action, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Breach Status
+
 euronext_optiq_orderentrygateway_sbe_v2_0.breach_status = {}
 
 -- Size: Breach Status
@@ -1319,12 +1378,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.breach_status.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.breach_status.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.breach_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.breach_status, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.breach_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Breached Collar Price
+
 euronext_optiq_orderentrygateway_sbe_v2_0.breached_collar_price = {}
 
 -- Size: Breached Collar Price
@@ -1350,12 +1411,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.breached_collar_price.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.breached_collar_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.breached_collar_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.breached_collar_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.breached_collar_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Buy Revision Flag
+
 euronext_optiq_orderentrygateway_sbe_v2_0.buy_revision_flag = {}
 
 -- Size: Buy Revision Flag
@@ -1389,12 +1452,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.buy_revision_flag.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.buy_revision_flag.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.buy_revision_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.buy_revision_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.buy_revision_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bypass Indicator
+
 euronext_optiq_orderentrygateway_sbe_v2_0.bypass_indicator = {}
 
 -- Size: Bypass Indicator
@@ -1420,12 +1485,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.bypass_indicator.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.bypass_indicator.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.bypass_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bypass_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.bypass_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ccpid
+
 euronext_optiq_orderentrygateway_sbe_v2_0.ccpid = {}
 
 -- Size: Ccpid
@@ -1456,12 +1523,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ccpid.dissect = function(buffer, offse
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.ccpid.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.ccpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ccpid, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ccpid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Centralisation Date
+
 euronext_optiq_orderentrygateway_sbe_v2_0.centralisation_date = {}
 
 -- Size: Centralisation Date
@@ -1500,12 +1569,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.centralisation_date.dissect = function
     display = "Centralisation Date: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.centralisation_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.centralisation_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cl Msg Seq Num
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cl_msg_seq_num = {}
 
 -- Size: Cl Msg Seq Num
@@ -1526,12 +1597,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cl_msg_seq_num.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.cl_msg_seq_num.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.cl_msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cl_msg_seq_num, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cl_msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Firm Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.clearing_firm_id = {}
 
 -- Size: Clearing Firm Id
@@ -1570,12 +1643,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.clearing_firm_id.dissect = function(bu
     display = "Clearing Firm Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_firm_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_firm_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Instruction
+
 euronext_optiq_orderentrygateway_sbe_v2_0.clearing_instruction = {}
 
 -- Size: Clearing Instruction
@@ -1621,12 +1696,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.clearing_instruction.dissect = functio
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.clearing_instruction.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.clearing_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_instruction, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_instruction, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.client_id = {}
 
 -- Size: Client Id
@@ -1665,12 +1742,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.client_id.dissect = function(buffer, o
     display = "Client Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Identification Short Code Cross
+
 euronext_optiq_orderentrygateway_sbe_v2_0.client_identification_short_code_cross = {}
 
 -- Size: Client Identification Short Code Cross
@@ -1696,12 +1775,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.client_identification_short_code_cross
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.client_identification_short_code_cross.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.client_identification_short_code_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_identification_short_code_cross, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_identification_short_code_cross, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Identification Shortcode
+
 euronext_optiq_orderentrygateway_sbe_v2_0.client_identification_shortcode = {}
 
 -- Size: Client Identification Shortcode
@@ -1727,12 +1808,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.client_identification_shortcode.dissec
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.client_identification_shortcode.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.client_identification_shortcode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_identification_shortcode, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_identification_shortcode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Order Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.client_order_id = {}
 
 -- Size: Client Order Id
@@ -1753,12 +1836,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.client_order_id.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.client_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id Optional
+-- ***********************************************************************
+-- Client Order Id Optional: clientOrderID
+
 euronext_optiq_orderentrygateway_sbe_v2_0.client_order_id_optional = {}
 
 -- Size: Client Order Id Optional
@@ -1784,12 +1869,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.client_order_id_optional.dissect = fun
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.client_order_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.client_order_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_order_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.client_order_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Rej Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.collar_rej_type = {}
 
 -- Size: Collar Rej Type
@@ -1820,12 +1907,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.collar_rej_type.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.collar_rej_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.collar_rej_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_rej_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_rej_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.contract_id = {}
 
 -- Size: Contract Id
@@ -1851,12 +1940,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.contract_id.dissect = function(buffer,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.contract_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.contract_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.contract_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.contract_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Symbol Index
+
 euronext_optiq_orderentrygateway_sbe_v2_0.contract_symbol_index = {}
 
 -- Size: Contract Symbol Index
@@ -1877,12 +1968,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.contract_symbol_index.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.contract_symbol_index.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.contract_symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.contract_symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.contract_symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Counterpart Firm Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.counterpart_firm_id = {}
 
 -- Size: Counterpart Firm Id
@@ -1921,12 +2014,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.counterpart_firm_id.dissect = function
     display = "Counterpart Firm Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.counterpart_firm_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.counterpart_firm_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Current Mmp Position
+
 euronext_optiq_orderentrygateway_sbe_v2_0.current_mmp_position = {}
 
 -- Size: Current Mmp Position
@@ -1952,12 +2047,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.current_mmp_position.dissect = functio
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.current_mmp_position.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.current_mmp_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.current_mmp_position, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.current_mmp_position, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Declaration Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_id = {}
 
 -- Size: Declaration Id
@@ -1978,12 +2075,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.declaration_id.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_id, range, value, display)
 
   return offset + length, value
 end
 
--- Declaration Id Optional
+-- ***********************************************************************
+-- Declaration Id Optional: declarationID
+
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_id_optional = {}
 
 -- Size: Declaration Id Optional
@@ -2009,12 +2108,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.declaration_id_optional.dissect = func
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Declaration Status
+
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_status = {}
 
 -- Size: Declaration Status
@@ -2051,12 +2152,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.declaration_status.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_status.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_status, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Disclosed Qty
+
 euronext_optiq_orderentrygateway_sbe_v2_0.disclosed_qty = {}
 
 -- Size: Disclosed Qty
@@ -2082,12 +2185,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.disclosed_qty.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.disclosed_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.disclosed_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disclosed_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disclosed_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Emm
+
 euronext_optiq_orderentrygateway_sbe_v2_0.emm = {}
 
 -- Size: Emm
@@ -2121,12 +2226,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.emm.dissect = function(buffer, offset,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.emm.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.emm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.emm, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.emm, range, value, display)
 
   return offset + length, value
 end
 
--- Emm Optional
+-- ***********************************************************************
+-- Emm Optional: eMM
+
 euronext_optiq_orderentrygateway_sbe_v2_0.emm_optional = {}
 
 -- Size: Emm Optional
@@ -2181,12 +2288,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.emm_optional.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.emm_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.emm_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.emm_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.emm_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- End Client
+
 euronext_optiq_orderentrygateway_sbe_v2_0.end_client = {}
 
 -- Size: End Client
@@ -2225,12 +2334,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.end_client.dissect = function(buffer, 
     display = "End Client: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.end_client, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.end_client, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- End Time Vwap
+
 euronext_optiq_orderentrygateway_sbe_v2_0.end_time_vwap = {}
 
 -- Size: End Time Vwap
@@ -2256,12 +2367,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.end_time_vwap.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.end_time_vwap.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.end_time_vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.end_time_vwap, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.end_time_vwap, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Entering Counterparty
+
 euronext_optiq_orderentrygateway_sbe_v2_0.entering_counterparty = {}
 
 -- Size: Entering Counterparty
@@ -2300,12 +2413,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.entering_counterparty.dissect = functi
     display = "Entering Counterparty: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.entering_counterparty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.entering_counterparty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Error Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.error_code = {}
 
 -- Size: Error Code
@@ -2326,12 +2441,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.error_code.dissect = function(buffer, 
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.error_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.error_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Escb Membership
+
 euronext_optiq_orderentrygateway_sbe_v2_0.escb_membership = {}
 
 -- Size: Escb Membership
@@ -2357,12 +2474,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.escb_membership.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.escb_membership.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.escb_membership.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.escb_membership, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.escb_membership, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Evaluated Price
+
 euronext_optiq_orderentrygateway_sbe_v2_0.evaluated_price = {}
 
 -- Size: Evaluated Price
@@ -2388,12 +2507,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.evaluated_price.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.evaluated_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.evaluated_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.evaluated_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.evaluated_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exchange Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.exchange_id = {}
 
 -- Size: Exchange Id
@@ -2427,12 +2548,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.exchange_id.dissect = function(buffer,
 
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.exchange_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.exchange_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.execution_id = {}
 
 -- Size: Execution Id
@@ -2453,12 +2576,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.execution_id.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.execution_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id Optional
+-- ***********************************************************************
+-- Execution Id Optional: executionID
+
 euronext_optiq_orderentrygateway_sbe_v2_0.execution_id_optional = {}
 
 -- Size: Execution Id Optional
@@ -2484,12 +2609,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.execution_id_optional.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.execution_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.execution_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Phase
+
 euronext_optiq_orderentrygateway_sbe_v2_0.execution_phase = {}
 
 -- Size: Execution Phase
@@ -2518,12 +2645,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.execution_phase.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.execution_phase.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.execution_phase.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_phase, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_phase, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Within Firm Short Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.execution_within_firm_short_code = {}
 
 -- Size: Execution Within Firm Short Code
@@ -2544,12 +2673,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.execution_within_firm_short_code.disse
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.execution_within_firm_short_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.execution_within_firm_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_within_firm_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_within_firm_short_code, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Within Firm Short Code Optional
+-- ***********************************************************************
+-- Execution Within Firm Short Code Optional: executionWithinFirmShortCode
+
 euronext_optiq_orderentrygateway_sbe_v2_0.execution_within_firm_short_code_optional = {}
 
 -- Size: Execution Within Firm Short Code Optional
@@ -2575,12 +2706,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.execution_within_firm_short_code_optio
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.execution_within_firm_short_code_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.execution_within_firm_short_code_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_within_firm_short_code_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_within_firm_short_code_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Family Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.family_id = {}
 
 -- Size: Family Id
@@ -2619,12 +2752,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.family_id.dissect = function(buffer, o
     display = "Family Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.family_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.family_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Firm Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.firm_id = {}
 
 -- Size: Firm Id
@@ -2658,12 +2793,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.firm_id.dissect = function(buffer, off
 
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.firm_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id Optional
+-- ***********************************************************************
+-- Firm Id Optional: firmID
+
 euronext_optiq_orderentrygateway_sbe_v2_0.firm_id_optional = {}
 
 -- Size: Firm Id Optional
@@ -2702,12 +2839,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.firm_id_optional.dissect = function(bu
     display = "Firm Id Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.firm_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.firm_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Firm Id Publication
+
 euronext_optiq_orderentrygateway_sbe_v2_0.firm_id_publication = {}
 
 -- Size: Firm Id Publication
@@ -2733,12 +2872,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.firm_id_publication.dissect = function
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.firm_id_publication.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.firm_id_publication.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.firm_id_publication, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.firm_id_publication, range, value, display)
 
   return offset + length, value
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Total bytes of packet including this header
+
 euronext_optiq_orderentrygateway_sbe_v2_0.frame = {}
 
 -- Size: Frame
@@ -2759,12 +2900,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.frame.dissect = function(buffer, offse
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.frame.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.frame.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.frame, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.frame, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Free Text
+
 euronext_optiq_orderentrygateway_sbe_v2_0.free_text = {}
 
 -- Size: Free Text
@@ -2803,12 +2946,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.free_text.dissect = function(buffer, o
     display = "Free Text: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.free_text, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.free_text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Free Text Cross
+
 euronext_optiq_orderentrygateway_sbe_v2_0.free_text_cross = {}
 
 -- Size: Free Text Cross
@@ -2847,12 +2992,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.free_text_cross.dissect = function(buf
     display = "Free Text Cross: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.free_text_cross, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.free_text_cross, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Gross Trade Amount
+
 euronext_optiq_orderentrygateway_sbe_v2_0.gross_trade_amount = {}
 
 -- Size: Gross Trade Amount
@@ -2878,12 +3025,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.gross_trade_amount.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.gross_trade_amount.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.gross_trade_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.gross_trade_amount, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.gross_trade_amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Guarantee Flag
+
 euronext_optiq_orderentrygateway_sbe_v2_0.guarantee_flag = {}
 
 -- Size: Guarantee Flag
@@ -2909,12 +3058,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.guarantee_flag.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.guarantee_flag.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.guarantee_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.guarantee_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.guarantee_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Guarantee Flag Optional
+-- ***********************************************************************
+-- Guarantee Flag Optional: guaranteeFlag
+
 euronext_optiq_orderentrygateway_sbe_v2_0.guarantee_flag_optional = {}
 
 -- Size: Guarantee Flag Optional
@@ -2945,12 +3096,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.guarantee_flag_optional.dissect = func
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.guarantee_flag_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.guarantee_flag_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.guarantee_flag_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.guarantee_flag_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Input Price Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.input_price_type = {}
 
 -- Size: Input Price Type
@@ -2976,12 +3129,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.input_price_type.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.input_price_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.input_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.input_price_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.input_price_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Group Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.instrument_group_code = {}
 
 -- Size: Instrument Group Code
@@ -3020,12 +3175,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.instrument_group_code.dissect = functi
     display = "Instrument Group Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_group_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_group_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investment Decision W Firm Short Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.investment_decision_w_firm_short_code = {}
 
 -- Size: Investment Decision W Firm Short Code
@@ -3051,12 +3208,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.investment_decision_w_firm_short_code.
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.investment_decision_w_firm_short_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.investment_decision_w_firm_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.investment_decision_w_firm_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.investment_decision_w_firm_short_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Kill Reason
+
 euronext_optiq_orderentrygateway_sbe_v2_0.kill_reason = {}
 
 -- Size: Kill Reason
@@ -3106,12 +3265,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.kill_reason.dissect = function(buffer,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.kill_reason.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.kill_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.kill_reason, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.kill_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Book In Time
+
 euronext_optiq_orderentrygateway_sbe_v2_0.last_book_in_time = {}
 
 -- Size: Last Book In Time
@@ -3132,12 +3293,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.last_book_in_time.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.last_book_in_time.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.last_book_in_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_book_in_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_book_in_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Cl Msg Seq Num
+
 euronext_optiq_orderentrygateway_sbe_v2_0.last_cl_msg_seq_num = {}
 
 -- Size: Last Cl Msg Seq Num
@@ -3158,12 +3321,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.last_cl_msg_seq_num.dissect = function
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.last_cl_msg_seq_num.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.last_cl_msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_cl_msg_seq_num, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_cl_msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Msg Seq Num
+
 euronext_optiq_orderentrygateway_sbe_v2_0.last_msg_seq_num = {}
 
 -- Size: Last Msg Seq Num
@@ -3184,12 +3349,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.last_msg_seq_num.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.last_msg_seq_num.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.last_msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_msg_seq_num, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Msg Seq Num Optional
+-- ***********************************************************************
+-- Last Msg Seq Num Optional: lastMsgSeqNum
+
 euronext_optiq_orderentrygateway_sbe_v2_0.last_msg_seq_num_optional = {}
 
 -- Size: Last Msg Seq Num Optional
@@ -3215,12 +3382,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.last_msg_seq_num_optional.dissect = fu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.last_msg_seq_num_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.last_msg_seq_num_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_msg_seq_num_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_msg_seq_num_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Shares
+
 euronext_optiq_orderentrygateway_sbe_v2_0.last_shares = {}
 
 -- Size: Last Shares
@@ -3241,12 +3410,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.last_shares.dissect = function(buffer,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.last_shares.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.last_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_shares, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_shares, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Traded Px
+
 euronext_optiq_orderentrygateway_sbe_v2_0.last_traded_px = {}
 
 -- Size: Last Traded Px
@@ -3267,12 +3438,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.last_traded_px.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.last_traded_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.last_traded_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_traded_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.last_traded_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leaves Qty
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -3293,12 +3466,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leaves_qty.dissect = function(buffer, 
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leaves_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Bid Order Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_bid_order_id = {}
 
 -- Size: Leg Bid Order Id
@@ -3324,12 +3499,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_bid_order_id.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_bid_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_bid_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_bid_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_bid_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Error Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_error_code = {}
 
 -- Size: Leg Error Code
@@ -3355,12 +3532,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_error_code.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_error_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_error_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_error_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Instrument Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
@@ -3386,12 +3565,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_instrument_id.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_instrument_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_instrument_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Last Px
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_px = {}
 
 -- Size: Leg Last Px
@@ -3417,12 +3598,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_px.dissect = function(buffer,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_last_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Last Qty
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_qty = {}
 
 -- Size: Leg Last Qty
@@ -3448,12 +3631,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_qty.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_last_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Last Trading Date
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_trading_date = {}
 
 -- Size: Leg Last Trading Date
@@ -3492,12 +3677,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_last_trading_date.dissect = functi
     display = "Leg Last Trading Date: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_last_trading_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_last_trading_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Offer Order Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_offer_order_id = {}
 
 -- Size: Leg Offer Order Id
@@ -3523,12 +3710,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_offer_order_id.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_offer_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_offer_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_offer_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_offer_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Price
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_price = {}
 
 -- Size: Leg Price
@@ -3549,12 +3738,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_price.dissect = function(buffer, o
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_price, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Price Optional
+-- ***********************************************************************
+-- Leg Price Optional: legPrice
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_price_optional = {}
 
 -- Size: Leg Price Optional
@@ -3580,12 +3771,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_price_optional.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_price_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_price_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_price_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_price_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Put Or Call
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_put_or_call = {}
 
 -- Size: Leg Put Or Call
@@ -3616,12 +3809,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_put_or_call.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_put_or_call.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_put_or_call, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_put_or_call, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -3642,12 +3837,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_ratio.dissect = function(buffer, o
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_ratio.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Optional
+-- ***********************************************************************
+-- Leg Ratio Optional: legRatio
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_ratio_optional = {}
 
 -- Size: Leg Ratio Optional
@@ -3673,12 +3870,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_ratio_optional.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_ratio_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_ratio_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_ratio_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_ratio_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Security Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_security_type = {}
 
 -- Size: Leg Security Type
@@ -3705,12 +3904,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_security_type.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_security_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_security_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_security_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Side
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_side = {}
 
 -- Size: Leg Side
@@ -3736,12 +3937,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_side.dissect = function(buffer, of
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_side.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side Optional
+-- ***********************************************************************
+-- Leg Side Optional: legSide
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_side_optional = {}
 
 -- Size: Leg Side Optional
@@ -3772,12 +3975,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_side_optional.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_side_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_side_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_side_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_side_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Strike Price
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_strike_price = {}
 
 -- Size: Leg Strike Price
@@ -3803,12 +4008,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_strike_price.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_strike_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_strike_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Symbol Index
+
 euronext_optiq_orderentrygateway_sbe_v2_0.leg_symbol_index = {}
 
 -- Size: Leg Symbol Index
@@ -3829,12 +4036,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.leg_symbol_index.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.leg_symbol_index.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.leg_symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lis Transaction Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.lis_transaction_id = {}
 
 -- Size: Lis Transaction Id
@@ -3860,12 +4069,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.lis_transaction_id.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.lis_transaction_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.lis_transaction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lis_transaction_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lis_transaction_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Log Out Reason Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.log_out_reason_code = {}
 
 -- Size: Log Out Reason Code
@@ -3895,12 +4106,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.log_out_reason_code.dissect = function
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.log_out_reason_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.log_out_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.log_out_reason_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.log_out_reason_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Logical Access Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.logical_access_id = {}
 
 -- Size: Logical Access Id
@@ -3921,12 +4134,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.logical_access_id.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.logical_access_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.logical_access_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logical_access_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logical_access_id, range, value, display)
 
   return offset + length, value
 end
 
--- Logical Access Id Optional
+-- ***********************************************************************
+-- Logical Access Id Optional: logicalAccessID
+
 euronext_optiq_orderentrygateway_sbe_v2_0.logical_access_id_optional = {}
 
 -- Size: Logical Access Id Optional
@@ -3952,12 +4167,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.logical_access_id_optional.dissect = f
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.logical_access_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.logical_access_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logical_access_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logical_access_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Logon Reject Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.logon_reject_code = {}
 
 -- Size: Logon Reject Code
@@ -3988,12 +4205,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.logon_reject_code.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.logon_reject_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.logon_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logon_reject_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logon_reject_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Long Client Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.long_client_id = {}
 
 -- Size: Long Client Id
@@ -4032,12 +4251,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.long_client_id.dissect = function(buff
     display = "Long Client Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.long_client_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.long_client_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lp Action Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.lp_action_code = {}
 
 -- Size: Lp Action Code
@@ -4066,12 +4287,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.lp_action_code.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.lp_action_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.lp_action_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lp_action_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lp_action_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lp Role
+
 euronext_optiq_orderentrygateway_sbe_v2_0.lp_role = {}
 
 -- Size: Lp Role
@@ -4098,12 +4321,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.lp_role.dissect = function(buffer, off
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.lp_role.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.lp_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lp_role, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lp_role, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Role Optional
+-- ***********************************************************************
+-- Lp Role Optional: lPRole
+
 euronext_optiq_orderentrygateway_sbe_v2_0.lp_role_optional = {}
 
 -- Size: Lp Role Optional
@@ -4137,12 +4362,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.lp_role_optional.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.lp_role_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.lp_role_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lp_role_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lp_role_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity
+
 euronext_optiq_orderentrygateway_sbe_v2_0.maturity = {}
 
 -- Size: Maturity
@@ -4181,12 +4408,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.maturity.dissect = function(buffer, of
     display = "Maturity: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.maturity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.maturity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Price Notation
+
 euronext_optiq_orderentrygateway_sbe_v2_0.message_price_notation = {}
 
 -- Size: Message Price Notation
@@ -4220,12 +4449,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.message_price_notation.dissect = funct
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.message_price_notation.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.message_price_notation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.message_price_notation, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.message_price_notation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mi Cof Secondary Listing
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mi_cof_secondary_listing = {}
 
 -- Size: Mi Cof Secondary Listing
@@ -4264,12 +4495,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mi_cof_secondary_listing.dissect = fun
     display = "Mi Cof Secondary Listing: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mi_cof_secondary_listing, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mi_cof_secondary_listing, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Order Qty
+
 euronext_optiq_orderentrygateway_sbe_v2_0.min_order_qty = {}
 
 -- Size: Min Order Qty
@@ -4295,12 +4528,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.min_order_qty.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.min_order_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.min_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.min_order_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.min_order_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Miscellaneous Fee Amount
+
 euronext_optiq_orderentrygateway_sbe_v2_0.miscellaneous_fee_amount = {}
 
 -- Size: Miscellaneous Fee Amount
@@ -4326,12 +4561,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.miscellaneous_fee_amount.dissect = fun
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.miscellaneous_fee_amount.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.miscellaneous_fee_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.miscellaneous_fee_amount, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.miscellaneous_fee_amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Seq Num
+
 euronext_optiq_orderentrygateway_sbe_v2_0.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -4352,12 +4589,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.msg_seq_num.dissect = function(buffer,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.msg_seq_num.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Non Executing Broker Short Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.non_executing_broker_short_code = {}
 
 -- Size: Non Executing Broker Short Code
@@ -4383,12 +4622,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.non_executing_broker_short_code.dissec
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.non_executing_broker_short_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.non_executing_broker_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.non_executing_broker_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.non_executing_broker_short_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Non Executing Client Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.non_executing_client_id = {}
 
 -- Size: Non Executing Client Id
@@ -4414,12 +4655,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.non_executing_client_id.dissect = func
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.non_executing_client_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.non_executing_client_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.non_executing_client_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.non_executing_client_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 euronext_optiq_orderentrygateway_sbe_v2_0.num_in_group = {}
 
 -- Size: Num In Group
@@ -4440,12 +4683,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.num_in_group.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.num_in_group.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Lps
+
 euronext_optiq_orderentrygateway_sbe_v2_0.number_of_lps = {}
 
 -- Size: Number Of Lps
@@ -4471,12 +4716,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.number_of_lps.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.number_of_lps.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.number_of_lps.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.number_of_lps, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.number_of_lps, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oe Partition Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.oe_partition_id = {}
 
 -- Size: Oe Partition Id
@@ -4497,12 +4744,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.oe_partition_id.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.oe_partition_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.oe_partition_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oe_partition_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oe_partition_id, range, value, display)
 
   return offset + length, value
 end
 
--- Oe Partition Id Optional
+-- ***********************************************************************
+-- Oe Partition Id Optional: oEPartitionID
+
 euronext_optiq_orderentrygateway_sbe_v2_0.oe_partition_id_optional = {}
 
 -- Size: Oe Partition Id Optional
@@ -4528,12 +4777,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.oe_partition_id_optional.dissect = fun
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.oe_partition_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.oe_partition_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oe_partition_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oe_partition_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oeg In From Me
+
 euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_me = {}
 
 -- Size: Oeg In From Me
@@ -4554,12 +4805,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_me.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_me.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_me.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_in_from_me, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_in_from_me, range, value, display)
 
   return offset + length, value
 end
 
--- Oeg In From Me Optional
+-- ***********************************************************************
+-- Oeg In From Me Optional: oEGINFromME
+
 euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_me_optional = {}
 
 -- Size: Oeg In From Me Optional
@@ -4585,12 +4838,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_me_optional.dissect = func
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_me_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_me_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_in_from_me_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_in_from_me_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oeg In From Member
+
 euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_member = {}
 
 -- Size: Oeg In From Member
@@ -4616,12 +4871,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_member.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_member.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_in_from_member.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_in_from_member, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_in_from_member, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oeg Out Time To Me
+
 euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_time_to_me = {}
 
 -- Size: Oeg Out Time To Me
@@ -4647,12 +4904,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_time_to_me.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_time_to_me.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_time_to_me.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_out_time_to_me, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_out_time_to_me, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oeg Out To Member
+
 euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_to_member = {}
 
 -- Size: Oeg Out To Member
@@ -4673,12 +4932,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_to_member.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_to_member.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_to_member.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_out_to_member, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_out_to_member, range, value, display)
 
   return offset + length, value
 end
 
--- Oeg Out To Member Optional
+-- ***********************************************************************
+-- Oeg Out To Member Optional: oEGOUTToMember
+
 euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_to_member_optional = {}
 
 -- Size: Oeg Out To Member Optional
@@ -4704,12 +4965,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_to_member_optional.dissect = f
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_to_member_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.oeg_out_to_member_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_out_to_member_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oeg_out_to_member_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Error Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.offer_error_code = {}
 
 -- Size: Offer Error Code
@@ -4735,12 +4998,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.offer_error_code.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.offer_error_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.offer_error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_error_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_error_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Order Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.offer_order_id = {}
 
 -- Size: Offer Order Id
@@ -4766,12 +5031,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.offer_order_id.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.offer_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.offer_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Px
+
 euronext_optiq_orderentrygateway_sbe_v2_0.offer_px = {}
 
 -- Size: Offer Px
@@ -4797,12 +5064,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.offer_px.dissect = function(buffer, of
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.offer_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.offer_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Quantity
+
 euronext_optiq_orderentrygateway_sbe_v2_0.offer_quantity = {}
 
 -- Size: Offer Quantity
@@ -4828,12 +5097,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.offer_quantity.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.offer_quantity.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.offer_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Size
+
 euronext_optiq_orderentrygateway_sbe_v2_0.offer_size = {}
 
 -- Size: Offer Size
@@ -4859,12 +5130,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.offer_size.dissect = function(buffer, 
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.offer_size.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_size, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.offer_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Operation Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.operation_type = {}
 
 -- Size: Operation Type
@@ -4893,12 +5166,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.operation_type.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.operation_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.operation_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.operation_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.operation_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.option_type = {}
 
 -- Size: Option Type
@@ -4929,12 +5204,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.option_type.dissect = function(buffer,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.option_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.option_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Actor Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_actor_type = {}
 
 -- Size: Order Actor Type
@@ -4960,12 +5237,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_actor_type.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_actor_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_actor_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_actor_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_actor_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Category
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_category = {}
 
 -- Size: Order Category
@@ -5002,12 +5281,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_category.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_category.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_category, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_category, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Expiration Date
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_expiration_date = {}
 
 -- Size: Order Expiration Date
@@ -5033,12 +5314,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_expiration_date.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_expiration_date.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_expiration_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_expiration_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Expiration Time
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_expiration_time = {}
 
 -- Size: Order Expiration Time
@@ -5064,12 +5347,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_expiration_time.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_expiration_time.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_expiration_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_expiration_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_expiration_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_id = {}
 
 -- Size: Order Id
@@ -5090,12 +5375,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_id.dissect = function(buffer, of
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id Optional
+-- ***********************************************************************
+-- Order Id Optional: orderID
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_id_optional = {}
 
 -- Size: Order Id Optional
@@ -5121,12 +5408,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_id_optional.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Priority
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_priority = {}
 
 -- Size: Order Priority
@@ -5152,12 +5441,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_priority.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_priority.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_priority, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_priority, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Px
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_px = {}
 
 -- Size: Order Px
@@ -5178,12 +5469,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_px.dissect = function(buffer, of
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_px, range, value, display)
 
   return offset + length, value
 end
 
--- Order Px Optional
+-- ***********************************************************************
+-- Order Px Optional: orderPx
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_px_optional = {}
 
 -- Size: Order Px Optional
@@ -5209,12 +5502,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_px_optional.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_px_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_px_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_px_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_px_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Qty
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_qty = {}
 
 -- Size: Order Qty
@@ -5235,12 +5530,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_qty.dissect = function(buffer, o
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty Optional
+-- ***********************************************************************
+-- Order Qty Optional: orderQty
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_qty_optional = {}
 
 -- Size: Order Qty Optional
@@ -5266,12 +5563,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_qty_optional.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_qty_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_qty_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_qty_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_qty_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Size Limit
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_size_limit = {}
 
 -- Size: Order Size Limit
@@ -5297,12 +5596,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_size_limit.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_size_limit.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_size_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_size_limit, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_size_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_type = {}
 
 -- Size: Order Type
@@ -5336,12 +5637,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_type.dissect = function(buffer, 
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.order_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orig Client Order Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.orig_client_order_id = {}
 
 -- Size: Orig Client Order Id
@@ -5367,12 +5670,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.orig_client_order_id.dissect = functio
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.orig_client_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.orig_client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.orig_client_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.orig_client_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Other Leg Last Px
+
 euronext_optiq_orderentrygateway_sbe_v2_0.other_leg_last_px = {}
 
 -- Size: Other Leg Last Px
@@ -5398,12 +5703,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.other_leg_last_px.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.other_leg_last_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.other_leg_last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.other_leg_last_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.other_leg_last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Package Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.package_id = {}
 
 -- Size: Package Id
@@ -5442,12 +5749,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.package_id.dissect = function(buffer, 
     display = "Package Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.package_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.package_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Parent Exec Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.parent_exec_id = {}
 
 -- Size: Parent Exec Id
@@ -5473,12 +5782,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.parent_exec_id.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.parent_exec_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.parent_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.parent_exec_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.parent_exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Parent Symbol Index
+
 euronext_optiq_orderentrygateway_sbe_v2_0.parent_symbol_index = {}
 
 -- Size: Parent Symbol Index
@@ -5504,12 +5815,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.parent_symbol_index.dissect = function
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.parent_symbol_index.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.parent_symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.parent_symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.parent_symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Peg Offset
+
 euronext_optiq_orderentrygateway_sbe_v2_0.peg_offset = {}
 
 -- Size: Peg Offset
@@ -5535,12 +5848,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.peg_offset.dissect = function(buffer, 
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.peg_offset.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.peg_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.peg_offset, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.peg_offset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Potential Matching Px
+
 euronext_optiq_orderentrygateway_sbe_v2_0.potential_matching_px = {}
 
 -- Size: Potential Matching Px
@@ -5566,12 +5881,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.potential_matching_px.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.potential_matching_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.potential_matching_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.potential_matching_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.potential_matching_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Potential Matching Qty
+
 euronext_optiq_orderentrygateway_sbe_v2_0.potential_matching_qty = {}
 
 -- Size: Potential Matching Qty
@@ -5592,12 +5909,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.potential_matching_qty.dissect = funct
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.potential_matching_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.potential_matching_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.potential_matching_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.potential_matching_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pre Matching Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.pre_matching_type = {}
 
 -- Size: Pre Matching Type
@@ -5640,12 +5959,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.pre_matching_type.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.pre_matching_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.pre_matching_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.pre_matching_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.pre_matching_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Previous Day Indicator
+
 euronext_optiq_orderentrygateway_sbe_v2_0.previous_day_indicator = {}
 
 -- Size: Previous Day Indicator
@@ -5671,12 +5992,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.previous_day_indicator.dissect = funct
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.previous_day_indicator.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.previous_day_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.previous_day_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.previous_day_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 euronext_optiq_orderentrygateway_sbe_v2_0.price = {}
 
 -- Size: Price
@@ -5697,12 +6020,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.price.dissect = function(buffer, offse
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Optional
+-- ***********************************************************************
+-- Price Optional: price
+
 euronext_optiq_orderentrygateway_sbe_v2_0.price_optional = {}
 
 -- Size: Price Optional
@@ -5728,12 +6053,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.price_optional.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.price_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.price_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.price_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.price_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Principal Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.principal_code = {}
 
 -- Size: Principal Code
@@ -5772,12 +6099,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.principal_code.dissect = function(buff
     display = "Principal Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.principal_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.principal_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Principal Code Cross
+
 euronext_optiq_orderentrygateway_sbe_v2_0.principal_code_cross = {}
 
 -- Size: Principal Code Cross
@@ -5816,12 +6145,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.principal_code_cross.dissect = functio
     display = "Principal Code Cross: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.principal_code_cross, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.principal_code_cross, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Protection Threshold
+
 euronext_optiq_orderentrygateway_sbe_v2_0.protection_threshold = {}
 
 -- Size: Protection Threshold
@@ -5847,12 +6178,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.protection_threshold.dissect = functio
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.protection_threshold.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.protection_threshold.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.protection_threshold, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.protection_threshold, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Protection Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.protection_type = {}
 
 -- Size: Protection Type
@@ -5878,12 +6211,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.protection_type.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.protection_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.protection_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.protection_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.protection_type, range, value, display)
 
   return offset + length, value
 end
 
--- Protection Type Optional
+-- ***********************************************************************
+-- Protection Type Optional: protectionType
+
 euronext_optiq_orderentrygateway_sbe_v2_0.protection_type_optional = {}
 
 -- Size: Protection Type Optional
@@ -5914,12 +6249,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.protection_type_optional.dissect = fun
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.protection_type_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.protection_type_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.protection_type_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.protection_type_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quantity = {}
 
 -- Size: Quantity
@@ -5940,12 +6277,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quantity.dissect = function(buffer, of
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.quantity.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Optional
+-- ***********************************************************************
+-- Quantity Optional: quantity
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quantity_optional = {}
 
 -- Size: Quantity Optional
@@ -5971,12 +6310,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quantity_optional.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.quantity_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.quantity_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quantity_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quantity_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Queueing Indicator
+
 euronext_optiq_orderentrygateway_sbe_v2_0.queueing_indicator = {}
 
 -- Size: Queueing Indicator
@@ -5997,12 +6338,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.queueing_indicator.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.queueing_indicator.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.queueing_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.queueing_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.queueing_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Req Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_req_id = {}
 
 -- Size: Quote Req Id
@@ -6023,12 +6366,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quote_req_id.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.quote_req_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.quote_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_req_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Req Id Optional
+-- ***********************************************************************
+-- Quote Req Id Optional: quoteReqID
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_req_id_optional = {}
 
 -- Size: Quote Req Id Optional
@@ -6054,12 +6399,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quote_req_id_optional.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.quote_req_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.quote_req_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_req_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_req_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Recipient Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.recipient_type = {}
 
 -- Size: Recipient Type
@@ -6085,12 +6432,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.recipient_type.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.recipient_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.recipient_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.recipient_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.recipient_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rejected Client Message Sequence Number
+
 euronext_optiq_orderentrygateway_sbe_v2_0.rejected_client_message_sequence_number = {}
 
 -- Size: Rejected Client Message Sequence Number
@@ -6116,12 +6465,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.rejected_client_message_sequence_numbe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.rejected_client_message_sequence_number.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.rejected_client_message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rejected_client_message_sequence_number, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rejected_client_message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rejected Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.rejected_message = {}
 
 -- Size: Rejected Message
@@ -6147,12 +6498,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.rejected_message.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.rejected_message.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.rejected_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rejected_message, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rejected_message, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rejected Message Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.rejected_message_id = {}
 
 -- Size: Rejected Message Id
@@ -6178,12 +6531,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.rejected_message_id.dissect = function
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.rejected_message_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.rejected_message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rejected_message_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rejected_message_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Request Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.request_type = {}
 
 -- Size: Request Type
@@ -6210,12 +6565,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.request_type.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.request_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Response Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.response_type = {}
 
 -- Size: Response Type
@@ -6241,12 +6598,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.response_type.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.response_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.response_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.response_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.response_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Resynchronization Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.resynchronization_id = {}
 
 -- Size: Resynchronization Id
@@ -6267,12 +6626,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.resynchronization_id.dissect = functio
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.resynchronization_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.resynchronization_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.resynchronization_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.resynchronization_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rfe Answer
+
 euronext_optiq_orderentrygateway_sbe_v2_0.rfe_answer = {}
 
 -- Size: Rfe Answer
@@ -6293,12 +6654,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.rfe_answer.dissect = function(buffer, 
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.rfe_answer.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.rfe_answer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfe_answer, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfe_answer, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rfq Update Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.rfq_update_type = {}
 
 -- Size: Rfq Update Type
@@ -6326,12 +6689,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.rfq_update_type.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.rfq_update_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.rfq_update_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_update_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_update_type, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.schema_id = {}
 
 -- Size: Schema Id
@@ -6356,12 +6721,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.schema_id.dissect = function(buffer, o
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.schema_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.schema_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Req Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.security_req_id = {}
 
 -- Size: Security Req Id
@@ -6382,12 +6749,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.security_req_id.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.security_req_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.security_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.security_req_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.security_req_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sell Revision Flag
+
 euronext_optiq_orderentrygateway_sbe_v2_0.sell_revision_flag = {}
 
 -- Size: Sell Revision Flag
@@ -6421,12 +6790,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.sell_revision_flag.dissect = function(
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.sell_revision_flag.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.sell_revision_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.sell_revision_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.sell_revision_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 euronext_optiq_orderentrygateway_sbe_v2_0.sending_time = {}
 
 -- Size: Sending Time
@@ -6447,12 +6818,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.sending_time.dissect = function(buffer
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sending Time Optional
+-- ***********************************************************************
+-- Sending Time Optional: sendingTime
+
 euronext_optiq_orderentrygateway_sbe_v2_0.sending_time_optional = {}
 
 -- Size: Sending Time Optional
@@ -6478,12 +6851,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.sending_time_optional.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.sending_time_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.sending_time_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.sending_time_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.sending_time_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Flag
+
 euronext_optiq_orderentrygateway_sbe_v2_0.settlement_flag = {}
 
 -- Size: Settlement Flag
@@ -6504,12 +6879,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.settlement_flag.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.settlement_flag.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.settlement_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.settlement_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.settlement_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Flag Optional
+-- ***********************************************************************
+-- Settlement Flag Optional: settlementFlag
+
 euronext_optiq_orderentrygateway_sbe_v2_0.settlement_flag_optional = {}
 
 -- Size: Settlement Flag Optional
@@ -6535,12 +6912,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.settlement_flag_optional.dissect = fun
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.settlement_flag_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.settlement_flag_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.settlement_flag_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.settlement_flag_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Period
+
 euronext_optiq_orderentrygateway_sbe_v2_0.settlement_period = {}
 
 -- Size: Settlement Period
@@ -6561,12 +6940,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.settlement_period.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.settlement_period.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.settlement_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.settlement_period, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.settlement_period, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Period Optional
+-- ***********************************************************************
+-- Settlement Period Optional: settlementPeriod
+
 euronext_optiq_orderentrygateway_sbe_v2_0.settlement_period_optional = {}
 
 -- Size: Settlement Period Optional
@@ -6592,12 +6973,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.settlement_period_optional.dissect = f
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.settlement_period_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.settlement_period_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.settlement_period_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.settlement_period_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 euronext_optiq_orderentrygateway_sbe_v2_0.side = {}
 
 -- Size: Side
@@ -6624,12 +7007,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.side.dissect = function(buffer, offset
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.side.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Side Optional
+-- ***********************************************************************
+-- Side Optional: side
+
 euronext_optiq_orderentrygateway_sbe_v2_0.side_optional = {}
 
 -- Size: Side Optional
@@ -6663,12 +7048,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.side_optional.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.side_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.side_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.side_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.side_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Software Provider
+
 euronext_optiq_orderentrygateway_sbe_v2_0.software_provider = {}
 
 -- Size: Software Provider
@@ -6707,12 +7094,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.software_provider.dissect = function(b
     display = "Software Provider: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.software_provider, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.software_provider, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Start Time Vwap
+
 euronext_optiq_orderentrygateway_sbe_v2_0.start_time_vwap = {}
 
 -- Size: Start Time Vwap
@@ -6738,12 +7127,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.start_time_vwap.dissect = function(buf
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.start_time_vwap.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.start_time_vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.start_time_vwap, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.start_time_vwap, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stop Px
+
 euronext_optiq_orderentrygateway_sbe_v2_0.stop_px = {}
 
 -- Size: Stop Px
@@ -6769,12 +7160,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.stop_px.dissect = function(buffer, off
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.stop_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.stop_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stop_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stop_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stop Triggered Time In Force
+
 euronext_optiq_orderentrygateway_sbe_v2_0.stop_triggered_time_in_force = {}
 
 -- Size: Stop Triggered Time In Force
@@ -6808,12 +7201,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.stop_triggered_time_in_force.dissect =
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.stop_triggered_time_in_force.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.stop_triggered_time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stop_triggered_time_in_force, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stop_triggered_time_in_force, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stpid
+
 euronext_optiq_orderentrygateway_sbe_v2_0.stpid = {}
 
 -- Size: Stpid
@@ -6839,12 +7234,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.stpid.dissect = function(buffer, offse
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.stpid.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.stpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stpid, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stpid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strategy Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.strategy_code = {}
 
 -- Size: Strategy Code
@@ -7020,12 +7417,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.strategy_code.dissect = function(buffe
 
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.strategy_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_code, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Code Optional
+-- ***********************************************************************
+-- Strategy Code Optional: strategyCode
+
 euronext_optiq_orderentrygateway_sbe_v2_0.strategy_code_optional = {}
 
 -- Size: Strategy Code Optional
@@ -7209,12 +7608,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.strategy_code_optional.dissect = funct
     display = "Strategy Code Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_code_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_code_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol Index
+
 euronext_optiq_orderentrygateway_sbe_v2_0.symbol_index = {}
 
 -- Size: Symbol Index
@@ -7235,12 +7636,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.symbol_index.dissect = function(buffer
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.symbol_index.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index Optional
+-- ***********************************************************************
+-- Symbol Index Optional: symbolIndex
+
 euronext_optiq_orderentrygateway_sbe_v2_0.symbol_index_optional = {}
 
 -- Size: Symbol Index Optional
@@ -7266,12 +7669,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.symbol_index_optional.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.symbol_index_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.symbol_index_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.symbol_index_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.symbol_index_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Target Execution Within Firm Short Code
+
 euronext_optiq_orderentrygateway_sbe_v2_0.target_execution_within_firm_short_code = {}
 
 -- Size: Target Execution Within Firm Short Code
@@ -7297,12 +7702,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.target_execution_within_firm_short_cod
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.target_execution_within_firm_short_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.target_execution_within_firm_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.target_execution_within_firm_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.target_execution_within_firm_short_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Technical Origin
+
 euronext_optiq_orderentrygateway_sbe_v2_0.technical_origin = {}
 
 -- Size: Technical Origin
@@ -7342,12 +7749,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.technical_origin.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.technical_origin.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.technical_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.technical_origin, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.technical_origin, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.template_id = {}
 
 -- Size: Template Id
@@ -7422,12 +7831,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.template_id.dissect = function(buffer,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.template_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 euronext_optiq_orderentrygateway_sbe_v2_0.time_in_force = {}
 
 -- Size: Time In Force
@@ -7460,12 +7871,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.time_in_force.dissect = function(buffe
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.time_in_force.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Affected Orders
+
 euronext_optiq_orderentrygateway_sbe_v2_0.total_affected_orders = {}
 
 -- Size: Total Affected Orders
@@ -7486,12 +7899,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.total_affected_orders.dissect = functi
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.total_affected_orders.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.total_affected_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.total_affected_orders, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.total_affected_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Time
+
 euronext_optiq_orderentrygateway_sbe_v2_0.trade_time = {}
 
 -- Size: Trade Time
@@ -7512,12 +7927,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trade_time.dissect = function(buffer, 
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.trade_time.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.trade_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_time, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Time Optional
+-- ***********************************************************************
+-- Trade Time Optional: tradeTime
+
 euronext_optiq_orderentrygateway_sbe_v2_0.trade_time_optional = {}
 
 -- Size: Trade Time Optional
@@ -7543,12 +7960,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trade_time_optional.dissect = function
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.trade_time_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.trade_time_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_time_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_time_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.trade_type = {}
 
 -- Size: Trade Type
@@ -7614,12 +8033,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trade_type.dissect = function(buffer, 
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.trade_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Capacity
+
 euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity = {}
 
 -- Size: Trading Capacity
@@ -7646,12 +8067,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity.dissect = function(bu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trading_capacity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trading_capacity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Capacity Cross
+
 euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity_cross = {}
 
 -- Size: Trading Capacity Cross
@@ -7685,12 +8108,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity_cross.dissect = funct
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity_cross.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trading_capacity_cross, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trading_capacity_cross, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Capacity Optional
+-- ***********************************************************************
+-- Trading Capacity Optional: tradingCapacity
+
 euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity_optional = {}
 
 -- Size: Trading Capacity Optional
@@ -7724,12 +8149,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity_optional.dissect = fu
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.trading_capacity_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trading_capacity_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trading_capacity_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction Price Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.transaction_price_type = {}
 
 -- Size: Transaction Price Type
@@ -7766,12 +8193,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.transaction_price_type.dissect = funct
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.transaction_price_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.transaction_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.transaction_price_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.transaction_price_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Instrument Id
+
 euronext_optiq_orderentrygateway_sbe_v2_0.underlying_instrument_id = {}
 
 -- Size: Underlying Instrument Id
@@ -7797,12 +8226,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.underlying_instrument_id.dissect = fun
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.underlying_instrument_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.underlying_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.underlying_instrument_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.underlying_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Undisclosed Iceberg Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.undisclosed_iceberg_type = {}
 
 -- Size: Undisclosed Iceberg Type
@@ -7839,12 +8270,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.undisclosed_iceberg_type.dissect = fun
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.undisclosed_iceberg_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.undisclosed_iceberg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.undisclosed_iceberg_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.undisclosed_iceberg_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Undisclosed Price
+
 euronext_optiq_orderentrygateway_sbe_v2_0.undisclosed_price = {}
 
 -- Size: Undisclosed Price
@@ -7870,12 +8303,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.undisclosed_price.dissect = function(b
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.undisclosed_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.undisclosed_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.undisclosed_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.undisclosed_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- User Status
+
 euronext_optiq_orderentrygateway_sbe_v2_0.user_status = {}
 
 -- Size: User Status
@@ -7929,12 +8364,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.user_status.dissect = function(buffer,
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.user_status.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.user_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.user_status, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.user_status, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 euronext_optiq_orderentrygateway_sbe_v2_0.version = {}
 
 -- Size: Version
@@ -7959,12 +8396,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.version.dissect = function(buffer, off
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.version.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.version, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Wholesale Side
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_side = {}
 
 -- Size: Wholesale Side
@@ -7991,12 +8430,14 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_side.dissect = function(buff
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_side.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Wholesale Trade Type
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_trade_type = {}
 
 -- Size: Wholesale Trade Type
@@ -8023,7 +8464,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_trade_type.dissect = functio
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_trade_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_trade_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_trade_type, range, value, display)
 
   return offset + length, value
 end
@@ -8033,7 +8474,9 @@ end
 -- Dissect Euronext Optiq OrderEntryGateway Sbe 2.0
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Group Size Encoding
+
 euronext_optiq_orderentrygateway_sbe_v2_0.group_size_encoding = {}
 
 -- Size: Group Size Encoding
@@ -8063,12 +8506,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.group_size_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.group_size_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.group_size_encoding, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.group_size_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.group_size_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8077,7 +8520,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.group_size_encoding.dissect = function
   end
 end
 
--- Not Used Groups
+-- ***********************************************************************
+-- Not Used Groups: NotUsedGroup1 Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.not_used_groups = {}
 
 -- Calculate size of: Not Used Groups
@@ -8124,12 +8569,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.not_used_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.not_used_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.not_used_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.not_used_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.not_used_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8138,7 +8583,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.not_used_groups.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Declaration Entry Reject Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_reject_message = {}
 
 -- Calculate size of: Declaration Entry Reject Message
@@ -8219,12 +8666,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_entry_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_entry_reject_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8233,7 +8680,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_reject_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Fund Price Input Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_ack_message = {}
 
 -- Size: Fund Price Input Ack Message
@@ -8283,12 +8732,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fund_price_input_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fund_price_input_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8297,7 +8746,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_ack_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Fund Price Input Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_message = {}
 
 -- Size: Fund Price Input Message
@@ -8351,12 +8802,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fund_price_input_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fund_price_input_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8365,7 +8816,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fund_price_input_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Declaration Cancel And Refusal Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_cancel_and_refusal_message = {}
 
 -- Size: Declaration Cancel And Refusal Message
@@ -8419,12 +8872,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_cancel_and_refusal_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_cancel_and_refusal_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_cancel_and_refusal_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_cancel_and_refusal_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_cancel_and_refusal_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8433,7 +8886,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.declaration_cancel_and_refusal_message
   end
 end
 
--- Other Not Used Groups
+-- ***********************************************************************
+-- Other Not Used Groups: NotUsedGroup2 Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.other_not_used_groups = {}
 
 -- Calculate size of: Other Not Used Groups
@@ -8480,12 +8935,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.other_not_used_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.other_not_used_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.other_not_used_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.other_not_used_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.other_not_used_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8494,7 +8949,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.other_not_used_groups.dissect = functi
   end
 end
 
--- Waiver Indicator
+-- ***********************************************************************
+-- Waiver Indicator: WaiverIndicator_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.waiver_indicator = {}
 
 -- Size: Waiver Indicator
@@ -8547,28 +9004,28 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.waiver_indicator.bits = function(range, value, packet, parent)
 
   -- Lrgs: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lrgs, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.lrgs, range, value)
 
   -- Rfpt: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfpt, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfpt, range, value)
 
   -- Nliq: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.nliq, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.nliq, range, value)
 
   -- Oilq: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oilq, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.oilq, range, value)
 
   -- Pric: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.pric, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.pric, range, value)
 
   -- Size: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.size, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.size, range, value)
 
   -- Ilqd: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ilqd, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ilqd, range, value)
 
   -- Omf: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.omf, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.omf, range, value)
 end
 
 -- Dissect: Waiver Indicator
@@ -8577,7 +9034,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.waiver_indicator.dissect = function(bu
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.waiver_indicator.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.waiver_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.waiver_indicator, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.waiver_indicator, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.waiver_indicator.bits(range, value, packet, element)
@@ -8586,7 +9043,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.waiver_indicator.dissect = function(bu
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Declaration Notice Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_notice_message = {}
 
 -- Calculate size of: Declaration Notice Message
@@ -8812,12 +9271,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_notice_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_notice_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_notice_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_notice_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_notice_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8826,7 +9285,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.declaration_notice_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Declaration Entry Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_ack_message = {}
 
 -- Calculate size of: Declaration Entry Ack Message
@@ -8907,12 +9368,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_entry_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_entry_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8921,7 +9382,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_ack_message.dissect 
   end
 end
 
--- Mifid Indicators
+-- ***********************************************************************
+-- Mifid Indicators: MiFIDIndicators_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators = {}
 
 -- Size: Mifid Indicators
@@ -8966,25 +9429,25 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators.bits = function(range, value, packet, parent)
 
   -- Dea Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dea_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dea_indicator, range, value)
 
   -- Investment Algo Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.investment_algo_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.investment_algo_indicator, range, value)
 
   -- Execution Algo Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_algo_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_algo_indicator, range, value)
 
   -- Commodity Derivative Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.commodity_derivative_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.commodity_derivative_indicator, range, value)
 
   -- Deferral Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.deferral_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.deferral_indicator, range, value)
 
   -- Frmaramplp: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.frmaramplp, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.frmaramplp, range, value)
 
   -- Reserved 7 To 8: 2 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_7_to_8, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_7_to_8, range, value)
 end
 
 -- Dissect: Mifid Indicators
@@ -8993,7 +9456,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators.dissect = function(bu
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_indicators, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_indicators, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators.bits(range, value, packet, element)
@@ -9002,7 +9465,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators.dissect = function(bu
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Declaration Entry Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_message = {}
 
 -- Calculate size of: Declaration Entry Message
@@ -9213,12 +9678,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_entry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.declaration_entry_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9227,7 +9692,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.declaration_entry_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Technical Reject Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.technical_reject_message = {}
 
 -- Size: Technical Reject Message
@@ -9269,12 +9736,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.technical_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.technical_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.technical_reject_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.technical_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.technical_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9283,7 +9750,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.technical_reject_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Test Request Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.test_request_message = {}
 
 -- Display: Test Request Message
@@ -9300,7 +9769,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.test_request_message.dissect = functio
   return offset
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -9317,7 +9788,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.heartbeat_message.dissect = function(b
   return offset
 end
 
+-- ***********************************************************************
 -- Logout Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.logout_message = {}
 
 -- Size: Logout Message
@@ -9343,12 +9816,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logout_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9357,7 +9830,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.logout_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Logon Reject Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.logon_reject_message = {}
 
 -- Size: Logon Reject Message
@@ -9395,12 +9870,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.logon_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logon_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logon_reject_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.logon_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.logon_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9409,7 +9884,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.logon_reject_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Logon Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.logon_ack_message = {}
 
 -- Size: Logon Ack Message
@@ -9439,12 +9916,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.logon_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logon_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logon_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.logon_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.logon_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9453,7 +9930,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.logon_ack_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Logon Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.logon_message = {}
 
 -- Size: Logon Message
@@ -9495,12 +9974,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.logon_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9509,7 +9988,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.logon_message.dissect = function(buffe
   end
 end
 
--- Cross Strategy Fields Group
+-- ***********************************************************************
+-- Cross Strategy Fields Group: StrategyFields
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_group = {}
 
 -- Size: Cross Strategy Fields Group
@@ -9529,8 +10010,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_group.fields = f
 
   -- Implicit Cross Strategy Fields Group Index
   if cross_strategy_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_strategy_fields_group_index, cross_strategy_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_strategy_fields_group_index, cross_strategy_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Last Px: int64_t
@@ -9549,12 +10030,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_group.dissect = function(buffer, offset, packet, parent, cross_strategy_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_strategy_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_strategy_fields_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_group.fields(buffer, offset, packet, parent, cross_strategy_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9563,7 +10044,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_group.dissect = 
   end
 end
 
--- Cross Strategy Fields Groups
+-- ***********************************************************************
+-- Cross Strategy Fields Groups: StrategyFields Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_groups = {}
 
 -- Calculate size of: Cross Strategy Fields Groups
@@ -9606,12 +10089,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_strategy_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_strategy_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9620,7 +10103,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cross_strategy_fields_groups.dissect =
   end
 end
 
--- Open Close
+-- ***********************************************************************
+-- Open Close: OpenClose_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.open_close = {}
 
 -- Size: Open Close
@@ -9681,37 +10166,37 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.open_close.bits = function(range, value, packet, parent)
 
   -- Field Actively Used: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.field_actively_used, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.field_actively_used, range, value)
 
   -- Leg 1: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_1, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_1, range, value)
 
   -- Leg 2: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_2, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_2, range, value)
 
   -- Leg 3: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_3, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_3, range, value)
 
   -- Leg 4: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_4, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_4, range, value)
 
   -- Leg 5: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_5, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_5, range, value)
 
   -- Leg 6: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_6, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_6, range, value)
 
   -- Leg 7: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_7, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_7, range, value)
 
   -- Leg 8: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_8, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_8, range, value)
 
   -- Leg 9: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_9, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.leg_9, range, value)
 
   -- Reserved 11 To 16: 6 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_11_to_16, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_11_to_16, range, value)
 end
 
 -- Dissect: Open Close
@@ -9720,7 +10205,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.open_close.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.open_close.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.open_close.display(range, value, packet, parent)
-  local element = parent:add_le(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.open_close, range, display)
+  local element = tree.add_le(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.open_close, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.open_close.bits(range, value, packet, element)
@@ -9729,7 +10214,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.open_close.dissect = function(buffer, 
   return offset + size, value
 end
 
--- Cross Clearing Fields Group
+-- ***********************************************************************
+-- Cross Clearing Fields Group: ClearingFieldsX
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_group = {}
 
 -- Size: Cross Clearing Fields Group
@@ -9754,8 +10241,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_group.fields = f
 
   -- Implicit Cross Clearing Fields Group Index
   if cross_clearing_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_clearing_fields_group_index, cross_clearing_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_clearing_fields_group_index, cross_clearing_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Clearing Firm Id: char8
@@ -9789,12 +10276,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_group.dissect = function(buffer, offset, packet, parent, cross_clearing_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_clearing_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_clearing_fields_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_group.fields(buffer, offset, packet, parent, cross_clearing_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9803,7 +10290,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_group.dissect = 
   end
 end
 
--- Cross Clearing Fields Groups
+-- ***********************************************************************
+-- Cross Clearing Fields Groups: ClearingFieldsX Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_groups = {}
 
 -- Calculate size of: Cross Clearing Fields Groups
@@ -9846,12 +10335,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_clearing_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_clearing_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9860,7 +10349,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cross_clearing_fields_groups.dissect =
   end
 end
 
--- Mifid Short Codes Group
+-- ***********************************************************************
+-- Mifid Short Codes Group: MiFIDShortcodes
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_group = {}
 
 -- Size: Mifid Short Codes Group
@@ -9880,8 +10371,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_group.fields = funct
 
   -- Implicit Mifid Short Codes Group Index
   if mifid_short_codes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_short_codes_group_index, mifid_short_codes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_short_codes_group_index, mifid_short_codes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Investment Decision W Firm Short Code: int32_t
@@ -9900,12 +10391,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_group.dissect = function(buffer, offset, packet, parent, mifid_short_codes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_short_codes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_short_codes_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_group.fields(buffer, offset, packet, parent, mifid_short_codes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9914,7 +10405,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_group.dissect = func
   end
 end
 
--- Mifid Short Codes Groups
+-- ***********************************************************************
+-- Mifid Short Codes Groups: MiFIDShortcodes Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_groups = {}
 
 -- Calculate size of: Mifid Short Codes Groups
@@ -9957,12 +10450,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_short_codes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_short_codes_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9971,7 +10464,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_short_codes_groups.dissect = fun
   end
 end
 
--- New Order Message Free Text Section Group
+-- ***********************************************************************
+-- New Order Message Free Text Section Group: FreeTextSection
+
 euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message_free_text_section_group = {}
 
 -- Size: New Order Message Free Text Section Group
@@ -9989,8 +10484,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message_free_text_section_gr
 
   -- Implicit New Order Message Free Text Section Group Index
   if new_order_message_free_text_section_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.new_order_message_free_text_section_group_index, new_order_message_free_text_section_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.new_order_message_free_text_section_group_index, new_order_message_free_text_section_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Free Text: char18
@@ -10003,12 +10498,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message_free_text_section_group.dissect = function(buffer, offset, packet, parent, new_order_message_free_text_section_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.new_order_message_free_text_section_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.new_order_message_free_text_section_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message_free_text_section_group.fields(buffer, offset, packet, parent, new_order_message_free_text_section_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message_free_text_section_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10017,7 +10512,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message_free_text_section_gr
   end
 end
 
--- Free Text Groups
+-- ***********************************************************************
+-- Free Text Groups: FreeTextSection Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.free_text_groups = {}
 
 -- Calculate size of: Free Text Groups
@@ -10060,12 +10557,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.free_text_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.free_text_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.free_text_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.free_text_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.free_text_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10074,7 +10571,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.free_text_groups.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Cross Order Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_order_message = {}
 
 -- Calculate size of: Cross Order Message
@@ -10195,12 +10694,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cross_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cross_order_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cross_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cross_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10209,7 +10708,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cross_order_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Request For Implied Execution Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.request_for_implied_execution_message = {}
 
 -- Size: Request For Implied Execution Message
@@ -10271,12 +10772,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.request_for_implied_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_for_implied_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_for_implied_execution_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.request_for_implied_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.request_for_implied_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10285,7 +10786,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.request_for_implied_execution_message.
   end
 end
 
--- Wholesale Ack Clearing Group
+-- ***********************************************************************
+-- Wholesale Ack Clearing Group: WholesaleAckClearingRep
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_group = {}
 
 -- Size: Wholesale Ack Clearing Group
@@ -10308,8 +10811,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_group.fields = 
 
   -- Implicit Wholesale Ack Clearing Group Index
   if wholesale_ack_clearing_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_clearing_group_index, wholesale_ack_clearing_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_clearing_group_index, wholesale_ack_clearing_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol Index: uint32_t
@@ -10337,12 +10840,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_group.dissect = function(buffer, offset, packet, parent, wholesale_ack_clearing_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_clearing_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_clearing_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_group.fields(buffer, offset, packet, parent, wholesale_ack_clearing_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10351,7 +10854,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_group.dissect =
   end
 end
 
--- Wholesale Ack Clearing Groups
+-- ***********************************************************************
+-- Wholesale Ack Clearing Groups: WholesaleAckClearingRep Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_groups = {}
 
 -- Calculate size of: Wholesale Ack Clearing Groups
@@ -10394,12 +10899,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_clearing_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_clearing_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10408,7 +10913,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_clearing_groups.dissect 
   end
 end
 
--- Wholesale Ack Legs Group
+-- ***********************************************************************
+-- Wholesale Ack Legs Group: WholesaleAckLegsRep
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_group = {}
 
 -- Size: Wholesale Ack Legs Group
@@ -10430,8 +10937,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_group.fields = func
 
   -- Implicit Wholesale Ack Legs Group Index
   if wholesale_ack_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_legs_group_index, wholesale_ack_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_legs_group_index, wholesale_ack_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Symbol Index: uint32_t
@@ -10456,12 +10963,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_group.dissect = function(buffer, offset, packet, parent, wholesale_ack_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_legs_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_group.fields(buffer, offset, packet, parent, wholesale_ack_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10470,7 +10977,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_group.dissect = fun
   end
 end
 
--- Wholesale Ack Legs Groups
+-- ***********************************************************************
+-- Wholesale Ack Legs Groups: WholesaleAckLegsRep Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_groups = {}
 
 -- Calculate size of: Wholesale Ack Legs Groups
@@ -10513,12 +11022,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_ack_legs_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10527,7 +11036,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_ack_legs_groups.dissect = fu
   end
 end
 
--- Ack Qualifiers
+-- ***********************************************************************
+-- Ack Qualifiers: AckQualifiers_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers = {}
 
 -- Size: Ack Qualifiers
@@ -10580,28 +11091,28 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers.bits = function(range, value, packet, parent)
 
   -- Dark Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dark_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dark_indicator, range, value)
 
   -- Queue Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.queue_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.queue_indicator, range, value)
 
   -- Request With Client Order Id: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_with_client_order_id, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_with_client_order_id, range, value)
 
   -- Use Of Cross Partition: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.use_of_cross_partition, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.use_of_cross_partition, range, value)
 
   -- Internal 1: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.internal_1, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.internal_1, range, value)
 
   -- Internal 2: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.internal_2, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.internal_2, range, value)
 
   -- Execution Upon Entry Flag Enabled: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_upon_entry_flag_enabled, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_upon_entry_flag_enabled, range, value)
 
   -- Executed Upon Entry Flag: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.executed_upon_entry_flag, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.executed_upon_entry_flag, range, value)
 end
 
 -- Dissect: Ack Qualifiers
@@ -10610,7 +11121,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers.dissect = function(buff
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_qualifiers, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_qualifiers, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers.bits(range, value, packet, element)
@@ -10619,7 +11130,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers.dissect = function(buff
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Wholesale Order Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_order_ack_message = {}
 
 -- Calculate size of: Wholesale Order Ack Message
@@ -10770,12 +11283,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_order_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_order_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_order_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_order_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_order_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10784,7 +11297,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_order_ack_message.dissect = 
   end
 end
 
--- Wholesale Client Group
+-- ***********************************************************************
+-- Wholesale Client Group: WholesaleClientRep
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_group = {}
 
 -- Size: Wholesale Client Group
@@ -10816,8 +11331,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_group.fields = functi
 
   -- Implicit Wholesale Client Group Index
   if wholesale_client_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_client_group_index, wholesale_client_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_client_group_index, wholesale_client_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol Index: uint32_t
@@ -10872,12 +11387,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_group.dissect = function(buffer, offset, packet, parent, wholesale_client_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_client_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_client_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_group.fields(buffer, offset, packet, parent, wholesale_client_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10886,7 +11401,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_group.dissect = funct
   end
 end
 
--- Wholesale Client Groups
+-- ***********************************************************************
+-- Wholesale Client Groups: WholesaleClientRep Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_groups = {}
 
 -- Calculate size of: Wholesale Client Groups
@@ -10929,12 +11446,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_client_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_client_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10943,7 +11460,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_client_groups.dissect = func
   end
 end
 
--- Wholesale Legs Group
+-- ***********************************************************************
+-- Wholesale Legs Group: WholesaleLegsRep
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_group = {}
 
 -- Size: Wholesale Legs Group
@@ -10970,8 +11489,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_group.fields = function
 
   -- Implicit Wholesale Legs Group Index
   if wholesale_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_legs_group_index, wholesale_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_legs_group_index, wholesale_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Symbol Index: uint32_t
@@ -11011,12 +11530,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_group.dissect = function(buffer, offset, packet, parent, wholesale_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_legs_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_group.fields(buffer, offset, packet, parent, wholesale_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11025,7 +11544,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_group.dissect = functio
   end
 end
 
--- Wholesale Legs Groups
+-- ***********************************************************************
+-- Wholesale Legs Groups: WholesaleLegsRep Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_groups = {}
 
 -- Calculate size of: Wholesale Legs Groups
@@ -11068,12 +11589,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.wholesale_legs_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11082,7 +11603,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.wholesale_legs_groups.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- New Wholesale Order Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.new_wholesale_order_message = {}
 
 -- Calculate size of: New Wholesale Order Message
@@ -11193,12 +11716,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.new_wholesale_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.new_wholesale_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.new_wholesale_order_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.new_wholesale_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.new_wholesale_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11207,7 +11730,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.new_wholesale_order_message.dissect = 
   end
 end
 
--- Mmp Ack Group
+-- ***********************************************************************
+-- Mmp Ack Group: MMPSection2
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_group = {}
 
 -- Size: Mmp Ack Group
@@ -11229,8 +11754,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_group.fields = function(buffer
 
   -- Implicit Mmp Ack Group Index
   if mmp_ack_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_ack_group_index, mmp_ack_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_ack_group_index, mmp_ack_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Protection Type Optional: ProtectionType_enum
@@ -11255,12 +11780,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_group.dissect = function(buffer, offset, packet, parent, mmp_ack_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_ack_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_ack_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_group.fields(buffer, offset, packet, parent, mmp_ack_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11269,7 +11794,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_group.dissect = function(buffe
   end
 end
 
--- Mmp Ack Groups
+-- ***********************************************************************
+-- Mmp Ack Groups: MMPSection2 Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_groups = {}
 
 -- Calculate size of: Mmp Ack Groups
@@ -11312,12 +11839,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_ack_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_ack_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11326,7 +11853,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mmp_ack_groups.dissect = function(buff
   end
 end
 
--- Mmp Execution Type
+-- ***********************************************************************
+-- Mmp Execution Type: MMPExecutionType_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_execution_type = {}
 
 -- Size: Mmp Execution Type
@@ -11359,16 +11888,16 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_execution_type.bits = function(range, value, packet, parent)
 
   -- Notification: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.notification, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.notification, range, value)
 
   -- Acknowledgement: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.acknowledgement, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.acknowledgement, range, value)
 
   -- Pull: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.pull, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.pull, range, value)
 
   -- Reserved 4 To 8: 5 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_4_to_8, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_4_to_8, range, value)
 end
 
 -- Dissect: Mmp Execution Type
@@ -11377,7 +11906,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mmp_execution_type.dissect = function(
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_execution_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_execution_type.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_execution_type, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_execution_type, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.mmp_execution_type.bits(range, value, packet, element)
@@ -11386,7 +11915,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mmp_execution_type.dissect = function(
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Mm Protection Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_ack_message = {}
 
 -- Calculate size of: Mm Protection Ack Message
@@ -11487,12 +12018,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mm_protection_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mm_protection_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11501,7 +12032,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_ack_message.dissect = fu
   end
 end
 
--- Mmp Request Group
+-- ***********************************************************************
+-- Mmp Request Group: MMPSection
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_group = {}
 
 -- Size: Mmp Request Group
@@ -11521,8 +12054,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_group.fields = function(bu
 
   -- Implicit Mmp Request Group Index
   if mmp_request_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_request_group_index, mmp_request_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_request_group_index, mmp_request_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Protection Type: ProtectionType_enum
@@ -11541,12 +12074,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_group.dissect = function(buffer, offset, packet, parent, mmp_request_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_request_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_request_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_group.fields(buffer, offset, packet, parent, mmp_request_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11555,7 +12088,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_group.dissect = function(b
   end
 end
 
--- Mmp Request Groups
+-- ***********************************************************************
+-- Mmp Request Groups: MMPSection Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_groups = {}
 
 -- Calculate size of: Mmp Request Groups
@@ -11598,12 +12133,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_request_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mmp_request_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11612,7 +12147,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mmp_request_groups.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Mm Protection Request Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_request_message = {}
 
 -- Calculate size of: Mm Protection Request Message
@@ -11683,12 +12220,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mm_protection_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mm_protection_request_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11697,7 +12234,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mm_protection_request_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Security Definition Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_ack_message = {}
 
 -- Size: Security Definition Ack Message
@@ -11763,12 +12302,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.security_definition_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.security_definition_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11777,7 +12316,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_ack_message.dissec
   end
 end
 
--- Strategy Legs Group
+-- ***********************************************************************
+-- Strategy Legs Group: StrategyLegs
+
 euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_group = {}
 
 -- Size: Strategy Legs Group
@@ -11802,8 +12343,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_group.fields = function(
 
   -- Implicit Strategy Legs Group Index
   if strategy_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_legs_group_index, strategy_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_legs_group_index, strategy_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Symbol Index: uint32_t
@@ -11837,12 +12378,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_group.dissect = function(buffer, offset, packet, parent, strategy_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_legs_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_group.fields(buffer, offset, packet, parent, strategy_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11851,7 +12392,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_group.dissect = function
   end
 end
 
--- Strategy Legs Groups
+-- ***********************************************************************
+-- Strategy Legs Groups: StrategyLegs Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_groups = {}
 
 -- Calculate size of: Strategy Legs Groups
@@ -11894,12 +12437,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.strategy_legs_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11908,7 +12451,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.strategy_legs_groups.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Security Definition Request Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_request_message = {}
 
 -- Calculate size of: Security Definition Request Message
@@ -11969,12 +12514,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.security_definition_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.security_definition_request_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11983,7 +12528,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.security_definition_request_message.di
   end
 end
 
+-- ***********************************************************************
 -- Synchronization Time Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.synchronization_time_message = {}
 
 -- Size: Synchronization Time Message
@@ -12021,12 +12568,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.synchronization_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.synchronization_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.synchronization_time_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.synchronization_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.synchronization_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12035,7 +12582,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.synchronization_time_message.dissect =
   end
 end
 
--- Instrument Synchronization Group
+-- ***********************************************************************
+-- Instrument Synchronization Group: InstrumentSynchronizationSection
+
 euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_group = {}
 
 -- Size: Instrument Synchronization Group
@@ -12054,8 +12603,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_group.field
 
   -- Implicit Instrument Synchronization Group Index
   if instrument_synchronization_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_synchronization_group_index, instrument_synchronization_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_synchronization_group_index, instrument_synchronization_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol Index: uint32_t
@@ -12071,12 +12620,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_group.dissect = function(buffer, offset, packet, parent, instrument_synchronization_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_synchronization_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_synchronization_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_group.fields(buffer, offset, packet, parent, instrument_synchronization_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12085,7 +12634,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_group.disse
   end
 end
 
--- Instrument Synchronization Groups
+-- ***********************************************************************
+-- Instrument Synchronization Groups: InstrumentSynchronizationSection Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_groups = {}
 
 -- Calculate size of: Instrument Synchronization Groups
@@ -12128,12 +12679,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_synchronization_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_synchronization_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12142,7 +12693,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_groups.diss
   end
 end
 
+-- ***********************************************************************
 -- Instrument Synchronization List Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_list_message = {}
 
 -- Calculate size of: Instrument Synchronization List Message
@@ -12188,12 +12741,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_list_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_synchronization_list_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.instrument_synchronization_list_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_list_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_list_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12202,7 +12755,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.instrument_synchronization_list_messag
   end
 end
 
+-- ***********************************************************************
 -- Mm Sign In Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_ack_message = {}
 
 -- Size: Mm Sign In Ack Message
@@ -12312,12 +12867,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mm_sign_in_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mm_sign_in_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12326,7 +12881,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_ack_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Mm Sign In Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_message = {}
 
 -- Size: Mm Sign In Message
@@ -12412,12 +12969,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mm_sign_in_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mm_sign_in_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12426,7 +12983,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mm_sign_in_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- User Notification Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.user_notification_message = {}
 
 -- Calculate size of: User Notification Message
@@ -12502,12 +13061,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.user_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.user_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.user_notification_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.user_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.user_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12516,7 +13075,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.user_notification_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Rfqlp Matching Status Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.rfqlp_matching_status_message = {}
 
 -- Size: Rfqlp Matching Status Message
@@ -12582,12 +13143,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.rfqlp_matching_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfqlp_matching_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfqlp_matching_status_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.rfqlp_matching_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.rfqlp_matching_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12596,7 +13157,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.rfqlp_matching_status_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Rfq Matching Status Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.rfq_matching_status_message = {}
 
 -- Size: Rfq Matching Status Message
@@ -12674,12 +13237,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.rfq_matching_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_matching_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_matching_status_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.rfq_matching_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.rfq_matching_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12688,7 +13251,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.rfq_matching_status_message.dissect = 
   end
 end
 
--- Dark Execution Instruction
+-- ***********************************************************************
+-- Dark Execution Instruction: DarkExecutionInstruction_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.dark_execution_instruction = {}
 
 -- Size: Dark Execution Instruction
@@ -12729,22 +13294,22 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.dark_execution_instruction.bits = function(range, value, packet, parent)
 
   -- Dark Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dark_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dark_indicator, range, value)
 
   -- Deferred Trade Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.deferred_trade_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.deferred_trade_indicator, range, value)
 
   -- Displayed Order Interaction: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.displayed_order_interaction, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.displayed_order_interaction, range, value)
 
   -- Sweep Order Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.sweep_order_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.sweep_order_indicator, range, value)
 
   -- Minimum Quantity Type: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.minimum_quantity_type, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.minimum_quantity_type, range, value)
 
   -- Reserved 6 To 8: 3 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_6_to_8, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_6_to_8, range, value)
 end
 
 -- Dissect: Dark Execution Instruction
@@ -12753,7 +13318,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.dark_execution_instruction.dissect = f
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.dark_execution_instruction.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.dark_execution_instruction.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dark_execution_instruction, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dark_execution_instruction, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.dark_execution_instruction.bits(range, value, packet, element)
@@ -12762,7 +13327,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.dark_execution_instruction.dissect = f
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Rfq Notification Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.rfq_notification_message = {}
 
 -- Size: Rfq Notification Message
@@ -12848,12 +13415,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.rfq_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_notification_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.rfq_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.rfq_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12862,7 +13429,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.rfq_notification_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Request For Execution Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.request_for_execution_message = {}
 
 -- Size: Request For Execution Message
@@ -12900,12 +13469,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.request_for_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_for_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_for_execution_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.request_for_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.request_for_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12914,7 +13483,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.request_for_execution_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Ask For Quote Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.ask_for_quote_message = {}
 
 -- Size: Ask For Quote Message
@@ -12956,12 +13527,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.ask_for_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ask_for_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ask_for_quote_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.ask_for_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.ask_for_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12970,7 +13541,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ask_for_quote_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Liquidity Provider Command Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.liquidity_provider_command_message = {}
 
 -- Size: Liquidity Provider Command Message
@@ -13028,12 +13601,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.liquidity_provider_command_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.liquidity_provider_command_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.liquidity_provider_command_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.liquidity_provider_command_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.liquidity_provider_command_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13042,7 +13615,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.liquidity_provider_command_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Price Input Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.price_input_message = {}
 
 -- Size: Price Input Message
@@ -13104,12 +13679,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.price_input_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.price_input_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.price_input_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.price_input_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.price_input_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13118,7 +13693,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.price_input_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Collar Breach Confirmation Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.collar_breach_confirmation_message = {}
 
 -- Size: Collar Breach Confirmation Message
@@ -13180,12 +13757,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.collar_breach_confirmation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_breach_confirmation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_breach_confirmation_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.collar_breach_confirmation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.collar_breach_confirmation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13194,7 +13771,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.collar_breach_confirmation_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Trade Bust Notification Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.trade_bust_notification_message = {}
 
 -- Size: Trade Bust Notification Message
@@ -13272,12 +13851,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.trade_bust_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_bust_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_bust_notification_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.trade_bust_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.trade_bust_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13286,7 +13865,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trade_bust_notification_message.dissec
   end
 end
 
+-- ***********************************************************************
 -- Ownership Request Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_message = {}
 
 -- Size: Ownership Request Message
@@ -13360,12 +13941,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ownership_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ownership_request_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13374,7 +13955,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Ownership Request Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_ack_message = {}
 
 -- Size: Ownership Request Ack Message
@@ -13432,12 +14015,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ownership_request_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ownership_request_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13446,7 +14029,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ownership_request_ack_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Open Order Request Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.open_order_request_message = {}
 
 -- Size: Open Order Request Message
@@ -13512,12 +14097,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.open_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.open_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.open_order_request_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.open_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.open_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13526,7 +14111,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.open_order_request_message.dissect = f
   end
 end
 
--- Mifid Indicators Optional
+-- ***********************************************************************
+-- Mifid Indicators Optional: MiFIDIndicators_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators_optional = {}
 
 -- Size: Mifid Indicators Optional
@@ -13571,25 +14158,25 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators_optional.bits = function(range, value, packet, parent)
 
   -- Dea Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dea_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dea_indicator, range, value)
 
   -- Investment Algo Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.investment_algo_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.investment_algo_indicator, range, value)
 
   -- Execution Algo Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_algo_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_algo_indicator, range, value)
 
   -- Commodity Derivative Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.commodity_derivative_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.commodity_derivative_indicator, range, value)
 
   -- Deferral Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.deferral_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.deferral_indicator, range, value)
 
   -- Frmaramplp: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.frmaramplp, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.frmaramplp, range, value)
 
   -- Reserved 7 To 8: 2 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_7_to_8, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_7_to_8, range, value)
 end
 
 -- Dissect: Mifid Indicators Optional
@@ -13598,7 +14185,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators_optional.dissect = fu
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators_optional.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_indicators_optional, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_indicators_optional, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators_optional.bits(range, value, packet, element)
@@ -13607,7 +14194,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_indicators_optional.dissect = fu
   return offset + size, value
 end
 
--- Mifid Fields Group
+-- ***********************************************************************
+-- Mifid Fields Group: MiFIDFields
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_group = {}
 
 -- Size: Mifid Fields Group
@@ -13627,8 +14216,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_group.fields = function(b
 
   -- Implicit Mifid Fields Group Index
   if mifid_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_fields_group_index, mifid_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_fields_group_index, mifid_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Execution Within Firm Short Code Optional: int32_t
@@ -13647,12 +14236,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_group.dissect = function(buffer, offset, packet, parent, mifid_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_fields_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_group.fields(buffer, offset, packet, parent, mifid_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13661,7 +14250,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_group.dissect = function(
   end
 end
 
--- Mifid Fields Groups
+-- ***********************************************************************
+-- Mifid Fields Groups: MiFIDFields Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_groups = {}
 
 -- Calculate size of: Mifid Fields Groups
@@ -13704,12 +14295,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mifid_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13718,7 +14309,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mifid_fields_groups.dissect = function
   end
 end
 
--- Ack Qualifiers Optional
+-- ***********************************************************************
+-- Ack Qualifiers Optional: AckQualifiers_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers_optional = {}
 
 -- Size: Ack Qualifiers Optional
@@ -13771,28 +14364,28 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers_optional.bits = function(range, value, packet, parent)
 
   -- Dark Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dark_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.dark_indicator, range, value)
 
   -- Queue Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.queue_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.queue_indicator, range, value)
 
   -- Request With Client Order Id: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_with_client_order_id, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.request_with_client_order_id, range, value)
 
   -- Use Of Cross Partition: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.use_of_cross_partition, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.use_of_cross_partition, range, value)
 
   -- Internal 1: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.internal_1, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.internal_1, range, value)
 
   -- Internal 2: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.internal_2, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.internal_2, range, value)
 
   -- Execution Upon Entry Flag Enabled: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_upon_entry_flag_enabled, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_upon_entry_flag_enabled, range, value)
 
   -- Executed Upon Entry Flag: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.executed_upon_entry_flag, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.executed_upon_entry_flag, range, value)
 end
 
 -- Dissect: Ack Qualifiers Optional
@@ -13801,7 +14394,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers_optional.dissect = func
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers_optional.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_qualifiers_optional, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_qualifiers_optional, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers_optional.bits(range, value, packet, element)
@@ -13810,7 +14403,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ack_qualifiers_optional.dissect = func
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Mass Cancel Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_ack_message = {}
 
 -- Calculate size of: Mass Cancel Ack Message
@@ -13961,12 +14556,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mass_cancel_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mass_cancel_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13975,7 +14570,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_ack_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Mass Cancel Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_message = {}
 
 -- Calculate size of: Mass Cancel Message
@@ -14101,12 +14698,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mass_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.mass_cancel_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14115,7 +14712,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.mass_cancel_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Cancel Request Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_request_message = {}
 
 -- Calculate size of: Cancel Request Message
@@ -14216,12 +14815,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_request_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14230,7 +14829,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cancel_request_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Quote Request Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_request_message = {}
 
 -- Size: Quote Request Message
@@ -14308,12 +14909,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_request_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.quote_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.quote_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14322,7 +14923,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quote_request_message.dissect = functi
   end
 end
 
--- Quote Acks Group
+-- ***********************************************************************
+-- Quote Acks Group: QuoteAcks
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_group = {}
 
 -- Size: Quote Acks Group
@@ -14347,8 +14950,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_group.fields = function(buf
 
   -- Implicit Quote Acks Group Index
   if quote_acks_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_acks_group_index, quote_acks_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_acks_group_index, quote_acks_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Bid Order Id: uint64_t
@@ -14382,12 +14985,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_group.dissect = function(buffer, offset, packet, parent, quote_acks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_acks_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_acks_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_group.fields(buffer, offset, packet, parent, quote_acks_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14396,7 +14999,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_group.dissect = function(bu
   end
 end
 
--- Quote Acks Groups
+-- ***********************************************************************
+-- Quote Acks Groups: QuoteAcks Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_groups = {}
 
 -- Calculate size of: Quote Acks Groups
@@ -14439,12 +15044,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_acks_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_acks_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14453,7 +15058,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quote_acks_groups.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Quote Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_ack_message = {}
 
 -- Calculate size of: Quote Ack Message
@@ -14554,12 +15161,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.quote_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quote_ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.quote_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.quote_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14568,7 +15175,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quote_ack_message.dissect = function(b
   end
 end
 
--- Quotes Rep Group
+-- ***********************************************************************
+-- Quotes Rep Group: QuotesRep
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_group = {}
 
 -- Size: Quotes Rep Group
@@ -14591,8 +15200,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_group.fields = function(buf
 
   -- Implicit Quotes Rep Group Index
   if quotes_rep_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quotes_rep_group_index, quotes_rep_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quotes_rep_group_index, quotes_rep_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Bid Size: uint64_t
@@ -14620,12 +15229,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_group.dissect = function(buffer, offset, packet, parent, quotes_rep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quotes_rep_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quotes_rep_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_group.fields(buffer, offset, packet, parent, quotes_rep_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14634,7 +15243,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_group.dissect = function(bu
   end
 end
 
--- Quotes Rep Groups
+-- ***********************************************************************
+-- Quotes Rep Groups: QuotesRep Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_groups = {}
 
 -- Calculate size of: Quotes Rep Groups
@@ -14677,12 +15288,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quotes_rep_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quotes_rep_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14691,7 +15302,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quotes_rep_groups.dissect = function(b
   end
 end
 
--- Clearing Dataset Group
+-- ***********************************************************************
+-- Clearing Dataset Group: ClearingDataset
+
 euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_group = {}
 
 -- Size: Clearing Dataset Group
@@ -14715,8 +15328,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_group.fields = functi
 
   -- Implicit Clearing Dataset Group Index
   if clearing_dataset_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_dataset_group_index, clearing_dataset_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_dataset_group_index, clearing_dataset_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Clearing Firm Id: char8
@@ -14747,12 +15360,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_group.dissect = function(buffer, offset, packet, parent, clearing_dataset_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_dataset_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_dataset_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_group.fields(buffer, offset, packet, parent, clearing_dataset_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14761,7 +15374,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_group.dissect = funct
   end
 end
 
--- Clearing Dataset Groups
+-- ***********************************************************************
+-- Clearing Dataset Groups: ClearingDataset Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_groups = {}
 
 -- Calculate size of: Clearing Dataset Groups
@@ -14804,12 +15419,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_dataset_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.clearing_dataset_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14818,7 +15433,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.clearing_dataset_groups.dissect = func
   end
 end
 
--- Execution Instruction Optional
+-- ***********************************************************************
+-- Execution Instruction Optional: ExecutionInstruction_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction_optional = {}
 
 -- Size: Execution Instruction Optional
@@ -14867,28 +15484,28 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction_optional.bits = function(range, value, packet, parent)
 
   -- Stp Resting Order: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stp_resting_order, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stp_resting_order, range, value)
 
   -- Stp Incoming Order: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stp_incoming_order, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stp_incoming_order, range, value)
 
   -- Disclosed Quantity Randomization: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disclosed_quantity_randomization, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disclosed_quantity_randomization, range, value)
 
   -- Disabled Cancel On Disconnect Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disabled_cancel_on_disconnect_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disabled_cancel_on_disconnect_indicator, range, value)
 
   -- Rfq Answer: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_answer, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_answer, range, value)
 
   -- Rfq Confirmation: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_confirmation, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_confirmation, range, value)
 
   -- Conditional Order: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.conditional_order, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.conditional_order, range, value)
 
   -- Reserved 8: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_8, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_8, range, value)
 end
 
 -- Dissect: Execution Instruction Optional
@@ -14897,7 +15514,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction_optional.dissect
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction_optional.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_instruction_optional, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_instruction_optional, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction_optional.bits(range, value, packet, element)
@@ -14906,7 +15523,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction_optional.dissect
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Quotes Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.quotes_message = {}
 
 -- Calculate size of: Quotes Message
@@ -15002,12 +15621,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.quotes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quotes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.quotes_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.quotes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.quotes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15016,7 +15635,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.quotes_message.dissect = function(buff
   end
 end
 
--- Collar Fields Group
+-- ***********************************************************************
+-- Collar Fields Group: CollarFields
+
 euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_group = {}
 
 -- Size: Collar Fields Group
@@ -15035,8 +15656,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_group.fields = function(
 
   -- Implicit Collar Fields Group Index
   if collar_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_fields_group_index, collar_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_fields_group_index, collar_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Collar Rej Type: CollarRejectionType_enum
@@ -15052,12 +15673,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_group.dissect = function(buffer, offset, packet, parent, collar_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_fields_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_group.fields(buffer, offset, packet, parent, collar_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15066,7 +15687,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_group.dissect = function
   end
 end
 
--- Collar Fields Groups
+-- ***********************************************************************
+-- Collar Fields Groups: CollarFields Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_groups = {}
 
 -- Calculate size of: Collar Fields Groups
@@ -15109,12 +15732,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.collar_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15123,7 +15746,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.collar_fields_groups.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Reject Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.reject_message = {}
 
 -- Calculate size of: Reject Message
@@ -15244,12 +15869,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reject_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15258,7 +15883,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.reject_message.dissect = function(buff
   end
 end
 
--- Additional Infos Group
+-- ***********************************************************************
+-- Additional Infos Group: AdditionalInfos
+
 euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_group = {}
 
 -- Size: Additional Infos Group
@@ -15276,8 +15903,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_group.fields = functi
 
   -- Implicit Additional Infos Group Index
   if additional_infos_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.additional_infos_group_index, additional_infos_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.additional_infos_group_index, additional_infos_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Long Client Id: char16
@@ -15290,12 +15917,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_group.dissect = function(buffer, offset, packet, parent, additional_infos_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.additional_infos_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.additional_infos_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_group.fields(buffer, offset, packet, parent, additional_infos_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15304,7 +15931,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_group.dissect = funct
   end
 end
 
--- Additional Infos Groups
+-- ***********************************************************************
+-- Additional Infos Groups: AdditionalInfos Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_groups = {}
 
 -- Calculate size of: Additional Infos Groups
@@ -15347,12 +15976,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.additional_infos_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.additional_infos_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15361,7 +15990,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.additional_infos_groups.dissect = func
   end
 end
 
--- Cancel Replace Clearing Fields Group
+-- ***********************************************************************
+-- Cancel Replace Clearing Fields Group: ClearingFields
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_group = {}
 
 -- Size: Cancel Replace Clearing Fields Group
@@ -15384,8 +16015,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_group.f
 
   -- Implicit Cancel Replace Clearing Fields Group Index
   if cancel_replace_clearing_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_clearing_fields_group_index, cancel_replace_clearing_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_clearing_fields_group_index, cancel_replace_clearing_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Clearing Firm Id: char8
@@ -15413,12 +16044,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_group.dissect = function(buffer, offset, packet, parent, cancel_replace_clearing_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_clearing_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_clearing_fields_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_group.fields(buffer, offset, packet, parent, cancel_replace_clearing_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15427,7 +16058,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_group.d
   end
 end
 
--- Cancel Replace Clearing Fields Groups
+-- ***********************************************************************
+-- Cancel Replace Clearing Fields Groups: ClearingFields Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_groups = {}
 
 -- Calculate size of: Cancel Replace Clearing Fields Groups
@@ -15470,12 +16103,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_clearing_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_clearing_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15484,7 +16117,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_clearing_fields_groups.
   end
 end
 
--- Trading Session
+-- ***********************************************************************
+-- Trading Session: TradingSessionValidity_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.trading_session = {}
 
 -- Size: Trading Session
@@ -15517,19 +16152,19 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.trading_session.bits = function(range, value, packet, parent)
 
   -- Unused Bit 1: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.unused_bit_1, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.unused_bit_1, range, value)
 
   -- Session 1: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.session_1, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.session_1, range, value)
 
   -- Session 2: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.session_2, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.session_2, range, value)
 
   -- Session 3: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.session_3, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.session_3, range, value)
 
   -- Reserved 5 To 8: 4 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_5_to_8, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_5_to_8, range, value)
 end
 
 -- Dissect: Trading Session
@@ -15538,7 +16173,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trading_session.dissect = function(buf
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.trading_session.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.trading_session.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trading_session, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trading_session, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.trading_session.bits(range, value, packet, element)
@@ -15547,7 +16182,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trading_session.dissect = function(buf
   return offset + size, value
 end
 
--- Cancel Replace Optional Field Group
+-- ***********************************************************************
+-- Cancel Replace Optional Field Group: OptionalFields
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_group = {}
 
 -- Size: Cancel Replace Optional Field Group
@@ -15573,8 +16210,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_group.fi
 
   -- Implicit Cancel Replace Optional Field Group Index
   if cancel_replace_optional_field_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_optional_field_group_index, cancel_replace_optional_field_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_optional_field_group_index, cancel_replace_optional_field_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Stop Px: int64_t
@@ -15611,12 +16248,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_group.dissect = function(buffer, offset, packet, parent, cancel_replace_optional_field_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_optional_field_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_optional_field_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_group.fields(buffer, offset, packet, parent, cancel_replace_optional_field_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15625,7 +16262,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_group.di
   end
 end
 
--- Cancel Replace Optional Field Groups
+-- ***********************************************************************
+-- Cancel Replace Optional Field Groups: OptionalFields Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_groups = {}
 
 -- Calculate size of: Cancel Replace Optional Field Groups
@@ -15668,12 +16307,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_optional_field_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_optional_field_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15682,7 +16321,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_optional_field_groups.d
   end
 end
 
--- Execution Instruction
+-- ***********************************************************************
+-- Execution Instruction: ExecutionInstruction_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction = {}
 
 -- Size: Execution Instruction
@@ -15731,28 +16372,28 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction.bits = function(range, value, packet, parent)
 
   -- Stp Resting Order: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stp_resting_order, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stp_resting_order, range, value)
 
   -- Stp Incoming Order: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stp_incoming_order, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.stp_incoming_order, range, value)
 
   -- Disclosed Quantity Randomization: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disclosed_quantity_randomization, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disclosed_quantity_randomization, range, value)
 
   -- Disabled Cancel On Disconnect Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disabled_cancel_on_disconnect_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.disabled_cancel_on_disconnect_indicator, range, value)
 
   -- Rfq Answer: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_answer, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_answer, range, value)
 
   -- Rfq Confirmation: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_confirmation, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.rfq_confirmation, range, value)
 
   -- Conditional Order: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.conditional_order, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.conditional_order, range, value)
 
   -- Reserved 8: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_8, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.reserved_8, range, value)
 end
 
 -- Dissect: Execution Instruction
@@ -15761,7 +16402,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction.dissect = functi
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_instruction, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.execution_instruction, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction.bits(range, value, packet, element)
@@ -15770,7 +16411,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.execution_instruction.dissect = functi
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Cancel Replace Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_message = {}
 
 -- Calculate size of: Cancel Replace Message
@@ -15931,12 +16574,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.cancel_replace_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15945,7 +16588,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.cancel_replace_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Kill Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.kill_message = {}
 
 -- Calculate size of: Kill Message
@@ -16056,12 +16701,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.kill_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.kill_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.kill_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.kill_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.kill_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16070,7 +16715,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.kill_message.dissect = function(buffer
   end
 end
 
--- Fill Derivatives Field Group
+-- ***********************************************************************
+-- Fill Derivatives Field Group: OptionalFieldsDerivatives
+
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_group = {}
 
 -- Size: Fill Derivatives Field Group
@@ -16089,8 +16736,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_group.fields = 
 
   -- Implicit Fill Derivatives Field Group Index
   if fill_derivatives_field_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_derivatives_field_group_index, fill_derivatives_field_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_derivatives_field_group_index, fill_derivatives_field_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Evaluated Price: int64_t
@@ -16106,12 +16753,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_group.dissect = function(buffer, offset, packet, parent, fill_derivatives_field_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_derivatives_field_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_derivatives_field_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_group.fields(buffer, offset, packet, parent, fill_derivatives_field_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16120,7 +16767,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_group.dissect =
   end
 end
 
--- Fill Derivatives Field Groups
+-- ***********************************************************************
+-- Fill Derivatives Field Groups: OptionalFieldsDerivatives Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_groups = {}
 
 -- Calculate size of: Fill Derivatives Field Groups
@@ -16163,12 +16812,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_derivatives_field_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_derivatives_field_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16177,7 +16826,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_derivatives_field_groups.dissect 
   end
 end
 
--- Fill Strategy Field Group
+-- ***********************************************************************
+-- Fill Strategy Field Group: StrategyFields
+
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_group = {}
 
 -- Size: Fill Strategy Field Group
@@ -16199,8 +16850,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_group.fields = fun
 
   -- Implicit Fill Strategy Field Group Index
   if fill_strategy_field_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_strategy_field_group_index, fill_strategy_field_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_strategy_field_group_index, fill_strategy_field_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Last Px: int64_t
@@ -16225,12 +16876,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_group.dissect = function(buffer, offset, packet, parent, fill_strategy_field_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_strategy_field_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_strategy_field_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_group.fields(buffer, offset, packet, parent, fill_strategy_field_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16239,7 +16890,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_group.dissect = fu
   end
 end
 
--- Fill Strategy Field Groups
+-- ***********************************************************************
+-- Fill Strategy Field Groups: StrategyFields Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_groups = {}
 
 -- Calculate size of: Fill Strategy Field Groups
@@ -16282,12 +16935,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_strategy_field_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_strategy_field_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16296,7 +16949,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_strategy_field_groups.dissect = f
   end
 end
 
--- Fill Optional Field Group
+-- ***********************************************************************
+-- Fill Optional Field Group: OptionalFieldsFill
+
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_group = {}
 
 -- Size: Fill Optional Field Group
@@ -16317,8 +16972,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_group.fields = fun
 
   -- Implicit Fill Optional Field Group Index
   if fill_optional_field_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_optional_field_group_index, fill_optional_field_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_optional_field_group_index, fill_optional_field_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Counterpart Firm Id: char8
@@ -16340,12 +16995,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_group.dissect = function(buffer, offset, packet, parent, fill_optional_field_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_optional_field_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_optional_field_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_group.fields(buffer, offset, packet, parent, fill_optional_field_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16354,7 +17009,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_group.dissect = fu
   end
 end
 
--- Fill Optional Field Groups
+-- ***********************************************************************
+-- Fill Optional Field Groups: OptionalFieldsFill Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_groups = {}
 
 -- Calculate size of: Fill Optional Field Groups
@@ -16397,12 +17054,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_optional_field_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_optional_field_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16411,7 +17068,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_optional_field_groups.dissect = f
   end
 end
 
--- Trade Qualifier
+-- ***********************************************************************
+-- Trade Qualifier: TradeQualifier_set bit set
+
 euronext_optiq_orderentrygateway_sbe_v2_0.trade_qualifier = {}
 
 -- Size: Trade Qualifier
@@ -16464,28 +17123,28 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.trade_qualifier.bits = function(range, value, packet, parent)
 
   -- Uncrossing Trade: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.uncrossing_trade, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.uncrossing_trade, range, value)
 
   -- First Trade Price: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.first_trade_price, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.first_trade_price, range, value)
 
   -- Passive Order: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.passive_order, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.passive_order, range, value)
 
   -- Aggressive Order: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.aggressive_order, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.aggressive_order, range, value)
 
   -- Trade Creation By Market Operations: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_creation_by_market_operations, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_creation_by_market_operations, range, value)
 
   -- Nav Trade Expressed In Bps: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.nav_trade_expressed_in_bps, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.nav_trade_expressed_in_bps, range, value)
 
   -- Nav Trade Expressed In Price Currency: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.nav_trade_expressed_in_price_currency, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.nav_trade_expressed_in_price_currency, range, value)
 
   -- Deferred Publication: 1 Bit
-  parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.deferred_publication, range, value)
+  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.deferred_publication, range, value)
 end
 
 -- Dissect: Trade Qualifier
@@ -16494,7 +17153,7 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trade_qualifier.dissect = function(buf
   local range = buffer(offset, size)
   local value = euronext_optiq_orderentrygateway_sbe_v2_0.trade_qualifier.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_0.trade_qualifier.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_qualifier, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.trade_qualifier, range, display)
 
   if show.structs then
     euronext_optiq_orderentrygateway_sbe_v2_0.trade_qualifier.bits(range, value, packet, element)
@@ -16503,7 +17162,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.trade_qualifier.dissect = function(buf
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Fill Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_message = {}
 
 -- Calculate size of: Fill Message
@@ -16649,12 +17310,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.fill_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.fill_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.fill_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.fill_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16663,7 +17324,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.fill_message.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Ack Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.ack_message = {}
 
 -- Calculate size of: Ack Message
@@ -16799,12 +17462,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.ack_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16813,7 +17476,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.ack_message.dissect = function(buffer,
   end
 end
 
--- Order Clearing Fields Group
+-- ***********************************************************************
+-- Order Clearing Fields Group: ClearingFields
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_group = {}
 
 -- Size: Order Clearing Fields Group
@@ -16837,8 +17502,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_group.fields = f
 
   -- Implicit Order Clearing Fields Group Index
   if order_clearing_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_clearing_fields_group_index, order_clearing_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_clearing_fields_group_index, order_clearing_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Clearing Firm Id: char8
@@ -16869,12 +17534,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_group.dissect = function(buffer, offset, packet, parent, order_clearing_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_clearing_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_clearing_fields_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_group.fields(buffer, offset, packet, parent, order_clearing_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16883,7 +17548,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_group.dissect = 
   end
 end
 
--- Order Clearing Fields Groups
+-- ***********************************************************************
+-- Order Clearing Fields Groups: ClearingFields Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_groups = {}
 
 -- Calculate size of: Order Clearing Fields Groups
@@ -16926,12 +17593,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_clearing_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_clearing_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16940,7 +17607,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_clearing_fields_groups.dissect =
   end
 end
 
--- Order Optional Fields Group
+-- ***********************************************************************
+-- Order Optional Fields Group: OptionalFields
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_group = {}
 
 -- Size: Order Optional Fields Group
@@ -16968,8 +17637,8 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_group.fields = f
 
   -- Implicit Order Optional Fields Group Index
   if order_optional_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_optional_fields_group_index, order_optional_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_optional_fields_group_index, order_optional_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Stop Px: int64_t
@@ -17012,12 +17681,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_group.dissect = function(buffer, offset, packet, parent, order_optional_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_optional_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_optional_fields_group, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_group.fields(buffer, offset, packet, parent, order_optional_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17026,7 +17695,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_group.dissect = 
   end
 end
 
--- Order Optional Fields Groups
+-- ***********************************************************************
+-- Order Optional Fields Groups: OptionalFields Block
+
 euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_groups = {}
 
 -- Calculate size of: Order Optional Fields Groups
@@ -17069,12 +17740,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_optional_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.order_optional_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17083,7 +17754,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.order_optional_fields_groups.dissect =
   end
 end
 
+-- ***********************************************************************
 -- New Order Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message = {}
 
 -- Calculate size of: New Order Message
@@ -17244,12 +17917,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.new_order_message, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17258,7 +17931,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.new_order_message.dissect = function(b
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 euronext_optiq_orderentrygateway_sbe_v2_0.payload = {}
 
 -- Dispatch: Payload
@@ -17326,7 +18001,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.payload.dissect = function(buffer, off
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Optiq Sbe message header — message identifiers and length of message root
+
 euronext_optiq_orderentrygateway_sbe_v2_0.message_header = {}
 
 -- Size: Message Header
@@ -17364,12 +18041,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.message_header, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17378,7 +18055,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.message_header.dissect = function(buff
   end
 end
 
--- Frame Header
+-- ***********************************************************************
+-- Frame Header: Optiq length prefix, read before the message it frames
+
 euronext_optiq_orderentrygateway_sbe_v2_0.frame_header = {}
 
 -- Size: Frame Header
@@ -17404,12 +18083,12 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_0.frame_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.frame_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.frame_header, buffer(offset, 0))
     local index = euronext_optiq_orderentrygateway_sbe_v2_0.frame_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.frame_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17418,7 +18097,9 @@ euronext_optiq_orderentrygateway_sbe_v2_0.frame_header.dissect = function(buffer
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Optiq Tcp Message
+
 euronext_optiq_orderentrygateway_sbe_v2_0.message = {}
 
 -- Display: Message
@@ -17454,16 +18135,16 @@ euronext_optiq_orderentrygateway_sbe_v2_0.message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(euronext_optiq_orderentrygateway_sbe_v2_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_euronext_optiq_orderentrygateway_sbe_v2_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = euronext_optiq_orderentrygateway_sbe_v2_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17500,7 +18181,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Optiq Tcp Packet
+
 euronext_optiq_orderentrygateway_sbe_v2_0.packet = {}
 
 -- Verify required size of Tcp packet
@@ -17559,7 +18242,7 @@ function omi_euronext_optiq_orderentrygateway_sbe_v2_0.dissector(buffer, packet,
   packet.cols.protocol = omi_euronext_optiq_orderentrygateway_sbe_v2_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_0, buffer(), omi_euronext_optiq_orderentrygateway_sbe_v2_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v2_0, buffer(), omi_euronext_optiq_orderentrygateway_sbe_v2_0.description, "("..buffer:len().." Bytes)")
   return euronext_optiq_orderentrygateway_sbe_v2_0.packet.dissect(buffer, packet, protocol)
 end
 

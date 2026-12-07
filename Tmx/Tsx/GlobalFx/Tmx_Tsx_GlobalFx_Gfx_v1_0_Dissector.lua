@@ -103,6 +103,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -122,7 +136,10 @@ end
 -- Tmx Tsx GlobalFx Gfx 1.0 Fields
 -----------------------------------------------------------------------
 
--- Bid Price Exponent
+-- ***********************************************************************
+-- Bid Price Exponent: Power of ten the Bid Price mantissa is multiplied by, for example -5 for
+-- 0.00001
+
 tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent = {}
 
 -- Size: Bid Price Exponent
@@ -143,12 +160,14 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.dissect = function(buffer, offset, 
   local value = tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.bid_price_exponent, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.bid_price_exponent, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Mantissa
+-- ***********************************************************************
+-- Bid Price Mantissa: Bid Price mantissa, which Bid Price Exponent scales. Zero for Tier Status Z
+
 tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa = {}
 
 -- Size: Bid Price Mantissa
@@ -169,12 +188,14 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.dissect = function(buffer, offset, 
   local value = tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.bid_price_mantissa, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.bid_price_mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Currency 1
+-- ***********************************************************************
+-- Currency 1: Base currency
+
 tmx_tsx_globalfx_gfx_v1_0.currency_1 = {}
 
 -- Size: Currency 1
@@ -219,12 +240,14 @@ tmx_tsx_globalfx_gfx_v1_0.currency_1.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_globalfx_gfx_v1_0.currency_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.currency_1, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.currency_1, range, value, display)
 
   return offset + length, value
 end
 
--- Currency 2
+-- ***********************************************************************
+-- Currency 2: Counter currency
+
 tmx_tsx_globalfx_gfx_v1_0.currency_2 = {}
 
 -- Size: Currency 2
@@ -269,12 +292,14 @@ tmx_tsx_globalfx_gfx_v1_0.currency_2.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_globalfx_gfx_v1_0.currency_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.currency_2, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.currency_2, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Identifies the datagram type
+
 tmx_tsx_globalfx_gfx_v1_0.msg_type = {}
 
 -- Size: Msg Type
@@ -295,12 +320,14 @@ tmx_tsx_globalfx_gfx_v1_0.msg_type.dissect = function(buffer, offset, packet, pa
   local value = tmx_tsx_globalfx_gfx_v1_0.msg_type.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.msg_type, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Tiers
+-- ***********************************************************************
+-- Number Of Tiers: Number of repeating groups following
+
 tmx_tsx_globalfx_gfx_v1_0.number_of_tiers = {}
 
 -- Size: Number Of Tiers
@@ -321,12 +348,14 @@ tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.dissect = function(buffer, offset, pac
   local value = tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.number_of_tiers, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.number_of_tiers, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price Exponent
+-- ***********************************************************************
+-- Offer Price Exponent: Power of ten the Offer Price mantissa is multiplied by
+
 tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent = {}
 
 -- Size: Offer Price Exponent
@@ -347,12 +376,15 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.dissect = function(buffer, offset
   local value = tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.offer_price_exponent, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.offer_price_exponent, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price Mantissa
+-- ***********************************************************************
+-- Offer Price Mantissa: Offer Price mantissa, which Offer Price Exponent scales. Zero for Tier
+-- Status Z
+
 tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa = {}
 
 -- Size: Offer Price Mantissa
@@ -373,12 +405,15 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.dissect = function(buffer, offset
   local value = tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.offer_price_mantissa, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.offer_price_mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Price Terms
+-- ***********************************************************************
+-- Price Terms: Which currency the Tier Size is in and which way the prices are quoted. The section
+-- 3.3 example leaves it zero in every tier, though section 3 states only D and I
+
 tmx_tsx_globalfx_gfx_v1_0.price_terms = {}
 
 -- Size: Price Terms
@@ -404,12 +439,14 @@ tmx_tsx_globalfx_gfx_v1_0.price_terms.dissect = function(buffer, offset, packet,
   local value = tmx_tsx_globalfx_gfx_v1_0.price_terms.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.price_terms.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.price_terms, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.price_terms, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence Number within this Stream Id
+
 tmx_tsx_globalfx_gfx_v1_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -430,12 +467,14 @@ tmx_tsx_globalfx_gfx_v1_0.sequence_number.dissect = function(buffer, offset, pac
   local value = tmx_tsx_globalfx_gfx_v1_0.sequence_number.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Stream Id, which changes when the sequence number resets
+
 tmx_tsx_globalfx_gfx_v1_0.stream_id = {}
 
 -- Size: Stream Id
@@ -456,12 +495,14 @@ tmx_tsx_globalfx_gfx_v1_0.stream_id.dissect = function(buffer, offset, packet, p
   local value = tmx_tsx_globalfx_gfx_v1_0.stream_id.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.stream_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Tier Size
+-- ***********************************************************************
+-- Tier Size: Size Tier, not shifted
+
 tmx_tsx_globalfx_gfx_v1_0.tier_size = {}
 
 -- Size: Tier Size
@@ -482,12 +523,14 @@ tmx_tsx_globalfx_gfx_v1_0.tier_size.dissect = function(buffer, offset, packet, p
   local value = tmx_tsx_globalfx_gfx_v1_0.tier_size.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.tier_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.tier_size, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.tier_size, range, value, display)
 
   return offset + length, value
 end
 
--- Tier Status
+-- ***********************************************************************
+-- Tier Status: Whether a reference price is available at this size tier
+
 tmx_tsx_globalfx_gfx_v1_0.tier_status = {}
 
 -- Size: Tier Status
@@ -513,12 +556,14 @@ tmx_tsx_globalfx_gfx_v1_0.tier_status.dissect = function(buffer, offset, packet,
   local value = tmx_tsx_globalfx_gfx_v1_0.tier_status.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.tier_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.tier_status, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.tier_status, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time in microseconds since Jan 1, 1970
+
 tmx_tsx_globalfx_gfx_v1_0.timestamp = {}
 
 -- Size: Timestamp
@@ -539,12 +584,14 @@ tmx_tsx_globalfx_gfx_v1_0.timestamp.dissect = function(buffer, offset, packet, p
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Unused 1
+-- ***********************************************************************
+-- Unused 1: Reserved for future use
+
 tmx_tsx_globalfx_gfx_v1_0.unused_1 = {}
 
 -- Size: Unused 1
@@ -565,12 +612,14 @@ tmx_tsx_globalfx_gfx_v1_0.unused_1.dissect = function(buffer, offset, packet, pa
   local value = tmx_tsx_globalfx_gfx_v1_0.unused_1.parse(range):tohex(false, " ")
   local display = tmx_tsx_globalfx_gfx_v1_0.unused_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.unused_1, range, range:raw(), display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.unused_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Unused 2
+-- ***********************************************************************
+-- Unused 2: Reserved for future use
+
 tmx_tsx_globalfx_gfx_v1_0.unused_2 = {}
 
 -- Size: Unused 2
@@ -591,12 +640,15 @@ tmx_tsx_globalfx_gfx_v1_0.unused_2.dissect = function(buffer, offset, packet, pa
   local value = tmx_tsx_globalfx_gfx_v1_0.unused_2.parse(range):tohex(false, " ")
   local display = tmx_tsx_globalfx_gfx_v1_0.unused_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.unused_2, range, range:raw(), display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.unused_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Valid For Seconds
+-- ***********************************************************************
+-- Valid For Seconds: Time to live for the prices in this datagram, zero if periodic refresh is not
+-- enabled
+
 tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds = {}
 
 -- Size: Valid For Seconds
@@ -617,7 +669,7 @@ tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.dissect = function(buffer, offset, p
   local value = tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.valid_for_seconds, range, value, display)
+  tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.valid_for_seconds, range, value, display)
 
   return offset + length, value
 end
@@ -627,7 +679,9 @@ end
 -- Dissect Tmx Tsx GlobalFx Gfx 1.0
 -----------------------------------------------------------------------
 
--- Offer Price
+-- ***********************************************************************
+-- Offer Price: Offer Price mantissa, which Offer Price Exponent scales. Zero for Tier Status Z
+
 tmx_tsx_globalfx_gfx_v1_0.offer_price = {}
 
 -- Size: Offer Price
@@ -657,12 +711,12 @@ end
 tmx_tsx_globalfx_gfx_v1_0.offer_price.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.offer_price, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.offer_price, buffer(offset, 0))
     local index = tmx_tsx_globalfx_gfx_v1_0.offer_price.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_globalfx_gfx_v1_0.offer_price.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -671,7 +725,9 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price.dissect = function(buffer, offset, packet,
   end
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Bid Price mantissa, which Bid Price Exponent scales. Zero for Tier Status Z
+
 tmx_tsx_globalfx_gfx_v1_0.bid_price = {}
 
 -- Size: Bid Price
@@ -701,12 +757,12 @@ end
 tmx_tsx_globalfx_gfx_v1_0.bid_price.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.bid_price, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.bid_price, buffer(offset, 0))
     local index = tmx_tsx_globalfx_gfx_v1_0.bid_price.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_globalfx_gfx_v1_0.bid_price.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -715,7 +771,9 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price.dissect = function(buffer, offset, packet, p
   end
 end
 
--- Size Tier
+-- ***********************************************************************
+-- Size Tier: Bid and offer reference prices at one pre-configured size tier
+
 tmx_tsx_globalfx_gfx_v1_0.size_tier = {}
 
 -- Size: Size Tier
@@ -737,8 +795,8 @@ tmx_tsx_globalfx_gfx_v1_0.size_tier.fields = function(buffer, offset, packet, pa
 
   -- Implicit Size Tier Index
   if size_tier_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.size_tier_index, size_tier_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.size_tier_index, size_tier_index)
+    tree.set_generated(iteration)
   end
 
   -- Tier Status: CHAR1
@@ -763,12 +821,12 @@ end
 tmx_tsx_globalfx_gfx_v1_0.size_tier.dissect = function(buffer, offset, packet, parent, size_tier_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.size_tier, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.size_tier, buffer(offset, 0))
     local index = tmx_tsx_globalfx_gfx_v1_0.size_tier.fields(buffer, offset, packet, parent, size_tier_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_globalfx_gfx_v1_0.size_tier.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -777,7 +835,10 @@ tmx_tsx_globalfx_gfx_v1_0.size_tier.dissect = function(buffer, offset, packet, p
   end
 end
 
--- Reference Price Fx Spot
+-- ***********************************************************************
+-- Reference Price Fx Spot: Reports a bid and offer reference price at each pre-configured size tier
+-- for a currency pair
+
 tmx_tsx_globalfx_gfx_v1_0.reference_price_fx_spot = {}
 
 -- Calculate size of: Reference Price Fx Spot
@@ -865,12 +926,12 @@ end
 tmx_tsx_globalfx_gfx_v1_0.reference_price_fx_spot.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.reference_price_fx_spot, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.reference_price_fx_spot, buffer(offset, 0))
     local index = tmx_tsx_globalfx_gfx_v1_0.reference_price_fx_spot.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_globalfx_gfx_v1_0.reference_price_fx_spot.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -879,7 +940,9 @@ tmx_tsx_globalfx_gfx_v1_0.reference_price_fx_spot.dissect = function(buffer, off
   end
 end
 
--- Datagram Body
+-- ***********************************************************************
+-- Datagram Body: The datagram the packet dispatches to, chosen by its Msg Type.
+
 tmx_tsx_globalfx_gfx_v1_0.datagram_body = {}
 
 -- Dispatch: Datagram Body
@@ -897,7 +960,9 @@ tmx_tsx_globalfx_gfx_v1_0.datagram_body.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Tmx Global Fx Udp packet
+
 tmx_tsx_globalfx_gfx_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -933,7 +998,7 @@ function omi_tmx_tsx_globalfx_gfx_v1_0.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_tmx_tsx_globalfx_gfx_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_tmx_tsx_globalfx_gfx_v1_0, buffer(), omi_tmx_tsx_globalfx_gfx_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0, buffer(), omi_tmx_tsx_globalfx_gfx_v1_0.description, "("..buffer:len().." Bytes)")
   return tmx_tsx_globalfx_gfx_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

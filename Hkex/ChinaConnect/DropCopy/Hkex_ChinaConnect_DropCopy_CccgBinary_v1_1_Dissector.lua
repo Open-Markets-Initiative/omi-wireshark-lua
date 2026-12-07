@@ -242,6 +242,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -301,7 +315,9 @@ end
 -- Hkex ChinaConnect DropCopy CccgBinary 1.1 Fields
 -----------------------------------------------------------------------
 
--- Broker Location ID
+-- ***********************************************************************
+-- Broker Location ID: The location ID of the Submitting Broker
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.broker_location_id = {}
 
 -- Size: Broker Location ID
@@ -340,12 +356,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.broker_location_id.dissect = function
     display = "Broker Location ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.broker_location_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.broker_location_id, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Code
+-- ***********************************************************************
+-- Business Reject Code: Code specifying the reason for the rejection of the business message:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_code = {}
 
 -- Size: Business Reject Code
@@ -372,12 +390,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_code.dissect = functi
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_code.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.business_reject_code, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.business_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Reference ID
+-- ***********************************************************************
+-- Business Reject Reference ID: The value of the business-level “ID” field in the message being
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_reference_id = {}
 
 -- Size: Business Reject Reference ID
@@ -416,12 +436,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_reference_id.dissect 
     display = "Business Reject Reference ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.business_reject_reference_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.business_reject_reference_id, range, value, display)
 
   return offset + length, value
 end
 
--- Checksum
+-- ***********************************************************************
+-- Checksum: CRC32C based checksum, polynomial 0x1EDC6F41, over the header and the body
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.checksum = {}
 
 -- Size: Checksum
@@ -442,7 +464,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.checksum.dissect = function(buffer, o
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.checksum.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.checksum, range, value, display)
+  local item = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.checksum, range, value, display)
 
   -- Verified only where the reader asks: the Crc32c of the bytes covered, its own left out
   if hkex_chinaconnect_dropcopy_cccgbinary_v1_1.verify_checksums then
@@ -450,21 +472,23 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.checksum.dissect = function(buffer, o
     local computed = checksum_crc32c(buffer(start, buffer:len() - start), offset - start, length, false)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
--- Client Order ID
+-- ***********************************************************************
+-- Client Order ID: Client specified identifier of the order.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.client_order_id = {}
 
 -- Size: Client Order ID
@@ -503,12 +527,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.client_order_id.dissect = function(bu
     display = "Client Order ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Comp ID
+-- ***********************************************************************
+-- Comp ID: Comp ID assigned to the sender of the message
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.comp_id = {}
 
 -- Size: Comp ID
@@ -547,12 +573,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.comp_id.dissect = function(buffer, of
     display = "Comp ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.comp_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Copy Message Indicator
+-- ***********************************************************************
+-- Copy Message Indicator: Indicates if the message is a drop copy:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.copy_message_indicator = {}
 
 -- Size: Copy Message Indicator
@@ -577,12 +605,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.copy_message_indicator.dissect = func
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.copy_message_indicator.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.copy_message_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.copy_message_indicator, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.copy_message_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty Broker ID
+-- ***********************************************************************
+-- Counterparty Broker ID: The Broker ID on the opposite side of the trade
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.counterparty_broker_id = {}
 
 -- Size: Counterparty Broker ID
@@ -621,12 +651,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.counterparty_broker_id.dissect = func
     display = "Counterparty Broker ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.counterparty_broker_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.counterparty_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cumulative Quantity
+-- ***********************************************************************
+-- Cumulative Quantity: Cumulative execution quantity
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.cumulative_quantity = {}
 
 -- Size: Cumulative Quantity
@@ -653,12 +685,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.cumulative_quantity.dissect = functio
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.cumulative_quantity.translate(raw)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.cumulative_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.cumulative_quantity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.cumulative_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last message expected to be resent.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -679,12 +713,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.end_sequence_number.dissect = functio
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.end_sequence_number.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Restatement Reason
+-- ***********************************************************************
+-- Exec Restatement Reason: Code to identify the reason for an Execution Report message with Exec
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
@@ -714,12 +750,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_restatement_reason.dissect = fun
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_restatement_reason.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.exec_restatement_reason, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.exec_restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: Execution Type that indicates the reason for the generation of the
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_type = {}
 
 -- Size: Exec Type
@@ -748,12 +786,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_type.dissect = function(buffer, 
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_type.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.exec_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Execution ID
+-- ***********************************************************************
+-- Execution ID: Unique Execution ID assigned by the system for each Execution Report
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_id = {}
 
 -- Size: Execution ID
@@ -792,12 +832,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_id.dissect = function(buffe
     display = "Execution ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.execution_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Price
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_price = {}
 
 -- Size: Execution Price
@@ -824,12 +866,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_price.dissect = function(bu
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_price.translate(raw)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.execution_price, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Quantity
+-- ***********************************************************************
+-- Execution Quantity: Execution Size
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_quantity = {}
 
 -- Size: Execution Quantity
@@ -856,12 +900,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_quantity.dissect = function
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_quantity.translate(raw)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.execution_quantity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.execution_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Gap Fill
+-- ***********************************************************************
+-- Gap Fill: Indicates whether the sequence number is to be interpreted in a RESET
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.gap_fill = {}
 
 -- Size: Gap Fill
@@ -887,12 +933,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.gap_fill.dissect = function(buffer, o
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.gap_fill.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.gap_fill.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.gap_fill, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.gap_fill, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Quantity
+-- ***********************************************************************
+-- Leaves Quantity: Open order quantity
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.leaves_quantity = {}
 
 -- Size: Leaves Quantity
@@ -919,12 +967,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.leaves_quantity.dissect = function(bu
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.leaves_quantity.translate(raw)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.leaves_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.leaves_quantity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.leaves_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message including all the fields in the message (i.e. length
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.length = {}
 
 -- Size: Length
@@ -945,12 +995,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.length.dissect = function(buffer, off
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.length.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.length, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text Data
+-- ***********************************************************************
+-- Logout Text Data: Textual reason for the logout.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_data = {}
 
 -- Display: Logout Text Data
@@ -964,12 +1016,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_data.dissect = function(b
   local value = range:string()
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_data.display(value, packet, parent, size)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logout_text_data, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logout_text_data, range, value, display)
 
   return offset + size, value
 end
 
--- Logout Text Length
+-- ***********************************************************************
+-- Logout Text Length: Length in bytes of Logout Text, the null character included
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_length = {}
 
 -- Size: Logout Text Length
@@ -990,12 +1044,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_length.dissect = function
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_length.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logout_text_length, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logout_text_length, range, value, display)
 
   return offset + length, value
 end
 
--- Lookup Reject Code
+-- ***********************************************************************
+-- Lookup Reject Code: Code to identity the lookup request rejection:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_reject_code = {}
 
 -- Size: Lookup Reject Code
@@ -1024,12 +1080,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_reject_code.dissect = function
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_reject_code.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.lookup_reject_code, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.lookup_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Type
+-- ***********************************************************************
+-- Lot Type: Defines the lot type assigned to the order. The absence of this field
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lot_type = {}
 
 -- Size: Lot Type
@@ -1054,12 +1112,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lot_type.dissect = function(buffer, o
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lot_type.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.lot_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.lot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Match Type
+-- ***********************************************************************
+-- Match Type: The point in the matching process at which this trade was matched:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.match_type = {}
 
 -- Size: Match Type
@@ -1084,12 +1144,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.match_type.dissect = function(buffer,
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.match_type.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.match_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.match_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.match_type, range, value, display)
 
   return offset + length, value
 end
 
--- Max Price Levels
+-- ***********************************************************************
+-- Max Price Levels: The maximum number of price levels to trade through
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.max_price_levels = {}
 
 -- Size: Max Price Levels
@@ -1110,12 +1172,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.max_price_levels.dissect = function(b
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.max_price_levels.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.max_price_levels.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.max_price_levels, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.max_price_levels, range, value, display)
 
   return offset + length, value
 end
 
--- Message Reject Code
+-- ***********************************************************************
+-- Message Reject Code: Code specifying the reason for the session level rejection:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_reject_code = {}
 
 -- Size: Message Reject Code
@@ -1149,12 +1213,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_reject_code.dissect = functio
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_reject_code.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.message_reject_code, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.message_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Defines the message type:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_type = {}
 
 -- Size: Message Type
@@ -1189,12 +1255,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_type.dissect = function(buffe
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_type.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.message_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Password
+-- ***********************************************************************
+-- New Password: New password for Comp ID
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_password = {}
 
 -- Size: New Password
@@ -1233,12 +1301,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_password.dissect = function(buffe
     display = "New Password: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.new_password, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.new_password, range, value, display)
 
   return offset + length, value
 end
 
--- New Sequence Number
+-- ***********************************************************************
+-- New Sequence Number: Indicates the sequence number of the next message to be sent by the
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_sequence_number = {}
 
 -- Size: New Sequence Number
@@ -1259,12 +1329,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_sequence_number.dissect = functio
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_sequence_number.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.new_sequence_number, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.new_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Next Expected Message Sequence
+-- ***********************************************************************
+-- Next Expected Message Sequence: Indicates the next expected message sequence number by the party
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.next_expected_message_sequence = {}
 
 -- Size: Next Expected Message Sequence
@@ -1285,12 +1357,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.next_expected_message_sequence.dissec
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.next_expected_message_sequence.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.next_expected_message_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.next_expected_message_sequence, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.next_expected_message_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Order Capacity
+-- ***********************************************************************
+-- Order Capacity: Designates the capacity of the firm placing the order
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_capacity = {}
 
 -- Size: Order Capacity
@@ -1316,12 +1390,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_capacity.dissect = function(buf
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_capacity.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order ID
+-- ***********************************************************************
+-- Order ID: Order ID of the order
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_id = {}
 
 -- Size: Order ID
@@ -1360,12 +1436,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_id.dissect = function(buffer, o
     display = "Order ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Quantity
+-- ***********************************************************************
+-- Order Quantity: Total order quantity of the order
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_quantity = {}
 
 -- Size: Order Quantity
@@ -1392,12 +1470,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_quantity.dissect = function(buf
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_quantity.translate(raw)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_quantity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reject Code
+-- ***********************************************************************
+-- Order Reject Code: Reject code indicating the reason for the order reject:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_reject_code = {}
 
 -- Size: Order Reject Code
@@ -1427,12 +1507,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_reject_code.dissect = function(
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_reject_code.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_reject_code, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Order Status
+-- ***********************************************************************
+-- Order Status: Order status after applying the transaction that is being communicated:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_status = {}
 
 -- Size: Order Status
@@ -1462,12 +1544,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_status.dissect = function(buffe
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_status.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_status, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_status, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Order type applicable to the order.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_type = {}
 
 -- Size: Order Type
@@ -1492,12 +1576,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_type.dissect = function(buffer,
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_type.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Client Order ID
+-- ***********************************************************************
+-- Original Client Order ID: Client Order ID of the order being amended or cancelled
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.original_client_order_id = {}
 
 -- Size: Original Client Order ID
@@ -1536,12 +1622,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.original_client_order_id.dissect = fu
     display = "Original Client Order ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.original_client_order_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.original_client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password assigned to the Comp ID.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.password = {}
 
 -- Size: Password
@@ -1580,12 +1668,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.password.dissect = function(buffer, o
     display = "Password: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.password, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Position Effect
+-- ***********************************************************************
+-- Position Effect: Indicates whether the resulting position after a trade should be an
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.position_effect = {}
 
 -- Size: Position Effect
@@ -1610,12 +1700,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.position_effect.dissect = function(bu
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.position_effect.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.position_effect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.position_effect, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.position_effect, range, value, display)
 
   return offset + length, value
 end
 
--- Possdup
+-- ***********************************************************************
+-- Possdup: Indicates possible retransmission of message with this sequence number:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possdup = {}
 
 -- Size: Possdup
@@ -1636,12 +1728,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possdup.dissect = function(buffer, of
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possdup.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possdup.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.possdup, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.possdup, range, value, display)
 
   return offset + length, value
 end
 
--- Possresend
+-- ***********************************************************************
+-- Possresend: Indicates that message may contain information that has been sent
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possresend = {}
 
 -- Size: Possresend
@@ -1662,12 +1756,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possresend.dissect = function(buffer,
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possresend.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possresend.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.possresend, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.possresend, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.price = {}
 
 -- Size: Price
@@ -1694,12 +1790,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.price.dissect = function(buffer, offs
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.price.translate(raw)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Primary IP
+-- ***********************************************************************
+-- Primary IP: The IP of the primary service in case of successful lookup, in x.x.x.x
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_ip = {}
 
 -- Size: Primary IP
@@ -1738,12 +1836,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_ip.dissect = function(buffer,
     display = "Primary IP: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.primary_ip, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.primary_ip, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Port
+-- ***********************************************************************
+-- Primary Port: The port of the primary service in case of successful lookup
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_port = {}
 
 -- Size: Primary Port
@@ -1764,12 +1864,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_port.dissect = function(buffe
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_port.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_port.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.primary_port, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.primary_port, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Type
+-- ***********************************************************************
+-- Protocol Type: The type of protocol required by the client in order to connect to the
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.protocol_type = {}
 
 -- Size: Protocol Type
@@ -1794,12 +1896,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.protocol_type.dissect = function(buff
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.protocol_type.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.protocol_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.protocol_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.protocol_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Data
+-- ***********************************************************************
+-- Reason Data: Textual description of the transaction that is being communicated
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_data = {}
 
 -- Display: Reason Data
@@ -1813,12 +1917,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_data.dissect = function(buffer
   local value = range:string()
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_data.display(value, packet, parent, size)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reason_data, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reason_data, range, value, display)
 
   return offset + size, value
 end
 
--- Reason Length
+-- ***********************************************************************
+-- Reason Length: Length in bytes of Reason, the null character included
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_length = {}
 
 -- Size: Reason Length
@@ -1839,12 +1945,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_length.dissect = function(buff
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_length.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reason_length, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reason_length, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Field Name
+-- ***********************************************************************
+-- Reference Field Name: Name of the field (as per the data dictionary) which caused the rejection
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_field_name = {}
 
 -- Size: Reference Field Name
@@ -1883,12 +1991,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_field_name.dissect = functi
     display = "Reference Field Name: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reference_field_name, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reference_field_name, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Message Type
+-- ***********************************************************************
+-- Reference Message Type: Type of message rejected.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_message_type = {}
 
 -- Size: Reference Message Type
@@ -1909,12 +2019,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_message_type.dissect = func
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_message_type.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reference_message_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reference_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Sequence Number
+-- ***********************************************************************
+-- Reference Sequence Number: Sequence number of the message which caused the rejection
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_sequence_number = {}
 
 -- Size: Reference Sequence Number
@@ -1935,12 +2047,15 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_sequence_number.dissect = f
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_sequence_number.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reference_sequence_number, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reference_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Test Request ID
+-- ***********************************************************************
+-- Reference Test Request ID: Required if the Heat Beat is in response to a Test Request. The value
+-- in
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_test_request_id = {}
 
 -- Size: Reference Test Request ID
@@ -1961,12 +2076,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_test_request_id.dissect = f
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_test_request_id.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_test_request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reference_test_request_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reference_test_request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary IP
+-- ***********************************************************************
+-- Secondary IP: The IP of the mirror service in case of successful lookup
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_ip = {}
 
 -- Size: Secondary IP
@@ -2005,12 +2122,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_ip.dissect = function(buffe
     display = "Secondary IP: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.secondary_ip, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.secondary_ip, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Port
+-- ***********************************************************************
+-- Secondary Port: The port of the mirror service in case of successful lookup
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_port = {}
 
 -- Size: Secondary Port
@@ -2031,12 +2150,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_port.dissect = function(buf
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_port.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_port.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.secondary_port, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.secondary_port, range, value, display)
 
   return offset + length, value
 end
 
--- Security Exchange
+-- ***********************************************************************
+-- Security Exchange: The market which is used to identify the security:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_exchange = {}
 
 -- Size: Security Exchange
@@ -2075,12 +2196,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_exchange.dissect = function(
     display = "Security Exchange: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Security ID
+-- ***********************************************************************
+-- Security ID: Instrument identifier value of security ID source type.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id = {}
 
 -- Size: Security ID
@@ -2119,12 +2242,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id.dissect = function(buffer
     display = "Security ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.security_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security ID Source
+-- ***********************************************************************
+-- Security ID Source: Identifies the source of the security ID:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id_source = {}
 
 -- Size: Security ID Source
@@ -2149,12 +2274,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id_source.dissect = function
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id_source.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.security_id_source, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.security_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Message sequence number applicable to the message.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2175,12 +2302,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_number.dissect = function(bu
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_number.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Status
+-- ***********************************************************************
+-- Session Status: Status of the Binary session. Required if the message is generated by the
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.session_status = {}
 
 -- Size: Session Status
@@ -2215,12 +2344,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.session_status.dissect = function(buf
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.session_status.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.session_status, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.session_status, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.side = {}
 
 -- Size: Side
@@ -2247,12 +2378,15 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.side.dissect = function(buffer, offse
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.side.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.side, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- SPSA Investor ID
+-- ***********************************************************************
+-- SPSA Investor ID: Investor ID as assigned by CCASS for a Special Segregated Account (SPSA).
+-- Limited to maximum 6
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.spsa_investor_id = {}
 
 -- Size: SPSA Investor ID
@@ -2291,12 +2425,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.spsa_investor_id.dissect = function(b
     display = "SPSA Investor ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.spsa_investor_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.spsa_investor_id, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Message
+-- ***********************************************************************
+-- Start Of Message: Indicates the starting point of a message.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_of_message = {}
 
 -- Size: Start Of Message
@@ -2317,12 +2453,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_of_message.dissect = function(b
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_of_message.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.start_of_message, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.start_of_message, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first message expected to be resent
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2343,12 +2481,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_sequence_number.dissect = funct
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_sequence_number.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Indicates whether the Lookup Request was accepted or rejected by the
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.status = {}
 
 -- Size: Status
@@ -2374,12 +2514,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.status.dissect = function(buffer, off
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.status.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.status, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Submitting Broker ID
+-- ***********************************************************************
+-- Submitting Broker ID: The Broker ID of the user that is submitting the new order
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.submitting_broker_id = {}
 
 -- Size: Submitting Broker ID
@@ -2418,12 +2560,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.submitting_broker_id.dissect = functi
     display = "Submitting Broker ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.submitting_broker_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.submitting_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Test Message Indicator
+-- ***********************************************************************
+-- Test Message Indicator: The Test Message Indicator field will be used to indicate whether the
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_message_indicator = {}
 
 -- Size: Test Message Indicator
@@ -2449,12 +2593,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_message_indicator.dissect = func
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_message_indicator.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_message_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.test_message_indicator, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.test_message_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Test Request ID
+-- ***********************************************************************
+-- Test Request ID: A unique ID applicable to the Test Request.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_id = {}
 
 -- Size: Test Request ID
@@ -2475,12 +2621,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_id.dissect = function(bu
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_id.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.test_request_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.test_request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Text Data
+-- ***********************************************************************
+-- Text Data: Free Text
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_data = {}
 
 -- Display: Text Data
@@ -2494,12 +2642,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_data.dissect = function(buffer, 
   local value = range:string()
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_data.display(value, packet, parent, size)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.text_data, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.text_data, range, value, display)
 
   return offset + size, value
 end
 
--- Text Length
+-- ***********************************************************************
+-- Text Length: Length in bytes of Text, the null character included
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_length = {}
 
 -- Size: Text Length
@@ -2520,12 +2670,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_length.dissect = function(buffer
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_length.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.text_length, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.text_length, range, value, display)
 
   return offset + length, value
 end
 
--- TIF
+-- ***********************************************************************
+-- TIF: Time qualifier of the order. Absence of this field is interpreted as Day (0).
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.tif = {}
 
 -- Size: TIF
@@ -2550,12 +2702,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.tif.dissect = function(buffer, offset
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.tif.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.tif, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.tif, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Indicates date of trading day (Format: YYYYMMDD)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_date = {}
 
 -- Size: Trade Date
@@ -2579,12 +2733,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_date.dissect = function(buffer,
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_date.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.trade_date, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Match ID
+-- ***********************************************************************
+-- Trade Match ID: Identifier assigned to a trade by the matching system
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_match_id = {}
 
 -- Size: Trade Match ID
@@ -2623,12 +2779,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_match_id.dissect = function(buf
     display = "Trade Match ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.trade_match_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.trade_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: The time at which the particular message was generated
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.transaction_time = {}
 
 -- Size: Transaction Time
@@ -2649,7 +2807,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.transaction_time.dissect = function(b
   year, month, day = tonumber(year), tonumber(month), tonumber(day)
 
   if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transaction Time: " .. text)
     return offset + length, text
   end
@@ -2664,12 +2822,14 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.transaction_time.dissect = function(b
 
   local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
   local nanos = tonumber(millis) * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, text
 end
 
--- Type Of Service
+-- ***********************************************************************
+-- Type Of Service: The type of service required by the client:
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.type_of_service = {}
 
 -- Size: Type Of Service
@@ -2694,12 +2854,15 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.type_of_service.dissect = function(bu
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.type_of_service.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.type_of_service.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.type_of_service, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.type_of_service, range, value, display)
 
   return offset + length, value
 end
 
--- Unassigned Presence Bits
+-- ***********************************************************************
+-- Unassigned Presence Bits: Bytes of the Body Fields Presence Map past the last position any
+-- message assigns
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.unassigned_presence_bits = {}
 
 -- Size: Unassigned Presence Bits
@@ -2720,7 +2883,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.unassigned_presence_bits.dissect = fu
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.unassigned_presence_bits.parse(range):tohex(false, " ")
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.unassigned_presence_bits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.unassigned_presence_bits, range, range:raw(), display)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.unassigned_presence_bits, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -2730,7 +2893,9 @@ end
 -- Dissect Hkex ChinaConnect DropCopy CccgBinary 1.1
 -----------------------------------------------------------------------
 
--- Reason
+-- ***********************************************************************
+-- Reason: Textual description of the transaction that is being communicated
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason = {}
 
 -- Calculate size of: Reason
@@ -2767,12 +2932,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reason, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reason, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2781,7 +2946,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason.dissect = function(buffer, off
   end
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Free Text
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text = {}
 
 -- Calculate size of: Text
@@ -2818,12 +2985,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.text, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.text, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2832,7 +2999,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text.dissect = function(buffer, offse
   end
 end
 
--- Execution Report Message
+-- ***********************************************************************
+-- Execution Report Message: Execution Report (10)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_report_message = {}
 
 -- Calculate size of: Execution Report Message
@@ -3558,12 +3727,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.execution_report_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3572,7 +3741,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_report_message.dissect = fu
   end
 end
 
--- Business Message Reject Message
+-- ***********************************************************************
+-- Business Message Reject Message: Business Message Reject (9)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_message_reject_message = {}
 
 -- Calculate size of: Business Message Reject Message
@@ -3718,12 +3889,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_message_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.business_message_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.business_message_reject_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_message_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_message_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3732,7 +3903,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_message_reject_message.disse
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: Sequence Reset (4)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_reset_message = {}
 
 -- Calculate size of: Sequence Reset Message
@@ -3798,12 +3971,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.sequence_reset_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3812,7 +3985,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_reset_message.dissect = func
   end
 end
 
--- Reject Message
+-- ***********************************************************************
+-- Reject Message: Reject (3)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reject_message = {}
 
 -- Calculate size of: Reject Message
@@ -3958,12 +4133,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reject_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3972,7 +4147,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reject_message.dissect = function(buf
   end
 end
 
--- Resend Request Message
+-- ***********************************************************************
+-- Resend Request Message: Resend Request (2)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.resend_request_message = {}
 
 -- Calculate size of: Resend Request Message
@@ -4038,12 +4215,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.resend_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.resend_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.resend_request_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.resend_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.resend_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4052,7 +4229,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.resend_request_message.dissect = func
   end
 end
 
--- Test Request Message
+-- ***********************************************************************
+-- Test Request Message: Test Request (1)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_message = {}
 
 -- Calculate size of: Test Request Message
@@ -4098,12 +4277,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.test_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.test_request_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4112,7 +4291,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_message.dissect = functi
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Heartbeat (0)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.heartbeat_message = {}
 
 -- Calculate size of: Heartbeat Message
@@ -4158,12 +4339,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.heartbeat_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4172,7 +4353,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.heartbeat_message.dissect = function(
   end
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Textual reason for the logout.
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text = {}
 
 -- Calculate size of: Logout Text
@@ -4209,12 +4392,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logout_text, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logout_text, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4223,7 +4406,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text.dissect = function(buffer
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Logout (6)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_message = {}
 
 -- Calculate size of: Logout Message
@@ -4289,12 +4474,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logout_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4303,7 +4488,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_message.dissect = function(buf
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: Logon (5)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logon_message = {}
 
 -- Calculate size of: Logon Message
@@ -4449,12 +4636,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.logon_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4463,7 +4650,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logon_message.dissect = function(buff
   end
 end
 
--- Lookup Response Message
+-- ***********************************************************************
+-- Lookup Response Message: Lookup Response (8)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_response_message = {}
 
 -- Calculate size of: Lookup Response Message
@@ -4629,12 +4818,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_response_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.lookup_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.lookup_response_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4643,7 +4832,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_response_message.dissect = fun
   end
 end
 
--- Lookup Request Message
+-- ***********************************************************************
+-- Lookup Request Message: Lookup Request (7)
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_request_message = {}
 
 -- Calculate size of: Lookup Request Message
@@ -4709,12 +4900,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.lookup_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.lookup_request_message, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4723,7 +4914,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_request_message.dissect = func
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Body of the message, the one the Message Type names
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.payload = {}
 
 -- Dispatch: Payload
@@ -4751,7 +4944,10 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.payload.dissect = function(buffer, of
   return offset
 end
 
--- Body Field Presence Byte 5
+-- ***********************************************************************
+-- Body Field Presence Byte 5: Byte 5 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_5 = {}
 
 -- Size: Body Field Presence Byte 5
@@ -4804,28 +5000,28 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_5.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 40: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_40, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_40, range, value)
 
   -- Body Field Bit 41: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_41, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_41, range, value)
 
   -- Body Field Bit 42: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_42, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_42, range, value)
 
   -- Body Field Bit 43: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_43, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_43, range, value)
 
   -- Body Field Bit 44: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_44, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_44, range, value)
 
   -- Body Field Bit 45: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_45, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_45, range, value)
 
   -- Body Field Bit 46: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_46, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_46, range, value)
 
   -- Body Field Bit 47: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_47, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_47, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 5
@@ -4834,7 +5030,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_5.dissect = 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_5.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_5.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_5, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_5, range, display)
 
   if show.structs then
     hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_5.bits(range, value, packet, element)
@@ -4843,7 +5039,10 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_5.dissect = 
   return offset + size, value
 end
 
--- Body Field Presence Byte 4
+-- ***********************************************************************
+-- Body Field Presence Byte 4: Byte 4 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_4 = {}
 
 -- Size: Body Field Presence Byte 4
@@ -4896,28 +5095,28 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_4.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 32: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_32, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_32, range, value)
 
   -- Body Field Bit 33: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_33, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_33, range, value)
 
   -- Body Field Bit 34: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_34, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_34, range, value)
 
   -- Body Field Bit 35: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_35, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_35, range, value)
 
   -- Body Field Bit 36: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_36, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_36, range, value)
 
   -- Body Field Bit 37: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_37, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_37, range, value)
 
   -- Body Field Bit 38: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_38, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_38, range, value)
 
   -- Body Field Bit 39: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_39, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_39, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 4
@@ -4926,7 +5125,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_4.dissect = 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_4.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_4.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_4, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_4, range, display)
 
   if show.structs then
     hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_4.bits(range, value, packet, element)
@@ -4935,7 +5134,10 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_4.dissect = 
   return offset + size, value
 end
 
--- Body Field Presence Byte 3
+-- ***********************************************************************
+-- Body Field Presence Byte 3: Byte 3 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_3 = {}
 
 -- Size: Body Field Presence Byte 3
@@ -4988,28 +5190,28 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_3.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 24: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_24, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_24, range, value)
 
   -- Body Field Bit 25: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_25, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_25, range, value)
 
   -- Body Field Bit 26: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_26, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_26, range, value)
 
   -- Body Field Bit 27: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_27, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_27, range, value)
 
   -- Body Field Bit 28: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_28, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_28, range, value)
 
   -- Body Field Bit 29: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_29, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_29, range, value)
 
   -- Body Field Bit 30: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_30, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_30, range, value)
 
   -- Body Field Bit 31: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_31, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_31, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 3
@@ -5018,7 +5220,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_3.dissect = 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_3.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_3.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_3, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_3, range, display)
 
   if show.structs then
     hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_3.bits(range, value, packet, element)
@@ -5027,7 +5229,10 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_3.dissect = 
   return offset + size, value
 end
 
--- Body Field Presence Byte 2
+-- ***********************************************************************
+-- Body Field Presence Byte 2: Byte 2 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_2 = {}
 
 -- Size: Body Field Presence Byte 2
@@ -5080,28 +5285,28 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_2.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 16: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_16, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_16, range, value)
 
   -- Body Field Bit 17: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_17, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_17, range, value)
 
   -- Body Field Bit 18: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_18, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_18, range, value)
 
   -- Body Field Bit 19: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_19, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_19, range, value)
 
   -- Body Field Bit 20: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_20, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_20, range, value)
 
   -- Body Field Bit 21: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_21, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_21, range, value)
 
   -- Body Field Bit 22: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_22, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_22, range, value)
 
   -- Body Field Bit 23: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_23, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_23, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 2
@@ -5110,7 +5315,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_2.dissect = 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_2.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_2.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_2, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_2, range, display)
 
   if show.structs then
     hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_2.bits(range, value, packet, element)
@@ -5119,7 +5324,10 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_2.dissect = 
   return offset + size, value
 end
 
--- Body Field Presence Byte 1
+-- ***********************************************************************
+-- Body Field Presence Byte 1: Byte 1 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_1 = {}
 
 -- Size: Body Field Presence Byte 1
@@ -5172,28 +5380,28 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_1.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 8: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_8, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_8, range, value)
 
   -- Body Field Bit 9: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_9, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_9, range, value)
 
   -- Body Field Bit 10: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_10, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_10, range, value)
 
   -- Body Field Bit 11: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_11, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_11, range, value)
 
   -- Body Field Bit 12: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_12, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_12, range, value)
 
   -- Body Field Bit 13: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_13, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_13, range, value)
 
   -- Body Field Bit 14: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_14, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_14, range, value)
 
   -- Body Field Bit 15: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_15, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_15, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 1
@@ -5202,7 +5410,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_1.dissect = 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_1.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_1.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_1, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_1, range, display)
 
   if show.structs then
     hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_1.bits(range, value, packet, element)
@@ -5211,7 +5419,10 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_1.dissect = 
   return offset + size, value
 end
 
--- Body Field Presence Byte 0
+-- ***********************************************************************
+-- Body Field Presence Byte 0: Byte 0 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_0 = {}
 
 -- Size: Body Field Presence Byte 0
@@ -5264,28 +5475,28 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_0.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 0: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_0, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_0, range, value)
 
   -- Body Field Bit 1: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_1, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_1, range, value)
 
   -- Body Field Bit 2: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_2, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_2, range, value)
 
   -- Body Field Bit 3: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_3, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_3, range, value)
 
   -- Body Field Bit 4: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_4, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_4, range, value)
 
   -- Body Field Bit 5: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_5, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_5, range, value)
 
   -- Body Field Bit 6: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_6, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_6, range, value)
 
   -- Body Field Bit 7: 1 Bit
-  parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_7, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_bit_7, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 0
@@ -5294,7 +5505,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_0.dissect = 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_0.parse(range)
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_0.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_0, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_field_presence_byte_0, range, display)
 
   if show.structs then
     hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_0.bits(range, value, packet, element)
@@ -5303,7 +5514,10 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_0.dissect = 
   return offset + size, value
 end
 
--- Body Fields Presence Map
+-- ***********************************************************************
+-- Body Fields Presence Map: Bitmap of the fields and repeating blocks present in the body of the
+-- message
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_fields_presence_map = {}
 
 -- Size: Body Fields Presence Map
@@ -5353,12 +5567,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_fields_presence_map.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_fields_presence_map, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.body_fields_presence_map, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_fields_presence_map.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_fields_presence_map.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5367,7 +5581,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_fields_presence_map.dissect = fu
   end
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Header of every message, all of whose fields are mandatory
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_header = {}
 
 -- Size: Message Header
@@ -5421,12 +5637,12 @@ end
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.message_header, buffer(offset, 0))
     local index = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5435,7 +5651,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_header.dissect = function(buf
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: One binary message: header, body and trailer
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message = {}
 
 -- Display: Message
@@ -5471,16 +5689,16 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5517,7 +5735,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: HKEX CCCG Binary Drop Copy Protocol messages carried by a Tcp segment
+
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.packet = {}
 
 -- Verify required size of Tcp packet
@@ -5576,7 +5796,7 @@ function omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.dissector(buffer, packet
   packet.cols.protocol = omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1, buffer(), omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1, buffer(), omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.description, "("..buffer:len().." Bytes)")
   return hkex_chinaconnect_dropcopy_cccgbinary_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

@@ -1159,6 +1159,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -1305,7 +1319,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.abbreviated_name.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.abbreviated_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.abbreviated_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.abbreviated_name, range, text, display)
   return item, text
 end
 
@@ -1322,7 +1336,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.about_instrument_name.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.about_instrument_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.about_instrument_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.about_instrument_name, range, text, display)
   return item, text
 end
 
@@ -1339,7 +1353,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.about_isin.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.about_isin.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.about_isin, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.about_isin, range, text, display)
   return item, text
 end
 
@@ -1362,7 +1376,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accident_policies.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accident_policies.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accident_policies, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accident_policies, range, text, display)
   return item, text
 end
 
@@ -1384,7 +1398,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accidents_number.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accidents_number.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accidents_number, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accidents_number, range, value, display)
   return item, text
 end
 
@@ -1406,7 +1420,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accrued_interest.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accrued_interest.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accrued_interest, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accrued_interest, range, value, display)
   return item, text
 end
 
@@ -1428,7 +1442,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accumulated_turnover.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accumulated_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accumulated_turnover, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accumulated_turnover, range, value, display)
   return item, text
 end
 
@@ -1450,7 +1464,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accumulated_volume.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accumulated_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accumulated_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accumulated_volume, range, value, display)
   return item, text
 end
 
@@ -1467,7 +1481,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.activity_name.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.activity_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.activity_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.activity_name, range, text, display)
   return item, text
 end
 
@@ -1489,7 +1503,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.activity_turnover_pct.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.activity_turnover_pct.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.activity_turnover_pct, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.activity_turnover_pct, range, value, display)
   return item, text
 end
 
@@ -1506,7 +1520,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.activity_type.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.activity_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.activity_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.activity_type, range, text, display)
   return item, text
 end
 
@@ -1528,7 +1542,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.adnt.dissect = function(buf
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.adnt.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.adnt, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.adnt, range, value, display)
   return item, text
 end
 
@@ -1545,7 +1559,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aggressive_party.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aggressive_party.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aggressive_party, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aggressive_party, range, text, display)
   return item, text
 end
 
@@ -1567,7 +1581,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.air_pollution.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.air_pollution.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.air_pollution, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.air_pollution, range, value, display)
   return item, text
 end
 
@@ -1589,7 +1603,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_cca_revenue_e.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_cca_revenue_e.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_cca_revenue_e, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_cca_revenue_e, range, value, display)
   return item, text
 end
 
@@ -1611,7 +1625,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_cca_revenue_o.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_cca_revenue_o.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_cca_revenue_o, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_cca_revenue_o, range, value, display)
   return item, text
 end
 
@@ -1633,7 +1647,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_cca_revenue_t.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_cca_revenue_t.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_cca_revenue_t, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_cca_revenue_t, range, value, display)
   return item, text
 end
 
@@ -1655,7 +1669,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccacapexe.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccacapexe.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccacapexe, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccacapexe, range, value, display)
   return item, text
 end
 
@@ -1677,7 +1691,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccacapexo.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccacapexo.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccacapexo, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccacapexo, range, value, display)
   return item, text
 end
 
@@ -1699,7 +1713,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccacapext.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccacapext.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccacapext, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccacapext, range, value, display)
   return item, text
 end
 
@@ -1721,7 +1735,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccaopexe.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccaopexe.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccaopexe, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccaopexe, range, value, display)
   return item, text
 end
 
@@ -1743,7 +1757,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccaopexo.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccaopexo.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccaopexo, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccaopexo, range, value, display)
   return item, text
 end
 
@@ -1765,7 +1779,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccaopext.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccaopext.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccaopext, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccaopext, range, value, display)
   return item, text
 end
 
@@ -1787,7 +1801,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccm_revenue_e.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccm_revenue_e.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccm_revenue_e, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccm_revenue_e, range, value, display)
   return item, text
 end
 
@@ -1809,7 +1823,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccm_revenue_o.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccm_revenue_o.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccm_revenue_o, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccm_revenue_o, range, value, display)
   return item, text
 end
 
@@ -1831,7 +1845,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccm_revenue_t.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccm_revenue_t.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccm_revenue_t, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccm_revenue_t, range, value, display)
   return item, text
 end
 
@@ -1853,7 +1867,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmcapexe.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmcapexe.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmcapexe, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmcapexe, range, value, display)
   return item, text
 end
 
@@ -1875,7 +1889,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmcapexo.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmcapexo.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmcapexo, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmcapexo, range, value, display)
   return item, text
 end
 
@@ -1897,7 +1911,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmcapext.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmcapext.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmcapext, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmcapext, range, value, display)
   return item, text
 end
 
@@ -1919,7 +1933,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmopexe.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmopexe.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmopexe, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmopexe, range, value, display)
   return item, text
 end
 
@@ -1941,7 +1955,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmopexo.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmopexo.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmopexo, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmopexo, range, value, display)
   return item, text
 end
 
@@ -1963,7 +1977,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmopext.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aligned_ccmopext.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmopext, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aligned_ccmopext, range, value, display)
   return item, text
 end
 
@@ -1985,7 +1999,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.all_trades_average_price.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.all_trades_average_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.all_trades_average_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.all_trades_average_price, range, value, display)
   return item, text
 end
 
@@ -2007,7 +2021,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.all_trades_turnover.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.all_trades_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.all_trades_turnover, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.all_trades_turnover, range, value, display)
   return item, text
 end
 
@@ -2029,7 +2043,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.all_trades_volume.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.all_trades_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.all_trades_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.all_trades_volume, range, value, display)
   return item, text
 end
 
@@ -2052,7 +2066,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.allocation_profile.dissect 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.allocation_profile.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.allocation_profile, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.allocation_profile, range, value, display)
   return item, text
 end
 
@@ -2111,7 +2125,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.amortization_type.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.amortization_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.amortization_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.amortization_type, range, value, display)
   return item, text
 end
 
@@ -2134,7 +2148,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.anti_corruption.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.anti_corruption.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.anti_corruption, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.anti_corruption, range, text, display)
   return item, text
 end
 
@@ -2151,7 +2165,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aod_mic.dissect = function(
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aod_mic.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aod_mic, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aod_mic, range, text, display)
   return item, text
 end
 
@@ -2168,7 +2182,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.approved_reviewer.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.approved_reviewer.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.approved_reviewer, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.approved_reviewer, range, text, display)
   return item, text
 end
 
@@ -2188,7 +2202,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asian_tail_end_date.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asian_tail_end_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asian_tail_end_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asian_tail_end_date, range, text, display)
   return item, text
 end
 
@@ -2208,7 +2222,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asian_tail_start_date.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asian_tail_start_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asian_tail_start_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asian_tail_start_date, range, text, display)
   return item, text
 end
 
@@ -2236,8 +2250,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_corresponding_at_level.
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_corresponding_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_corresponding_at_level, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_corresponding_at_level, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -2259,7 +2273,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_corresponding_at_level1
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_corresponding_at_level1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_corresponding_at_level1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_corresponding_at_level1, range, value, display)
   return item, text
 end
 
@@ -2282,7 +2296,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_level_deleted.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_level_deleted.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_level_deleted, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_level_deleted, range, value, display)
   return item, text
 end
 
@@ -2299,7 +2313,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_mmo_at_level.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_mmo_at_level.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_mmo_at_level, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_mmo_at_level, range, text, display)
   return item, text
 end
 
@@ -2321,7 +2335,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_order_coverage.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_order_coverage.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_order_coverage, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_order_coverage, range, value, display)
   return item, text
 end
 
@@ -2350,8 +2364,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_orders_at_level.dissect
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_orders_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_orders_at_level, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_orders_at_level, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -2373,7 +2387,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_price.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_price, range, value, display)
   return item, text
 end
 
@@ -2401,8 +2415,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_price_at_level.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_price_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_price_at_level, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_price_at_level, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -2424,7 +2438,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_price_at_level1.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_price_at_level1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_price_at_level1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_price_at_level1, range, value, display)
   return item, text
 end
 
@@ -2452,8 +2466,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_volume_at_level.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_volume_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_volume_at_level, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_volume_at_level, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -2475,7 +2489,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_volume_at_level1.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ask_volume_at_level1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_volume_at_level1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ask_volume_at_level1, range, value, display)
   return item, text
 end
 
@@ -2492,7 +2506,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asset_class.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asset_class.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asset_class, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asset_class, range, text, display)
   return item, text
 end
 
@@ -2509,7 +2523,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asset_class_of_the_underlyi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asset_class_of_the_underlying.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asset_class_of_the_underlying, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asset_class_of_the_underlying, range, text, display)
   return item, text
 end
 
@@ -2532,7 +2546,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asset_reference.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.asset_reference.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asset_reference, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.asset_reference, range, value, display)
   return item, text
 end
 
@@ -2549,7 +2563,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.associated_with_disclosure_
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.associated_with_disclosure_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.associated_with_disclosure_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.associated_with_disclosure_id, range, text, display)
   return item, text
 end
 
@@ -2567,7 +2581,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.auction_extension.dissect =
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local value = true
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.auction_extension.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.auction_extension, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.auction_extension, range, value, display)
   return item, text
 end
 
@@ -2590,7 +2604,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aum.dissect = function(buff
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.aum.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aum, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.aum, range, value, display)
   return item, text
 end
 
@@ -2612,7 +2626,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.autocall_barrier.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.autocall_barrier.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.autocall_barrier, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.autocall_barrier, range, value, display)
   return item, text
 end
 
@@ -2635,7 +2649,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.automatch.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.automatch.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.automatch, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.automatch, range, text, display)
   return item, text
 end
 
@@ -2657,7 +2671,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_corresponding.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_corresponding.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_corresponding, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_corresponding, range, value, display)
   return item, text
 end
 
@@ -2679,7 +2693,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_daily_turnover.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_daily_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_daily_turnover, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_daily_turnover, range, value, display)
   return item, text
 end
 
@@ -2701,7 +2715,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_price.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_price, range, value, display)
   return item, text
 end
 
@@ -2723,7 +2737,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_price_latest.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_price_latest.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_price_latest, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_price_latest, range, value, display)
   return item, text
 end
 
@@ -2743,7 +2757,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_price_latest_date.d
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_price_latest_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_price_latest_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_price_latest_date, range, text, display)
   return item, text
 end
 
@@ -2760,7 +2774,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.away_markets.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.away_markets.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.away_markets, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.away_markets, range, text, display)
   return item, text
 end
 
@@ -2783,7 +2797,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.back_off_time.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.back_off_time.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.back_off_time, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.back_off_time, range, value, display)
   return item, text
 end
 
@@ -2805,7 +2819,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bai_all.dissect = function(
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bai_all.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bai_all, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bai_all, range, value, display)
   return item, text
 end
 
@@ -2827,7 +2841,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bai_best.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bai_best.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bai_best, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bai_best, range, value, display)
   return item, text
 end
 
@@ -2849,7 +2863,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.barrier_ceiling.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.barrier_ceiling.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.barrier_ceiling, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.barrier_ceiling, range, value, display)
   return item, text
 end
 
@@ -2871,7 +2885,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.barrier_floor.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.barrier_floor.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.barrier_floor, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.barrier_floor, range, value, display)
   return item, text
 end
 
@@ -2894,7 +2908,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.barrier_type.dissect = func
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.barrier_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.barrier_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.barrier_type, range, value, display)
   return item, text
 end
 
@@ -2911,7 +2925,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_currency.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_currency, range, text, display)
   return item, text
 end
 
@@ -2931,7 +2945,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_date.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_date, range, text, display)
   return item, text
 end
 
@@ -2954,7 +2968,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_point_spread.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_point_spread.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_point_spread, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_point_spread, range, value, display)
   return item, text
 end
 
@@ -2971,7 +2985,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_product_code.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_product_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_product_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_product_code, range, text, display)
   return item, text
 end
 
@@ -2994,7 +3008,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_ratio.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_ratio.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_ratio, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_ratio, range, value, display)
   return item, text
 end
 
@@ -3016,7 +3030,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_value.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.base_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.base_value, range, value, display)
   return item, text
 end
 
@@ -3033,7 +3047,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basket_divisor.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basket_divisor.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basket_divisor, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basket_divisor, range, text, display)
   return item, text
 end
 
@@ -3055,7 +3069,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basket_share.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basket_share.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basket_share, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basket_share, range, value, display)
   return item, text
 end
 
@@ -3078,7 +3092,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.benchmark.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.benchmark.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.benchmark, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.benchmark, range, text, display)
   return item, text
 end
 
@@ -3100,7 +3114,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.best_bid_price_latest.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.best_bid_price_latest.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.best_bid_price_latest, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.best_bid_price_latest, range, value, display)
   return item, text
 end
 
@@ -3120,7 +3134,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.best_bid_price_latest_date.
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.best_bid_price_latest_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.best_bid_price_latest_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.best_bid_price_latest_date, range, text, display)
   return item, text
 end
 
@@ -3137,7 +3151,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bic_code.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bic_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bic_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bic_code, range, text, display)
   return item, text
 end
 
@@ -3165,8 +3179,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_corresponding_at_level.
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_corresponding_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_corresponding_at_level, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_corresponding_at_level, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -3188,7 +3202,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_corresponding_at_level1
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_corresponding_at_level1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_corresponding_at_level1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_corresponding_at_level1, range, value, display)
   return item, text
 end
 
@@ -3210,7 +3224,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_corresponding_diff.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_corresponding_diff.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_corresponding_diff, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_corresponding_diff, range, value, display)
   return item, text
 end
 
@@ -3233,7 +3247,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_level_deleted.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_level_deleted.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_level_deleted, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_level_deleted, range, value, display)
   return item, text
 end
 
@@ -3250,7 +3264,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_mmo_at_level.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_mmo_at_level.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_mmo_at_level, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_mmo_at_level, range, text, display)
   return item, text
 end
 
@@ -3272,7 +3286,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_order_coverage.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_order_coverage.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_order_coverage, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_order_coverage, range, value, display)
   return item, text
 end
 
@@ -3301,8 +3315,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_orders_at_level.dissect
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_orders_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_orders_at_level, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_orders_at_level, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -3324,7 +3338,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_price.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_price, range, value, display)
   return item, text
 end
 
@@ -3352,8 +3366,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_price_at_level.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_price_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_price_at_level, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_price_at_level, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -3375,7 +3389,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_price_at_level1.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_price_at_level1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_price_at_level1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_price_at_level1, range, value, display)
   return item, text
 end
 
@@ -3397,7 +3411,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_price_diff.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_price_diff.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_price_diff, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_price_diff, range, value, display)
   return item, text
 end
 
@@ -3426,7 +3440,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_side_sort_order.dissect
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_side_sort_order.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_side_sort_order, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_side_sort_order, range, value, display)
   return item, text
 end
 
@@ -3454,8 +3468,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_volume_at_level.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_volume_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_volume_at_level, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_volume_at_level, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -3477,7 +3491,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_volume_at_level1.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bid_volume_at_level1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_volume_at_level1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bid_volume_at_level1, range, value, display)
   return item, text
 end
 
@@ -3500,7 +3514,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.biodiversity_negative.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.biodiversity_negative.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.biodiversity_negative, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.biodiversity_negative, range, text, display)
   return item, text
 end
 
@@ -3523,7 +3537,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.biodiversity_protection.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.biodiversity_protection.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.biodiversity_protection, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.biodiversity_protection, range, text, display)
   return item, text
 end
 
@@ -3546,7 +3560,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.block_id.dissect = function
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.block_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.block_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.block_id, range, value, display)
   return item, text
 end
 
@@ -3563,7 +3577,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bloomberg_code.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bloomberg_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bloomberg_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bloomberg_code, range, text, display)
   return item, text
 end
 
@@ -3585,7 +3599,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.board_gender_ratio.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.board_gender_ratio.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.board_gender_ratio, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.board_gender_ratio, range, value, display)
   return item, text
 end
 
@@ -3605,7 +3619,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_closing_date.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_closing_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_closing_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_closing_date, range, text, display)
   return item, text
 end
 
@@ -3625,7 +3639,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_first_issuing_date.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_first_issuing_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_first_issuing_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_first_issuing_date, range, text, display)
   return item, text
 end
 
@@ -3648,7 +3662,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_issuer_type.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_issuer_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_issuer_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_issuer_type, range, value, display)
   return item, text
 end
 
@@ -3670,7 +3684,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_maturity.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_maturity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_maturity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_maturity, range, value, display)
   return item, text
 end
 
@@ -3693,7 +3707,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_outst_int.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_outst_int.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_outst_int, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_outst_int, range, value, display)
   return item, text
 end
 
@@ -3716,7 +3730,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_outstanding_bond_loans
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_outstanding_bond_loans.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_outstanding_bond_loans, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_outstanding_bond_loans, range, value, display)
   return item, text
 end
 
@@ -3739,7 +3753,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_outstanding_cash_loans
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_outstanding_cash_loans.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_outstanding_cash_loans, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_outstanding_cash_loans, range, value, display)
   return item, text
 end
 
@@ -3759,7 +3773,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_publication_date.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_publication_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_publication_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_publication_date, range, text, display)
   return item, text
 end
 
@@ -3776,7 +3790,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_publication_note.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_publication_note.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_publication_note, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_publication_note, range, text, display)
   return item, text
 end
 
@@ -3793,7 +3807,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_seniority.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_seniority.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_seniority, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_seniority, range, text, display)
   return item, text
 end
 
@@ -3828,7 +3842,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_type.dissect = functio
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_type, range, value, display)
   return item, text
 end
 
@@ -3851,7 +3865,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_type_group.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_type_group.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_type_group, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_type_group, range, value, display)
   return item, text
 end
 
@@ -3874,7 +3888,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bribery_corruption.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bribery_corruption.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bribery_corruption, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bribery_corruption, range, text, display)
   return item, text
 end
 
@@ -3894,7 +3908,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.business_date.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.business_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.business_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.business_date, range, text, display)
   return item, text
 end
 
@@ -3923,7 +3937,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.buy_or_sell.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.buy_or_sell.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.buy_or_sell, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.buy_or_sell, range, value, display)
   return item, text
 end
 
@@ -3946,8 +3960,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.buyers_at_level.dissect = f
   end
   text = rest
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.buyers_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.buyers_at_level, range, text, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.buyers_at_level, range, text, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -3991,7 +4005,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.calc_convention.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.calc_convention.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.calc_convention, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.calc_convention, range, value, display)
   return item, text
 end
 
@@ -4014,7 +4028,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.calc_price_from_rate.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.calc_price_from_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.calc_price_from_rate, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.calc_price_from_rate, range, text, display)
   return item, text
 end
 
@@ -4034,7 +4048,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.calculation_date.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.calculation_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.calculation_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.calculation_date, range, text, display)
   return item, text
 end
 
@@ -4057,7 +4071,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.calculation_type.dissect = 
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.calculation_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.calculation_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.calculation_type, range, value, display)
   return item, text
 end
 
@@ -4079,7 +4093,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.call_price.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.call_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.call_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.call_price, range, value, display)
   return item, text
 end
 
@@ -4102,7 +4116,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.callability.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.callability.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.callability, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.callability, range, value, display)
   return item, text
 end
 
@@ -4119,7 +4133,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.capital_center.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.capital_center.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.capital_center, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.capital_center, range, text, display)
   return item, text
 end
 
@@ -4142,7 +4156,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.carbon_emission_reduction.d
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.carbon_emission_reduction.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.carbon_emission_reduction, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.carbon_emission_reduction, range, text, display)
   return item, text
 end
 
@@ -4164,7 +4178,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.carbon_footprint.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.carbon_footprint.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.carbon_footprint, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.carbon_footprint, range, value, display)
   return item, text
 end
 
@@ -4186,7 +4200,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.carbon_footprint1and2.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.carbon_footprint1and2.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.carbon_footprint1and2, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.carbon_footprint1and2, range, value, display)
   return item, text
 end
 
@@ -4209,7 +4223,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.carbon_scope_flag.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.carbon_scope_flag.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.carbon_scope_flag, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.carbon_scope_flag, range, value, display)
   return item, text
 end
 
@@ -4232,7 +4246,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_flow_spec1.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_flow_spec1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_flow_spec1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_flow_spec1, range, value, display)
   return item, text
 end
 
@@ -4255,7 +4269,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_flow_spec2.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_flow_spec2.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_flow_spec2, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_flow_spec2, range, value, display)
   return item, text
 end
 
@@ -4278,7 +4292,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_flow_spec3.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_flow_spec3.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_flow_spec3, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_flow_spec3, range, value, display)
   return item, text
 end
 
@@ -4300,7 +4314,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_interest.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_interest.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_interest, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_interest, range, value, display)
   return item, text
 end
 
@@ -4323,7 +4337,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_loans_outstanding.diss
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_loans_outstanding.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_loans_outstanding, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_loans_outstanding, range, value, display)
   return item, text
 end
 
@@ -4343,7 +4357,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cashflow_due_date.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cashflow_due_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cashflow_due_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cashflow_due_date, range, text, display)
   return item, text
 end
 
@@ -4366,7 +4380,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cashflow_installment_amount
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cashflow_installment_amount.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cashflow_installment_amount, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cashflow_installment_amount, range, value, display)
   return item, text
 end
 
@@ -4389,7 +4403,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cashflow_interest_amount.di
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cashflow_interest_amount.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cashflow_interest_amount, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cashflow_interest_amount, range, value, display)
   return item, text
 end
 
@@ -4412,7 +4426,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cashflow_status.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cashflow_status.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cashflow_status, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cashflow_status, range, value, display)
   return item, text
 end
 
@@ -4429,7 +4443,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ccp_list.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ccp_list.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ccp_list, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ccp_list, range, text, display)
   return item, text
 end
 
@@ -4451,7 +4465,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.certificate_size.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.certificate_size.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.certificate_size, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.certificate_size, range, value, display)
   return item, text
 end
 
@@ -4468,7 +4482,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cfi_code.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cfi_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cfi_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cfi_code, range, text, display)
   return item, text
 end
 
@@ -4497,7 +4511,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.chaining_info_type.dissect 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.chaining_info_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.chaining_info_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.chaining_info_type, range, value, display)
   return item, text
 end
 
@@ -4514,7 +4528,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.character_code.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.character_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.character_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.character_code, range, text, display)
   return item, text
 end
 
@@ -4537,7 +4551,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.child_labor_incident.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.child_labor_incident.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.child_labor_incident, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.child_labor_incident, range, text, display)
   return item, text
 end
 
@@ -4559,7 +4573,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ci_ask.dissect = function(b
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ci_ask.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ci_ask, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ci_ask, range, value, display)
   return item, text
 end
 
@@ -4581,7 +4595,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ci_bid.dissect = function(b
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ci_bid.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ci_bid, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ci_bid, range, value, display)
   return item, text
 end
 
@@ -4603,7 +4617,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cibor_strike.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cibor_strike.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cibor_strike, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cibor_strike, range, value, display)
   return item, text
 end
 
@@ -4632,7 +4646,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.circuit_breaker.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.circuit_breaker.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.circuit_breaker, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.circuit_breaker, range, value, display)
   return item, text
 end
 
@@ -4654,7 +4668,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.clean_price.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.clean_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.clean_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.clean_price, range, value, display)
   return item, text
 end
 
@@ -4671,7 +4685,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.clearing_member.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.clearing_member.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.clearing_member, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.clearing_member, range, text, display)
   return item, text
 end
 
@@ -4694,7 +4708,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.clearing_venue_id.dissect =
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.clearing_venue_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.clearing_venue_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.clearing_venue_id, range, value, display)
   return item, text
 end
 
@@ -4723,7 +4737,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.clearing_venue_type.dissect
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.clearing_venue_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.clearing_venue_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.clearing_venue_type, range, value, display)
   return item, text
 end
 
@@ -4745,7 +4759,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.closing_value.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.closing_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.closing_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.closing_value, range, value, display)
   return item, text
 end
 
@@ -4767,7 +4781,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.closing_vwap.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.closing_vwap.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.closing_vwap, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.closing_vwap, range, value, display)
   return item, text
 end
 
@@ -4789,7 +4803,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.closing_vwap_intvl.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.closing_vwap_intvl.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.closing_vwap_intvl, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.closing_vwap_intvl, range, value, display)
   return item, text
 end
 
@@ -4812,7 +4826,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.code_level.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.code_level.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.code_level, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.code_level, range, value, display)
   return item, text
 end
 
@@ -4835,7 +4849,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.code_term_to_maturity.disse
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.code_term_to_maturity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.code_term_to_maturity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.code_term_to_maturity, range, value, display)
   return item, text
 end
 
@@ -4858,7 +4872,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.code_yield_avg_group.dissec
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.code_yield_avg_group.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.code_yield_avg_group, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.code_yield_avg_group, range, value, display)
   return item, text
 end
 
@@ -4875,7 +4889,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.collateralization_details.d
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.collateralization_details.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.collateralization_details, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.collateralization_details, range, text, display)
   return item, text
 end
 
@@ -4961,7 +4975,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.combo_type.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.combo_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.combo_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.combo_type, range, value, display)
   return item, text
 end
 
@@ -4984,7 +4998,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.commodities_or_emission_all
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.commodities_or_emission_allowance_derivative_indicator.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.commodities_or_emission_allowance_derivative_indicator, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.commodities_or_emission_allowance_derivative_indicator, range, text, display)
   return item, text
 end
 
@@ -5006,7 +5020,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.contract_size.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.contract_size.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.contract_size, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.contract_size, range, value, display)
   return item, text
 end
 
@@ -5028,7 +5042,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.contract_size_ul.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.contract_size_ul.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.contract_size_ul, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.contract_size_ul, range, value, display)
   return item, text
 end
 
@@ -5051,7 +5065,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.contract_sub_type.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.contract_sub_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.contract_sub_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.contract_sub_type, range, text, display)
   return item, text
 end
 
@@ -5068,7 +5082,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.contract_type.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.contract_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.contract_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.contract_type, range, text, display)
   return item, text
 end
 
@@ -5091,7 +5105,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.controversial_weapon.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.controversial_weapon.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.controversial_weapon, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.controversial_weapon, range, text, display)
   return item, text
 end
 
@@ -5113,7 +5127,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.conversion_price.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.conversion_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.conversion_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.conversion_price, range, value, display)
   return item, text
 end
 
@@ -5133,7 +5147,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.convert_from_date.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.convert_from_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.convert_from_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.convert_from_date, range, text, display)
   return item, text
 end
 
@@ -5153,7 +5167,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.convert_through_date.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.convert_through_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.convert_through_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.convert_through_date, range, text, display)
   return item, text
 end
 
@@ -5175,7 +5189,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.convexity.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.convexity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.convexity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.convexity, range, value, display)
   return item, text
 end
 
@@ -5197,7 +5211,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.correction_factor.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.correction_factor.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.correction_factor, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.correction_factor, range, value, display)
   return item, text
 end
 
@@ -5220,7 +5234,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corruption.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corruption.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.corruption, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.corruption, range, text, display)
   return item, text
 end
 
@@ -5237,7 +5251,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.country.dissect = function(
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.country.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.country, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.country, range, text, display)
   return item, text
 end
 
@@ -5254,7 +5268,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.country_name.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.country_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.country_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.country_name, range, text, display)
   return item, text
 end
 
@@ -5276,7 +5290,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_after_extension.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_after_extension.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_after_extension, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_after_extension, range, value, display)
   return item, text
 end
 
@@ -5296,7 +5310,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_and_repayment_date.d
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_and_repayment_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_and_repayment_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_and_repayment_date, range, text, display)
   return item, text
 end
 
@@ -5318,7 +5332,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_barrier.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_barrier.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_barrier, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_barrier, range, value, display)
   return item, text
 end
 
@@ -5338,7 +5352,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_date.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_date, range, text, display)
   return item, text
 end
 
@@ -5360,7 +5374,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_frequency.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_frequency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_frequency, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_frequency, range, value, display)
   return item, text
 end
 
@@ -5382,7 +5396,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_rate.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_rate, range, value, display)
   return item, text
 end
 
@@ -5404,7 +5418,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_size.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_size.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_size, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_size, range, value, display)
   return item, text
 end
 
@@ -5426,7 +5440,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_spread.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_spread.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_spread, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_spread, range, value, display)
   return item, text
 end
 
@@ -5449,7 +5463,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_type.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.coupon_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.coupon_type, range, value, display)
   return item, text
 end
 
@@ -5471,7 +5485,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.creditor_index_factor.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.creditor_index_factor.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.creditor_index_factor, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.creditor_index_factor, range, value, display)
   return item, text
 end
 
@@ -5509,7 +5523,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cross_level.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cross_level.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cross_level, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cross_level, range, value, display)
   return item, text
 end
 
@@ -5559,7 +5573,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cross_type.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cross_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cross_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cross_type, range, value, display)
   return item, text
 end
 
@@ -5576,7 +5590,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.currency_converted_closing_
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.currency_converted_closing_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.currency_converted_closing_price, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.currency_converted_closing_price, range, text, display)
   return item, text
 end
 
@@ -5593,7 +5607,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.currency_converted_market_c
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.currency_converted_market_cap.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.currency_converted_market_cap, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.currency_converted_market_cap, range, text, display)
   return item, text
 end
 
@@ -5610,7 +5624,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.currency_list.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.currency_list.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.currency_list, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.currency_list, range, text, display)
   return item, text
 end
 
@@ -5627,7 +5641,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.currency_pair.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.currency_pair.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.currency_pair, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.currency_pair, range, text, display)
   return item, text
 end
 
@@ -5649,7 +5663,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.current_value.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.current_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.current_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.current_value, range, value, display)
   return item, text
 end
 
@@ -5666,7 +5680,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.custodian_bank.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.custodian_bank.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.custodian_bank, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.custodian_bank, range, text, display)
   return item, text
 end
 
@@ -5683,7 +5697,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.data_source.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.data_source.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.data_source, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.data_source, range, text, display)
   return item, text
 end
 
@@ -5703,7 +5717,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date.dissect = function(buf
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date, range, text, display)
   return item, text
 end
 
@@ -5723,7 +5737,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_agreement.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_agreement.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_agreement, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_agreement, range, text, display)
   return item, text
 end
 
@@ -5743,7 +5757,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_exec.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_exec.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_exec, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_exec, range, text, display)
   return item, text
 end
 
@@ -5763,7 +5777,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_of_issue.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_of_issue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_of_issue, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_of_issue, range, text, display)
   return item, text
 end
 
@@ -5783,7 +5797,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_of_x_coupon.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_of_x_coupon.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_of_x_coupon, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_of_x_coupon, range, text, display)
   return item, text
 end
 
@@ -5803,7 +5817,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_trade_execution.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.date_trade_execution.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_trade_execution, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.date_trade_execution, range, text, display)
   return item, text
 end
 
@@ -5823,7 +5837,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dated_date.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dated_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dated_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dated_date, range, text, display)
   return item, text
 end
 
@@ -5870,7 +5884,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.day_count_method.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.day_count_method.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.day_count_method, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.day_count_method, range, value, display)
   return item, text
 end
 
@@ -5893,7 +5907,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.day_type.dissect = function
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.day_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.day_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.day_type, range, value, display)
   return item, text
 end
 
@@ -5916,7 +5930,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.days_in_current_period.diss
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.days_in_current_period.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.days_in_current_period, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.days_in_current_period, range, value, display)
   return item, text
 end
 
@@ -5939,7 +5953,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.days_to_next_cash_flow.diss
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.days_to_next_cash_flow.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.days_to_next_cash_flow, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.days_to_next_cash_flow, range, value, display)
   return item, text
 end
 
@@ -5962,7 +5976,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.days_x_coupon.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.days_x_coupon.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.days_x_coupon, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.days_x_coupon, range, value, display)
   return item, text
 end
 
@@ -5985,7 +5999,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debt_same_maturity.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debt_same_maturity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.debt_same_maturity, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.debt_same_maturity, range, text, display)
   return item, text
 end
 
@@ -6008,7 +6022,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.deductible_amount_dkk.disse
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.deductible_amount_dkk.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.deductible_amount_dkk, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.deductible_amount_dkk, range, value, display)
   return item, text
 end
 
@@ -6031,7 +6045,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.deductible_amount_number.di
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.deductible_amount_number.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.deductible_amount_number, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.deductible_amount_number, range, value, display)
   return item, text
 end
 
@@ -6054,7 +6068,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.deforestation_policy.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.deforestation_policy.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.deforestation_policy, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.deforestation_policy, range, text, display)
   return item, text
 end
 
@@ -6077,7 +6091,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.delivered.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.delivered.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.delivered, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.delivered, range, text, display)
   return item, text
 end
 
@@ -6094,7 +6108,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.delivery_cash_settlement_lo
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.delivery_cash_settlement_location.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.delivery_cash_settlement_location, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.delivery_cash_settlement_location, range, text, display)
   return item, text
 end
 
@@ -6165,7 +6179,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.derivative_type.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.derivative_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.derivative_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.derivative_type, range, value, display)
   return item, text
 end
 
@@ -6182,7 +6196,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.description.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.description.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.description, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.description, range, text, display)
   return item, text
 end
 
@@ -6204,7 +6218,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff12_mon_nom.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff12_mon_nom.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff12_mon_nom, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff12_mon_nom, range, value, display)
   return item, text
 end
 
@@ -6226,7 +6240,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff12_mon_per.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff12_mon_per.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff12_mon_per, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff12_mon_per, range, value, display)
   return item, text
 end
 
@@ -6248,7 +6262,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_day_nom.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_day_nom.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_day_nom, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_day_nom, range, value, display)
   return item, text
 end
 
@@ -6270,7 +6284,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_day_per.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_day_per.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_day_per, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_day_per, range, value, display)
   return item, text
 end
 
@@ -6292,7 +6306,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_last_corresponding.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_last_corresponding.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_last_corresponding, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_last_corresponding, range, value, display)
   return item, text
 end
 
@@ -6314,7 +6328,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_last_price.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_last_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_last_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_last_price, range, value, display)
   return item, text
 end
 
@@ -6336,7 +6350,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_year_nom.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_year_nom.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_year_nom, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_year_nom, range, value, display)
   return item, text
 end
 
@@ -6358,7 +6372,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_year_per.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.diff_year_per.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_year_per, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.diff_year_per, range, value, display)
   return item, text
 end
 
@@ -6393,7 +6407,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.directed_order_state.dissec
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.directed_order_state.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.directed_order_state, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.directed_order_state, range, value, display)
   return item, text
 end
 
@@ -6410,7 +6424,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.direction.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.direction.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.direction, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.direction, range, text, display)
   return item, text
 end
 
@@ -6432,7 +6446,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dirty_price.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dirty_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dirty_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dirty_price, range, value, display)
   return item, text
 end
 
@@ -6449,7 +6463,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.disclosure_id.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.disclosure_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.disclosure_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.disclosure_id, range, text, display)
   return item, text
 end
 
@@ -6466,7 +6480,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.disclosure_text.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.disclosure_text.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.disclosure_text, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.disclosure_text, range, text, display)
   return item, text
 end
 
@@ -6489,7 +6503,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.disclosure_type.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.disclosure_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.disclosure_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.disclosure_type, range, value, display)
   return item, text
 end
 
@@ -6512,7 +6526,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dividend_from_year.dissect 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dividend_from_year.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dividend_from_year, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dividend_from_year, range, value, display)
   return item, text
 end
 
@@ -6534,7 +6548,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.divisor.dissect = function(
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.divisor.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.divisor, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.divisor, range, value, display)
   return item, text
 end
 
@@ -6557,7 +6571,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dk_bond_type.dissect = func
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dk_bond_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dk_bond_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dk_bond_type, range, value, display)
   return item, text
 end
 
@@ -6579,7 +6593,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dollar_duration.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dollar_duration.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dollar_duration, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.dollar_duration, range, value, display)
   return item, text
 end
 
@@ -6599,7 +6613,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.draw_date.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.draw_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.draw_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.draw_date, range, text, display)
   return item, text
 end
 
@@ -6621,7 +6635,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.drawing_price.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.drawing_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.drawing_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.drawing_price, range, value, display)
   return item, text
 end
 
@@ -6644,7 +6658,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.drawn_amount.dissect = func
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.drawn_amount.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.drawn_amount, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.drawn_amount, range, value, display)
   return item, text
 end
 
@@ -6664,7 +6678,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.due_date.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.due_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.due_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.due_date, range, text, display)
   return item, text
 end
 
@@ -6686,7 +6700,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.duration.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.duration.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.duration, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.duration, range, value, display)
   return item, text
 end
 
@@ -6706,7 +6720,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.duration_from_date.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.duration_from_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.duration_from_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.duration_from_date, range, text, display)
   return item, text
 end
 
@@ -6726,7 +6740,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.duration_through_date.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.duration_through_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.duration_through_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.duration_through_date, range, text, display)
   return item, text
 end
 
@@ -6743,7 +6757,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.emission_type.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.emission_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.emission_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.emission_type, range, text, display)
   return item, text
 end
 
@@ -6765,7 +6779,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.emission_water.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.emission_water.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.emission_water, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.emission_water, range, value, display)
   return item, text
 end
 
@@ -6788,7 +6802,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_day.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_day.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.end_of_day, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.end_of_day, range, text, display)
   return item, text
 end
 
@@ -6817,7 +6831,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_event_type.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_event_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.end_of_event_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.end_of_event_type, range, value, display)
   return item, text
 end
 
@@ -6839,7 +6853,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_sector_a.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_a, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_a, range, value, display)
   return item, text
 end
 
@@ -6861,7 +6875,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_sector_b.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_b, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_b, range, value, display)
   return item, text
 end
 
@@ -6883,7 +6897,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_sector_c.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_c, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_c, range, value, display)
   return item, text
 end
 
@@ -6905,7 +6919,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_sector_d.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_d, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_d, range, value, display)
   return item, text
 end
 
@@ -6927,7 +6941,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_sector_e.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_e, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_e, range, value, display)
   return item, text
 end
 
@@ -6949,7 +6963,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_sector_f.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_f, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_f, range, value, display)
   return item, text
 end
 
@@ -6971,7 +6985,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_sector_g.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_g, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_g, range, value, display)
   return item, text
 end
 
@@ -6993,7 +7007,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_sector_h.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_h, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_h, range, value, display)
   return item, text
 end
 
@@ -7015,7 +7029,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.energy_consumption_climate_sector_l.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_l, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.energy_consumption_climate_sector_l, range, value, display)
   return item, text
 end
 
@@ -7032,7 +7046,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.environmental_certification
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.environmental_certification_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.environmental_certification_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.environmental_certification_name, range, text, display)
   return item, text
 end
 
@@ -7054,7 +7068,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.equilibrium_price.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.equilibrium_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.equilibrium_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.equilibrium_price, range, value, display)
   return item, text
 end
 
@@ -7071,7 +7085,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_instrument_type.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_instrument_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esg_instrument_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esg_instrument_type, range, text, display)
   return item, text
 end
 
@@ -7094,7 +7108,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.eusipa.dissect = function(b
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.eusipa.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.eusipa, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.eusipa, range, value, display)
   return item, text
 end
 
@@ -7111,7 +7125,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.eusipa_name.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.eusipa_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.eusipa_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.eusipa_name, range, text, display)
   return item, text
 end
 
@@ -7134,7 +7148,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.event_id.dissect = function
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.event_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.event_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.event_id, range, value, display)
   return item, text
 end
 
@@ -7151,7 +7165,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.event_message_type.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.event_message_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.event_message_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.event_message_type, range, text, display)
   return item, text
 end
 
@@ -7171,7 +7185,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ex_date.dissect = function(
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ex_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ex_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ex_date, range, text, display)
   return item, text
 end
 
@@ -7193,7 +7207,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.excessive_ceo_pay_ratio.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.excessive_ceo_pay_ratio.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.excessive_ceo_pay_ratio, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.excessive_ceo_pay_ratio, range, value, display)
   return item, text
 end
 
@@ -7216,7 +7230,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_id.dissect = funct
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_id, range, value, display)
   return item, text
 end
 
@@ -7233,7 +7247,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_name.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_name, range, text, display)
   return item, text
 end
 
@@ -7255,7 +7269,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_rate.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_rate, range, value, display)
   return item, text
 end
 
@@ -7272,7 +7286,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exercise_currency.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exercise_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exercise_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exercise_currency, range, text, display)
   return item, text
 end
 
@@ -7292,7 +7306,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exercise_from_date.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exercise_from_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exercise_from_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exercise_from_date, range, text, display)
   return item, text
 end
 
@@ -7312,7 +7326,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exercise_to_date.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exercise_to_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exercise_to_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exercise_to_date, range, text, display)
   return item, text
 end
 
@@ -7362,7 +7376,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exercise_type.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exercise_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exercise_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exercise_type, range, value, display)
   return item, text
 end
 
@@ -7379,7 +7393,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.expected_quoting_hours_base
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.expected_quoting_hours_based_on_underlying.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.expected_quoting_hours_based_on_underlying, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.expected_quoting_hours_based_on_underlying, range, text, display)
   return item, text
 end
 
@@ -7417,7 +7431,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.expiration_type.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.expiration_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.expiration_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.expiration_type, range, value, display)
   return item, text
 end
 
@@ -7440,7 +7454,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exposure_fossil_fuel.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exposure_fossil_fuel.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exposure_fossil_fuel, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exposure_fossil_fuel, range, text, display)
   return item, text
 end
 
@@ -7463,7 +7477,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.extraordinary_payment_terms
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.extraordinary_payment_terms.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.extraordinary_payment_terms, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.extraordinary_payment_terms, range, value, display)
   return item, text
 end
 
@@ -7485,7 +7499,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.face_value.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.face_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.face_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.face_value, range, value, display)
   return item, text
 end
 
@@ -7529,7 +7543,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.factor.dissect = function(b
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.factor.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.factor, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.factor, range, value, display)
   return item, text
 end
 
@@ -7549,7 +7563,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.factor_date.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.factor_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.factor_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.factor_date, range, text, display)
   return item, text
 end
 
@@ -7571,7 +7585,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.factor_value.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.factor_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.factor_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.factor_value, range, value, display)
   return item, text
 end
 
@@ -7593,7 +7607,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fair_value.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fair_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fair_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fair_value, range, value, display)
   return item, text
 end
 
@@ -7615,7 +7629,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fair_value_ranking.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fair_value_ranking.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fair_value_ranking, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fair_value_ranking, range, value, display)
   return item, text
 end
 
@@ -7637,7 +7651,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fair_value_spread.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fair_value_spread.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fair_value_spread, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fair_value_spread, range, value, display)
   return item, text
 end
 
@@ -7654,7 +7668,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.field_description.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.field_description.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.field_description, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.field_description, range, text, display)
   return item, text
 end
 
@@ -7671,7 +7685,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.field_name.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.field_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.field_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.field_name, range, text, display)
   return item, text
 end
 
@@ -7694,7 +7708,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.field_value.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.field_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.field_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.field_value, range, value, display)
   return item, text
 end
 
@@ -7717,7 +7731,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.filtering_class.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.filtering_class.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.filtering_class, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.filtering_class, range, value, display)
   return item, text
 end
 
@@ -7734,7 +7748,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.final_price_type.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.final_price_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.final_price_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.final_price_type, range, text, display)
   return item, text
 end
 
@@ -7751,7 +7765,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.final_terms.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.final_terms.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.final_terms, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.final_terms, range, text, display)
   return item, text
 end
 
@@ -7773,7 +7787,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_corresponding.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_corresponding.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_corresponding, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_corresponding, range, value, display)
   return item, text
 end
 
@@ -7790,7 +7804,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_fixing_dates.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_fixing_dates.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_fixing_dates, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_fixing_dates, range, text, display)
   return item, text
 end
 
@@ -7810,7 +7824,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_installment_date.diss
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_installment_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_installment_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_installment_date, range, text, display)
   return item, text
 end
 
@@ -7830,7 +7844,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_ordinary_coupon_date.
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_ordinary_coupon_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_ordinary_coupon_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_ordinary_coupon_date, range, text, display)
   return item, text
 end
 
@@ -7852,7 +7866,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_price.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_price, range, value, display)
   return item, text
 end
 
@@ -7872,7 +7886,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_reset_day.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.first_reset_day.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_reset_day, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.first_reset_day, range, text, display)
   return item, text
 end
 
@@ -7889,7 +7903,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fisn.dissect = function(buf
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fisn.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fisn, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fisn, range, text, display)
   return item, text
 end
 
@@ -7911,7 +7925,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.five_weeks_and_more_options
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.five_weeks_and_more_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.five_weeks_and_more_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.five_weeks_and_more_options_volume, range, value, display)
   return item, text
 end
 
@@ -7931,7 +7945,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixation_date.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixation_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixation_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixation_date, range, text, display)
   return item, text
 end
 
@@ -7990,7 +8004,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixed_income_type.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixed_income_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixed_income_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixed_income_type, range, value, display)
   return item, text
 end
 
@@ -8013,7 +8027,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixing_calendar.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixing_calendar.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixing_calendar, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixing_calendar, range, value, display)
   return item, text
 end
 
@@ -8033,7 +8047,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixing_date.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixing_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixing_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixing_date, range, text, display)
   return item, text
 end
 
@@ -8056,7 +8070,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixings.dissect = function(
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fixings.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixings, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fixings, range, text, display)
   return item, text
 end
 
@@ -8085,7 +8099,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.flexible_market_type.dissec
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.flexible_market_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.flexible_market_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.flexible_market_type, range, value, display)
   return item, text
 end
 
@@ -8108,7 +8122,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.flexible_series.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.flexible_series.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.flexible_series, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.flexible_series, range, text, display)
   return item, text
 end
 
@@ -8131,7 +8145,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.forced_compulsory_labor.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.forced_compulsory_labor.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.forced_compulsory_labor, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.forced_compulsory_labor, range, text, display)
   return item, text
 end
 
@@ -8153,7 +8167,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fossil_fuel_activities.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fossil_fuel_activities.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fossil_fuel_activities, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fossil_fuel_activities, range, value, display)
   return item, text
 end
 
@@ -8175,7 +8189,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.four_to_five_weeks_options_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.four_to_five_weeks_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.four_to_five_weeks_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.four_to_five_weeks_options_volume, range, value, display)
   return item, text
 end
 
@@ -8197,7 +8211,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.freedom_expression_score.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.freedom_expression_score.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.freedom_expression_score, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.freedom_expression_score, range, value, display)
   return item, text
 end
 
@@ -8220,7 +8234,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fund_domicile.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fund_domicile.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fund_domicile, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fund_domicile, range, value, display)
   return item, text
 end
 
@@ -8237,7 +8251,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fund_manager.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fund_manager.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fund_manager, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fund_manager, range, text, display)
   return item, text
 end
 
@@ -8254,7 +8268,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.further_sub_product_code.di
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.further_sub_product_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.further_sub_product_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.further_sub_product_code, range, text, display)
   return item, text
 end
 
@@ -8276,7 +8290,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.gender_pay_ratio.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.gender_pay_ratio.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.gender_pay_ratio, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.gender_pay_ratio, range, value, display)
   return item, text
 end
 
@@ -8298,7 +8312,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_emissions_scope1.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_emissions_scope1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_emissions_scope1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_emissions_scope1, range, value, display)
   return item, text
 end
 
@@ -8320,7 +8334,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_emissions_scope2.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_emissions_scope2.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_emissions_scope2, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_emissions_scope2, range, value, display)
   return item, text
 end
 
@@ -8342,7 +8356,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_emissions_scope3.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_emissions_scope3.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_emissions_scope3, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_emissions_scope3, range, value, display)
   return item, text
 end
 
@@ -8364,7 +8378,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_intensity_company.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_intensity_company.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_intensity_company, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_intensity_company, range, value, display)
   return item, text
 end
 
@@ -8386,7 +8400,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_intensity_country.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ghg_intensity_country.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_intensity_country, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ghg_intensity_country, range, value, display)
   return item, text
 end
 
@@ -8409,7 +8423,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.government_guarantee.dissec
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.government_guarantee.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.government_guarantee, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.government_guarantee, range, value, display)
   return item, text
 end
 
@@ -8432,7 +8446,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.green_bond.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.green_bond.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.green_bond, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.green_bond, range, text, display)
   return item, text
 end
 
@@ -8464,7 +8478,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.green_designation_item.diss
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.green_designation_item.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.green_designation_item, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.green_designation_item, range, value, display)
   return item, text
 end
 
@@ -8487,7 +8501,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.green_equity_designation.di
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.green_equity_designation.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.green_equity_designation, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.green_equity_designation, range, text, display)
   return item, text
 end
 
@@ -8510,7 +8524,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.green_equity_transition_des
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.green_equity_transition_designation.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.green_equity_transition_designation, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.green_equity_transition_designation, range, text, display)
   return item, text
 end
 
@@ -8533,7 +8547,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.grievance_handling.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.grievance_handling.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.grievance_handling, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.grievance_handling, range, text, display)
   return item, text
 end
 
@@ -8550,7 +8564,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.group_source_id.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.group_source_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.group_source_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.group_source_id, range, text, display)
   return item, text
 end
 
@@ -8573,7 +8587,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.has_amortization.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.has_amortization.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.has_amortization, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.has_amortization, range, text, display)
   return item, text
 end
 
@@ -8595,7 +8609,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.hazardous_waste.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.hazardous_waste.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.hazardous_waste, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.hazardous_waste, range, value, display)
   return item, text
 end
 
@@ -8612,7 +8626,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.head_line.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.head_line.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.head_line, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.head_line, range, text, display)
   return item, text
 end
 
@@ -8634,7 +8648,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_corresponding.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_corresponding.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_corresponding, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_corresponding, range, value, display)
   return item, text
 end
 
@@ -8656,7 +8670,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_corresponding_month.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_corresponding_month.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_corresponding_month, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_corresponding_month, range, value, display)
   return item, text
 end
 
@@ -8678,7 +8692,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_corresponding_year.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_corresponding_year.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_corresponding_year, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_corresponding_year, range, value, display)
   return item, text
 end
 
@@ -8700,7 +8714,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price, range, value, display)
   return item, text
 end
 
@@ -8722,7 +8736,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price_month.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price_month.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price_month, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price_month, range, value, display)
   return item, text
 end
 
@@ -8742,7 +8756,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price_month_date.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price_month_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price_month_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price_month_date, range, text, display)
   return item, text
 end
 
@@ -8764,7 +8778,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price_year.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price_year.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price_year, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price_year, range, value, display)
   return item, text
 end
 
@@ -8784,7 +8798,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price_year_date.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_price_year_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price_year_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_price_year_date, range, text, display)
   return item, text
 end
 
@@ -8804,7 +8818,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_tsp.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_tsp.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_tsp, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_tsp, range, text, display)
   return item, text
 end
 
@@ -8826,7 +8840,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_value.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.high_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.high_value, range, value, display)
   return item, text
 end
 
@@ -8849,7 +8863,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.hr_due_diligence.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.hr_due_diligence.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.hr_due_diligence, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.hr_due_diligence, range, text, display)
   return item, text
 end
 
@@ -8872,7 +8886,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.human_right_issues.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.human_right_issues.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.human_right_issues, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.human_right_issues, range, text, display)
   return item, text
 end
 
@@ -8895,7 +8909,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.human_rights_performance.di
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.human_rights_performance.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.human_rights_performance, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.human_rights_performance, range, text, display)
   return item, text
 end
 
@@ -8918,7 +8932,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.human_rights_policy.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.human_rights_policy.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.human_rights_policy, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.human_rights_policy, range, text, display)
   return item, text
 end
 
@@ -8941,7 +8955,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.human_trafficking.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.human_trafficking.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.human_trafficking, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.human_trafficking, range, text, display)
   return item, text
 end
 
@@ -8964,7 +8978,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.id_code.dissect = function(
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.id_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.id_code, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.id_code, range, value, display)
   return item, text
 end
 
@@ -8987,7 +9001,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.id_leg.dissect = function(b
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.id_leg.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.id_leg, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.id_leg, range, value, display)
   return item, text
 end
 
@@ -9010,7 +9024,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.id_orderbook.dissect = func
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.id_orderbook.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.id_orderbook, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.id_orderbook, range, value, display)
   return item, text
 end
 
@@ -9045,7 +9059,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.imbalance_direction.dissect
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.imbalance_direction.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.imbalance_direction, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.imbalance_direction, range, value, display)
   return item, text
 end
 
@@ -9068,7 +9082,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.imbalance_shares.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.imbalance_shares.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.imbalance_shares, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.imbalance_shares, range, value, display)
   return item, text
 end
 
@@ -9090,7 +9104,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.income_equality_score.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.income_equality_score.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.income_equality_score, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.income_equality_score, range, value, display)
   return item, text
 end
 
@@ -9107,7 +9121,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.income_treatment.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.income_treatment.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.income_treatment, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.income_treatment, range, text, display)
   return item, text
 end
 
@@ -9130,7 +9144,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_cap_size_type.dissect
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_cap_size_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_cap_size_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_cap_size_type, range, value, display)
   return item, text
 end
 
@@ -9153,7 +9167,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_category_type.dissect
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_category_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_category_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_category_type, range, value, display)
   return item, text
 end
 
@@ -9170,7 +9184,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_currency.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_currency, range, text, display)
   return item, text
 end
 
@@ -9190,7 +9204,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_date.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_date, range, text, display)
   return item, text
 end
 
@@ -9212,7 +9226,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_duration.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_duration.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_duration, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_duration, range, value, display)
   return item, text
 end
 
@@ -9234,7 +9248,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_factor.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_factor.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_factor, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_factor, range, value, display)
   return item, text
 end
 
@@ -9256,7 +9270,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_indicator.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_indicator.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_indicator, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_indicator, range, value, display)
   return item, text
 end
 
@@ -9273,7 +9287,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_name.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_name, range, text, display)
   return item, text
 end
 
@@ -9296,7 +9310,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_price_type.dissect = 
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_price_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_price_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_price_type, range, value, display)
   return item, text
 end
 
@@ -9319,7 +9333,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_region.dissect = func
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_region.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_region, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_region, range, value, display)
   return item, text
 end
 
@@ -9342,7 +9356,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_status.dissect = func
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_status.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_status, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_status, range, value, display)
   return item, text
 end
 
@@ -9365,7 +9379,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_sub_type.dissect = fu
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_sub_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_sub_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_sub_type, range, value, display)
   return item, text
 end
 
@@ -9382,7 +9396,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_turnover_currency.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_turnover_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_turnover_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_turnover_currency, range, text, display)
   return item, text
 end
 
@@ -9405,7 +9419,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_type.dissect = functi
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_type, range, value, display)
   return item, text
 end
 
@@ -9427,7 +9441,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.indicative_close_price.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.indicative_close_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.indicative_close_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.indicative_close_price, range, value, display)
   return item, text
 end
 
@@ -9447,7 +9461,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.indicative_close_price_date
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.indicative_close_price_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.indicative_close_price_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.indicative_close_price_date, range, text, display)
   return item, text
 end
 
@@ -9470,7 +9484,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.indicative_quotes.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.indicative_quotes.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.indicative_quotes, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.indicative_quotes, range, text, display)
   return item, text
 end
 
@@ -9487,7 +9501,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.industry.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.industry.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.industry, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.industry, range, text, display)
   return item, text
 end
 
@@ -9504,7 +9518,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.industry_sector.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.industry_sector.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.industry_sector, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.industry_sector, range, text, display)
   return item, text
 end
 
@@ -9526,7 +9540,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.installment_frequency.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.installment_frequency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.installment_frequency, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.installment_frequency, range, value, display)
   return item, text
 end
 
@@ -9543,7 +9557,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_external_text.di
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_external_text.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_external_text, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_external_text, range, text, display)
   return item, text
 end
 
@@ -9560,7 +9574,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_identification_c
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_identification_code_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_identification_code_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_identification_code_type, range, text, display)
   return item, text
 end
 
@@ -9577,7 +9591,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_name.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_name, range, text, display)
   return item, text
 end
 
@@ -9594,7 +9608,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_source_id.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_source_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_source_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_source_id, range, text, display)
   return item, text
 end
 
@@ -9611,7 +9625,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_source_type.diss
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_source_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_source_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_source_type, range, text, display)
   return item, text
 end
 
@@ -9634,7 +9648,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_sub_type.dissect
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_sub_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_sub_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_sub_type, range, value, display)
   return item, text
 end
 
@@ -9657,7 +9671,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_type.dissect = f
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_type, range, value, display)
   return item, text
 end
 
@@ -9680,7 +9694,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_base.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_base.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_base, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_base, range, value, display)
   return item, text
 end
 
@@ -9702,7 +9716,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_base_cap.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_base_cap.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_base_cap, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_base_cap, range, value, display)
   return item, text
 end
 
@@ -9724,7 +9738,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_base_floor.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_base_floor.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_base_floor, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_base_floor, range, value, display)
   return item, text
 end
 
@@ -9746,7 +9760,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_base_spread.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_base_spread.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_base_spread, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_base_spread, range, value, display)
   return item, text
 end
 
@@ -9766,7 +9780,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_from_date.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_from_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_from_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_from_date, range, text, display)
   return item, text
 end
 
@@ -9789,7 +9803,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_limit.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_limit.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_limit, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_limit, range, text, display)
   return item, text
 end
 
@@ -9806,7 +9820,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_payment_dates.diss
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_payment_dates.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_payment_dates, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_payment_dates, range, text, display)
   return item, text
 end
 
@@ -9828,7 +9842,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_rate.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_rate, range, value, display)
   return item, text
 end
 
@@ -9851,7 +9865,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_trigger.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.interest_trigger.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_trigger, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.interest_trigger, range, value, display)
   return item, text
 end
 
@@ -9874,7 +9888,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.internal_ranking.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.internal_ranking.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.internal_ranking, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.internal_ranking, range, text, display)
   return item, text
 end
 
@@ -9897,7 +9911,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.investment_focus_geographic
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.investment_focus_geographic.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.investment_focus_geographic, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.investment_focus_geographic, range, value, display)
   return item, text
 end
 
@@ -9920,7 +9934,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.investment_focus_instrument
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.investment_focus_instruments.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.investment_focus_instruments, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.investment_focus_instruments, range, value, display)
   return item, text
 end
 
@@ -9943,7 +9957,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_global_ccp.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_global_ccp.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_global_ccp, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_global_ccp, range, text, display)
   return item, text
 end
 
@@ -9961,7 +9975,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_hot_inserted.dissect = f
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local value = true
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_hot_inserted.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_hot_inserted, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_hot_inserted, range, value, display)
   return item, text
 end
 
@@ -9984,7 +9998,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_official_closing_price.d
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_official_closing_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_official_closing_price, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_official_closing_price, range, text, display)
   return item, text
 end
 
@@ -10007,7 +10021,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_official_closing_turnove
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_official_closing_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_official_closing_turnover, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_official_closing_turnover, range, text, display)
   return item, text
 end
 
@@ -10030,7 +10044,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_test.dissect = function(
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.is_test.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_test, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.is_test, range, text, display)
   return item, text
 end
 
@@ -10047,7 +10061,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.isin.dissect = function(buf
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.isin.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.isin, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.isin, range, text, display)
   return item, text
 end
 
@@ -10064,7 +10078,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issue_currency.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issue_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issue_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issue_currency, range, text, display)
   return item, text
 end
 
@@ -10087,7 +10101,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuer_id.dissect = functio
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuer_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuer_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuer_id, range, value, display)
   return item, text
 end
 
@@ -10104,7 +10118,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuer_name.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuer_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuer_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuer_name, range, text, display)
   return item, text
 end
 
@@ -10121,7 +10135,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuer_sign.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuer_sign.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuer_sign, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuer_sign, range, text, display)
   return item, text
 end
 
@@ -10144,7 +10158,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuer_type.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuer_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuer_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuer_type, range, value, display)
   return item, text
 end
 
@@ -10167,7 +10181,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuing_auctions.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuing_auctions.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuing_auctions, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuing_auctions, range, text, display)
   return item, text
 end
 
@@ -10189,7 +10203,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuing_price.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.issuing_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuing_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.issuing_price, range, value, display)
   return item, text
 end
 
@@ -10212,7 +10226,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.kid_update.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.kid_update.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.kid_update, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.kid_update, range, text, display)
   return item, text
 end
 
@@ -10232,7 +10246,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.kid_update_date.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.kid_update_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.kid_update_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.kid_update_date, range, text, display)
   return item, text
 end
 
@@ -10252,7 +10266,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.kid_update_time.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.kid_update_time.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.kid_update_time, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.kid_update_time, range, text, display)
   return item, text
 end
 
@@ -10269,7 +10283,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.language.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.language.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.language, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.language, range, text, display)
   return item, text
 end
 
@@ -10286,7 +10300,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.language_code.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.language_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.language_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.language_code, range, text, display)
   return item, text
 end
 
@@ -10309,7 +10323,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_block.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_block.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_block, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_block, range, text, display)
   return item, text
 end
 
@@ -10331,7 +10345,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_corresponding.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_corresponding.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_corresponding, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_corresponding, range, value, display)
   return item, text
 end
 
@@ -10351,7 +10365,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_coupon_date.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_coupon_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_coupon_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_coupon_date, range, text, display)
   return item, text
 end
 
@@ -10371,7 +10385,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_due_date.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_due_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_due_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_due_date, range, text, display)
   return item, text
 end
 
@@ -10394,7 +10408,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_fixing_day.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_fixing_day.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_fixing_day, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_fixing_day, range, value, display)
   return item, text
 end
 
@@ -10414,7 +10428,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_paid_date.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_paid_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_paid_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_paid_date, range, text, display)
   return item, text
 end
 
@@ -10436,7 +10450,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_price.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_price, range, value, display)
   return item, text
 end
 
@@ -10458,7 +10472,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_trade_report_price.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_trade_report_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_trade_report_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_trade_report_price, range, value, display)
   return item, text
 end
 
@@ -10481,7 +10495,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_trade_report_quantity.
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_trade_report_quantity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_trade_report_quantity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_trade_report_quantity, range, value, display)
   return item, text
 end
 
@@ -10501,7 +10515,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_traded_date.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.last_traded_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_traded_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.last_traded_date, range, text, display)
   return item, text
 end
 
@@ -10518,7 +10532,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lead_manager.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lead_manager.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lead_manager, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lead_manager, range, text, display)
   return item, text
 end
 
@@ -10541,7 +10555,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.legal_construction.dissect 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.legal_construction.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.legal_construction, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.legal_construction, range, value, display)
   return item, text
 end
 
@@ -10558,7 +10572,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lei.dissect = function(buff
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lei.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lei, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lei, range, text, display)
   return item, text
 end
 
@@ -10580,7 +10594,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.level_of_funding.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.level_of_funding.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.level_of_funding, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.level_of_funding, range, value, display)
   return item, text
 end
 
@@ -10597,7 +10611,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.leverage.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.leverage.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.leverage, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.leverage, range, text, display)
   return item, text
 end
 
@@ -10619,7 +10633,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.leverage_ratio.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.leverage_ratio.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.leverage_ratio, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.leverage_ratio, range, value, display)
   return item, text
 end
 
@@ -10636,7 +10650,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.link_prospect.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.link_prospect.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.link_prospect, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.link_prospect, range, text, display)
   return item, text
 end
 
@@ -10653,7 +10667,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.link_underlying.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.link_underlying.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.link_underlying, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.link_underlying, range, text, display)
   return item, text
 end
 
@@ -10676,7 +10690,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.links.dissect = function(bu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.links.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.links, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.links, range, value, display)
   return item, text
 end
 
@@ -10699,7 +10713,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.liquid.dissect = function(b
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.liquid.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.liquid, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.liquid, range, text, display)
   return item, text
 end
 
@@ -10716,7 +10730,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.liquidity_group.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.liquidity_group.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.liquidity_group, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.liquidity_group, range, text, display)
   return item, text
 end
 
@@ -10739,7 +10753,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.liquidity_provider.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.liquidity_provider.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.liquidity_provider, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.liquidity_provider, range, text, display)
   return item, text
 end
 
@@ -10756,7 +10770,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.liquidity_provider_level.di
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.liquidity_provider_level.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.liquidity_provider_level, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.liquidity_provider_level, range, text, display)
   return item, text
 end
 
@@ -10778,7 +10792,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lis_post_trade.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lis_post_trade.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lis_post_trade, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lis_post_trade, range, value, display)
   return item, text
 end
 
@@ -10800,7 +10814,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lis_pre_trade.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lis_pre_trade.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lis_pre_trade, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lis_pre_trade, range, value, display)
   return item, text
 end
 
@@ -10817,7 +10831,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.list_currency.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.list_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.list_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.list_currency, range, text, display)
   return item, text
 end
 
@@ -10840,7 +10854,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.list_position.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.list_position.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.list_position, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.list_position, range, value, display)
   return item, text
 end
 
@@ -10863,7 +10877,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.list_type.dissect = functio
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.list_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.list_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.list_type, range, value, display)
   return item, text
 end
 
@@ -10886,7 +10900,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.listed_issuer.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.listed_issuer.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.listed_issuer, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.listed_issuer, range, text, display)
   return item, text
 end
 
@@ -10906,7 +10920,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.listing_date.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.listing_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.listing_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.listing_date, range, text, display)
   return item, text
 end
 
@@ -10938,7 +10952,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lld_volume_type.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lld_volume_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lld_volume_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lld_volume_type, range, value, display)
   return item, text
 end
 
@@ -10961,7 +10975,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_group.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_group.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_group, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_group, range, value, display)
   return item, text
 end
 
@@ -10978,7 +10992,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_number.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_number.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_number, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_number, range, text, display)
   return item, text
 end
 
@@ -11001,7 +11015,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_type.dissect = functio
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_type, range, value, display)
   return item, text
 end
 
@@ -11023,7 +11037,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_type_spec1.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_type_spec1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_type_spec1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_type_spec1, range, value, display)
   return item, text
 end
 
@@ -11045,7 +11059,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_type_spec2.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_type_spec2.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_type_spec2, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_type_spec2, range, value, display)
   return item, text
 end
 
@@ -11067,7 +11081,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_type_spec3.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.loan_type_spec3.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_type_spec3, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.loan_type_spec3, range, value, display)
   return item, text
 end
 
@@ -11096,8 +11110,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.local_round_trip_classes.di
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.local_round_trip_classes.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.local_round_trip_classes, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.local_round_trip_classes, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -11126,8 +11140,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.local_round_trip_costs.diss
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.local_round_trip_costs.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.local_round_trip_costs, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.local_round_trip_costs, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -11155,8 +11169,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.local_round_trip_coverages.
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.local_round_trip_coverages.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.local_round_trip_coverages, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.local_round_trip_coverages, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -11179,7 +11193,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lot_size.dissect = function
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lot_size.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lot_size, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lot_size, range, value, display)
   return item, text
 end
 
@@ -11199,7 +11213,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lottery_date.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.lottery_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lottery_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.lottery_date, range, text, display)
   return item, text
 end
 
@@ -11221,7 +11235,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_corresponding.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_corresponding.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_corresponding, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_corresponding, range, value, display)
   return item, text
 end
 
@@ -11243,7 +11257,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_corresponding_month.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_corresponding_month.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_corresponding_month, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_corresponding_month, range, value, display)
   return item, text
 end
 
@@ -11265,7 +11279,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_corresponding_year.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_corresponding_year.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_corresponding_year, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_corresponding_year, range, value, display)
   return item, text
 end
 
@@ -11287,7 +11301,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price, range, value, display)
   return item, text
 end
 
@@ -11309,7 +11323,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price_month.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price_month.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price_month, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price_month, range, value, display)
   return item, text
 end
 
@@ -11329,7 +11343,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price_month_date.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price_month_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price_month_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price_month_date, range, text, display)
   return item, text
 end
 
@@ -11351,7 +11365,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price_year.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price_year.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price_year, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price_year, range, value, display)
   return item, text
 end
 
@@ -11371,7 +11385,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price_year_date.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_price_year_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price_year_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_price_year_date, range, text, display)
   return item, text
 end
 
@@ -11391,7 +11405,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_tsp.dissect = function(
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_tsp.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_tsp, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_tsp, range, text, display)
   return item, text
 end
 
@@ -11413,7 +11427,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_value.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.low_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.low_value, range, value, display)
   return item, text
 end
 
@@ -11430,7 +11444,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.management_company.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.management_company.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.management_company, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.management_company, range, text, display)
   return item, text
 end
 
@@ -11452,7 +11466,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.management_fee.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.management_fee.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.management_fee, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.management_fee, range, value, display)
   return item, text
 end
 
@@ -11474,7 +11488,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.manual_trade_price_collar.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.manual_trade_price_collar.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.manual_trade_price_collar, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.manual_trade_price_collar, range, value, display)
   return item, text
 end
 
@@ -11496,7 +11510,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.margin_price.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.margin_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.margin_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.margin_price, range, value, display)
   return item, text
 end
 
@@ -11518,7 +11532,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.margin_rate.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.margin_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.margin_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.margin_rate, range, value, display)
   return item, text
 end
 
@@ -11540,7 +11554,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_cap.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_cap.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_cap, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_cap, range, value, display)
   return item, text
 end
 
@@ -11572,7 +11586,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_condition.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_condition.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_condition, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_condition, range, value, display)
   return item, text
 end
 
@@ -11595,7 +11609,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_id.dissect = functio
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_id, range, value, display)
   return item, text
 end
 
@@ -11612,7 +11626,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_name.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_name, range, text, display)
   return item, text
 end
 
@@ -11635,7 +11649,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_sector.dissect = fun
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_sector.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_sector, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_sector, range, value, display)
   return item, text
 end
 
@@ -11658,7 +11672,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_type.dissect = funct
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_type, range, value, display)
   return item, text
 end
 
@@ -11675,7 +11689,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.marketing_material.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.marketing_material.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.marketing_material, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.marketing_material, range, text, display)
   return item, text
 end
 
@@ -11695,7 +11709,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.maturity_date.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.maturity_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.maturity_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.maturity_date, range, text, display)
   return item, text
 end
 
@@ -11717,7 +11731,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.maturity_value.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.maturity_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.maturity_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.maturity_value, range, value, display)
   return item, text
 end
 
@@ -11740,7 +11754,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_days_order.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_days_order.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_days_order, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_days_order, range, value, display)
   return item, text
 end
 
@@ -11762,7 +11776,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_level.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_level.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_level, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_level, range, value, display)
   return item, text
 end
 
@@ -11784,7 +11798,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_order_value.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_order_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_order_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_order_value, range, value, display)
   return item, text
 end
 
@@ -11806,7 +11820,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_order_volume.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_order_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_order_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_order_volume, range, value, display)
   return item, text
 end
 
@@ -11828,7 +11842,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_ot_ratio.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_ot_ratio.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_ot_ratio, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_ot_ratio, range, value, display)
   return item, text
 end
 
@@ -11850,7 +11864,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_ot_volume.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.max_ot_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_ot_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.max_ot_volume, range, value, display)
   return item, text
 end
 
@@ -11867,7 +11881,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_type.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_type, range, text, display)
   return item, text
 end
 
@@ -11884,7 +11898,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mi_fid_bond_type.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mi_fid_bond_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mi_fid_bond_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mi_fid_bond_type, range, text, display)
   return item, text
 end
 
@@ -11907,7 +11921,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mi_fid_tick_size.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mi_fid_tick_size.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mi_fid_tick_size, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mi_fid_tick_size, range, text, display)
   return item, text
 end
 
@@ -11924,7 +11938,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mi_fir_id.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mi_fir_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mi_fir_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mi_fir_id, range, text, display)
   return item, text
 end
 
@@ -11941,7 +11955,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mic_code.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mic_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mic_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mic_code, range, text, display)
   return item, text
 end
 
@@ -11963,7 +11977,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mid_price.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mid_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mid_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mid_price, range, value, display)
   return item, text
 end
 
@@ -11986,7 +12000,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mid_price_auction.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mid_price_auction.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mid_price_auction, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mid_price_auction, range, text, display)
   return item, text
 end
 
@@ -12009,7 +12023,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mid_price_matching.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mid_price_matching.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mid_price_matching, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mid_price_matching, range, text, display)
   return item, text
 end
 
@@ -12032,7 +12046,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.min_order_value.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.min_order_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.min_order_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.min_order_value, range, value, display)
   return item, text
 end
 
@@ -12055,7 +12069,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.min_volume.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.min_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.min_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.min_volume, range, value, display)
   return item, text
 end
 
@@ -12077,7 +12091,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.minimum_acceptable_quantity
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.minimum_acceptable_quantity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.minimum_acceptable_quantity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.minimum_acceptable_quantity, range, value, display)
   return item, text
 end
 
@@ -12100,7 +12114,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.minus_bids.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.minus_bids.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.minus_bids, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.minus_bids, range, value, display)
   return item, text
 end
 
@@ -12123,7 +12137,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.minus_paid.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.minus_paid.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.minus_paid, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.minus_paid, range, value, display)
   return item, text
 end
 
@@ -12146,7 +12160,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mkt_and_sub_mkt_affiliation
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mkt_and_sub_mkt_affiliation.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mkt_and_sub_mkt_affiliation, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mkt_and_sub_mkt_affiliation, range, value, display)
   return item, text
 end
 
@@ -12163,7 +12177,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mmt.dissect = function(buff
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.mmt.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mmt, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.mmt, range, text, display)
   return item, text
 end
 
@@ -12185,7 +12199,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.model_prepayment_rate.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.model_prepayment_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.model_prepayment_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.model_prepayment_rate, range, value, display)
   return item, text
 end
 
@@ -12207,7 +12221,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.modified_convexity.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.modified_convexity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.modified_convexity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.modified_convexity, range, value, display)
   return item, text
 end
 
@@ -12229,7 +12243,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.modified_duration.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.modified_duration.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.modified_duration, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.modified_duration, range, value, display)
   return item, text
 end
 
@@ -12251,7 +12265,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.modified_oa_convexity.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.modified_oa_convexity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.modified_oa_convexity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.modified_oa_convexity, range, value, display)
   return item, text
 end
 
@@ -12273,7 +12287,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.modified_oa_duration.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.modified_oa_duration.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.modified_oa_duration, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.modified_oa_duration, range, value, display)
   return item, text
 end
 
@@ -12290,7 +12304,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.most_relevant_market.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.most_relevant_market.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.most_relevant_market, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.most_relevant_market, range, text, display)
   return item, text
 end
 
@@ -12307,7 +12321,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.name.dissect = function(buf
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.name, range, text, display)
   return item, text
 end
 
@@ -12324,7 +12338,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.name_local.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.name_local.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.name_local, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.name_local, range, text, display)
   return item, text
 end
 
@@ -12347,7 +12361,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nano_second_fraction.dissec
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nano_second_fraction.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nano_second_fraction, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nano_second_fraction, range, value, display)
   return item, text
 end
 
@@ -12370,7 +12384,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.negative_interest_model.dis
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.negative_interest_model.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.negative_interest_model, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.negative_interest_model, range, value, display)
   return item, text
 end
 
@@ -12392,7 +12406,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.net_asset_value.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.net_asset_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.net_asset_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.net_asset_value, range, value, display)
   return item, text
 end
 
@@ -12415,7 +12429,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.news_id.dissect = function(
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.news_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.news_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.news_id, range, value, display)
   return item, text
 end
 
@@ -12456,7 +12470,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.news_object_type.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.news_object_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.news_object_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.news_object_type, range, value, display)
   return item, text
 end
 
@@ -12497,7 +12511,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.news_type.dissect = functio
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.news_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.news_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.news_type, range, value, display)
   return item, text
 end
 
@@ -12517,7 +12531,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_coupon_date.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_coupon_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_coupon_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_coupon_date, range, text, display)
   return item, text
 end
 
@@ -12539,7 +12553,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_coupon_rate.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_coupon_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_coupon_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_coupon_rate, range, value, display)
   return item, text
 end
 
@@ -12559,7 +12573,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_draw_date.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_draw_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_draw_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_draw_date, range, text, display)
   return item, text
 end
 
@@ -12579,7 +12593,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_prepayment_date.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_prepayment_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_prepayment_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_prepayment_date, range, text, display)
   return item, text
 end
 
@@ -12599,7 +12613,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_settlement_date.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.next_settlement_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_settlement_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.next_settlement_date, range, text, display)
   return item, text
 end
 
@@ -12621,7 +12635,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nine_months_volume.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nine_months_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nine_months_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nine_months_volume, range, value, display)
   return item, text
 end
 
@@ -12644,7 +12658,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_dec_price.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_dec_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_dec_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_dec_price, range, value, display)
   return item, text
 end
 
@@ -12667,7 +12681,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_dec_price_corr.dissec
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_dec_price_corr.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_dec_price_corr, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_dec_price_corr, range, value, display)
   return item, text
 end
 
@@ -12690,7 +12704,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_dec_trade_price.disse
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_dec_trade_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_dec_trade_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_dec_trade_price, range, value, display)
   return item, text
 end
 
@@ -12713,7 +12727,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_dec_trade_price_corr.
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_dec_trade_price_corr.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_dec_trade_price_corr, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_dec_trade_price_corr, range, value, display)
   return item, text
 end
 
@@ -12736,7 +12750,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_settlement_days.disse
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_settlement_days.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_settlement_days, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_settlement_days, range, value, display)
   return item, text
 end
 
@@ -12758,7 +12772,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_units.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_of_units.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_units, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_of_units, range, value, display)
   return item, text
 end
 
@@ -12781,7 +12795,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_record_days.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_record_days.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_record_days, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_record_days, range, value, display)
   return item, text
 end
 
@@ -12804,7 +12818,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_units_traded.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.no_units_traded.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_units_traded, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.no_units_traded, range, value, display)
   return item, text
 end
 
@@ -12826,7 +12840,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nominal_value.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nominal_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nominal_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nominal_value, range, value, display)
   return item, text
 end
 
@@ -12849,7 +12863,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.non_cooperative_tax.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.non_cooperative_tax.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.non_cooperative_tax, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.non_cooperative_tax, range, text, display)
   return item, text
 end
 
@@ -12871,7 +12885,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.non_renewable_consumption.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.non_renewable_consumption.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.non_renewable_consumption, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.non_renewable_consumption, range, value, display)
   return item, text
 end
 
@@ -12893,7 +12907,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.non_renewable_production.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.non_renewable_production.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.non_renewable_production, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.non_renewable_production, range, value, display)
   return item, text
 end
 
@@ -12916,7 +12930,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nordic_mid_eligible.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nordic_mid_eligible.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nordic_mid_eligible, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nordic_mid_eligible, range, text, display)
   return item, text
 end
 
@@ -12933,7 +12947,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nordic_mid_mic.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.nordic_mid_mic.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nordic_mid_mic, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.nordic_mid_mic, range, text, display)
   return item, text
 end
 
@@ -12956,7 +12970,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.normalization_factor_intere
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.normalization_factor_interest.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.normalization_factor_interest, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.normalization_factor_interest, range, value, display)
   return item, text
 end
 
@@ -12979,7 +12993,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.normalization_factor_spread
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.normalization_factor_spread.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.normalization_factor_spread, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.normalization_factor_spread, range, value, display)
   return item, text
 end
 
@@ -13002,7 +13016,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.note_code.dissect = functio
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.note_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.note_code, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.note_code, range, value, display)
   return item, text
 end
 
@@ -13019,7 +13033,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.note_codes.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.note_codes.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.note_codes, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.note_codes, range, text, display)
   return item, text
 end
 
@@ -13041,7 +13055,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.notional_amount.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.notional_amount.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.notional_amount, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.notional_amount, range, value, display)
   return item, text
 end
 
@@ -13058,7 +13072,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.notional_currency.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.notional_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.notional_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.notional_currency, range, text, display)
   return item, text
 end
 
@@ -13081,7 +13095,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_bond_loans.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_bond_loans.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_bond_loans, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_bond_loans, range, value, display)
   return item, text
 end
 
@@ -13104,7 +13118,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_cash_loans.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_cash_loans.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_cash_loans, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_cash_loans, range, value, display)
   return item, text
 end
 
@@ -13127,7 +13141,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_certificates.diss
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_certificates.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_certificates, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_certificates, range, value, display)
   return item, text
 end
 
@@ -13150,7 +13164,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_debtor_repayments
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_debtor_repayments.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_debtor_repayments, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_debtor_repayments, range, value, display)
   return item, text
 end
 
@@ -13173,7 +13187,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_fixing_days.disse
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_fixing_days.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_fixing_days, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_fixing_days, range, value, display)
   return item, text
 end
 
@@ -13196,7 +13210,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_payouts_pr_year.d
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_payouts_pr_year.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_payouts_pr_year, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_payouts_pr_year, range, value, display)
   return item, text
 end
 
@@ -13219,7 +13233,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_trades.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_of_trades.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_trades, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_of_trades, range, value, display)
   return item, text
 end
 
@@ -13242,7 +13256,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_outst_open_termins.d
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_outst_open_termins.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_outst_open_termins, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_outst_open_termins, range, value, display)
   return item, text
 end
 
@@ -13265,7 +13279,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_redeemed_loans.disse
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_redeemed_loans.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_redeemed_loans, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_redeemed_loans, range, value, display)
   return item, text
 end
 
@@ -13288,7 +13302,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_sec_interest_group.d
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.number_sec_interest_group.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_sec_interest_group, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.number_sec_interest_group, range, value, display)
   return item, text
 end
 
@@ -13310,7 +13324,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_convexity.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_convexity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_convexity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_convexity, range, value, display)
   return item, text
 end
 
@@ -13332,7 +13346,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_duration.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_duration.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_duration, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_duration, range, value, display)
   return item, text
 end
 
@@ -13354,7 +13368,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_price.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_price, range, value, display)
   return item, text
 end
 
@@ -13376,7 +13390,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_spread.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_spread.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_spread, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_spread, range, value, display)
   return item, text
 end
 
@@ -13398,7 +13412,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_spread_change.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oa_spread_change.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_spread_change, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oa_spread_change, range, value, display)
   return item, text
 end
 
@@ -13420,7 +13434,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oapvbp.dissect = function(b
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oapvbp.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oapvbp, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oapvbp, range, value, display)
   return item, text
 end
 
@@ -13442,7 +13456,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oapvbp_convexity.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oapvbp_convexity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oapvbp_convexity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oapvbp_convexity, range, value, display)
   return item, text
 end
 
@@ -13464,7 +13478,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oapvbp_down.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oapvbp_down.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oapvbp_down, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oapvbp_down, range, value, display)
   return item, text
 end
 
@@ -13486,7 +13500,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oapvbp_up.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.oapvbp_up.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oapvbp_up, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.oapvbp_up, range, value, display)
   return item, text
 end
 
@@ -13503,7 +13517,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.obs_list_text.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.obs_list_text.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.obs_list_text, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.obs_list_text, range, text, display)
   return item, text
 end
 
@@ -13526,7 +13540,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.off_exch_trade_cancel_limit
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.off_exch_trade_cancel_limit.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.off_exch_trade_cancel_limit, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.off_exch_trade_cancel_limit, range, value, display)
   return item, text
 end
 
@@ -13549,7 +13563,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.official_currency_rates.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.official_currency_rates.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.official_currency_rates, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.official_currency_rates, range, text, display)
   return item, text
 end
 
@@ -13571,7 +13585,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.old_index_value.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.old_index_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.old_index_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.old_index_value, range, value, display)
   return item, text
 end
 
@@ -13593,7 +13607,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.old_market_cap.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.old_market_cap.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.old_market_cap, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.old_market_cap, range, value, display)
   return item, text
 end
 
@@ -13615,7 +13629,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_month_options_volume.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_month_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_month_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_month_options_volume, range, value, display)
   return item, text
 end
 
@@ -13637,7 +13651,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_month_volume.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_month_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_month_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_month_volume, range, value, display)
   return item, text
 end
 
@@ -13659,7 +13673,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_to_three_months_options
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_to_three_months_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_to_three_months_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_to_three_months_options_volume, range, value, display)
   return item, text
 end
 
@@ -13681,7 +13695,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_to_two_weeks_options_vo
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_to_two_weeks_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_to_two_weeks_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_to_two_weeks_options_volume, range, value, display)
   return item, text
 end
 
@@ -13703,7 +13717,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_week_options_volume.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_week_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_week_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_week_options_volume, range, value, display)
   return item, text
 end
 
@@ -13725,7 +13739,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_week_volume.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_week_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_week_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_week_volume, range, value, display)
   return item, text
 end
 
@@ -13747,7 +13761,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_year_plus_volume.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.one_year_plus_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_year_plus_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.one_year_plus_volume, range, value, display)
   return item, text
 end
 
@@ -13769,7 +13783,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.open_interest.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.open_interest.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.open_interest, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.open_interest, range, value, display)
   return item, text
 end
 
@@ -13791,7 +13805,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.open_value.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.open_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.open_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.open_value, range, value, display)
   return item, text
 end
 
@@ -13813,7 +13827,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.open_weighting.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.open_weighting.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.open_weighting, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.open_weighting, range, value, display)
   return item, text
 end
 
@@ -13836,7 +13850,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.opening_period.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.opening_period.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.opening_period, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.opening_period, range, value, display)
   return item, text
 end
 
@@ -13865,7 +13879,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.operational.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.operational.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.operational, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.operational, range, value, display)
   return item, text
 end
 
@@ -13887,7 +13901,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.option_free_yield.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.option_free_yield.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.option_free_yield, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.option_free_yield, range, value, display)
   return item, text
 end
 
@@ -13916,7 +13930,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.options_volume_type.dissect
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.options_volume_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.options_volume_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.options_volume_type, range, value, display)
   return item, text
 end
 
@@ -13939,7 +13953,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_capacity_required.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_capacity_required.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_capacity_required, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_capacity_required, range, text, display)
   return item, text
 end
 
@@ -13977,7 +13991,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_class.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_class.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_class, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_class, range, value, display)
   return item, text
 end
 
@@ -14000,7 +14014,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_key.dissect = functio
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_key.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_key, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_key, range, value, display)
   return item, text
 end
 
@@ -14023,7 +14037,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_key_prev.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_key_prev.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_key_prev, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_key_prev, range, value, display)
   return item, text
 end
 
@@ -14046,7 +14060,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_management.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_management.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_management, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_management, range, text, display)
   return item, text
 end
 
@@ -14068,7 +14082,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_price_collar.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_price_collar.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_price_collar, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_price_collar, range, value, display)
   return item, text
 end
 
@@ -14085,7 +14099,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_external_text.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_external_text.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_external_text, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_external_text, range, text, display)
   return item, text
 end
 
@@ -14103,7 +14117,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_flush.dissect = f
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local value = true
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_flush.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_flush, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_flush, range, value, display)
   return item, text
 end
 
@@ -14126,7 +14140,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_is_routable.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_is_routable.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_is_routable, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_is_routable, range, text, display)
   return item, text
 end
 
@@ -14143,7 +14157,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_source_id.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_source_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_source_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_source_id, range, text, display)
   return item, text
 end
 
@@ -14160,7 +14174,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.original_issuer_name.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.original_issuer_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.original_issuer_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.original_issuer_name, range, text, display)
   return item, text
 end
 
@@ -14177,7 +14191,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.original_name.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.original_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.original_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.original_name, range, text, display)
   return item, text
 end
 
@@ -14200,7 +14214,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.otc_reporting.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.otc_reporting.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.otc_reporting, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.otc_reporting, range, text, display)
   return item, text
 end
 
@@ -14222,7 +14236,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_capex.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_capex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_capex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_capex, range, value, display)
   return item, text
 end
 
@@ -14244,7 +14258,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_opex.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_opex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_opex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_opex, range, value, display)
   return item, text
 end
 
@@ -14266,7 +14280,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_total_cape
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_total_capex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_total_capex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_total_capex, range, value, display)
   return item, text
 end
 
@@ -14288,7 +14302,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_total_opex
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_total_opex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_total_opex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_total_opex, range, value, display)
   return item, text
 end
 
@@ -14310,7 +14324,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_total_turn
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_total_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_total_turnover, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_total_turnover, range, value, display)
   return item, text
 end
 
@@ -14332,7 +14346,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_turnover.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_activities_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_turnover, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_activities_turnover, range, value, display)
   return item, text
 end
 
@@ -14355,7 +14369,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_tick_size_table.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.other_tick_size_table.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_tick_size_table, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.other_tick_size_table, range, text, display)
   return item, text
 end
 
@@ -14378,7 +14392,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.outside_spread.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.outside_spread.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.outside_spread, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.outside_spread, range, text, display)
   return item, text
 end
 
@@ -14400,7 +14414,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.outstanding_amount.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.outstanding_amount.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.outstanding_amount, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.outstanding_amount, range, value, display)
   return item, text
 end
 
@@ -14422,7 +14436,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.owner_occupied_dwellings.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.owner_occupied_dwellings.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.owner_occupied_dwellings, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.owner_occupied_dwellings, range, value, display)
   return item, text
 end
 
@@ -14445,7 +14459,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.paired_shares.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.paired_shares.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.paired_shares, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.paired_shares, range, value, display)
   return item, text
 end
 
@@ -14468,7 +14482,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.parent_id.dissect = functio
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.parent_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.parent_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.parent_id, range, value, display)
   return item, text
 end
 
@@ -14491,7 +14505,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.parent_index.dissect = func
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.parent_index.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.parent_index, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.parent_index, range, value, display)
   return item, text
 end
 
@@ -14508,7 +14522,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.participant.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.participant.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.participant, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.participant, range, text, display)
   return item, text
 end
 
@@ -14531,7 +14545,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.participant_id.dissect = fu
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.participant_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.participant_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.participant_id, range, value, display)
   return item, text
 end
 
@@ -14554,7 +14568,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.participant_type.dissect = 
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.participant_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.participant_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.participant_type, range, value, display)
   return item, text
 end
 
@@ -14576,7 +14590,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.participation_rate.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.participation_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.participation_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.participation_rate, range, value, display)
   return item, text
 end
 
@@ -14596,7 +14610,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.payment_date.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.payment_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.payment_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.payment_date, range, text, display)
   return item, text
 end
 
@@ -14618,7 +14632,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.payment_size.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.payment_size.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.payment_size, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.payment_size, range, value, display)
   return item, text
 end
 
@@ -14640,7 +14654,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.pct_weight_avg_interest_gro
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.pct_weight_avg_interest_group.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.pct_weight_avg_interest_group, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.pct_weight_avg_interest_group, range, value, display)
   return item, text
 end
 
@@ -14663,7 +14677,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.pending_price.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.pending_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.pending_price, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.pending_price, range, text, display)
   return item, text
 end
 
@@ -14683,7 +14697,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.period_start.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.period_start.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.period_start, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.period_start, range, text, display)
   return item, text
 end
 
@@ -14703,7 +14717,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.period_stop.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.period_stop.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.period_stop, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.period_stop, range, text, display)
   return item, text
 end
 
@@ -14726,7 +14740,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.physically_collateralized.d
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.physically_collateralized.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.physically_collateralized, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.physically_collateralized, range, text, display)
   return item, text
 end
 
@@ -14749,7 +14763,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.plus_bids.dissect = functio
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.plus_bids.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.plus_bids, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.plus_bids, range, value, display)
   return item, text
 end
 
@@ -14772,7 +14786,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.plus_paid.dissect = functio
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.plus_paid.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.plus_paid, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.plus_paid, range, value, display)
   return item, text
 end
 
@@ -14795,7 +14809,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.policy_published.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.policy_published.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.policy_published, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.policy_published, range, text, display)
   return item, text
 end
 
@@ -14817,7 +14831,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.political_stability_score.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.political_stability_score.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.political_stability_score, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.political_stability_score, range, value, display)
   return item, text
 end
 
@@ -14840,7 +14854,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.population_type.dissect = f
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.population_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.population_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.population_type, range, value, display)
   return item, text
 end
 
@@ -14875,7 +14889,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.posttrade_anonymity.dissect
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.posttrade_anonymity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.posttrade_anonymity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.posttrade_anonymity, range, value, display)
   return item, text
 end
 
@@ -14895,7 +14909,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.preliminary_date.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.preliminary_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.preliminary_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.preliminary_date, range, text, display)
   return item, text
 end
 
@@ -14917,7 +14931,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.preliminary_prepayment_rate
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.preliminary_prepayment_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.preliminary_prepayment_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.preliminary_prepayment_rate, range, value, display)
   return item, text
 end
 
@@ -14939,7 +14953,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.preliminary_prepayment_rate
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.preliminary_prepayment_rate_change.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.preliminary_prepayment_rate_change, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.preliminary_prepayment_rate_change, range, value, display)
   return item, text
 end
 
@@ -14961,7 +14975,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.premium.dissect = function(
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.premium.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.premium, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.premium, range, value, display)
   return item, text
 end
 
@@ -14984,7 +14998,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.pretrade_anonymity.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.pretrade_anonymity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.pretrade_anonymity, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.pretrade_anonymity, range, text, display)
   return item, text
 end
 
@@ -15006,7 +15020,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.previous_prepayment_rate.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.previous_prepayment_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.previous_prepayment_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.previous_prepayment_rate, range, value, display)
   return item, text
 end
 
@@ -15026,7 +15040,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.previous_settlement_date.di
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.previous_settlement_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.previous_settlement_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.previous_settlement_date, range, text, display)
   return item, text
 end
 
@@ -15048,7 +15062,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price.dissect = function(bu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price, range, value, display)
   return item, text
 end
 
@@ -15089,7 +15103,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_condition.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_condition.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_condition, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_condition, range, value, display)
   return item, text
 end
 
@@ -15111,7 +15125,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_corresponding.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_corresponding.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_corresponding, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_corresponding, range, value, display)
   return item, text
 end
 
@@ -15133,7 +15147,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_from.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_from.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_from, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_from, range, value, display)
   return item, text
 end
 
@@ -15155,7 +15169,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_multiplier.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_multiplier.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_multiplier, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_multiplier, range, value, display)
   return item, text
 end
 
@@ -15177,7 +15191,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_to.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_to.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_to, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_to, range, value, display)
   return item, text
 end
 
@@ -15199,7 +15213,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_tranch_volume.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_tranch_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_tranch_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_tranch_volume, range, value, display)
   return item, text
 end
 
@@ -15216,7 +15230,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_tranches_in_percent.d
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_tranches_in_percent.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_tranches_in_percent, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_tranches_in_percent, range, text, display)
   return item, text
 end
 
@@ -15233,7 +15247,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_tranches_in_usd.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_tranches_in_usd.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_tranches_in_usd, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_tranches_in_usd, range, text, display)
   return item, text
 end
 
@@ -15274,7 +15288,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_type.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_type, range, value, display)
   return item, text
 end
 
@@ -15303,7 +15317,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_update_method.dissect
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_update_method.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_update_method, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_update_method, range, value, display)
   return item, text
 end
 
@@ -15325,7 +15339,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_write_up.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.price_write_up.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_write_up, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.price_write_up, range, value, display)
   return item, text
 end
 
@@ -15342,7 +15356,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.primary_mic.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.primary_mic.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.primary_mic, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.primary_mic, range, text, display)
   return item, text
 end
 
@@ -15365,7 +15379,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.principal_index_link.dissec
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.principal_index_link.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.principal_index_link, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.principal_index_link, range, value, display)
   return item, text
 end
 
@@ -15382,7 +15396,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.product.dissect = function(
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.product.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.product, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.product, range, text, display)
   return item, text
 end
 
@@ -15399,7 +15413,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.product_id.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.product_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.product_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.product_id, range, text, display)
   return item, text
 end
 
@@ -15422,7 +15436,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.product_segment.dissect = f
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.product_segment.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.product_segment, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.product_segment, range, value, display)
   return item, text
 end
 
@@ -15440,7 +15454,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.protected_mmo.dissect = fun
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local value = true
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.protected_mmo.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.protected_mmo, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.protected_mmo, range, value, display)
   return item, text
 end
 
@@ -15458,7 +15472,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.protected_mmo_allowed.disse
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local value = true
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.protected_mmo_allowed.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.protected_mmo_allowed, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.protected_mmo_allowed, range, value, display)
   return item, text
 end
 
@@ -15478,7 +15492,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.publication_date.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.publication_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.publication_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.publication_date, range, text, display)
   return item, text
 end
 
@@ -15501,7 +15515,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.publication_type.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.publication_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.publication_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.publication_type, range, value, display)
   return item, text
 end
 
@@ -15518,7 +15532,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.publication_venue.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.publication_venue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.publication_venue, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.publication_venue, range, text, display)
   return item, text
 end
 
@@ -15535,7 +15549,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.pure_stream_mic.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.pure_stream_mic.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.pure_stream_mic, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.pure_stream_mic, range, text, display)
   return item, text
 end
 
@@ -15552,7 +15566,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quantity_notation.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quantity_notation.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quantity_notation, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quantity_notation, range, text, display)
   return item, text
 end
 
@@ -15574,7 +15588,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quantity_unit.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quantity_unit.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quantity_unit, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quantity_unit, range, value, display)
   return item, text
 end
 
@@ -15609,7 +15623,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quote_side.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quote_side.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quote_side, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quote_side, range, value, display)
   return item, text
 end
 
@@ -15632,7 +15646,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rank.dissect = function(buf
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rank.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rank, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rank, range, value, display)
   return item, text
 end
 
@@ -15670,7 +15684,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rate_calc_type.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rate_calc_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rate_calc_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rate_calc_type, range, value, display)
   return item, text
 end
 
@@ -15693,7 +15707,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rate_determination_day.diss
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rate_determination_day.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rate_determination_day, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rate_determination_day, range, value, display)
   return item, text
 end
 
@@ -15731,7 +15745,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rate_type.dissect = functio
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rate_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rate_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rate_type, range, value, display)
   return item, text
 end
 
@@ -15754,7 +15768,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ratio.dissect = function(bu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ratio.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ratio, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ratio, range, value, display)
   return item, text
 end
 
@@ -15786,7 +15800,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.record_day_type.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.record_day_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.record_day_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.record_day_type, range, value, display)
   return item, text
 end
 
@@ -15809,7 +15823,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redeemed_amount.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redeemed_amount.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redeemed_amount, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redeemed_amount, range, value, display)
   return item, text
 end
 
@@ -15832,7 +15846,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_amount.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_amount.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_amount, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_amount, range, value, display)
   return item, text
 end
 
@@ -15854,7 +15868,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_pct_extra_new.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_pct_extra_new.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_pct_extra_new, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_pct_extra_new, range, value, display)
   return item, text
 end
 
@@ -15876,7 +15890,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_pct_new.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_pct_new.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_pct_new, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_pct_new, range, value, display)
   return item, text
 end
 
@@ -15905,7 +15919,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_pct_status.disse
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_pct_status.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_pct_status, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_pct_status, range, value, display)
   return item, text
 end
 
@@ -15927,7 +15941,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_price.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_price, range, value, display)
   return item, text
 end
 
@@ -15950,7 +15964,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_type.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.redemption_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.redemption_type, range, value, display)
   return item, text
 end
 
@@ -15967,7 +15981,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ref_instrument.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ref_instrument.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ref_instrument, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ref_instrument, range, text, display)
   return item, text
 end
 
@@ -15989,7 +16003,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ref_oa_spread.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ref_oa_spread.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ref_oa_spread, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ref_oa_spread, range, value, display)
   return item, text
 end
 
@@ -16011,7 +16025,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ref_oas_price.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ref_oas_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ref_oas_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ref_oas_price, range, value, display)
   return item, text
 end
 
@@ -16033,7 +16047,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ref_oas_price_change.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ref_oas_price_change.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ref_oas_price_change, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ref_oas_price_change, range, value, display)
   return item, text
 end
 
@@ -16050,7 +16064,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_index.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_index.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_index, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_index, range, text, display)
   return item, text
 end
 
@@ -16072,7 +16086,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price, range, value, display)
   return item, text
 end
 
@@ -16092,7 +16106,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_date.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_date, range, text, display)
   return item, text
 end
 
@@ -16115,7 +16129,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_lower_limit
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_lower_limit.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_lower_limit, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_lower_limit, range, value, display)
   return item, text
 end
 
@@ -16137,7 +16151,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_of_underlyi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_of_underlying.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_of_underlying, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_of_underlying, range, value, display)
   return item, text
 end
 
@@ -16157,7 +16171,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_time.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_time.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_time, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_time, range, text, display)
   return item, text
 end
 
@@ -16180,7 +16194,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_upper_limit
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_upper_limit.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_upper_limit, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_upper_limit, range, value, display)
   return item, text
 end
 
@@ -16202,7 +16216,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_yield.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_price_yield.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_yield, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_price_yield, range, value, display)
   return item, text
 end
 
@@ -16219,7 +16233,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_rate.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_rate, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_rate, range, text, display)
   return item, text
 end
 
@@ -16248,8 +16262,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_round_trip_classe
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_round_trip_classes.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_round_trip_classes, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_round_trip_classes, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -16278,8 +16292,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_round_trip_costs.
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_round_trip_costs.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_round_trip_costs, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_round_trip_costs, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -16307,8 +16321,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_round_trip_covera
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reference_round_trip_coverages.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_round_trip_coverages, range, value, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reference_round_trip_coverages, range, value, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -16331,7 +16345,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.refinance_failure.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.refinance_failure.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.refinance_failure, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.refinance_failure, range, text, display)
   return item, text
 end
 
@@ -16354,7 +16368,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.refinance_risk.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.refinance_risk.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.refinance_risk, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.refinance_risk, range, text, display)
   return item, text
 end
 
@@ -16371,7 +16385,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.refinitiv_code.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.refinitiv_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.refinitiv_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.refinitiv_code, range, text, display)
   return item, text
 end
 
@@ -16388,7 +16402,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.region.dissect = function(b
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.region.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.region, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.region, range, text, display)
   return item, text
 end
 
@@ -16405,7 +16419,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.region_or_exposure.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.region_or_exposure.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.region_or_exposure, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.region_or_exposure, range, text, display)
   return item, text
 end
 
@@ -16425,7 +16439,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reimbursement_date.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reimbursement_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reimbursement_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reimbursement_date, range, text, display)
   return item, text
 end
 
@@ -16448,7 +16462,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.related_instruments.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.related_instruments.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.related_instruments, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.related_instruments, range, text, display)
   return item, text
 end
 
@@ -16468,7 +16482,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.release_date.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.release_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.release_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.release_date, range, text, display)
   return item, text
 end
 
@@ -16488,7 +16502,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.release_time.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.release_time.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.release_time, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.release_time, range, text, display)
   return item, text
 end
 
@@ -16505,7 +16519,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.repayment_dates.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.repayment_dates.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.repayment_dates, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.repayment_dates, range, text, display)
   return item, text
 end
 
@@ -16527,7 +16541,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.repayment_fraction.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.repayment_fraction.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.repayment_fraction, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.repayment_fraction, range, value, display)
   return item, text
 end
 
@@ -16550,7 +16564,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.repayment_profile.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.repayment_profile.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.repayment_profile, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.repayment_profile, range, value, display)
   return item, text
 end
 
@@ -16573,7 +16587,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.repayment_profile_specifica
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.repayment_profile_specification.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.repayment_profile_specification, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.repayment_profile_specification, range, value, display)
   return item, text
 end
 
@@ -16590,7 +16604,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.replaced_disclosure.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.replaced_disclosure.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.replaced_disclosure, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.replaced_disclosure, range, text, display)
   return item, text
 end
 
@@ -16622,7 +16636,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.replication_method.dissect 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.replication_method.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.replication_method, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.replication_method, range, value, display)
   return item, text
 end
 
@@ -16645,7 +16659,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.report_type.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.report_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.report_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.report_type, range, value, display)
   return item, text
 end
 
@@ -16668,7 +16682,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reported_data.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reported_data.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reported_data, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reported_data, range, value, display)
   return item, text
 end
 
@@ -16690,7 +16704,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reported_turnover.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reported_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reported_turnover, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reported_turnover, range, value, display)
   return item, text
 end
 
@@ -16712,7 +16726,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reported_volume.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reported_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reported_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reported_volume, range, value, display)
   return item, text
 end
 
@@ -16735,7 +16749,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reserve_order_threshold.dis
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reserve_order_threshold.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reserve_order_threshold, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reserve_order_threshold, range, value, display)
   return item, text
 end
 
@@ -16752,7 +16766,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reset_dates.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reset_dates.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reset_dates, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reset_dates, range, text, display)
   return item, text
 end
 
@@ -16784,7 +16798,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.return_type.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.return_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.return_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.return_type, range, value, display)
   return item, text
 end
 
@@ -16806,7 +16820,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.risk_barrier.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.risk_barrier.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.risk_barrier, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.risk_barrier, range, value, display)
   return item, text
 end
 
@@ -16829,7 +16843,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.round_lot_only.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.round_lot_only.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.round_lot_only, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.round_lot_only, range, text, display)
   return item, text
 end
 
@@ -16851,7 +16865,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rtwas.dissect = function(bu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rtwas.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rtwas, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rtwas, range, value, display)
   return item, text
 end
 
@@ -16873,7 +16887,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rule_of_law_score.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rule_of_law_score.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rule_of_law_score, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rule_of_law_score, range, value, display)
   return item, text
 end
 
@@ -16896,7 +16910,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.section_placement.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.section_placement.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.section_placement, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.section_placement, range, value, display)
   return item, text
 end
 
@@ -16913,7 +16927,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sector_code.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sector_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sector_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sector_code, range, text, display)
   return item, text
 end
 
@@ -16936,7 +16950,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sector_id.dissect = functio
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sector_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sector_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sector_id, range, value, display)
   return item, text
 end
 
@@ -16953,7 +16967,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sector_name.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sector_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sector_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sector_name, range, text, display)
   return item, text
 end
 
@@ -16976,7 +16990,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.security_group_id.dissect =
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.security_group_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.security_group_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.security_group_id, range, value, display)
   return item, text
 end
 
@@ -17035,7 +17049,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.security_type.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.security_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.security_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.security_type, range, value, display)
   return item, text
 end
 
@@ -17058,7 +17072,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.self_clearing_supported.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.self_clearing_supported.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.self_clearing_supported, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.self_clearing_supported, range, text, display)
   return item, text
 end
 
@@ -17081,8 +17095,8 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sellers_at_level.dissect = 
   end
   text = rest
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sellers_at_level.display(text, level)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sellers_at_level, range, text, display)
-  item:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sellers_at_level, range, text, display)
+  tree.add(item, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -17102,7 +17116,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.settlement_date.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.settlement_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.settlement_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.settlement_date, range, text, display)
   return item, text
 end
 
@@ -17124,7 +17138,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.settlement_price.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.settlement_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.settlement_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.settlement_price, range, value, display)
   return item, text
 end
 
@@ -17156,7 +17170,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.settlement_type.dissect = f
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.settlement_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.settlement_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.settlement_type, range, value, display)
   return item, text
 end
 
@@ -17178,7 +17192,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.share_capital.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.share_capital.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.share_capital, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.share_capital, range, value, display)
   return item, text
 end
 
@@ -17195,7 +17209,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.share_class.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.share_class.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.share_class, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.share_class, range, text, display)
   return item, text
 end
 
@@ -17217,7 +17231,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.shares_listed.dissect = fun
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.shares_listed.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.shares_listed, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.shares_listed, range, value, display)
   return item, text
 end
 
@@ -17239,7 +17253,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.shipping115_percent.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.shipping115_percent.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.shipping115_percent, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.shipping115_percent, range, value, display)
   return item, text
 end
 
@@ -17261,7 +17275,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.shipping3_percent.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.shipping3_percent.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.shipping3_percent, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.shipping3_percent, range, value, display)
   return item, text
 end
 
@@ -17284,7 +17298,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.simple_yield.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.simple_yield.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.simple_yield, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.simple_yield, range, text, display)
   return item, text
 end
 
@@ -17306,7 +17320,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.six_months_volume.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.six_months_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.six_months_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.six_months_volume, range, value, display)
   return item, text
 end
 
@@ -17328,7 +17342,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.six_to_twelve_months_option
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.six_to_twelve_months_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.six_to_twelve_months_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.six_to_twelve_months_options_volume, range, value, display)
   return item, text
 end
 
@@ -17345,7 +17359,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.size_or_sector.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.size_or_sector.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.size_or_sector, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.size_or_sector, range, text, display)
   return item, text
 end
 
@@ -17368,7 +17382,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.social_violations.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.social_violations.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.social_violations, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.social_violations, range, text, display)
   return item, text
 end
 
@@ -17397,7 +17411,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sod_eod.dissect = function(
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sod_eod.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sod_eod, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sod_eod, range, value, display)
   return item, text
 end
 
@@ -17414,7 +17428,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.source_id.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.source_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.source_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.source_id, range, text, display)
   return item, text
 end
 
@@ -17437,7 +17451,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.source_system.dissect = fun
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.source_system.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.source_system, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.source_system, range, value, display)
   return item, text
 end
 
@@ -17459,7 +17473,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.spot_volume.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.spot_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.spot_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.spot_volume, range, value, display)
   return item, text
 end
 
@@ -17482,7 +17496,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ssda_compliant.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ssda_compliant.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ssda_compliant, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ssda_compliant, range, text, display)
   return item, text
 end
 
@@ -17504,7 +17518,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ssti_post_trade.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ssti_post_trade.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ssti_post_trade, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ssti_post_trade, range, value, display)
   return item, text
 end
 
@@ -17524,7 +17538,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.start_date.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.start_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.start_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.start_date, range, text, display)
   return item, text
 end
 
@@ -17544,7 +17558,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.start_time.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.start_time.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.start_time, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.start_time, range, text, display)
   return item, text
 end
 
@@ -17566,7 +17580,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.start_value.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.start_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.start_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.start_value, range, value, display)
   return item, text
 end
 
@@ -17670,7 +17684,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.state_code.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.state_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.state_code, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.state_code, range, value, display)
   return item, text
 end
 
@@ -17690,7 +17704,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.statement_date.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.statement_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.statement_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.statement_date, range, text, display)
   return item, text
 end
 
@@ -17707,7 +17721,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.stop_codes.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.stop_codes.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.stop_codes, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.stop_codes, range, text, display)
   return item, text
 end
 
@@ -17724,7 +17738,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.strike_bucket.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.strike_bucket.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.strike_bucket, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.strike_bucket, range, text, display)
   return item, text
 end
 
@@ -17746,7 +17760,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.strike_price.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.strike_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.strike_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.strike_price, range, value, display)
   return item, text
 end
 
@@ -17763,7 +17777,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.style.dissect = function(bu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.style.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.style, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.style, range, text, display)
   return item, text
 end
 
@@ -17780,7 +17794,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sub_product_code.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sub_product_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sub_product_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sub_product_code, range, text, display)
   return item, text
 end
 
@@ -17797,7 +17811,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subject.dissect = function(
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subject.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subject, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subject, range, text, display)
   return item, text
 end
 
@@ -17814,7 +17828,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subject_group.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subject_group.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subject_group, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subject_group, range, text, display)
   return item, text
 end
 
@@ -17837,7 +17851,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subordinate_loan_capital.di
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subordinate_loan_capital.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subordinate_loan_capital, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subordinate_loan_capital, range, value, display)
   return item, text
 end
 
@@ -17854,7 +17868,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subscription_currency.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subscription_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subscription_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subscription_currency, range, text, display)
   return item, text
 end
 
@@ -17876,7 +17890,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subsidized_housing.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.subsidized_housing.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subsidized_housing, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.subsidized_housing, range, value, display)
   return item, text
 end
 
@@ -17899,7 +17913,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.supplier_code_of_conduct.di
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.supplier_code_of_conduct.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.supplier_code_of_conduct, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.supplier_code_of_conduct, range, text, display)
   return item, text
 end
 
@@ -17940,7 +17954,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.suspension_reason.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.suspension_reason.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.suspension_reason, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.suspension_reason, range, value, display)
   return item, text
 end
 
@@ -17957,7 +17971,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sustainability_listing_cate
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sustainability_listing_category.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sustainability_listing_category, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sustainability_listing_category, range, text, display)
   return item, text
 end
 
@@ -18004,7 +18018,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sustainable_bond_group_id.d
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sustainable_bond_group_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sustainable_bond_group_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sustainable_bond_group_id, range, value, display)
   return item, text
 end
 
@@ -18027,7 +18041,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sustainable_land_forestry_a
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sustainable_land_forestry_agriculture.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sustainable_land_forestry_agriculture, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sustainable_land_forestry_agriculture, range, text, display)
   return item, text
 end
 
@@ -18050,7 +18064,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sustainable_ocean_seas.diss
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sustainable_ocean_seas.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sustainable_ocean_seas, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sustainable_ocean_seas, range, text, display)
   return item, text
 end
 
@@ -18067,7 +18081,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.swap_counter_party.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.swap_counter_party.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.swap_counter_party, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.swap_counter_party, range, text, display)
   return item, text
 end
 
@@ -18084,7 +18098,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.symbol.dissect = function(b
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.symbol.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.symbol, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.symbol, range, text, display)
   return item, text
 end
 
@@ -18182,7 +18196,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.table_entry_type.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.table_entry_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.table_entry_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.table_entry_type, range, value, display)
   return item, text
 end
 
@@ -18211,7 +18225,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tar_indicator.dissect = fun
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tar_indicator.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tar_indicator, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tar_indicator, range, value, display)
   return item, text
 end
 
@@ -18234,7 +18248,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tax_colour.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tax_colour.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tax_colour, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tax_colour, range, value, display)
   return item, text
 end
 
@@ -18256,7 +18270,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tax_rate.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tax_rate.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tax_rate, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tax_rate, range, value, display)
   return item, text
 end
 
@@ -18273,7 +18287,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tax_type.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tax_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tax_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tax_type, range, text, display)
   return item, text
 end
 
@@ -18296,7 +18310,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.taxation.dissect = function
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.taxation.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.taxation, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.taxation, range, value, display)
   return item, text
 end
 
@@ -18318,7 +18332,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.taxonomy_aligned_activity_p
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.taxonomy_aligned_activity_pct.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.taxonomy_aligned_activity_pct, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.taxonomy_aligned_activity_pct, range, value, display)
   return item, text
 end
 
@@ -18353,7 +18367,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tenor_option_type.dissect =
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tenor_option_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tenor_option_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tenor_option_type, range, value, display)
   return item, text
 end
 
@@ -18375,7 +18389,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ter.dissect = function(buff
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ter.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ter, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ter, range, value, display)
   return item, text
 end
 
@@ -18392,7 +18406,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.term.dissect = function(buf
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.term.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.term, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.term, range, text, display)
   return item, text
 end
 
@@ -18409,7 +18423,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.text.dissect = function(buf
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.text.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.text, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.text, range, text, display)
   return item, text
 end
 
@@ -18432,7 +18446,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.text_format.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.text_format.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.text_format, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.text_format, range, value, display)
   return item, text
 end
 
@@ -18455,7 +18469,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.text_fragments.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.text_fragments.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.text_fragments, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.text_fragments, range, value, display)
   return item, text
 end
 
@@ -18478,7 +18492,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.text_length.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.text_length.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.text_length, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.text_length, range, value, display)
   return item, text
 end
 
@@ -18500,7 +18514,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.theoretical_closing_value.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.theoretical_closing_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.theoretical_closing_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.theoretical_closing_value, range, value, display)
   return item, text
 end
 
@@ -18520,7 +18534,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.theoretical_closing_value_d
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.theoretical_closing_value_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.theoretical_closing_value_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.theoretical_closing_value_date, range, text, display)
   return item, text
 end
 
@@ -18537,7 +18551,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.third_country_trading_venue
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.third_country_trading_venue_of_execution.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.third_country_trading_venue_of_execution, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.third_country_trading_venue_of_execution, range, text, display)
   return item, text
 end
 
@@ -18560,7 +18574,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.third_party_assured.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.third_party_assured.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.third_party_assured, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.third_party_assured, range, text, display)
   return item, text
 end
 
@@ -18577,7 +18591,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.third_party_name.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.third_party_name.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.third_party_name, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.third_party_name, range, text, display)
   return item, text
 end
 
@@ -18599,7 +18613,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.three_months_volume.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.three_months_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.three_months_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.three_months_volume, range, value, display)
   return item, text
 end
 
@@ -18621,7 +18635,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.three_to_four_weeks_options
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.three_to_four_weeks_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.three_to_four_weeks_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.three_to_four_weeks_options_volume, range, value, display)
   return item, text
 end
 
@@ -18643,7 +18657,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.three_to_six_months_options
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.three_to_six_months_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.three_to_six_months_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.three_to_six_months_options_volume, range, value, display)
   return item, text
 end
 
@@ -18665,7 +18679,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tick_size.dissect = functio
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tick_size.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tick_size, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tick_size, range, value, display)
   return item, text
 end
 
@@ -18688,7 +18702,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tick_size_table_id.dissect 
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tick_size_table_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tick_size_table_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tick_size_table_id, range, value, display)
   return item, text
 end
 
@@ -18708,7 +18722,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.time_exec.dissect = functio
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.time_exec.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.time_exec, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.time_exec, range, text, display)
   return item, text
 end
 
@@ -18725,7 +18739,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.time_offset_utc.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.time_offset_utc.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.time_offset_utc, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.time_offset_utc, range, text, display)
   return item, text
 end
 
@@ -18745,7 +18759,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.timestamp_agreement.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.timestamp_agreement.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.timestamp_agreement, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.timestamp_agreement, range, text, display)
   return item, text
 end
 
@@ -18765,7 +18779,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.timestamp_dissemination.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.timestamp_dissemination.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.timestamp_dissemination, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.timestamp_dissemination, range, text, display)
   return item, text
 end
 
@@ -18785,7 +18799,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.timestamp_trade_cancel.diss
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.timestamp_trade_cancel.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.timestamp_trade_cancel, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.timestamp_trade_cancel, range, text, display)
   return item, text
 end
 
@@ -18805,7 +18819,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.timestamp_trade_execution.d
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.timestamp_trade_execution.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.timestamp_trade_execution, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.timestamp_trade_execution, range, text, display)
   return item, text
 end
 
@@ -18822,7 +18836,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.title.dissect = function(bu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.title.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.title, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.title, range, text, display)
   return item, text
 end
 
@@ -18844,7 +18858,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnoa.dissect = function(buf
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnoa.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnoa, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnoa, range, value, display)
   return item, text
 end
 
@@ -18866,7 +18880,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnoa_ask.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnoa_ask.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnoa_ask, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnoa_ask, range, value, display)
   return item, text
 end
 
@@ -18888,7 +18902,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnoa_bid.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnoa_bid.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnoa_bid, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnoa_bid, range, value, display)
   return item, text
 end
 
@@ -18910,7 +18924,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnob.dissect = function(buf
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnob.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnob, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnob, range, value, display)
   return item, text
 end
 
@@ -18932,7 +18946,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnob_ask.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnob_ask.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnob_ask, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnob_ask, range, value, display)
   return item, text
 end
 
@@ -18954,7 +18968,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnob_bid.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tnob_bid.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnob_bid, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tnob_bid, range, value, display)
   return item, text
 end
 
@@ -18977,7 +18991,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.to_be_cleared.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.to_be_cleared.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.to_be_cleared, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.to_be_cleared, range, text, display)
   return item, text
 end
 
@@ -18997,7 +19011,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.to_float_date.dissect = fun
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.to_float_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.to_float_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.to_float_date, range, text, display)
   return item, text
 end
 
@@ -19019,7 +19033,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_bio_capex.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_bio_capex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_bio_capex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_bio_capex, range, value, display)
   return item, text
 end
 
@@ -19041,7 +19055,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_bio_revenue.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_bio_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_bio_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_bio_revenue, range, value, display)
   return item, text
 end
 
@@ -19063,7 +19077,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_bioopex.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_bioopex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_bioopex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_bioopex, range, value, display)
   return item, text
 end
 
@@ -19085,7 +19099,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_capex.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_capex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_capex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_capex, range, value, display)
   return item, text
 end
 
@@ -19107,7 +19121,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_cca_revenue.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_cca_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_cca_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_cca_revenue, range, value, display)
   return item, text
 end
 
@@ -19129,7 +19143,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccacapex.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccacapex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccacapex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccacapex, range, value, display)
   return item, text
 end
 
@@ -19151,7 +19165,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccaopex.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccaopex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccaopex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccaopex, range, value, display)
   return item, text
 end
 
@@ -19173,7 +19187,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccm_revenue.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccm_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccm_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccm_revenue, range, value, display)
   return item, text
 end
 
@@ -19195,7 +19209,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccmcapex.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccmcapex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccmcapex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccmcapex, range, value, display)
   return item, text
 end
 
@@ -19217,7 +19231,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccmopex.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ccmopex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccmopex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ccmopex, range, value, display)
   return item, text
 end
 
@@ -19239,7 +19253,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ce_revenue.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ce_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ce_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ce_revenue, range, value, display)
   return item, text
 end
 
@@ -19261,7 +19275,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_cecapex.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_cecapex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_cecapex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_cecapex, range, value, display)
   return item, text
 end
 
@@ -19283,7 +19297,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ceopex.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ceopex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ceopex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ceopex, range, value, display)
   return item, text
 end
 
@@ -19305,7 +19319,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_opex.dissect 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_opex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_opex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_opex, range, value, display)
   return item, text
 end
 
@@ -19327,7 +19341,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ppc_revenue.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ppc_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ppc_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ppc_revenue, range, value, display)
   return item, text
 end
 
@@ -19349,7 +19363,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ppccapex.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ppccapex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ppccapex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ppccapex, range, value, display)
   return item, text
 end
 
@@ -19371,7 +19385,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ppcopex.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_ppcopex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ppcopex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_ppcopex, range, value, display)
   return item, text
 end
 
@@ -19393,7 +19407,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_revenue.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_revenue, range, value, display)
   return item, text
 end
 
@@ -19415,7 +19429,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_wtr_revenue.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_wtr_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_wtr_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_wtr_revenue, range, value, display)
   return item, text
 end
 
@@ -19437,7 +19451,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_wtrcapex.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_wtrcapex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_wtrcapex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_wtrcapex, range, value, display)
   return item, text
 end
 
@@ -19459,7 +19473,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_wtropex.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_aligned_wtropex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_wtropex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_aligned_wtropex, range, value, display)
   return item, text
 end
 
@@ -19481,7 +19495,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_eligible_capex.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_eligible_capex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_eligible_capex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_eligible_capex, range, value, display)
   return item, text
 end
 
@@ -19503,7 +19517,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_eligible_opex.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_eligible_opex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_eligible_opex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_eligible_opex, range, value, display)
   return item, text
 end
 
@@ -19525,7 +19539,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_eligible_revenue.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_eligible_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_eligible_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_eligible_revenue, range, value, display)
   return item, text
 end
 
@@ -19547,7 +19561,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_ghg_emissions.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_ghg_emissions.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_ghg_emissions, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_ghg_emissions, range, value, display)
   return item, text
 end
 
@@ -19569,7 +19583,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_green_capex.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_green_capex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_green_capex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_green_capex, range, value, display)
   return item, text
 end
 
@@ -19591,7 +19605,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_green_investments.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_green_investments.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_green_investments, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_green_investments, range, value, display)
   return item, text
 end
 
@@ -19613,7 +19627,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_green_opex.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_green_opex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_green_opex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_green_opex, range, value, display)
   return item, text
 end
 
@@ -19635,7 +19649,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_green_turnover.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_green_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_green_turnover, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_green_turnover, range, value, display)
   return item, text
 end
 
@@ -19657,7 +19671,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_issue.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_issue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_issue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_issue, range, value, display)
   return item, text
 end
 
@@ -19679,7 +19693,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_non_aligned_capex.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_non_aligned_capex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_non_aligned_capex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_non_aligned_capex, range, value, display)
   return item, text
 end
 
@@ -19701,7 +19715,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_non_aligned_opex.diss
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_non_aligned_opex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_non_aligned_opex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_non_aligned_opex, range, value, display)
   return item, text
 end
 
@@ -19723,7 +19737,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_non_aligned_revenue.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_non_aligned_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_non_aligned_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_non_aligned_revenue, range, value, display)
   return item, text
 end
 
@@ -19745,7 +19759,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_not_eligible_capex.di
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_not_eligible_capex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_not_eligible_capex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_not_eligible_capex, range, value, display)
   return item, text
 end
 
@@ -19767,7 +19781,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_not_eligible_opex.dis
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_not_eligible_opex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_not_eligible_opex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_not_eligible_opex, range, value, display)
   return item, text
 end
 
@@ -19789,7 +19803,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_not_eligible_revenue.
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_not_eligible_revenue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_not_eligible_revenue, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_not_eligible_revenue, range, value, display)
   return item, text
 end
 
@@ -19811,7 +19825,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_order_coverage.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_order_coverage.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_order_coverage, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_order_coverage, range, value, display)
   return item, text
 end
 
@@ -19833,7 +19847,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_taxonomy_aligned_cape
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_taxonomy_aligned_capex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_taxonomy_aligned_capex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_taxonomy_aligned_capex, range, value, display)
   return item, text
 end
 
@@ -19855,7 +19869,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_taxonomy_aligned_inve
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_taxonomy_aligned_investments.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_taxonomy_aligned_investments, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_taxonomy_aligned_investments, range, value, display)
   return item, text
 end
 
@@ -19877,7 +19891,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_taxonomy_aligned_opex
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_taxonomy_aligned_opex.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_taxonomy_aligned_opex, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_taxonomy_aligned_opex, range, value, display)
   return item, text
 end
 
@@ -19899,7 +19913,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_taxonomy_aligned_turn
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_taxonomy_aligned_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_taxonomy_aligned_turnover, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_taxonomy_aligned_turnover, range, value, display)
   return item, text
 end
 
@@ -19921,7 +19935,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_volume.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.total_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.total_volume, range, value, display)
   return item, text
 end
 
@@ -19938,7 +19952,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_buyer.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_buyer.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_buyer, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_buyer, range, text, display)
   return item, text
 end
 
@@ -19961,7 +19975,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_cancel.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_cancel.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_cancel, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_cancel, range, text, display)
   return item, text
 end
 
@@ -19978,7 +19992,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_id.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_id, range, text, display)
   return item, text
 end
 
@@ -20000,7 +20014,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_lower_percent.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_lower_percent.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_lower_percent, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_lower_percent, range, value, display)
   return item, text
 end
 
@@ -20023,7 +20037,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_report_max_decimals.d
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_report_max_decimals.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_report_max_decimals, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_report_max_decimals, range, value, display)
   return item, text
 end
 
@@ -20046,7 +20060,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_reporting.dissect = f
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_reporting.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_reporting, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_reporting, range, text, display)
   return item, text
 end
 
@@ -20069,7 +20083,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_reports_allowed.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_reports_allowed.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_reports_allowed, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_reports_allowed, range, text, display)
   return item, text
 end
 
@@ -20086,7 +20100,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_seller.dissect = func
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_seller.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_seller, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_seller, range, text, display)
   return item, text
 end
 
@@ -20109,7 +20123,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_type.dissect = functi
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_type, range, value, display)
   return item, text
 end
 
@@ -20132,7 +20146,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_updates_average.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_updates_average.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_updates_average, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_updates_average, range, text, display)
   return item, text
 end
 
@@ -20155,7 +20169,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_updates_high_low.diss
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_updates_high_low.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_updates_high_low, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_updates_high_low, range, text, display)
   return item, text
 end
 
@@ -20178,7 +20192,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_updates_last_paid.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_updates_last_paid.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_updates_last_paid, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_updates_last_paid, range, text, display)
   return item, text
 end
 
@@ -20201,7 +20215,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_updates_turnover.diss
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_updates_turnover.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_updates_turnover, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_updates_turnover, range, text, display)
   return item, text
 end
 
@@ -20223,7 +20237,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_upper_percent.dissect
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_upper_percent.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_upper_percent, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_upper_percent, range, value, display)
   return item, text
 end
 
@@ -20240,7 +20254,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_venue.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_venue.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_venue, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_venue, range, text, display)
   return item, text
 end
 
@@ -20263,7 +20277,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.traded_electronically.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.traded_electronically.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.traded_electronically, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.traded_electronically, range, text, display)
   return item, text
 end
 
@@ -20283,7 +20297,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.traded_through_date.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.traded_through_date.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.traded_through_date, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.traded_through_date, range, text, display)
   return item, text
 end
 
@@ -20306,7 +20320,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trading_at_close.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trading_at_close.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trading_at_close, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trading_at_close, range, text, display)
   return item, text
 end
 
@@ -20323,7 +20337,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trading_currency.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trading_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trading_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trading_currency, range, text, display)
   return item, text
 end
 
@@ -20340,7 +20354,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.transaction_type.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.transaction_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.transaction_type, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.transaction_type, range, text, display)
   return item, text
 end
 
@@ -20362,7 +20376,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.true_yield.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.true_yield.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.true_yield, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.true_yield, range, value, display)
   return item, text
 end
 
@@ -20384,7 +20398,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.true_yield_price.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.true_yield_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.true_yield_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.true_yield_price, range, value, display)
   return item, text
 end
 
@@ -20407,7 +20421,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.turnover_calculation_enable
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.turnover_calculation_enabled.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.turnover_calculation_enabled, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.turnover_calculation_enabled, range, text, display)
   return item, text
 end
 
@@ -20430,7 +20444,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.turnover_statistics.dissect
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.turnover_statistics.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.turnover_statistics, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.turnover_statistics, range, text, display)
   return item, text
 end
 
@@ -20452,7 +20466,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_ask_value.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_ask_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_ask_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_ask_value, range, value, display)
   return item, text
 end
 
@@ -20474,7 +20488,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_ask_volume.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_ask_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_ask_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_ask_volume, range, value, display)
   return item, text
 end
 
@@ -20496,7 +20510,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_bid_value.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_bid_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_bid_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_bid_value, range, value, display)
   return item, text
 end
 
@@ -20518,7 +20532,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_bid_volume.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_bid_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_bid_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_bid_volume, range, value, display)
   return item, text
 end
 
@@ -20540,7 +20554,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_value.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_value, range, value, display)
   return item, text
 end
 
@@ -20562,7 +20576,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_volume.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvoa_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvoa_volume, range, value, display)
   return item, text
 end
 
@@ -20584,7 +20598,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_ask_value.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_ask_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_ask_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_ask_value, range, value, display)
   return item, text
 end
 
@@ -20606,7 +20620,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_ask_volume.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_ask_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_ask_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_ask_volume, range, value, display)
   return item, text
 end
 
@@ -20628,7 +20642,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_bid_value.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_bid_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_bid_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_bid_value, range, value, display)
   return item, text
 end
 
@@ -20650,7 +20664,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_bid_volume.dissect = f
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_bid_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_bid_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_bid_volume, range, value, display)
   return item, text
 end
 
@@ -20672,7 +20686,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_value.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_value, range, value, display)
   return item, text
 end
 
@@ -20694,7 +20708,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_volume.dissect = funct
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvob_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvob_volume, range, value, display)
   return item, text
 end
 
@@ -20716,7 +20730,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvwaq.dissect = function(bu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tvwaq.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvwaq, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.tvwaq, range, value, display)
   return item, text
 end
 
@@ -20738,7 +20752,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twab_ask.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twab_ask.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twab_ask, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twab_ask, range, value, display)
   return item, text
 end
 
@@ -20760,7 +20774,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twab_bid.dissect = function
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twab_bid.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twab_bid, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twab_bid, range, value, display)
   return item, text
 end
 
@@ -20782,7 +20796,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twas.dissect = function(buf
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twas.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twas, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twas, range, value, display)
   return item, text
 end
 
@@ -20804,7 +20818,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twelve_months_volume.dissec
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twelve_months_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twelve_months_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twelve_months_volume, range, value, display)
   return item, text
 end
 
@@ -20826,7 +20840,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twelve_to_twentyfour_months
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twelve_to_twentyfour_months_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twelve_to_twentyfour_months_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twelve_to_twentyfour_months_options_volume, range, value, display)
   return item, text
 end
 
@@ -20848,7 +20862,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twenty_four_months_plus_vol
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twenty_four_months_plus_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twenty_four_months_plus_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twenty_four_months_plus_volume, range, value, display)
   return item, text
 end
 
@@ -20870,7 +20884,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twenty_four_months_volume.d
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.twenty_four_months_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twenty_four_months_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.twenty_four_months_volume, range, value, display)
   return item, text
 end
 
@@ -20892,7 +20906,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.two_to_three_weeks_options_
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.two_to_three_weeks_options_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.two_to_three_weeks_options_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.two_to_three_weeks_options_volume, range, value, display)
   return item, text
 end
 
@@ -20914,7 +20928,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.two_weeks_volume.dissect = 
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.two_weeks_volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.two_weeks_volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.two_weeks_volume, range, value, display)
   return item, text
 end
 
@@ -20937,7 +20951,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.type_of_fund.dissect = func
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.type_of_fund.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.type_of_fund, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.type_of_fund, range, value, display)
   return item, text
 end
 
@@ -20960,7 +20974,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.type_of_reporting_obligatio
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.type_of_reporting_obligation.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.type_of_reporting_obligation, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.type_of_reporting_obligation, range, value, display)
   return item, text
 end
 
@@ -20983,7 +20997,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ucitsiii_compliant.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ucitsiii_compliant.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ucitsiii_compliant, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ucitsiii_compliant, range, text, display)
   return item, text
 end
 
@@ -21006,7 +21020,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.un_compact_process.dissect 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.un_compact_process.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.un_compact_process, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.un_compact_process, range, text, display)
   return item, text
 end
 
@@ -21029,7 +21043,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.un_compact_violation.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.un_compact_violation.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.un_compact_violation, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.un_compact_violation, range, text, display)
   return item, text
 end
 
@@ -21052,7 +21066,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unchanged_bids.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unchanged_bids.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unchanged_bids, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unchanged_bids, range, value, display)
   return item, text
 end
 
@@ -21075,7 +21089,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unchanged_paid.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unchanged_paid.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unchanged_paid, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unchanged_paid, range, value, display)
   return item, text
 end
 
@@ -21092,7 +21106,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_external_id.diss
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_external_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_external_id, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_external_id, range, text, display)
   return item, text
 end
 
@@ -21133,7 +21147,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_external_id_type
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_external_id_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_external_id_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_external_id_type, range, value, display)
   return item, text
 end
 
@@ -21156,7 +21170,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_id.dissect = fun
   end
   value = UInt64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_id.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_id, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_id, range, value, display)
   return item, text
 end
 
@@ -21173,7 +21187,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_instrument.disse
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_instrument.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_instrument, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_instrument, range, text, display)
   return item, text
 end
 
@@ -21190,7 +21204,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_instrument_curre
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_instrument_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_instrument_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_instrument_currency, range, text, display)
   return item, text
 end
 
@@ -21246,7 +21260,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_instrument_type.
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_instrument_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_instrument_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_instrument_type, range, value, display)
   return item, text
 end
 
@@ -21263,7 +21277,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_market.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_market.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_market, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_market, range, text, display)
   return item, text
 end
 
@@ -21280,7 +21294,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_symbol.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_symbol.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_symbol, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_symbol, range, text, display)
   return item, text
 end
 
@@ -21297,7 +21311,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_type_code.dissec
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.underlying_type_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_type_code, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.underlying_type_code, range, text, display)
   return item, text
 end
 
@@ -21332,7 +21346,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.update_code.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.update_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.update_code, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.update_code, range, value, display)
   return item, text
 end
 
@@ -21361,7 +21375,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.urgency.dissect = function(
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.urgency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.urgency, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.urgency, range, value, display)
   return item, text
 end
 
@@ -21378,7 +21392,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.url.dissect = function(buff
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.url.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.url, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.url, range, text, display)
   return item, text
 end
 
@@ -21398,7 +21412,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.valid_from.dissect = functi
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.valid_from.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.valid_from, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.valid_from, range, text, display)
   return item, text
 end
 
@@ -21418,7 +21432,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.valid_to.dissect = function
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.valid_to.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.valid_to, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.valid_to, range, text, display)
   return item, text
 end
 
@@ -21440,7 +21454,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.value.dissect = function(bu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.value.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.value, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.value, range, value, display)
   return item, text
 end
 
@@ -21457,7 +21471,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.value_currency.dissect = fu
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.value_currency.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.value_currency, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.value_currency, range, text, display)
   return item, text
 end
 
@@ -21480,7 +21494,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.value_ratio.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.value_ratio.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.value_ratio, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.value_ratio, range, value, display)
   return item, text
 end
 
@@ -21512,7 +21526,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.value_type.dissect = functi
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.value_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.value_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.value_type, range, value, display)
   return item, text
 end
 
@@ -21535,7 +21549,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.version_number.dissect = fu
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.version_number.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.version_number, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.version_number, range, value, display)
   return item, text
 end
 
@@ -21552,7 +21566,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.vessel_size.dissect = funct
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.vessel_size.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.vessel_size, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.vessel_size, range, text, display)
   return item, text
 end
 
@@ -21574,7 +21588,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.volume.dissect = function(b
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.volume.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.volume, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.volume, range, value, display)
   return item, text
 end
 
@@ -21603,7 +21617,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.volume_dimension.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.volume_dimension.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.volume_dimension, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.volume_dimension, range, value, display)
   return item, text
 end
 
@@ -21635,7 +21649,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.volume_type.dissect = funct
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.volume_type.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.volume_type, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.volume_type, range, value, display)
   return item, text
 end
 
@@ -21657,7 +21671,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.voting_power.dissect = func
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.voting_power.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.voting_power, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.voting_power, range, value, display)
   return item, text
 end
 
@@ -21679,7 +21693,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.vwap.dissect = function(buf
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.vwap.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.vwap, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.vwap, range, value, display)
   return item, text
 end
 
@@ -21701,7 +21715,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.vwap_intvl.dissect = functi
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.vwap_intvl.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.vwap_intvl, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.vwap_intvl, range, value, display)
   return item, text
 end
 
@@ -21723,7 +21737,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.water_consumed.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.water_consumed.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.water_consumed, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.water_consumed, range, value, display)
   return item, text
 end
 
@@ -21746,7 +21760,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.water_management_policy.dis
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.water_management_policy.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.water_management_policy, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.water_management_policy, range, text, display)
   return item, text
 end
 
@@ -21768,7 +21782,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.weighted_average_life.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.weighted_average_life.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.weighted_average_life, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.weighted_average_life, range, value, display)
   return item, text
 end
 
@@ -21791,7 +21805,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.whistleblower_protection.di
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.whistleblower_protection.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.whistleblower_protection, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.whistleblower_protection, range, text, display)
   return item, text
 end
 
@@ -21813,7 +21827,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_adj_factor_after_tax1
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_adj_factor_after_tax1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_adj_factor_after_tax1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_adj_factor_after_tax1, range, value, display)
   return item, text
 end
 
@@ -21835,7 +21849,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_adj_factor_after_tax2
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_adj_factor_after_tax2.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_adj_factor_after_tax2, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_adj_factor_after_tax2, range, value, display)
   return item, text
 end
 
@@ -21857,7 +21871,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_adj_factor_before_tax
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_adj_factor_before_tax.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_adj_factor_before_tax, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_adj_factor_before_tax, range, value, display)
   return item, text
 end
 
@@ -21880,7 +21894,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_average_group.dissect
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_average_group.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_average_group, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_average_group, range, value, display)
   return item, text
 end
 
@@ -21903,7 +21917,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_calculated.dissect = 
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_calculated.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_calculated, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_calculated, range, text, display)
   return item, text
 end
 
@@ -21926,7 +21940,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_calculation.dissect =
   local range = buffer(offset, size)
   local text = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_text(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_calculation.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_calculation, range, text, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_calculation, range, text, display)
   return item, text
 end
 
@@ -21949,7 +21963,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_group_code.dissect = 
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_group_code.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_group_code, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_group_code, range, value, display)
   return item, text
 end
 
@@ -21971,7 +21985,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_to_maturity.dissect =
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.yield_to_maturity.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_to_maturity, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.yield_to_maturity, range, value, display)
   return item, text
 end
 
@@ -21993,7 +22007,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ytm_after_tax1.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ytm_after_tax1.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ytm_after_tax1, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ytm_after_tax1, range, value, display)
   return item, text
 end
 
@@ -22015,7 +22029,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ytm_after_tax2.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ytm_after_tax2.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ytm_after_tax2, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ytm_after_tax2, range, value, display)
   return item, text
 end
 
@@ -22037,7 +22051,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ytm_before_tax.dissect = fu
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ytm_before_tax.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ytm_before_tax, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ytm_before_tax, range, value, display)
   return item, text
 end
 
@@ -22060,7 +22074,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ytm_group.dissect = functio
   end
   value = Int64.new(value)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.ytm_group.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ytm_group, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.ytm_group, range, value, display)
   return item, text
 end
 
@@ -22082,7 +22096,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.zero_prepayment_price.disse
     return
   end
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.zero_prepayment_price.display(text)
-  local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.zero_prepayment_price, range, value, display)
+  local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.zero_prepayment_price, range, value, display)
   return item, text
 end
 
@@ -23127,7 +23141,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields = function(buffe
       if lookup and item and text then
         local shown = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_lookup(packet, lookup, text)
         if shown then
-          item:append_text(" ("..shown..")")
+          tree.append_text(item, " ("..shown..")")
         end
       end
       seen[code] = true
@@ -23160,7 +23174,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_yield_message.manda
 
 -- Dissect: Average Yield Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_yield_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_yield_message, buffer(offset, size), "AAYi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.average_yield_message, buffer(offset, size), "AAYi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.average_yield_message)
   return offset + size
 end
@@ -23182,7 +23196,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bank_days_messag
 
 -- Dissect: Basic Data Bank Days Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bank_days_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bank_days_message, buffer(offset, size), "BDBd")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bank_days_message, buffer(offset, size), "BDBd")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bank_days_message)
   return offset + size
 end
@@ -23204,7 +23218,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_cash_flow_m
 
 -- Dissect: Basic Data Bond Cash Flow Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_cash_flow_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bond_cash_flow_message, buffer(offset, size), "ACAf")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bond_cash_flow_message, buffer(offset, size), "ACAf")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_cash_flow_message)
   return offset + size
 end
@@ -23226,7 +23240,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_message.man
 
 -- Dissect: Basic Data Bond Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bond_message, buffer(offset, size), "BDBo")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bond_message, buffer(offset, size), "BDBo")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_message)
   return offset + size
 end
@@ -23248,7 +23262,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_opening_inf
 
 -- Dissect: Basic Data Bond Opening Info Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_opening_info_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bond_opening_info_message, buffer(offset, size), "AOi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bond_opening_info_message, buffer(offset, size), "AOi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_opening_info_message)
   return offset + size
 end
@@ -23270,7 +23284,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_supplementa
 
 -- Dissect: Basic Data Bond Supplementary Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_supplementary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bond_supplementary_message, buffer(offset, size), "ABOn")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_bond_supplementary_message, buffer(offset, size), "ABOn")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_bond_supplementary_message)
   return offset + size
 end
@@ -23289,7 +23303,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_business_date_me
 
 -- Dissect: Basic Data Business Date Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_business_date_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_business_date_message, buffer(offset, size), "BDBu")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_business_date_message, buffer(offset, size), "BDBu")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_business_date_message)
   return offset + size
 end
@@ -23314,7 +23328,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_clearing_venue_m
 
 -- Dissect: Basic Data Clearing Venue Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_clearing_venue_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_clearing_venue_message, buffer(offset, size), "BDCv")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_clearing_venue_message, buffer(offset, size), "BDCv")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_clearing_venue_message)
   return offset + size
 end
@@ -23336,7 +23350,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_combo_leg_messag
 
 -- Dissect: Basic Data Combo Leg Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_combo_leg_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_combo_leg_message, buffer(offset, size), "BDCl")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_combo_leg_message, buffer(offset, size), "BDCl")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_combo_leg_message)
   return offset + size
 end
@@ -23358,7 +23372,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_cpi_value_messag
 
 -- Dissect: Basic Data CPI Value Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_cpi_value_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_cpi_value_message, buffer(offset, size), "ACPi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_cpi_value_message, buffer(offset, size), "ACPi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_cpi_value_message)
   return offset + size
 end
@@ -23380,7 +23394,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_date_series_mess
 
 -- Dissect: Basic Data Date Series Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_date_series_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_date_series_message, buffer(offset, size), "BDDs")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_date_series_message, buffer(offset, size), "BDDs")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_date_series_message)
   return offset + size
 end
@@ -23402,7 +23416,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_debtor_compositi
 
 -- Dissect: Basic Data Debtor Composition Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_debtor_composition_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_debtor_composition_message, buffer(offset, size), "ANDc")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_debtor_composition_message, buffer(offset, size), "ANDc")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_debtor_composition_message)
   return offset + size
 end
@@ -23424,7 +23438,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_derivative_messa
 
 -- Dissect: Basic Data Derivative Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_derivative_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_derivative_message, buffer(offset, size), "BDDe")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_derivative_message, buffer(offset, size), "BDDe")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_derivative_message)
   return offset + size
 end
@@ -23449,7 +23463,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_exchange_message
 
 -- Dissect: Basic Data Exchange Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_exchange_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_exchange_message, buffer(offset, size), "BDx")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_exchange_message, buffer(offset, size), "BDx")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_exchange_message)
   return offset + size
 end
@@ -23471,7 +23485,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_extra_redemption
 
 -- Dissect: Basic Data Extra Redemption Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_extra_redemption_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_extra_redemption_message, buffer(offset, size), "ANEr")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_extra_redemption_message, buffer(offset, size), "ANEr")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_extra_redemption_message)
   return offset + size
 end
@@ -23493,7 +23507,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_fund_message.man
 
 -- Dissect: Basic Data Fund Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_fund_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_fund_message, buffer(offset, size), "BDEt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_fund_message, buffer(offset, size), "BDEt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_fund_message)
   return offset + size
 end
@@ -23515,7 +23529,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_index_factors_me
 
 -- Dissect: Basic Data Index Factors Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_index_factors_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_index_factors_message, buffer(offset, size), "AIXv")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_index_factors_message, buffer(offset, size), "AIXv")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_index_factors_message)
   return offset + size
 end
@@ -23540,7 +23554,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_index_message.ma
 
 -- Dissect: Basic Data Index Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_index_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_index_message, buffer(offset, size), "BDIn")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_index_message, buffer(offset, size), "BDIn")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_index_message)
   return offset + size
 end
@@ -23565,7 +23579,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_issuer_message.m
 
 -- Dissect: Basic Data Issuer Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_issuer_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_issuer_message, buffer(offset, size), "BDIs")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_issuer_message, buffer(offset, size), "BDIs")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_issuer_message)
   return offset + size
 end
@@ -23587,7 +23601,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_list_member_mess
 
 -- Dissect: Basic Data List Member Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_list_member_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_list_member_message, buffer(offset, size), "BDLm")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_list_member_message, buffer(offset, size), "BDLm")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_list_member_message)
   return offset + size
 end
@@ -23612,7 +23626,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_list_message.man
 
 -- Dissect: Basic Data List Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_list_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_list_message, buffer(offset, size), "BDLi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_list_message, buffer(offset, size), "BDLi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_list_message)
   return offset + size
 end
@@ -23637,7 +23651,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_market_message.m
 
 -- Dissect: Basic Data Market Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_market_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_market_message, buffer(offset, size), "BDm")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_market_message, buffer(offset, size), "BDm")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_market_message)
   return offset + size
 end
@@ -23662,7 +23676,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_non_tradable_mes
 
 -- Dissect: Basic Data Non Tradable Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_non_tradable_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_non_tradable_message, buffer(offset, size), "BDNt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_non_tradable_message, buffer(offset, size), "BDNt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_non_tradable_message)
   return offset + size
 end
@@ -23684,7 +23698,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_notification_dra
 
 -- Dissect: Basic Data Notification Drawing Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_notification_drawing_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_notification_drawing_message, buffer(offset, size), "ANNd")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_notification_drawing_message, buffer(offset, size), "ANNd")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_notification_drawing_message)
   return offset + size
 end
@@ -23706,7 +23720,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_notification_dra
 
 -- Dissect: Basic Data Notification Drawing Percent Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_notification_drawing_percent_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_notification_drawing_percent_message, buffer(offset, size), "ANNp")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_notification_drawing_percent_message, buffer(offset, size), "ANNp")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_notification_drawing_percent_message)
   return offset + size
 end
@@ -23731,7 +23745,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_participant_mess
 
 -- Dissect: Basic Data Participant Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_participant_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_participant_message, buffer(offset, size), "BDp")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_participant_message, buffer(offset, size), "BDp")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_participant_message)
   return offset + size
 end
@@ -23753,7 +23767,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_participant_perm
 
 -- Dissect: Basic Data Participant Permissions Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_participant_permissions_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_participant_permissions_message, buffer(offset, size), "BDPp")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_participant_permissions_message, buffer(offset, size), "BDPp")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_participant_permissions_message)
   return offset + size
 end
@@ -23775,7 +23789,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_rate_message.man
 
 -- Dissect: Basic Data Rate Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_rate_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_rate_message, buffer(offset, size), "BDv")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_rate_message, buffer(offset, size), "BDv")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_rate_message)
   return offset + size
 end
@@ -23797,7 +23811,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_right_message.ma
 
 -- Dissect: Basic Data Right Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_right_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_right_message, buffer(offset, size), "BDRi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_right_message, buffer(offset, size), "BDRi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_right_message)
   return offset + size
 end
@@ -23819,7 +23833,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_sector_member_me
 
 -- Dissect: Basic Data Sector Member Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_sector_member_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_sector_member_message, buffer(offset, size), "BDSm")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_sector_member_message, buffer(offset, size), "BDSm")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_sector_member_message)
   return offset + size
 end
@@ -23844,7 +23858,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_sector_message.m
 
 -- Dissect: Basic Data Sector Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_sector_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_sector_message, buffer(offset, size), "BDs")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_sector_message, buffer(offset, size), "BDs")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_sector_message)
   return offset + size
 end
@@ -23866,7 +23880,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_settlement_arran
 
 -- Dissect: Basic Data Settlement Arrangements Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_settlement_arrangements_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_settlement_arrangements_message, buffer(offset, size), "BDSa")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_settlement_arrangements_message, buffer(offset, size), "BDSa")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_settlement_arrangements_message)
   return offset + size
 end
@@ -23888,7 +23902,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_share_message.ma
 
 -- Dissect: Basic Data Share Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_share_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_share_message, buffer(offset, size), "BDSh")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_share_message, buffer(offset, size), "BDSh")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_share_message)
   return offset + size
 end
@@ -23910,7 +23924,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_source_message.m
 
 -- Dissect: Basic Data Source Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_source_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_source_message, buffer(offset, size), "BDSr")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_source_message, buffer(offset, size), "BDSr")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_source_message)
   return offset + size
 end
@@ -23935,7 +23949,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_table_entry_mess
 
 -- Dissect: Basic Data Table Entry Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_table_entry_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_table_entry_message, buffer(offset, size), "BDTe")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_table_entry_message, buffer(offset, size), "BDTe")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_table_entry_message)
   return offset + size
 end
@@ -23957,7 +23971,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tax_rate_message
 
 -- Dissect: Basic Data Tax Rate Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tax_rate_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tax_rate_message, buffer(offset, size), "ATXr")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tax_rate_message, buffer(offset, size), "ATXr")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tax_rate_message)
   return offset + size
 end
@@ -23979,7 +23993,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tick_size_entry_
 
 -- Dissect: Basic Data Tick Size Entry Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tick_size_entry_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tick_size_entry_message, buffer(offset, size), "BDTz")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tick_size_entry_message, buffer(offset, size), "BDTz")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tick_size_entry_message)
   return offset + size
 end
@@ -24004,7 +24018,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tick_size_table_
 
 -- Dissect: Basic Data Tick Size Table Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tick_size_table_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tick_size_table_message, buffer(offset, size), "BDTs")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tick_size_table_message, buffer(offset, size), "BDTs")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tick_size_table_message)
   return offset + size
 end
@@ -24029,7 +24043,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tradable_message
 
 -- Dissect: Basic Data Tradable Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tradable_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tradable_message, buffer(offset, size), "BDt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tradable_message, buffer(offset, size), "BDt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tradable_message)
   return offset + size
 end
@@ -24051,7 +24065,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tradable_supplem
 
 -- Dissect: Basic Data Tradable Supplementary2 Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tradable_supplementary2_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tradable_supplementary2_message, buffer(offset, size), "BDy")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tradable_supplementary2_message, buffer(offset, size), "BDy")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tradable_supplementary2_message)
   return offset + size
 end
@@ -24073,7 +24087,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tradable_supplem
 
 -- Dissect: Basic Data Tradable Supplementary Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tradable_supplementary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tradable_supplementary_message, buffer(offset, size), "BDu")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_tradable_supplementary_message, buffer(offset, size), "BDu")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_tradable_supplementary_message)
   return offset + size
 end
@@ -24095,7 +24109,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_trade_type_messa
 
 -- Dissect: Basic Data Trade Type Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_trade_type_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_trade_type_message, buffer(offset, size), "BDTt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_trade_type_message, buffer(offset, size), "BDTt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_trade_type_message)
   return offset + size
 end
@@ -24117,7 +24131,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_trading_days_mes
 
 -- Dissect: Basic Data Trading Days Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_trading_days_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_trading_days_message, buffer(offset, size), "BDTd")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_trading_days_message, buffer(offset, size), "BDTd")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_trading_days_message)
   return offset + size
 end
@@ -24139,7 +24153,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_trading_scheme_m
 
 -- Dissect: Basic Data Trading Scheme Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_trading_scheme_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_trading_scheme_message, buffer(offset, size), "BDTm")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_trading_scheme_message, buffer(offset, size), "BDTm")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_trading_scheme_message)
   return offset + size
 end
@@ -24164,7 +24178,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_translation_tabl
 
 -- Dissect: Basic Data Translation Table Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_translation_table_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_translation_table_message, buffer(offset, size), "ATb")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_translation_table_message, buffer(offset, size), "ATb")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_translation_table_message)
   return offset + size
 end
@@ -24186,7 +24200,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_underlying_info_
 
 -- Dissect: Basic Data Underlying Info Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_underlying_info_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_underlying_info_message, buffer(offset, size), "BDUi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_underlying_info_message, buffer(offset, size), "BDUi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_underlying_info_message)
   return offset + size
 end
@@ -24208,7 +24222,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_utc_message.mand
 
 -- Dissect: Basic Data UTC Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_utc_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_utc_message, buffer(offset, size), "BDUt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.basic_data_utc_message, buffer(offset, size), "BDUt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.basic_data_utc_message)
   return offset + size
 end
@@ -24230,7 +24244,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_analytics_message.mand
 
 -- Dissect: Bond Analytics Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_analytics_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_analytics_message, buffer(offset, size), "BAn")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_analytics_message, buffer(offset, size), "BAn")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_analytics_message)
   return offset + size
 end
@@ -24252,7 +24266,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_report_external_messag
 
 -- Dissect: Bond Report External Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_report_external_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_report_external_message, buffer(offset, size), "BRe")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.bond_report_external_message, buffer(offset, size), "BRe")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.bond_report_external_message)
   return offset + size
 end
@@ -24274,7 +24288,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_flow_message.mandatory
 
 -- Dissect: Cash Flow Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_flow_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_flow_message, buffer(offset, size), "CFl")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.cash_flow_message, buffer(offset, size), "CFl")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.cash_flow_message)
   return offset + size
 end
@@ -24293,7 +24307,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.company_news_link_message.m
 
 -- Dissect: Company News Link Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.company_news_link_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.company_news_link_message, buffer(offset, size), "CDNl")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.company_news_link_message, buffer(offset, size), "CDNl")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.company_news_link_message)
   return offset + size
 end
@@ -24315,7 +24329,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.company_news_meta_message.m
 
 -- Dissect: Company News Meta Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.company_news_meta_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.company_news_meta_message, buffer(offset, size), "CDNm")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.company_news_meta_message, buffer(offset, size), "CDNm")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.company_news_meta_message)
   return offset + size
 end
@@ -24334,7 +24348,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.company_news_text_message.m
 
 -- Dissect: Company News Text Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.company_news_text_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.company_news_text_message, buffer(offset, size), "CDNt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.company_news_text_message, buffer(offset, size), "CDNt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.company_news_text_message)
   return offset + size
 end
@@ -24353,7 +24367,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corporate_action_link_messa
 
 -- Dissect: Corporate Action Link Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corporate_action_link_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.corporate_action_link_message, buffer(offset, size), "CDCl")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.corporate_action_link_message, buffer(offset, size), "CDCl")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corporate_action_link_message)
   return offset + size
 end
@@ -24375,7 +24389,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corporate_action_meta_messa
 
 -- Dissect: Corporate Action Meta Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corporate_action_meta_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.corporate_action_meta_message, buffer(offset, size), "CDCm")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.corporate_action_meta_message, buffer(offset, size), "CDCm")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corporate_action_meta_message)
   return offset + size
 end
@@ -24394,7 +24408,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corporate_action_text_messa
 
 -- Dissect: Corporate Action Text Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corporate_action_text_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.corporate_action_text_message, buffer(offset, size), "CDCt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.corporate_action_text_message, buffer(offset, size), "CDCt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.corporate_action_text_message)
   return offset + size
 end
@@ -24416,7 +24430,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_basic_data_message.m
 
 -- Dissect: End Of Basic Data Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_basic_data_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.end_of_basic_data_message, buffer(offset, size), "EOBd")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.end_of_basic_data_message, buffer(offset, size), "EOBd")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_basic_data_message)
   return offset + size
 end
@@ -24435,7 +24449,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_event_message.mandat
 
 -- Dissect: End Of Event Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_event_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.end_of_event_message, buffer(offset, size), "AEOb")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.end_of_event_message, buffer(offset, size), "AEOb")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_event_message)
   return offset + size
 end
@@ -24457,7 +24471,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_green_designation_activ
 
 -- Dissect: ESG Green Designation Activities Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_green_designation_activities_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esg_green_designation_activities_message, buffer(offset, size), "ESDa")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esg_green_designation_activities_message, buffer(offset, size), "ESDa")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_green_designation_activities_message)
   return offset + size
 end
@@ -24479,7 +24493,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_green_designation_link_
 
 -- Dissect: ESG Green Designation Link Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_green_designation_link_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esg_green_designation_link_message, buffer(offset, size), "ESDl")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esg_green_designation_link_message, buffer(offset, size), "ESDl")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_green_designation_link_message)
   return offset + size
 end
@@ -24501,7 +24515,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_green_designation_messa
 
 -- Dissect: ESG Green Designation Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_green_designation_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esg_green_designation_message, buffer(offset, size), "ESGd")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esg_green_designation_message, buffer(offset, size), "ESGd")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esg_green_designation_message)
   return offset + size
 end
@@ -24520,7 +24534,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esgeu_taxonomy_message.mand
 
 -- Dissect: ESGEU Taxonomy Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esgeu_taxonomy_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esgeu_taxonomy_message, buffer(offset, size), "ESEu")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esgeu_taxonomy_message, buffer(offset, size), "ESEu")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esgeu_taxonomy_message)
   return offset + size
 end
@@ -24539,7 +24553,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esgsfdr_mandatory_message.m
 
 -- Dissect: ESGSFDR Mandatory Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esgsfdr_mandatory_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esgsfdr_mandatory_message, buffer(offset, size), "ESRm")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esgsfdr_mandatory_message, buffer(offset, size), "ESRm")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esgsfdr_mandatory_message)
   return offset + size
 end
@@ -24558,7 +24572,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esgsfdr_voluntary_message.m
 
 -- Dissect: ESGSFDR Voluntary Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esgsfdr_voluntary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esgsfdr_voluntary_message, buffer(offset, size), "ESRv")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.esgsfdr_voluntary_message, buffer(offset, size), "ESRv")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.esgsfdr_voluntary_message)
   return offset + size
 end
@@ -24577,7 +24591,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_rate_message.manda
 
 -- Dissect: Exchange Rate Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_rate_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_rate_message, buffer(offset, size), "EXRt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_rate_message, buffer(offset, size), "EXRt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_rate_message)
   return offset + size
 end
@@ -24599,7 +24613,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_traded_product_mes
 
 -- Dissect: Exchange Traded Product Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_traded_product_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_traded_product_message, buffer(offset, size), "Mf")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.exchange_traded_product_message, buffer(offset, size), "Mf")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.exchange_traded_product_message)
   return offset + size
 end
@@ -24618,7 +24632,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fair_value_message.mandator
 
 -- Dissect: Fair Value Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fair_value_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fair_value_message, buffer(offset, size), "FAv")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fair_value_message, buffer(offset, size), "FAv")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fair_value_message)
   return offset + size
 end
@@ -24640,7 +24654,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fund_data_message.mandatory
 
 -- Dissect: Fund Data Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fund_data_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fund_data_message, buffer(offset, size), "ARUt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.fund_data_message, buffer(offset, size), "ARUt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fund_data_message)
   return offset + size
 end
@@ -24662,7 +24676,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.generic_value2_message.mand
 
 -- Dissect: Generic Value2 Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.generic_value2_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.generic_value2_message, buffer(offset, size), "GEw")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.generic_value2_message, buffer(offset, size), "GEw")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.generic_value2_message)
   return offset + size
 end
@@ -24684,7 +24698,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.generic_value_message.manda
 
 -- Dissect: Generic Value Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.generic_value_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.generic_value_message, buffer(offset, size), "GEv")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.generic_value_message, buffer(offset, size), "GEv")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.generic_value_message)
   return offset + size
 end
@@ -24706,7 +24720,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.implicit_cost_message.manda
 
 -- Dissect: Implicit Cost Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.implicit_cost_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.implicit_cost_message, buffer(offset, size), "Ic")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.implicit_cost_message, buffer(offset, size), "Ic")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.implicit_cost_message)
   return offset + size
 end
@@ -24728,7 +24742,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_analytics_message.man
 
 -- Dissect: Index Analytics Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_analytics_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_analytics_message, buffer(offset, size), "Ia")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_analytics_message, buffer(offset, size), "Ia")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_analytics_message)
   return offset + size
 end
@@ -24747,7 +24761,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_factor_message.mandat
 
 -- Dissect: Index Factor Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_factor_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_factor_message, buffer(offset, size), "ALFLi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_factor_message, buffer(offset, size), "ALFLi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_factor_message)
   return offset + size
 end
@@ -24769,7 +24783,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_member_message.mandat
 
 -- Dissect: Index Member Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_member_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_member_message, buffer(offset, size), "Im")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_member_message, buffer(offset, size), "Im")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_member_message)
   return offset + size
 end
@@ -24791,7 +24805,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_summary_message.manda
 
 -- Dissect: Index Summary Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_summary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_summary_message, buffer(offset, size), "ICl")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_summary_message, buffer(offset, size), "ICl")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_summary_message)
   return offset + size
 end
@@ -24813,7 +24827,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_update_message.mandat
 
 -- Dissect: Index Update Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_update_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_update_message, buffer(offset, size), "i")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.index_update_message, buffer(offset, size), "i")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.index_update_message)
   return offset + size
 end
@@ -24835,7 +24849,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.indicative_close_price_mess
 
 -- Dissect: Indicative Close Price Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.indicative_close_price_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.indicative_close_price_message, buffer(offset, size), "ICp")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.indicative_close_price_message, buffer(offset, size), "ICp")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.indicative_close_price_message)
   return offset + size
 end
@@ -24857,7 +24871,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_statistics_exten
 
 -- Dissect: Instrument Statistics Extended Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_statistics_extended_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_statistics_extended_message, buffer(offset, size), "INSb")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_statistics_extended_message, buffer(offset, size), "INSb")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_statistics_extended_message)
   return offset + size
 end
@@ -24879,7 +24893,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_statistics_messa
 
 -- Dissect: Instrument Statistics Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_statistics_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_statistics_message, buffer(offset, size), "INSs")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.instrument_statistics_message, buffer(offset, size), "INSs")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.instrument_statistics_message)
   return offset + size
 end
@@ -24901,7 +24915,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_indicator_message.ma
 
 -- Dissect: Market Indicator Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_indicator_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_indicator_message, buffer(offset, size), "MIu")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.market_indicator_message, buffer(offset, size), "MIu")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.market_indicator_message)
   return offset + size
 end
@@ -24923,7 +24937,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.median_price_message.mandat
 
 -- Dissect: Median Price Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.median_price_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.median_price_message, buffer(offset, size), "MDp")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.median_price_message, buffer(offset, size), "MDp")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.median_price_message)
   return offset + size
 end
@@ -24942,7 +24956,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_loan_lease_deposit_vi
 
 -- Dissect: Metal Loan Lease Deposit VIPT Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_loan_lease_deposit_vipt_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_loan_lease_deposit_vipt_message, buffer(offset, size), "MLLd")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_loan_lease_deposit_vipt_message, buffer(offset, size), "MLLd")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_loan_lease_deposit_vipt_message)
   return offset + size
 end
@@ -24961,7 +24975,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_options_daily_volumes
 
 -- Dissect: Metal Options Daily Volumes Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_options_daily_volumes_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_options_daily_volumes_message, buffer(offset, size), "MODv")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_options_daily_volumes_message, buffer(offset, size), "MODv")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_options_daily_volumes_message)
   return offset + size
 end
@@ -24980,7 +24994,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_volume_in_price_tranc
 
 -- Dissect: Metal Volume In Price Tranches Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_volume_in_price_tranches_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_volume_in_price_tranches_message, buffer(offset, size), "MVPt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_volume_in_price_tranches_message, buffer(offset, size), "MVPt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_volume_in_price_tranches_message)
   return offset + size
 end
@@ -24999,7 +25013,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_volumes_message.manda
 
 -- Dissect: Metal Volumes Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_volumes_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_volumes_message, buffer(offset, size), "MEDv")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.metal_volumes_message, buffer(offset, size), "MEDv")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.metal_volumes_message)
   return offset + size
 end
@@ -25021,7 +25035,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.net_order_imbalance_indicat
 
 -- Dissect: Net Order Imbalance Indicator Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.net_order_imbalance_indicator_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.net_order_imbalance_indicator_message, buffer(offset, size), "NOIi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.net_order_imbalance_indicator_message, buffer(offset, size), "NOIi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.net_order_imbalance_indicator_message)
   return offset + size
 end
@@ -25040,7 +25054,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.news_message.mandatory = { 
 
 -- Dissect: News Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.news_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.news_message, buffer(offset, size), "NEw")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.news_message, buffer(offset, size), "NEw")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.news_message)
   return offset + size
 end
@@ -25062,7 +25076,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.notification_message.mandat
 
 -- Dissect: Notification Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.notification_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.notification_message, buffer(offset, size), "NOt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.notification_message, buffer(offset, size), "NOt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.notification_message)
   return offset + size
 end
@@ -25084,7 +25098,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.open_interest_message.manda
 
 -- Dissect: Open Interest Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.open_interest_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.open_interest_message, buffer(offset, size), "Oi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.open_interest_message, buffer(offset, size), "Oi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.open_interest_message)
   return offset + size
 end
@@ -25106,7 +25120,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_mbo_message.mandatory
 
 -- Dissect: Order MBO Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_mbo_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_mbo_message, buffer(offset, size), "n")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_mbo_message, buffer(offset, size), "n")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_mbo_message)
   return offset + size
 end
@@ -25128,7 +25142,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_price_statistics_mess
 
 -- Dissect: Order Price Statistics Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_price_statistics_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_price_statistics_message, buffer(offset, size), "OPs")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.order_price_statistics_message, buffer(offset, size), "OPs")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.order_price_statistics_message)
   return offset + size
 end
@@ -25150,7 +25164,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_coverage_message.
 
 -- Dissect: Orderbook Coverage Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_coverage_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_coverage_message, buffer(offset, size), "OBc")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_coverage_message, buffer(offset, size), "OBc")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_coverage_message)
   return offset + size
 end
@@ -25172,7 +25186,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_message.mandatory
 
 -- Dissect: Orderbook Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_message, buffer(offset, size), "o")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_message, buffer(offset, size), "o")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_message)
   return offset + size
 end
@@ -25194,7 +25208,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_reference_price_m
 
 -- Dissect: Orderbook Reference Price Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_reference_price_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_reference_price_message, buffer(offset, size), "OBRf")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_reference_price_message, buffer(offset, size), "OBRf")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_reference_price_message)
   return offset + size
 end
@@ -25216,7 +25230,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_state_message.man
 
 -- Dissect: Orderbook State Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_state_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_state_message, buffer(offset, size), "u")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_state_message, buffer(offset, size), "u")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_state_message)
   return offset + size
 end
@@ -25238,7 +25252,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_summary_message.m
 
 -- Dissect: Orderbook Summary Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_summary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_summary_message, buffer(offset, size), "m")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.orderbook_summary_message, buffer(offset, size), "m")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.orderbook_summary_message)
   return offset + size
 end
@@ -25260,7 +25274,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quote_message.mandatory = {
 
 -- Dissect: Quote Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quote_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quote_message, buffer(offset, size), "QUOt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quote_message, buffer(offset, size), "QUOt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quote_message)
   return offset + size
 end
@@ -25282,7 +25296,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quote_request_message.manda
 
 -- Dissect: Quote Request Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quote_request_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quote_request_message, buffer(offset, size), "QURq")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.quote_request_message, buffer(offset, size), "QURq")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.quote_request_message)
   return offset + size
 end
@@ -25304,7 +25318,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rate_message.mandatory = { 
 
 -- Dissect: Rate Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rate_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rate_message, buffer(offset, size), "RAt")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.rate_message, buffer(offset, size), "RAt")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.rate_message)
   return offset + size
 end
@@ -25326,7 +25340,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.round_trip_cost_message.man
 
 -- Dissect: Round Trip Cost Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.round_trip_cost_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.round_trip_cost_message, buffer(offset, size), "RTc")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.round_trip_cost_message, buffer(offset, size), "RTc")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.round_trip_cost_message)
   return offset + size
 end
@@ -25348,7 +25362,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.settlement_price_message.ma
 
 -- Dissect: Settlement Price Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.settlement_price_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.settlement_price_message, buffer(offset, size), "p")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.settlement_price_message, buffer(offset, size), "p")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.settlement_price_message)
   return offset + size
 end
@@ -25370,7 +25384,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_message.mandatory = {
 
 -- Dissect: Trade Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_message, buffer(offset, size), "t")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_message, buffer(offset, size), "t")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_message)
   return offset + size
 end
@@ -25392,7 +25406,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_primary_message.manda
 
 -- Dissect: Trade Primary Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_primary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_primary_message, buffer(offset, size), "a")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_primary_message, buffer(offset, size), "a")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_primary_message)
   return offset + size
 end
@@ -25414,7 +25428,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_report_external_messa
 
 -- Dissect: Trade Report External Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_report_external_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_report_external_message, buffer(offset, size), "TRe")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_report_external_message, buffer(offset, size), "TRe")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_report_external_message)
   return offset + size
 end
@@ -25436,7 +25450,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_report_message.mandat
 
 -- Dissect: Trade Report Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_report_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_report_message, buffer(offset, size), "b")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_report_message, buffer(offset, size), "b")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_report_message)
   return offset + size
 end
@@ -25458,7 +25472,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_statistics_message.ma
 
 -- Dissect: Trade Statistics Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_statistics_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_statistics_message, buffer(offset, size), "w")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_statistics_message, buffer(offset, size), "w")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_statistics_message)
   return offset + size
 end
@@ -25480,7 +25494,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_supplementary_message
 
 -- Dissect: Trade Supplementary Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_supplementary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_supplementary_message, buffer(offset, size), "ABSi")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.trade_supplementary_message, buffer(offset, size), "ABSi")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.trade_supplementary_message)
   return offset + size
 end
@@ -25502,7 +25516,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.turnover_list_update_messag
 
 -- Dissect: Turnover List Update Message
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.turnover_list_update_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.turnover_list_update_message, buffer(offset, size), "TLu")
+  parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.turnover_list_update_message, buffer(offset, size), "TLu")
   nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.tip_fields(buffer, packet, parent, tokens, nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.turnover_list_update_message)
   return offset + size
 end
@@ -25624,7 +25638,10 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.messages = {
 -- Nasdaq NordicMarkets ConsolidatedFeed Tip 3.10.18.7 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -25644,25 +25661,27 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accepted_sequence_number.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accepted_session = {}
 
 -- Size: Accepted Session
@@ -25680,12 +25699,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accepted_session.dissect = 
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -25714,12 +25735,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_type.dissect 
   local value = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_type.parse(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_text = {}
 
 -- Display: Debug Text
@@ -25733,12 +25756,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_text.dissect = functi
   local value = range:string()
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.packet_length = {}
 
 -- Size: Packet Length
@@ -25759,12 +25784,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.packet_length.dissect = fun
   local value = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.packet_length.parse(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.password = {}
 
 -- Size: Password
@@ -25782,12 +25809,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.password.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -25813,12 +25842,15 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reject_reason_code.dissect 
   local value = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reject_reason_code.parse(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -25838,25 +25870,28 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.requested_sequence_number.d
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.requested_session = {}
 
 -- Size: Requested Session
@@ -25874,12 +25909,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.requested_session.dissect =
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Raw sequenced message bytes
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message = {}
 
 -- Display: Sequenced Message
@@ -25893,12 +25930,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message.dissect =
   local value = range:bytes():tohex(false, " ")
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -25919,12 +25958,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message_type.diss
   local value = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message_type.parse(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -25954,12 +25995,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_type.dissect 
   local value = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_type.parse(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Raw unsequenced message bytes
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -25973,12 +26016,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message.dissect
   local value = range:bytes():tohex(false, " ")
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -25999,12 +26044,14 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message_type.di
   local value = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message_type.parse(range)
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.username = {}
 
 -- Size: Username
@@ -26022,7 +26069,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.username.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -26032,7 +26079,10 @@ end
 -- Dissect Nasdaq NordicMarkets ConsolidatedFeed Tip 3.10.18.7
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_session = {}
 
 -- Display: End Of Session
@@ -26049,7 +26099,10 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_session.dissect = fu
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -26090,7 +26143,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_data_packet.disse
   local type = buffer(tokens[1].offset, tokens[1].length):string()
   local message = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.messages[type]
   if message == nil then
-    local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sequenced_data_packet, buffer(offset, size))
+    local item = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sequenced_data_packet, buffer(offset, size))
     item:add_proto_expert_info(nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.unknown_message, "Unknown tip message type: "..type)
   else
     message.dissect(buffer, offset, size, packet, parent, tokens)
@@ -26100,7 +26153,10 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_data_packet.disse
   return offset + size, type
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -26126,12 +26182,12 @@ end
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -26140,7 +26196,10 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_rejected_packet.disse
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -26177,12 +26236,12 @@ end
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -26191,7 +26250,10 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_accepted_packet.disse
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -26230,12 +26292,12 @@ end
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -26244,7 +26306,9 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_packet.dissect = func
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -26267,7 +26331,9 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_payload.dissect = fu
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -26297,12 +26363,12 @@ end
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -26311,7 +26377,9 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_header.dissec
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -26344,16 +26412,16 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_soup_bin_tcp_packet.
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -26390,7 +26458,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -26442,7 +26512,10 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet.dissect = fun
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.logout_request = {}
 
 -- Display: Logout Request
@@ -26459,7 +26532,10 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.logout_request.dissect = fu
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -26476,7 +26552,10 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_heartbeat.dissect = 
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -26520,11 +26599,11 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_data_packet.dis
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -26535,7 +26614,10 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_data_packet.dis
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -26573,12 +26655,12 @@ end
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -26587,7 +26669,9 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_request_packet.dissec
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -26609,7 +26693,9 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_payload.dissect = fu
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -26639,12 +26725,12 @@ end
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -26653,7 +26739,9 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_header.dissec
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -26686,16 +26774,16 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_soup_bin_tcp_packet.
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -26732,7 +26820,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -26880,12 +26970,12 @@ function omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.dissector(buff
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7, buffer(), omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7, buffer(), omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.description, "("..buffer:len().." Bytes)")
     return nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7, buffer(), omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7, buffer(), omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.description, "("..buffer:len().." Bytes)")
   return nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet.dissect(buffer, packet, protocol)
 end
 

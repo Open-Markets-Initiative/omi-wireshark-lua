@@ -226,6 +226,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -253,7 +267,9 @@ end
 -- Eurex T7 Edci Fbe 14.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Affected Cl Ord Id
+
 eurex_t7_edci_fbe_v14_0.affected_cl_ord_id = {}
 
 -- Size: Affected Cl Ord Id
@@ -279,12 +295,14 @@ eurex_t7_edci_fbe_v14_0.affected_cl_ord_id.dissect = function(buffer, offset, pa
   local value = eurex_t7_edci_fbe_v14_0.affected_cl_ord_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.affected_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.affected_cl_ord_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.affected_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Affected Fix Cl Ord Id
+
 eurex_t7_edci_fbe_v14_0.affected_fix_cl_ord_id = {}
 
 -- Size: Affected Fix Cl Ord Id
@@ -312,12 +330,14 @@ eurex_t7_edci_fbe_v14_0.affected_fix_cl_ord_id.dissect = function(buffer, offset
     display = "Affected Fix Cl Ord Id: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.affected_fix_cl_ord_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.affected_fix_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Affected Fix Orig Cl Ord Id
+
 eurex_t7_edci_fbe_v14_0.affected_fix_orig_cl_ord_id = {}
 
 -- Size: Affected Fix Orig Cl Ord Id
@@ -345,12 +365,14 @@ eurex_t7_edci_fbe_v14_0.affected_fix_orig_cl_ord_id.dissect = function(buffer, o
     display = "Affected Fix Orig Cl Ord Id: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.affected_fix_orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.affected_fix_orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Affected Order Id
+
 eurex_t7_edci_fbe_v14_0.affected_order_id = {}
 
 -- Size: Affected Order Id
@@ -376,12 +398,14 @@ eurex_t7_edci_fbe_v14_0.affected_order_id.dissect = function(buffer, offset, pac
   local value = eurex_t7_edci_fbe_v14_0.affected_order_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.affected_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.affected_order_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.affected_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Affected Orig Cl Ord Id
+
 eurex_t7_edci_fbe_v14_0.affected_orig_cl_ord_id = {}
 
 -- Size: Affected Orig Cl Ord Id
@@ -407,12 +431,14 @@ eurex_t7_edci_fbe_v14_0.affected_orig_cl_ord_id.dissect = function(buffer, offse
   local value = eurex_t7_edci_fbe_v14_0.affected_orig_cl_ord_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.affected_orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.affected_orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.affected_orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Alignment Padding
+-- ***********************************************************************
+-- Alignment Padding: Alignment
+
 eurex_t7_edci_fbe_v14_0.alignment_padding = {}
 
 -- Size: Alignment Padding
@@ -433,12 +459,14 @@ eurex_t7_edci_fbe_v14_0.alignment_padding.dissect = function(buffer, offset, pac
   local value = eurex_t7_edci_fbe_v14_0.alignment_padding.parse(range):tohex(false, " ")
   local display = eurex_t7_edci_fbe_v14_0.alignment_padding.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.alignment_padding, range, range:raw(), display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.alignment_padding, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Id
+
 eurex_t7_edci_fbe_v14_0.appl_id = {}
 
 -- Size: Appl Id
@@ -466,12 +494,14 @@ eurex_t7_edci_fbe_v14_0.appl_id.dissect = function(buffer, offset, packet, paren
   local value = eurex_t7_edci_fbe_v14_0.appl_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.appl_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.appl_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.appl_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Seq Indicator
+
 eurex_t7_edci_fbe_v14_0.appl_seq_indicator = {}
 
 -- Size: Appl Seq Indicator
@@ -502,12 +532,14 @@ eurex_t7_edci_fbe_v14_0.appl_seq_indicator.dissect = function(buffer, offset, pa
   local value = eurex_t7_edci_fbe_v14_0.appl_seq_indicator.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.appl_seq_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.appl_seq_indicator, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.appl_seq_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Body Len
+
 eurex_t7_edci_fbe_v14_0.body_len = {}
 
 -- Size: Body Len
@@ -533,12 +565,14 @@ eurex_t7_edci_fbe_v14_0.body_len.dissect = function(buffer, offset, packet, pare
   local value = eurex_t7_edci_fbe_v14_0.body_len.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.body_len.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.body_len, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.body_len, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cl Ord Id
+
 eurex_t7_edci_fbe_v14_0.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -564,12 +598,14 @@ eurex_t7_edci_fbe_v14_0.cl_ord_id.dissect = function(buffer, offset, packet, par
   local value = eurex_t7_edci_fbe_v14_0.cl_ord_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Crossed Indicator
+
 eurex_t7_edci_fbe_v14_0.crossed_indicator = {}
 
 -- Size: Crossed Indicator
@@ -600,12 +636,14 @@ eurex_t7_edci_fbe_v14_0.crossed_indicator.dissect = function(buffer, offset, pac
   local value = eurex_t7_edci_fbe_v14_0.crossed_indicator.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.crossed_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.crossed_indicator, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.crossed_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cum Qty
+
 eurex_t7_edci_fbe_v14_0.cum_qty = {}
 
 -- Size: Cum Qty
@@ -642,12 +680,14 @@ eurex_t7_edci_fbe_v14_0.cum_qty.dissect = function(buffer, offset, packet, paren
   local value = eurex_t7_edci_fbe_v14_0.cum_qty.translate(raw)
   local display = eurex_t7_edci_fbe_v14_0.cum_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cust Order Handling Inst
+
 eurex_t7_edci_fbe_v14_0.cust_order_handling_inst = {}
 
 -- Size: Cust Order Handling Inst
@@ -697,12 +737,14 @@ eurex_t7_edci_fbe_v14_0.cust_order_handling_inst.dissect = function(buffer, offs
 
   local display = eurex_t7_edci_fbe_v14_0.cust_order_handling_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.cust_order_handling_inst, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.cust_order_handling_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cxl Qty
+
 eurex_t7_edci_fbe_v14_0.cxl_qty = {}
 
 -- Size: Cxl Qty
@@ -739,12 +781,14 @@ eurex_t7_edci_fbe_v14_0.cxl_qty.dissect = function(buffer, offset, packet, paren
   local value = eurex_t7_edci_fbe_v14_0.cxl_qty.translate(raw)
   local display = eurex_t7_edci_fbe_v14_0.cxl_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.cxl_qty, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.cxl_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Default Cstm Appl Ver Id
+
 eurex_t7_edci_fbe_v14_0.default_cstm_appl_ver_id = {}
 
 -- Size: Default Cstm Appl Ver Id
@@ -783,12 +827,14 @@ eurex_t7_edci_fbe_v14_0.default_cstm_appl_ver_id.dissect = function(buffer, offs
     display = "Default Cstm Appl Ver Id: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.default_cstm_appl_ver_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.default_cstm_appl_ver_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Default Cstm Appl Ver Sub Id
+
 eurex_t7_edci_fbe_v14_0.default_cstm_appl_ver_sub_id = {}
 
 -- Size: Default Cstm Appl Ver Sub Id
@@ -820,12 +866,14 @@ eurex_t7_edci_fbe_v14_0.default_cstm_appl_ver_sub_id.dissect = function(buffer, 
     display = "Default Cstm Appl Ver Sub Id: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.default_cstm_appl_ver_sub_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.default_cstm_appl_ver_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Id
+
 eurex_t7_edci_fbe_v14_0.exec_id = {}
 
 -- Size: Exec Id
@@ -846,19 +894,21 @@ eurex_t7_edci_fbe_v14_0.exec_id.dissect = function(buffer, offset, packet, paren
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Exec Id: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Inst
+
 eurex_t7_edci_fbe_v14_0.exec_inst = {}
 
 -- Size: Exec Inst
@@ -895,12 +945,14 @@ eurex_t7_edci_fbe_v14_0.exec_inst.dissect = function(buffer, offset, packet, par
   local value = eurex_t7_edci_fbe_v14_0.exec_inst.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.exec_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.exec_inst, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.exec_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Type
+
 eurex_t7_edci_fbe_v14_0.exec_type = {}
 
 -- Size: Exec Type
@@ -956,12 +1008,14 @@ eurex_t7_edci_fbe_v14_0.exec_type.dissect = function(buffer, offset, packet, par
 
   local display = eurex_t7_edci_fbe_v14_0.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.exec_type, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Executing Trader
+
 eurex_t7_edci_fbe_v14_0.executing_trader = {}
 
 -- Size: Executing Trader
@@ -987,12 +1041,14 @@ eurex_t7_edci_fbe_v14_0.executing_trader.dissect = function(buffer, offset, pack
   local value = eurex_t7_edci_fbe_v14_0.executing_trader.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.executing_trader.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.executing_trader, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.executing_trader, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Executing Trader Qualifier
+
 eurex_t7_edci_fbe_v14_0.executing_trader_qualifier = {}
 
 -- Size: Executing Trader Qualifier
@@ -1023,12 +1079,14 @@ eurex_t7_edci_fbe_v14_0.executing_trader_qualifier.dissect = function(buffer, of
   local value = eurex_t7_edci_fbe_v14_0.executing_trader_qualifier.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.executing_trader_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.executing_trader_qualifier, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.executing_trader_qualifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expire Date
+
 eurex_t7_edci_fbe_v14_0.expire_date = {}
 
 -- Size: Expire Date
@@ -1054,12 +1112,14 @@ eurex_t7_edci_fbe_v14_0.expire_date.dissect = function(buffer, offset, packet, p
   local value = eurex_t7_edci_fbe_v14_0.expire_date.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.expire_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.expire_date, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.expire_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Exec Id
+
 eurex_t7_edci_fbe_v14_0.fill_exec_id = {}
 
 -- Size: Fill Exec Id
@@ -1085,12 +1145,14 @@ eurex_t7_edci_fbe_v14_0.fill_exec_id.dissect = function(buffer, offset, packet, 
   local value = eurex_t7_edci_fbe_v14_0.fill_exec_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.fill_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.fill_exec_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.fill_exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Match Id
+
 eurex_t7_edci_fbe_v14_0.fill_match_id = {}
 
 -- Size: Fill Match Id
@@ -1116,12 +1178,14 @@ eurex_t7_edci_fbe_v14_0.fill_match_id.dissect = function(buffer, offset, packet,
   local value = eurex_t7_edci_fbe_v14_0.fill_match_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.fill_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.fill_match_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.fill_match_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Px
+
 eurex_t7_edci_fbe_v14_0.fill_px = {}
 
 -- Size: Fill Px
@@ -1158,12 +1222,14 @@ eurex_t7_edci_fbe_v14_0.fill_px.dissect = function(buffer, offset, packet, paren
   local value = eurex_t7_edci_fbe_v14_0.fill_px.translate(raw)
   local display = eurex_t7_edci_fbe_v14_0.fill_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.fill_px, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.fill_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Qty
+
 eurex_t7_edci_fbe_v14_0.fill_qty = {}
 
 -- Size: Fill Qty
@@ -1200,12 +1266,14 @@ eurex_t7_edci_fbe_v14_0.fill_qty.dissect = function(buffer, offset, packet, pare
   local value = eurex_t7_edci_fbe_v14_0.fill_qty.translate(raw)
   local display = eurex_t7_edci_fbe_v14_0.fill_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.fill_qty, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.fill_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fix Cl Ord Id
+
 eurex_t7_edci_fbe_v14_0.fix_cl_ord_id = {}
 
 -- Size: Fix Cl Ord Id
@@ -1233,12 +1301,14 @@ eurex_t7_edci_fbe_v14_0.fix_cl_ord_id.dissect = function(buffer, offset, packet,
     display = "Fix Cl Ord Id: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.fix_cl_ord_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.fix_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fix Orig Cl Ord Id
+
 eurex_t7_edci_fbe_v14_0.fix_orig_cl_ord_id = {}
 
 -- Size: Fix Orig Cl Ord Id
@@ -1266,12 +1336,14 @@ eurex_t7_edci_fbe_v14_0.fix_orig_cl_ord_id.dissect = function(buffer, offset, pa
     display = "Fix Orig Cl Ord Id: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.fix_orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.fix_orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Free Text 1
+
 eurex_t7_edci_fbe_v14_0.free_text_1 = {}
 
 -- Size: Free Text 1
@@ -1299,12 +1371,14 @@ eurex_t7_edci_fbe_v14_0.free_text_1.dissect = function(buffer, offset, packet, p
     display = "Free Text 1: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.free_text_1, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.free_text_1, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Free Text 2
+
 eurex_t7_edci_fbe_v14_0.free_text_2 = {}
 
 -- Size: Free Text 2
@@ -1332,12 +1406,14 @@ eurex_t7_edci_fbe_v14_0.free_text_2.dissect = function(buffer, offset, packet, p
     display = "Free Text 2: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.free_text_2, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.free_text_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Free Text 3
+
 eurex_t7_edci_fbe_v14_0.free_text_3 = {}
 
 -- Size: Free Text 3
@@ -1365,12 +1441,14 @@ eurex_t7_edci_fbe_v14_0.free_text_3.dissect = function(buffer, offset, packet, p
     display = "Free Text 3: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.free_text_3, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.free_text_3, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Heart Bt Int
+
 eurex_t7_edci_fbe_v14_0.heart_bt_int = {}
 
 -- Size: Heart Bt Int
@@ -1396,12 +1474,14 @@ eurex_t7_edci_fbe_v14_0.heart_bt_int.dissect = function(buffer, offset, packet, 
   local value = eurex_t7_edci_fbe_v14_0.heart_bt_int.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.heart_bt_int.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.heart_bt_int, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.heart_bt_int, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Fragment
+
 eurex_t7_edci_fbe_v14_0.last_fragment = {}
 
 -- Size: Last Fragment
@@ -1432,12 +1512,14 @@ eurex_t7_edci_fbe_v14_0.last_fragment.dissect = function(buffer, offset, packet,
   local value = eurex_t7_edci_fbe_v14_0.last_fragment.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.last_fragment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.last_fragment, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.last_fragment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leaves Qty
+
 eurex_t7_edci_fbe_v14_0.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1474,12 +1556,14 @@ eurex_t7_edci_fbe_v14_0.leaves_qty.dissect = function(buffer, offset, packet, pa
   local value = eurex_t7_edci_fbe_v14_0.leaves_qty.translate(raw)
   local display = eurex_t7_edci_fbe_v14_0.leaves_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Id
+
 eurex_t7_edci_fbe_v14_0.market_id = {}
 
 -- Size: Market Id
@@ -1510,12 +1594,14 @@ eurex_t7_edci_fbe_v14_0.market_id.dissect = function(buffer, offset, packet, par
   local value = eurex_t7_edci_fbe_v14_0.market_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.market_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Segment Id
+
 eurex_t7_edci_fbe_v14_0.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -1541,12 +1627,14 @@ eurex_t7_edci_fbe_v14_0.market_segment_id.dissect = function(buffer, offset, pac
   local value = eurex_t7_edci_fbe_v14_0.market_segment_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Match Type
+
 eurex_t7_edci_fbe_v14_0.match_type = {}
 
 -- Size: Match Type
@@ -1586,12 +1674,14 @@ eurex_t7_edci_fbe_v14_0.match_type.dissect = function(buffer, offset, packet, pa
   local value = eurex_t7_edci_fbe_v14_0.match_type.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.match_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.match_type, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.match_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Seq Num
+
 eurex_t7_edci_fbe_v14_0.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -1617,12 +1707,14 @@ eurex_t7_edci_fbe_v14_0.msg_seq_num.dissect = function(buffer, offset, packet, p
   local value = eurex_t7_edci_fbe_v14_0.msg_seq_num.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Affected Orders
+
 eurex_t7_edci_fbe_v14_0.no_affected_orders = {}
 
 -- Size: No Affected Orders
@@ -1648,12 +1740,14 @@ eurex_t7_edci_fbe_v14_0.no_affected_orders.dissect = function(buffer, offset, pa
   local value = eurex_t7_edci_fbe_v14_0.no_affected_orders.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.no_affected_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.no_affected_orders, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.no_affected_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Fills
+
 eurex_t7_edci_fbe_v14_0.no_fills = {}
 
 -- Size: No Fills
@@ -1679,12 +1773,14 @@ eurex_t7_edci_fbe_v14_0.no_fills.dissect = function(buffer, offset, packet, pare
   local value = eurex_t7_edci_fbe_v14_0.no_fills.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.no_fills.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.no_fills, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.no_fills, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Partitions
+
 eurex_t7_edci_fbe_v14_0.no_partitions = {}
 
 -- Size: No Partitions
@@ -1710,12 +1806,14 @@ eurex_t7_edci_fbe_v14_0.no_partitions.dissect = function(buffer, offset, packet,
   local value = eurex_t7_edci_fbe_v14_0.no_partitions.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.no_partitions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.no_partitions, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.no_partitions, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Sessions
+
 eurex_t7_edci_fbe_v14_0.no_sessions = {}
 
 -- Size: No Sessions
@@ -1741,12 +1839,14 @@ eurex_t7_edci_fbe_v14_0.no_sessions.dissect = function(buffer, offset, packet, p
   local value = eurex_t7_edci_fbe_v14_0.no_sessions.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.no_sessions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.no_sessions, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.no_sessions, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Status
+
 eurex_t7_edci_fbe_v14_0.ord_status = {}
 
 -- Size: Ord Status
@@ -1796,12 +1896,14 @@ eurex_t7_edci_fbe_v14_0.ord_status.dissect = function(buffer, offset, packet, pa
 
   local display = eurex_t7_edci_fbe_v14_0.ord_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.ord_status, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.ord_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Type
+
 eurex_t7_edci_fbe_v14_0.ord_type = {}
 
 -- Size: Ord Type
@@ -1838,12 +1940,14 @@ eurex_t7_edci_fbe_v14_0.ord_type.dissect = function(buffer, offset, packet, pare
   local value = eurex_t7_edci_fbe_v14_0.ord_type.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.ord_type, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 eurex_t7_edci_fbe_v14_0.order_id = {}
 
 -- Size: Order Id
@@ -1869,12 +1973,14 @@ eurex_t7_edci_fbe_v14_0.order_id.dissect = function(buffer, offset, packet, pare
   local value = eurex_t7_edci_fbe_v14_0.order_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Qty
+
 eurex_t7_edci_fbe_v14_0.order_qty = {}
 
 -- Size: Order Qty
@@ -1911,12 +2017,14 @@ eurex_t7_edci_fbe_v14_0.order_qty.dissect = function(buffer, offset, packet, par
   local value = eurex_t7_edci_fbe_v14_0.order_qty.translate(raw)
   local display = eurex_t7_edci_fbe_v14_0.order_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.order_qty, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orig Cl Ord Id
+
 eurex_t7_edci_fbe_v14_0.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -1942,12 +2050,14 @@ eurex_t7_edci_fbe_v14_0.orig_cl_ord_id.dissect = function(buffer, offset, packet
   local value = eurex_t7_edci_fbe_v14_0.orig_cl_ord_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad2
+
 eurex_t7_edci_fbe_v14_0.pad2 = {}
 
 -- Size: Pad2
@@ -1968,12 +2078,14 @@ eurex_t7_edci_fbe_v14_0.pad2.dissect = function(buffer, offset, packet, parent)
   local value = eurex_t7_edci_fbe_v14_0.pad2.parse(range):tohex(false, " ")
   local display = eurex_t7_edci_fbe_v14_0.pad2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.pad2, range, range:raw(), display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.pad2, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad2v2
+
 eurex_t7_edci_fbe_v14_0.pad2v2 = {}
 
 -- Size: Pad2v2
@@ -1994,12 +2106,14 @@ eurex_t7_edci_fbe_v14_0.pad2v2.dissect = function(buffer, offset, packet, parent
   local value = eurex_t7_edci_fbe_v14_0.pad2v2.parse(range):tohex(false, " ")
   local display = eurex_t7_edci_fbe_v14_0.pad2v2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.pad2v2, range, range:raw(), display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.pad2v2, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad3
+
 eurex_t7_edci_fbe_v14_0.pad3 = {}
 
 -- Size: Pad3
@@ -2020,12 +2134,14 @@ eurex_t7_edci_fbe_v14_0.pad3.dissect = function(buffer, offset, packet, parent)
   local value = eurex_t7_edci_fbe_v14_0.pad3.parse(range):tohex(false, " ")
   local display = eurex_t7_edci_fbe_v14_0.pad3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.pad3, range, range:raw(), display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.pad3, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad4
+
 eurex_t7_edci_fbe_v14_0.pad4 = {}
 
 -- Size: Pad4
@@ -2046,12 +2162,14 @@ eurex_t7_edci_fbe_v14_0.pad4.dissect = function(buffer, offset, packet, parent)
   local value = eurex_t7_edci_fbe_v14_0.pad4.parse(range):tohex(false, " ")
   local display = eurex_t7_edci_fbe_v14_0.pad4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.pad4, range, range:raw(), display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.pad4, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad6
+
 eurex_t7_edci_fbe_v14_0.pad6 = {}
 
 -- Size: Pad6
@@ -2072,12 +2190,14 @@ eurex_t7_edci_fbe_v14_0.pad6.dissect = function(buffer, offset, packet, parent)
   local value = eurex_t7_edci_fbe_v14_0.pad6.parse(range):tohex(false, " ")
   local display = eurex_t7_edci_fbe_v14_0.pad6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.pad6, range, range:raw(), display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.pad6, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad7
+
 eurex_t7_edci_fbe_v14_0.pad7 = {}
 
 -- Size: Pad7
@@ -2098,12 +2218,14 @@ eurex_t7_edci_fbe_v14_0.pad7.dissect = function(buffer, offset, packet, parent)
   local value = eurex_t7_edci_fbe_v14_0.pad7.parse(range):tohex(false, " ")
   local display = eurex_t7_edci_fbe_v14_0.pad7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.pad7, range, range:raw(), display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.pad7, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Partition Id
+
 eurex_t7_edci_fbe_v14_0.partition_id = {}
 
 -- Size: Partition Id
@@ -2129,12 +2251,14 @@ eurex_t7_edci_fbe_v14_0.partition_id.dissect = function(buffer, offset, packet, 
   local value = eurex_t7_edci_fbe_v14_0.partition_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.partition_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.partition_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.partition_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party End Client Identification
+
 eurex_t7_edci_fbe_v14_0.party_end_client_identification = {}
 
 -- Size: Party End Client Identification
@@ -2162,12 +2286,14 @@ eurex_t7_edci_fbe_v14_0.party_end_client_identification.dissect = function(buffe
     display = "Party End Client Identification: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_end_client_identification, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_end_client_identification, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Executing Firm
+
 eurex_t7_edci_fbe_v14_0.party_executing_firm = {}
 
 -- Size: Party Executing Firm
@@ -2195,12 +2321,14 @@ eurex_t7_edci_fbe_v14_0.party_executing_firm.dissect = function(buffer, offset, 
     display = "Party Executing Firm: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_executing_firm, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_executing_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Client Id
+
 eurex_t7_edci_fbe_v14_0.party_id_client_id = {}
 
 -- Size: Party Id Client Id
@@ -2226,12 +2354,14 @@ eurex_t7_edci_fbe_v14_0.party_id_client_id.dissect = function(buffer, offset, pa
   local value = eurex_t7_edci_fbe_v14_0.party_id_client_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.party_id_client_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_id_client_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_id_client_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Executing Trader
+
 eurex_t7_edci_fbe_v14_0.party_id_executing_trader = {}
 
 -- Size: Party Id Executing Trader
@@ -2257,12 +2387,14 @@ eurex_t7_edci_fbe_v14_0.party_id_executing_trader.dissect = function(buffer, off
   local value = eurex_t7_edci_fbe_v14_0.party_id_executing_trader.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.party_id_executing_trader.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_id_executing_trader, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_id_executing_trader, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Executing Unit
+
 eurex_t7_edci_fbe_v14_0.party_id_executing_unit = {}
 
 -- Size: Party Id Executing Unit
@@ -2288,12 +2420,14 @@ eurex_t7_edci_fbe_v14_0.party_id_executing_unit.dissect = function(buffer, offse
   local value = eurex_t7_edci_fbe_v14_0.party_id_executing_unit.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.party_id_executing_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_id_executing_unit, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_id_executing_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Investment Decision Maker
+
 eurex_t7_edci_fbe_v14_0.party_id_investment_decision_maker = {}
 
 -- Size: Party Id Investment Decision Maker
@@ -2319,12 +2453,14 @@ eurex_t7_edci_fbe_v14_0.party_id_investment_decision_maker.dissect = function(bu
   local value = eurex_t7_edci_fbe_v14_0.party_id_investment_decision_maker.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.party_id_investment_decision_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_id_investment_decision_maker, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_id_investment_decision_maker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Investment Decision Maker Qualifier
+
 eurex_t7_edci_fbe_v14_0.party_id_investment_decision_maker_qualifier = {}
 
 -- Size: Party Id Investment Decision Maker Qualifier
@@ -2355,12 +2491,14 @@ eurex_t7_edci_fbe_v14_0.party_id_investment_decision_maker_qualifier.dissect = f
   local value = eurex_t7_edci_fbe_v14_0.party_id_investment_decision_maker_qualifier.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.party_id_investment_decision_maker_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_id_investment_decision_maker_qualifier, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_id_investment_decision_maker_qualifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Session Id
+
 eurex_t7_edci_fbe_v14_0.party_id_session_id = {}
 
 -- Size: Party Id Session Id
@@ -2386,12 +2524,14 @@ eurex_t7_edci_fbe_v14_0.party_id_session_id.dissect = function(buffer, offset, p
   local value = eurex_t7_edci_fbe_v14_0.party_id_session_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.party_id_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_id_session_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_id_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Sponsored Access Unit
+
 eurex_t7_edci_fbe_v14_0.party_id_sponsored_access_unit = {}
 
 -- Size: Party Id Sponsored Access Unit
@@ -2417,12 +2557,14 @@ eurex_t7_edci_fbe_v14_0.party_id_sponsored_access_unit.dissect = function(buffer
   local value = eurex_t7_edci_fbe_v14_0.party_id_sponsored_access_unit.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.party_id_sponsored_access_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_id_sponsored_access_unit, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_id_sponsored_access_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Sponsored Access Unit
+
 eurex_t7_edci_fbe_v14_0.party_sponsored_access_unit = {}
 
 -- Size: Party Sponsored Access Unit
@@ -2450,12 +2592,14 @@ eurex_t7_edci_fbe_v14_0.party_sponsored_access_unit.dissect = function(buffer, o
     display = "Party Sponsored Access Unit: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.party_sponsored_access_unit, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.party_sponsored_access_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Password
+
 eurex_t7_edci_fbe_v14_0.password = {}
 
 -- Size: Password
@@ -2494,12 +2638,14 @@ eurex_t7_edci_fbe_v14_0.password.dissect = function(buffer, offset, packet, pare
     display = "Password: No Value"
   end
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.password, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 eurex_t7_edci_fbe_v14_0.price = {}
 
 -- Size: Price
@@ -2536,12 +2682,14 @@ eurex_t7_edci_fbe_v14_0.price.dissect = function(buffer, offset, packet, parent)
   local value = eurex_t7_edci_fbe_v14_0.price.translate(raw)
   local display = eurex_t7_edci_fbe_v14_0.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.price, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Product Complex
+
 eurex_t7_edci_fbe_v14_0.product_complex = {}
 
 -- Size: Product Complex
@@ -2599,12 +2747,14 @@ eurex_t7_edci_fbe_v14_0.product_complex.dissect = function(buffer, offset, packe
   local value = eurex_t7_edci_fbe_v14_0.product_complex.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.product_complex.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.product_complex, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.product_complex, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Request Time
+
 eurex_t7_edci_fbe_v14_0.request_time = {}
 
 -- Size: Request Time
@@ -2625,19 +2775,21 @@ eurex_t7_edci_fbe_v14_0.request_time.dissect = function(buffer, offset, packet, 
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Request Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 eurex_t7_edci_fbe_v14_0.security_id = {}
 
 -- Size: Security Id
@@ -2663,12 +2815,14 @@ eurex_t7_edci_fbe_v14_0.security_id.dissect = function(buffer, offset, packet, p
   local value = eurex_t7_edci_fbe_v14_0.security_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.security_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 eurex_t7_edci_fbe_v14_0.sending_time = {}
 
 -- Size: Sending Time
@@ -2689,19 +2843,21 @@ eurex_t7_edci_fbe_v14_0.sending_time.dissect = function(buffer, offset, packet, 
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Sending Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Instance Id
+
 eurex_t7_edci_fbe_v14_0.session_instance_id = {}
 
 -- Size: Session Instance Id
@@ -2727,12 +2883,14 @@ eurex_t7_edci_fbe_v14_0.session_instance_id.dissect = function(buffer, offset, p
   local value = eurex_t7_edci_fbe_v14_0.session_instance_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.session_instance_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.session_instance_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.session_instance_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Mode
+
 eurex_t7_edci_fbe_v14_0.session_mode = {}
 
 -- Size: Session Mode
@@ -2769,12 +2927,14 @@ eurex_t7_edci_fbe_v14_0.session_mode.dissect = function(buffer, offset, packet, 
   local value = eurex_t7_edci_fbe_v14_0.session_mode.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.session_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.session_mode, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.session_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Reject Reason
+
 eurex_t7_edci_fbe_v14_0.session_reject_reason = {}
 
 -- Size: Session Reject Reason
@@ -2844,12 +3004,14 @@ eurex_t7_edci_fbe_v14_0.session_reject_reason.dissect = function(buffer, offset,
   local value = eurex_t7_edci_fbe_v14_0.session_reject_reason.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.session_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.session_reject_reason, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.session_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Status
+
 eurex_t7_edci_fbe_v14_0.session_status = {}
 
 -- Size: Session Status
@@ -2880,12 +3042,14 @@ eurex_t7_edci_fbe_v14_0.session_status.dissect = function(buffer, offset, packet
   local value = eurex_t7_edci_fbe_v14_0.session_status.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.session_status, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.session_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 eurex_t7_edci_fbe_v14_0.side = {}
 
 -- Size: Side
@@ -2916,12 +3080,14 @@ eurex_t7_edci_fbe_v14_0.side.dissect = function(buffer, offset, packet, parent)
   local value = eurex_t7_edci_fbe_v14_0.side.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.side, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stop Px
+
 eurex_t7_edci_fbe_v14_0.stop_px = {}
 
 -- Size: Stop Px
@@ -2958,12 +3124,14 @@ eurex_t7_edci_fbe_v14_0.stop_px.dissect = function(buffer, offset, packet, paren
   local value = eurex_t7_edci_fbe_v14_0.stop_px.translate(raw)
   local display = eurex_t7_edci_fbe_v14_0.stop_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.stop_px, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.stop_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Template Id
+
 eurex_t7_edci_fbe_v14_0.template_id = {}
 
 -- Size: Template Id
@@ -3027,12 +3195,14 @@ eurex_t7_edci_fbe_v14_0.template_id.dissect = function(buffer, offset, packet, p
   local value = eurex_t7_edci_fbe_v14_0.template_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 eurex_t7_edci_fbe_v14_0.time_in_force = {}
 
 -- Size: Time In Force
@@ -3072,12 +3242,14 @@ eurex_t7_edci_fbe_v14_0.time_in_force.dissect = function(buffer, offset, packet,
   local value = eurex_t7_edci_fbe_v14_0.time_in_force.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Event
+
 eurex_t7_edci_fbe_v14_0.trad_ses_event = {}
 
 -- Size: Trad Ses Event
@@ -3117,12 +3289,14 @@ eurex_t7_edci_fbe_v14_0.trad_ses_event.dissect = function(buffer, offset, packet
   local value = eurex_t7_edci_fbe_v14_0.trad_ses_event.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.trad_ses_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.trad_ses_event, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.trad_ses_event, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Mode
+
 eurex_t7_edci_fbe_v14_0.trad_ses_mode = {}
 
 -- Size: Trad Ses Mode
@@ -3162,12 +3336,14 @@ eurex_t7_edci_fbe_v14_0.trad_ses_mode.dissect = function(buffer, offset, packet,
   local value = eurex_t7_edci_fbe_v14_0.trad_ses_mode.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.trad_ses_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.trad_ses_mode, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.trad_ses_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Date
+
 eurex_t7_edci_fbe_v14_0.trade_date = {}
 
 -- Size: Trade Date
@@ -3193,12 +3369,14 @@ eurex_t7_edci_fbe_v14_0.trade_date.dissect = function(buffer, offset, packet, pa
   local value = eurex_t7_edci_fbe_v14_0.trade_date.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.trade_date, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Capacity
+
 eurex_t7_edci_fbe_v14_0.trading_capacity = {}
 
 -- Size: Trading Capacity
@@ -3232,12 +3410,14 @@ eurex_t7_edci_fbe_v14_0.trading_capacity.dissect = function(buffer, offset, pack
   local value = eurex_t7_edci_fbe_v14_0.trading_capacity.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.trading_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.trading_capacity, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.trading_capacity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Sub Id
+
 eurex_t7_edci_fbe_v14_0.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -3271,12 +3451,14 @@ eurex_t7_edci_fbe_v14_0.trading_session_sub_id.dissect = function(buffer, offset
   local value = eurex_t7_edci_fbe_v14_0.trading_session_sub_id.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Triggered
+
 eurex_t7_edci_fbe_v14_0.triggered = {}
 
 -- Size: Triggered
@@ -3310,12 +3492,14 @@ eurex_t7_edci_fbe_v14_0.triggered.dissect = function(buffer, offset, packet, par
   local value = eurex_t7_edci_fbe_v14_0.triggered.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.triggered.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.triggered, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.triggered, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Var Text
+
 eurex_t7_edci_fbe_v14_0.var_text = {}
 
 -- Display: Var Text
@@ -3329,12 +3513,14 @@ eurex_t7_edci_fbe_v14_0.var_text.dissect = function(buffer, offset, packet, pare
   local value = range:string()
   local display = eurex_t7_edci_fbe_v14_0.var_text.display(value, packet, parent, size)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.var_text, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.var_text, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Var Text Len
+
 eurex_t7_edci_fbe_v14_0.var_text_len = {}
 
 -- Size: Var Text Len
@@ -3360,7 +3546,7 @@ eurex_t7_edci_fbe_v14_0.var_text_len.dissect = function(buffer, offset, packet, 
   local value = eurex_t7_edci_fbe_v14_0.var_text_len.parse(range)
   local display = eurex_t7_edci_fbe_v14_0.var_text_len.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.var_text_len, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.var_text_len, range, value, display)
 
   return offset + length, value
 end
@@ -3370,7 +3556,9 @@ end
 -- Dissect Eurex T7 Edci Fbe 14.0
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Rbc Header Comp
+
 eurex_t7_edci_fbe_v14_0.rbc_header_comp = {}
 
 -- Size: Rbc Header Comp
@@ -3412,12 +3600,12 @@ end
 eurex_t7_edci_fbe_v14_0.rbc_header_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.rbc_header_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.rbc_header_comp, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v14_0.rbc_header_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v14_0.rbc_header_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3426,7 +3614,9 @@ eurex_t7_edci_fbe_v14_0.rbc_header_comp.dissect = function(buffer, offset, packe
   end
 end
 
+-- ***********************************************************************
 -- Session Status Broadcast
+
 eurex_t7_edci_fbe_v14_0.session_status_broadcast = {}
 
 -- Read runtime size of: Session Status Broadcast
@@ -3484,11 +3674,11 @@ eurex_t7_edci_fbe_v14_0.session_status_broadcast.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.session_status_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.session_status_broadcast, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.session_status_broadcast.fields(buffer, offset, packet, parent, size_of_session_status_broadcast)
-    parent:set_len(size_of_session_status_broadcast)
+    tree.set_len(parent, size_of_session_status_broadcast)
     local display = eurex_t7_edci_fbe_v14_0.session_status_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3499,7 +3689,9 @@ eurex_t7_edci_fbe_v14_0.session_status_broadcast.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Sessions Grp Comp
+
 eurex_t7_edci_fbe_v14_0.sessions_grp_comp = {}
 
 -- Size: Sessions Grp Comp
@@ -3522,8 +3714,8 @@ eurex_t7_edci_fbe_v14_0.sessions_grp_comp.fields = function(buffer, offset, pack
 
   -- Implicit Sessions Grp Comp Index
   if sessions_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.sessions_grp_comp_index, sessions_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.sessions_grp_comp_index, sessions_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Party Id Session Id: int
@@ -3551,12 +3743,12 @@ end
 eurex_t7_edci_fbe_v14_0.sessions_grp_comp.dissect = function(buffer, offset, packet, parent, sessions_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.sessions_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.sessions_grp_comp, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v14_0.sessions_grp_comp.fields(buffer, offset, packet, parent, sessions_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v14_0.sessions_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3565,7 +3757,9 @@ eurex_t7_edci_fbe_v14_0.sessions_grp_comp.dissect = function(buffer, offset, pac
   end
 end
 
+-- ***********************************************************************
 -- Notif Header Comp
+
 eurex_t7_edci_fbe_v14_0.notif_header_comp = {}
 
 -- Size: Notif Header Comp
@@ -3591,12 +3785,12 @@ end
 eurex_t7_edci_fbe_v14_0.notif_header_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.notif_header_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.notif_header_comp, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v14_0.notif_header_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v14_0.notif_header_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3605,7 +3799,9 @@ eurex_t7_edci_fbe_v14_0.notif_header_comp.dissect = function(buffer, offset, pac
   end
 end
 
+-- ***********************************************************************
 -- Session List Notification
+
 eurex_t7_edci_fbe_v14_0.session_list_notification = {}
 
 -- Read runtime size of: Session List Notification
@@ -3662,11 +3858,11 @@ eurex_t7_edci_fbe_v14_0.session_list_notification.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.session_list_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.session_list_notification, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.session_list_notification.fields(buffer, offset, packet, parent, size_of_session_list_notification)
-    parent:set_len(size_of_session_list_notification)
+    tree.set_len(parent, size_of_session_list_notification)
     local display = eurex_t7_edci_fbe_v14_0.session_list_notification.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3677,7 +3873,9 @@ eurex_t7_edci_fbe_v14_0.session_list_notification.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Response Header Comp
+
 eurex_t7_edci_fbe_v14_0.response_header_comp = {}
 
 -- Size: Response Header Comp
@@ -3723,12 +3921,12 @@ end
 eurex_t7_edci_fbe_v14_0.response_header_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.response_header_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.response_header_comp, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v14_0.response_header_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v14_0.response_header_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3737,7 +3935,9 @@ eurex_t7_edci_fbe_v14_0.response_header_comp.dissect = function(buffer, offset, 
   end
 end
 
+-- ***********************************************************************
 -- Reject
+
 eurex_t7_edci_fbe_v14_0.reject = {}
 
 -- Read runtime size of: Reject
@@ -3805,11 +4005,11 @@ eurex_t7_edci_fbe_v14_0.reject.dissect = function(buffer, offset, packet, parent
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.reject, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.reject.fields(buffer, offset, packet, parent, size_of_reject)
-    parent:set_len(size_of_reject)
+    tree.set_len(parent, size_of_reject)
     local display = eurex_t7_edci_fbe_v14_0.reject.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3820,7 +4020,9 @@ eurex_t7_edci_fbe_v14_0.reject.dissect = function(buffer, offset, packet, parent
   end
 end
 
+-- ***********************************************************************
 -- Partition Grp Comp
+
 eurex_t7_edci_fbe_v14_0.partition_grp_comp = {}
 
 -- Size: Partition Grp Comp
@@ -3839,8 +4041,8 @@ eurex_t7_edci_fbe_v14_0.partition_grp_comp.fields = function(buffer, offset, pac
 
   -- Implicit Partition Grp Comp Index
   if partition_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.partition_grp_comp_index, partition_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.partition_grp_comp_index, partition_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Partition Id: int
@@ -3860,12 +4062,12 @@ end
 eurex_t7_edci_fbe_v14_0.partition_grp_comp.dissect = function(buffer, offset, packet, parent, partition_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.partition_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.partition_grp_comp, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v14_0.partition_grp_comp.fields(buffer, offset, packet, parent, partition_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v14_0.partition_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3874,7 +4076,9 @@ eurex_t7_edci_fbe_v14_0.partition_grp_comp.dissect = function(buffer, offset, pa
   end
 end
 
+-- ***********************************************************************
 -- Partition List Notification
+
 eurex_t7_edci_fbe_v14_0.partition_list_notification = {}
 
 -- Read runtime size of: Partition List Notification
@@ -3931,11 +4135,11 @@ eurex_t7_edci_fbe_v14_0.partition_list_notification.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.partition_list_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.partition_list_notification, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.partition_list_notification.fields(buffer, offset, packet, parent, size_of_partition_list_notification)
-    parent:set_len(size_of_partition_list_notification)
+    tree.set_len(parent, size_of_partition_list_notification)
     local display = eurex_t7_edci_fbe_v14_0.partition_list_notification.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3946,7 +4150,9 @@ eurex_t7_edci_fbe_v14_0.partition_list_notification.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Fills Grp Comp
+
 eurex_t7_edci_fbe_v14_0.fills_grp_comp = {}
 
 -- Size: Fills Grp Comp
@@ -3967,8 +4173,8 @@ eurex_t7_edci_fbe_v14_0.fills_grp_comp.fields = function(buffer, offset, packet,
 
   -- Implicit Fills Grp Comp Index
   if fills_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.fills_grp_comp_index, fills_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.fills_grp_comp_index, fills_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Fill Px: PriceType
@@ -3990,12 +4196,12 @@ end
 eurex_t7_edci_fbe_v14_0.fills_grp_comp.dissect = function(buffer, offset, packet, parent, fills_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.fills_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.fills_grp_comp, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v14_0.fills_grp_comp.fields(buffer, offset, packet, parent, fills_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v14_0.fills_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4004,7 +4210,9 @@ eurex_t7_edci_fbe_v14_0.fills_grp_comp.dissect = function(buffer, offset, packet
   end
 end
 
+-- ***********************************************************************
 -- Order Exec Report Broadcast
+
 eurex_t7_edci_fbe_v14_0.order_exec_report_broadcast = {}
 
 -- Read runtime size of: Order Exec Report Broadcast
@@ -4181,11 +4389,11 @@ eurex_t7_edci_fbe_v14_0.order_exec_report_broadcast.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.order_exec_report_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.order_exec_report_broadcast, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.order_exec_report_broadcast.fields(buffer, offset, packet, parent, size_of_order_exec_report_broadcast)
-    parent:set_len(size_of_order_exec_report_broadcast)
+    tree.set_len(parent, size_of_order_exec_report_broadcast)
     local display = eurex_t7_edci_fbe_v14_0.order_exec_report_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4196,7 +4404,9 @@ eurex_t7_edci_fbe_v14_0.order_exec_report_broadcast.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Logout Response
+
 eurex_t7_edci_fbe_v14_0.logout_response = {}
 
 -- Read runtime size of: Logout Response
@@ -4238,11 +4448,11 @@ eurex_t7_edci_fbe_v14_0.logout_response.dissect = function(buffer, offset, packe
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.logout_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.logout_response, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.logout_response.fields(buffer, offset, packet, parent, size_of_logout_response)
-    parent:set_len(size_of_logout_response)
+    tree.set_len(parent, size_of_logout_response)
     local display = eurex_t7_edci_fbe_v14_0.logout_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4253,7 +4463,9 @@ eurex_t7_edci_fbe_v14_0.logout_response.dissect = function(buffer, offset, packe
   end
 end
 
+-- ***********************************************************************
 -- Logon Response
+
 eurex_t7_edci_fbe_v14_0.logon_response = {}
 
 -- Read runtime size of: Logon Response
@@ -4320,11 +4532,11 @@ eurex_t7_edci_fbe_v14_0.logon_response.dissect = function(buffer, offset, packet
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.logon_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.logon_response, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.logon_response.fields(buffer, offset, packet, parent, size_of_logon_response)
-    parent:set_len(size_of_logon_response)
+    tree.set_len(parent, size_of_logon_response)
     local display = eurex_t7_edci_fbe_v14_0.logon_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4335,7 +4547,9 @@ eurex_t7_edci_fbe_v14_0.logon_response.dissect = function(buffer, offset, packet
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Notification
+
 eurex_t7_edci_fbe_v14_0.heartbeat_notification = {}
 
 -- Read runtime size of: Heartbeat Notification
@@ -4377,11 +4591,11 @@ eurex_t7_edci_fbe_v14_0.heartbeat_notification.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.heartbeat_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.heartbeat_notification, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.heartbeat_notification.fields(buffer, offset, packet, parent, size_of_heartbeat_notification)
-    parent:set_len(size_of_heartbeat_notification)
+    tree.set_len(parent, size_of_heartbeat_notification)
     local display = eurex_t7_edci_fbe_v14_0.heartbeat_notification.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4392,7 +4606,9 @@ eurex_t7_edci_fbe_v14_0.heartbeat_notification.dissect = function(buffer, offset
   end
 end
 
+-- ***********************************************************************
 -- Forced Logout Notification
+
 eurex_t7_edci_fbe_v14_0.forced_logout_notification = {}
 
 -- Read runtime size of: Forced Logout Notification
@@ -4454,11 +4670,11 @@ eurex_t7_edci_fbe_v14_0.forced_logout_notification.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.forced_logout_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.forced_logout_notification, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.forced_logout_notification.fields(buffer, offset, packet, parent, size_of_forced_logout_notification)
-    parent:set_len(size_of_forced_logout_notification)
+    tree.set_len(parent, size_of_forced_logout_notification)
     local display = eurex_t7_edci_fbe_v14_0.forced_logout_notification.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4469,7 +4685,9 @@ eurex_t7_edci_fbe_v14_0.forced_logout_notification.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Affected Ord Grp Comp
+
 eurex_t7_edci_fbe_v14_0.affected_ord_grp_comp = {}
 
 -- Size: Affected Ord Grp Comp
@@ -4497,8 +4715,8 @@ eurex_t7_edci_fbe_v14_0.affected_ord_grp_comp.fields = function(buffer, offset, 
 
   -- Implicit Affected Ord Grp Comp Index
   if affected_ord_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.affected_ord_grp_comp_index, affected_ord_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.affected_ord_grp_comp_index, affected_ord_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Affected Order Id: int
@@ -4545,12 +4763,12 @@ end
 eurex_t7_edci_fbe_v14_0.affected_ord_grp_comp.dissect = function(buffer, offset, packet, parent, affected_ord_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.affected_ord_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.affected_ord_grp_comp, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v14_0.affected_ord_grp_comp.fields(buffer, offset, packet, parent, affected_ord_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v14_0.affected_ord_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4559,7 +4777,9 @@ eurex_t7_edci_fbe_v14_0.affected_ord_grp_comp.dissect = function(buffer, offset,
   end
 end
 
+-- ***********************************************************************
 -- Delete Order Broadcast
+
 eurex_t7_edci_fbe_v14_0.delete_order_broadcast = {}
 
 -- Read runtime size of: Delete Order Broadcast
@@ -4622,11 +4842,11 @@ eurex_t7_edci_fbe_v14_0.delete_order_broadcast.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.delete_order_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.delete_order_broadcast, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.delete_order_broadcast.fields(buffer, offset, packet, parent, size_of_delete_order_broadcast)
-    parent:set_len(size_of_delete_order_broadcast)
+    tree.set_len(parent, size_of_delete_order_broadcast)
     local display = eurex_t7_edci_fbe_v14_0.delete_order_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4637,7 +4857,9 @@ eurex_t7_edci_fbe_v14_0.delete_order_broadcast.dissect = function(buffer, offset
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Eurex T7 Edci message body sent by Eurex to the participant
+
 eurex_t7_edci_fbe_v14_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -4664,7 +4886,9 @@ eurex_t7_edci_fbe_v14_0.server_payload.dissect = function(buffer, offset, packet
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Eurex T7 Edci message header
+
 eurex_t7_edci_fbe_v14_0.message_header = {}
 
 -- Size: Message Header
@@ -4694,12 +4918,12 @@ end
 eurex_t7_edci_fbe_v14_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.message_header, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v14_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v14_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4708,7 +4932,9 @@ eurex_t7_edci_fbe_v14_0.message_header.dissect = function(buffer, offset, packet
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Eurex T7 Edci Message sent by Eurex to the participant
+
 eurex_t7_edci_fbe_v14_0.server_message = {}
 
 -- Display: Server Message
@@ -4741,16 +4967,16 @@ eurex_t7_edci_fbe_v14_0.server_message.dissect = function(buffer, offset, packet
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.server_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(eurex_t7_edci_fbe_v14_0.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, omi_eurex_t7_edci_fbe_v14_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_eurex_t7_edci_fbe_v14_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
-    parent:set_len(size_of_server_message)
+    tree.set_len(parent, size_of_server_message)
     local display = eurex_t7_edci_fbe_v14_0.server_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4787,7 +5013,9 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: T7 Tcp Message Block sent by Eurex to the participant
+
 eurex_t7_edci_fbe_v14_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4831,7 +5059,9 @@ eurex_t7_edci_fbe_v14_0.server_packet.dissect = function(buffer, packet, parent)
   return index
 end
 
+-- ***********************************************************************
 -- Request Header Comp
+
 eurex_t7_edci_fbe_v14_0.request_header_comp = {}
 
 -- Size: Request Header Comp
@@ -4865,12 +5095,12 @@ end
 eurex_t7_edci_fbe_v14_0.request_header_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.request_header_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.request_header_comp, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v14_0.request_header_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v14_0.request_header_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4879,7 +5109,9 @@ eurex_t7_edci_fbe_v14_0.request_header_comp.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- Logout Request
+
 eurex_t7_edci_fbe_v14_0.logout_request = {}
 
 -- Read runtime size of: Logout Request
@@ -4921,11 +5153,11 @@ eurex_t7_edci_fbe_v14_0.logout_request.dissect = function(buffer, offset, packet
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.logout_request, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.logout_request.fields(buffer, offset, packet, parent, size_of_logout_request)
-    parent:set_len(size_of_logout_request)
+    tree.set_len(parent, size_of_logout_request)
     local display = eurex_t7_edci_fbe_v14_0.logout_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4936,7 +5168,9 @@ eurex_t7_edci_fbe_v14_0.logout_request.dissect = function(buffer, offset, packet
   end
 end
 
+-- ***********************************************************************
 -- Logon Request
+
 eurex_t7_edci_fbe_v14_0.logon_request = {}
 
 -- Read runtime size of: Logon Request
@@ -4997,11 +5231,11 @@ eurex_t7_edci_fbe_v14_0.logon_request.dissect = function(buffer, offset, packet,
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.logon_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.logon_request, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.logon_request.fields(buffer, offset, packet, parent, size_of_logon_request)
-    parent:set_len(size_of_logon_request)
+    tree.set_len(parent, size_of_logon_request)
     local display = eurex_t7_edci_fbe_v14_0.logon_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5012,7 +5246,9 @@ eurex_t7_edci_fbe_v14_0.logon_request.dissect = function(buffer, offset, packet,
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat
+
 eurex_t7_edci_fbe_v14_0.heartbeat = {}
 
 -- Read runtime size of: Heartbeat
@@ -5051,11 +5287,11 @@ eurex_t7_edci_fbe_v14_0.heartbeat.dissect = function(buffer, offset, packet, par
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.heartbeat, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.heartbeat, buffer(offset, 0))
     local current = eurex_t7_edci_fbe_v14_0.heartbeat.fields(buffer, offset, packet, parent, size_of_heartbeat)
-    parent:set_len(size_of_heartbeat)
+    tree.set_len(parent, size_of_heartbeat)
     local display = eurex_t7_edci_fbe_v14_0.heartbeat.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5066,7 +5302,9 @@ eurex_t7_edci_fbe_v14_0.heartbeat.dissect = function(buffer, offset, packet, par
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Eurex T7 Edci message body sent by the participant to Eurex
+
 eurex_t7_edci_fbe_v14_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -5086,7 +5324,9 @@ eurex_t7_edci_fbe_v14_0.client_payload.dissect = function(buffer, offset, packet
   return offset
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Eurex T7 Edci Message sent by the participant to Eurex
+
 eurex_t7_edci_fbe_v14_0.client_message = {}
 
 -- Display: Client Message
@@ -5119,16 +5359,16 @@ eurex_t7_edci_fbe_v14_0.client_message.dissect = function(buffer, offset, packet
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v14_0.fields.client_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(eurex_t7_edci_fbe_v14_0.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, omi_eurex_t7_edci_fbe_v14_0.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_eurex_t7_edci_fbe_v14_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
-    parent:set_len(size_of_client_message)
+    tree.set_len(parent, size_of_client_message)
     local display = eurex_t7_edci_fbe_v14_0.client_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5165,7 +5405,9 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: T7 Tcp Message Block sent by the participant to Eurex
+
 eurex_t7_edci_fbe_v14_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5310,12 +5552,12 @@ function omi_eurex_t7_edci_fbe_v14_0.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_eurex_t7_edci_fbe_v14_0, buffer(), omi_eurex_t7_edci_fbe_v14_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0, buffer(), omi_eurex_t7_edci_fbe_v14_0.description, "("..buffer:len().." Bytes)")
     return eurex_t7_edci_fbe_v14_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_eurex_t7_edci_fbe_v14_0, buffer(), omi_eurex_t7_edci_fbe_v14_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_eurex_t7_edci_fbe_v14_0, buffer(), omi_eurex_t7_edci_fbe_v14_0.description, "("..buffer:len().." Bytes)")
   return eurex_t7_edci_fbe_v14_0.server_packet.dissect(buffer, packet, protocol)
 end
 

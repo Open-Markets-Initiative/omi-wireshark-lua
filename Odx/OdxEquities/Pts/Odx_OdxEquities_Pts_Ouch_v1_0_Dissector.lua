@@ -177,6 +177,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -269,7 +283,10 @@ end
 -- Odx OdxEquities Pts Ouch 1.0 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 odx_odxequities_pts_ouch_v1_0.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -289,25 +306,27 @@ odx_odxequities_pts_ouch_v1_0.accepted_sequence_number.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_odx_odxequities_pts_ouch_v1_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = odx_odxequities_pts_ouch_v1_0.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 odx_odxequities_pts_ouch_v1_0.accepted_session = {}
 
 -- Size: Accepted Session
@@ -325,12 +344,14 @@ odx_odxequities_pts_ouch_v1_0.accepted_session.dissect = function(buffer, offset
   local value = trim_left_spaces(range:string())
   local display = odx_odxequities_pts_ouch_v1_0.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell Indicator
+-- ***********************************************************************
+-- Buy Sell Indicator: Side of order
+
 odx_odxequities_pts_ouch_v1_0.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
@@ -358,12 +379,14 @@ odx_odxequities_pts_ouch_v1_0.buy_sell_indicator.dissect = function(buffer, offs
   local value = odx_odxequities_pts_ouch_v1_0.buy_sell_indicator.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.buy_sell_indicator, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: Designates the capacity of the firm placing the order
+
 odx_odxequities_pts_ouch_v1_0.capacity = {}
 
 -- Size: Capacity
@@ -389,12 +412,14 @@ odx_odxequities_pts_ouch_v1_0.capacity.dissect = function(buffer, offset, packet
   local value = odx_odxequities_pts_ouch_v1_0.capacity.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.capacity, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Cash Margin Type
+-- ***********************************************************************
+-- Cash Margin Type: Cash margin type of the order
+
 odx_odxequities_pts_ouch_v1_0.cash_margin_type = {}
 
 -- Size: Cash Margin Type
@@ -423,12 +448,14 @@ odx_odxequities_pts_ouch_v1_0.cash_margin_type.dissect = function(buffer, offset
   local value = odx_odxequities_pts_ouch_v1_0.cash_margin_type.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.cash_margin_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.cash_margin_type, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.cash_margin_type, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 odx_odxequities_pts_ouch_v1_0.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -457,12 +484,14 @@ odx_odxequities_pts_ouch_v1_0.client_packet_type.dissect = function(buffer, offs
   local value = odx_odxequities_pts_ouch_v1_0.client_packet_type.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Client Reference
+-- ***********************************************************************
+-- Client Reference: Assigned by the client
+
 odx_odxequities_pts_ouch_v1_0.client_reference = {}
 
 -- Size: Client Reference
@@ -480,12 +509,14 @@ odx_odxequities_pts_ouch_v1_0.client_reference.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = odx_odxequities_pts_ouch_v1_0.client_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.client_reference, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.client_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 odx_odxequities_pts_ouch_v1_0.debug_text = {}
 
 -- Display: Debug Text
@@ -499,12 +530,14 @@ odx_odxequities_pts_ouch_v1_0.debug_text.dissect = function(buffer, offset, pack
   local value = range:string()
   local display = odx_odxequities_pts_ouch_v1_0.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.debug_text, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Decrement Quantity
+-- ***********************************************************************
+-- Decrement Quantity: Number of shares decremented from the order
+
 odx_odxequities_pts_ouch_v1_0.decrement_quantity = {}
 
 -- Size: Decrement Quantity
@@ -525,12 +558,14 @@ odx_odxequities_pts_ouch_v1_0.decrement_quantity.dissect = function(buffer, offs
   local value = odx_odxequities_pts_ouch_v1_0.decrement_quantity.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.decrement_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.decrement_quantity, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.decrement_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Display
+-- ***********************************************************************
+-- Display: Instructions for order handling
+
 odx_odxequities_pts_ouch_v1_0.display = {}
 
 -- Size: Display
@@ -555,12 +590,14 @@ odx_odxequities_pts_ouch_v1_0.display.dissect = function(buffer, offset, packet,
   local value = odx_odxequities_pts_ouch_v1_0.display.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.display.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.display, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.display, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Incremental number of shares executed
+
 odx_odxequities_pts_ouch_v1_0.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -581,12 +618,14 @@ odx_odxequities_pts_ouch_v1_0.executed_quantity.dissect = function(buffer, offse
   local value = odx_odxequities_pts_ouch_v1_0.executed_quantity.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Price
+-- ***********************************************************************
+-- Execution Price: Price at which the trade would have occurred
+
 odx_odxequities_pts_ouch_v1_0.execution_price = {}
 
 -- Size: Execution Price
@@ -613,12 +652,14 @@ odx_odxequities_pts_ouch_v1_0.execution_price.dissect = function(buffer, offset,
   local value = odx_odxequities_pts_ouch_v1_0.execution_price.translate(raw)
   local display = odx_odxequities_pts_ouch_v1_0.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.execution_price, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Existing Order Token
+-- ***********************************************************************
+-- Existing Order Token: Must match exactly with that of the current live order
+
 odx_odxequities_pts_ouch_v1_0.existing_order_token = {}
 
 -- Size: Existing Order Token
@@ -639,12 +680,14 @@ odx_odxequities_pts_ouch_v1_0.existing_order_token.dissect = function(buffer, of
   local value = odx_odxequities_pts_ouch_v1_0.existing_order_token.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.existing_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.existing_order_token, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.existing_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: Identifier for the order entry firm
+
 odx_odxequities_pts_ouch_v1_0.firm_id = {}
 
 -- Size: Firm Id
@@ -665,12 +708,14 @@ odx_odxequities_pts_ouch_v1_0.firm_id.dissect = function(buffer, offset, packet,
   local value = odx_odxequities_pts_ouch_v1_0.firm_id.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.firm_id, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Orderbook group identifier
+
 odx_odxequities_pts_ouch_v1_0.group = {}
 
 -- Size: Group
@@ -688,12 +733,15 @@ odx_odxequities_pts_ouch_v1_0.group.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = odx_odxequities_pts_ouch_v1_0.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.group, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Indicator
+-- ***********************************************************************
+-- Liquidity Indicator: Identifies whether this would-be trade was a result of a liquidity provider
+-- providing or liquidity taker taking the liquidity
+
 odx_odxequities_pts_ouch_v1_0.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -719,12 +767,14 @@ odx_odxequities_pts_ouch_v1_0.liquidity_indicator.dissect = function(buffer, off
   local value = odx_odxequities_pts_ouch_v1_0.liquidity_indicator.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Day unique reference number of the match
+
 odx_odxequities_pts_ouch_v1_0.match_number = {}
 
 -- Size: Match Number
@@ -745,12 +795,14 @@ odx_odxequities_pts_ouch_v1_0.match_number.dissect = function(buffer, offset, pa
   local value = odx_odxequities_pts_ouch_v1_0.match_number.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.match_number, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Quantity
+-- ***********************************************************************
+-- Minimum Quantity: Specifies the minimum acceptable quantity to execute
+
 odx_odxequities_pts_ouch_v1_0.minimum_quantity = {}
 
 -- Size: Minimum Quantity
@@ -771,12 +823,14 @@ odx_odxequities_pts_ouch_v1_0.minimum_quantity.dissect = function(buffer, offset
   local value = odx_odxequities_pts_ouch_v1_0.minimum_quantity.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.minimum_quantity, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Canceled Reason
+-- ***********************************************************************
+-- Order Canceled Reason: Reason the order was reduced or canceled
+
 odx_odxequities_pts_ouch_v1_0.order_canceled_reason = {}
 
 -- Size: Order Canceled Reason
@@ -816,12 +870,14 @@ odx_odxequities_pts_ouch_v1_0.order_canceled_reason.dissect = function(buffer, o
   local value = odx_odxequities_pts_ouch_v1_0.order_canceled_reason.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.order_canceled_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_canceled_reason, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_canceled_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Order Classification
+-- ***********************************************************************
+-- Order Classification: High Frequency Trading order classification
+
 odx_odxequities_pts_ouch_v1_0.order_classification = {}
 
 -- Size: Order Classification
@@ -850,12 +906,14 @@ odx_odxequities_pts_ouch_v1_0.order_classification.dissect = function(buffer, of
   local value = odx_odxequities_pts_ouch_v1_0.order_classification.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.order_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_classification, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: Day unique reference number of the order
+
 odx_odxequities_pts_ouch_v1_0.order_number = {}
 
 -- Size: Order Number
@@ -876,12 +934,14 @@ odx_odxequities_pts_ouch_v1_0.order_number.dissect = function(buffer, offset, pa
   local value = odx_odxequities_pts_ouch_v1_0.order_number.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_number, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Rejected Reason
+-- ***********************************************************************
+-- Order Rejected Reason: Reason the order was rejected
+
 odx_odxequities_pts_ouch_v1_0.order_rejected_reason = {}
 
 -- Size: Order Rejected Reason
@@ -920,12 +980,14 @@ odx_odxequities_pts_ouch_v1_0.order_rejected_reason.dissect = function(buffer, o
   local value = odx_odxequities_pts_ouch_v1_0.order_rejected_reason.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.order_rejected_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_rejected_reason, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_rejected_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Order State
+-- ***********************************************************************
+-- Order State: Order state upon acceptance
+
 odx_odxequities_pts_ouch_v1_0.order_state = {}
 
 -- Size: Order State
@@ -951,12 +1013,14 @@ odx_odxequities_pts_ouch_v1_0.order_state.dissect = function(buffer, offset, pac
   local value = odx_odxequities_pts_ouch_v1_0.order_state.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.order_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_state, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_state, range, value, display)
 
   return offset + length, value
 end
 
--- Order Token
+-- ***********************************************************************
+-- Order Token: Must be unique per Ouch account within a trading day and increasing
+
 odx_odxequities_pts_ouch_v1_0.order_token = {}
 
 -- Size: Order Token
@@ -977,12 +1041,14 @@ odx_odxequities_pts_ouch_v1_0.order_token.dissect = function(buffer, offset, pac
   local value = odx_odxequities_pts_ouch_v1_0.order_token.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_token, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Id
+-- ***********************************************************************
+-- Orderbook Id: 4 digit Quick code
+
 odx_odxequities_pts_ouch_v1_0.orderbook_id = {}
 
 -- Size: Orderbook Id
@@ -1003,12 +1069,14 @@ odx_odxequities_pts_ouch_v1_0.orderbook_id.dissect = function(buffer, offset, pa
   local value = odx_odxequities_pts_ouch_v1_0.orderbook_id.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.orderbook_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.orderbook_id, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.orderbook_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 odx_odxequities_pts_ouch_v1_0.packet_length = {}
 
 -- Size: Packet Length
@@ -1029,12 +1097,14 @@ odx_odxequities_pts_ouch_v1_0.packet_length.dissect = function(buffer, offset, p
   local value = odx_odxequities_pts_ouch_v1_0.packet_length.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 odx_odxequities_pts_ouch_v1_0.password = {}
 
 -- Size: Password
@@ -1052,12 +1122,14 @@ odx_odxequities_pts_ouch_v1_0.password.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = odx_odxequities_pts_ouch_v1_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.password, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Order Token
+-- ***********************************************************************
+-- Previous Order Token: Order token of the replaced order
+
 odx_odxequities_pts_ouch_v1_0.previous_order_token = {}
 
 -- Size: Previous Order Token
@@ -1078,12 +1150,14 @@ odx_odxequities_pts_ouch_v1_0.previous_order_token.dissect = function(buffer, of
   local value = odx_odxequities_pts_ouch_v1_0.previous_order_token.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.previous_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.previous_order_token, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.previous_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order
+
 odx_odxequities_pts_ouch_v1_0.price = {}
 
 -- Size: Price
@@ -1110,12 +1184,14 @@ odx_odxequities_pts_ouch_v1_0.price.dissect = function(buffer, offset, packet, p
   local value = odx_odxequities_pts_ouch_v1_0.price.translate(raw)
   local display = odx_odxequities_pts_ouch_v1_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of shares
+
 odx_odxequities_pts_ouch_v1_0.quantity = {}
 
 -- Size: Quantity
@@ -1136,12 +1212,15 @@ odx_odxequities_pts_ouch_v1_0.quantity.dissect = function(buffer, offset, packet
   local value = odx_odxequities_pts_ouch_v1_0.quantity.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Prevented From Trading
+-- ***********************************************************************
+-- Quantity Prevented From Trading: Number of shares that would have executed if the trade had
+-- occurred
+
 odx_odxequities_pts_ouch_v1_0.quantity_prevented_from_trading = {}
 
 -- Size: Quantity Prevented From Trading
@@ -1162,12 +1241,14 @@ odx_odxequities_pts_ouch_v1_0.quantity_prevented_from_trading.dissect = function
   local value = odx_odxequities_pts_ouch_v1_0.quantity_prevented_from_trading.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.quantity_prevented_from_trading.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.quantity_prevented_from_trading, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.quantity_prevented_from_trading, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 odx_odxequities_pts_ouch_v1_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1193,12 +1274,14 @@ odx_odxequities_pts_ouch_v1_0.reject_reason_code.dissect = function(buffer, offs
   local value = odx_odxequities_pts_ouch_v1_0.reject_reason_code.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Replacement Order Token
+-- ***********************************************************************
+-- Replacement Order Token: Must be unique per Ouch account within a trading day and increasing
+
 odx_odxequities_pts_ouch_v1_0.replacement_order_token = {}
 
 -- Size: Replacement Order Token
@@ -1219,12 +1302,15 @@ odx_odxequities_pts_ouch_v1_0.replacement_order_token.dissect = function(buffer,
   local value = odx_odxequities_pts_ouch_v1_0.replacement_order_token.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.replacement_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.replacement_order_token, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.replacement_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 odx_odxequities_pts_ouch_v1_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1244,25 +1330,28 @@ odx_odxequities_pts_ouch_v1_0.requested_sequence_number.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_odx_odxequities_pts_ouch_v1_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = odx_odxequities_pts_ouch_v1_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 odx_odxequities_pts_ouch_v1_0.requested_session = {}
 
 -- Size: Requested Session
@@ -1280,12 +1369,14 @@ odx_odxequities_pts_ouch_v1_0.requested_session.dissect = function(buffer, offse
   local value = trim_left_spaces(range:string())
   local display = odx_odxequities_pts_ouch_v1_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.requested_session, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 odx_odxequities_pts_ouch_v1_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1316,12 +1407,14 @@ odx_odxequities_pts_ouch_v1_0.sequenced_message_type.dissect = function(buffer, 
   local value = odx_odxequities_pts_ouch_v1_0.sequenced_message_type.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 odx_odxequities_pts_ouch_v1_0.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1351,12 +1444,14 @@ odx_odxequities_pts_ouch_v1_0.server_packet_type.dissect = function(buffer, offs
   local value = odx_odxequities_pts_ouch_v1_0.server_packet_type.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- System Event
+-- ***********************************************************************
+-- System Event: System event code
+
 odx_odxequities_pts_ouch_v1_0.system_event = {}
 
 -- Size: System Event
@@ -1382,12 +1477,14 @@ odx_odxequities_pts_ouch_v1_0.system_event.dissect = function(buffer, offset, pa
   local value = odx_odxequities_pts_ouch_v1_0.system_event.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.system_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.system_event, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.system_event, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: Specifies how long the order remains in effect
+
 odx_odxequities_pts_ouch_v1_0.time_in_force = {}
 
 -- Size: Time In Force
@@ -1413,12 +1510,14 @@ odx_odxequities_pts_ouch_v1_0.time_in_force.dissect = function(buffer, offset, p
   local value = odx_odxequities_pts_ouch_v1_0.time_in_force.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Number of nanoseconds past midnight
+
 odx_odxequities_pts_ouch_v1_0.timestamp = {}
 
 -- Size: Timestamp
@@ -1470,12 +1569,14 @@ odx_odxequities_pts_ouch_v1_0.timestamp.dissect = function(buffer, offset, packe
   local value = odx_odxequities_pts_ouch_v1_0.timestamp.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.timestamp, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 odx_odxequities_pts_ouch_v1_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1502,12 +1603,14 @@ odx_odxequities_pts_ouch_v1_0.unsequenced_message_type.dissect = function(buffer
   local value = odx_odxequities_pts_ouch_v1_0.unsequenced_message_type.parse(range)
   local display = odx_odxequities_pts_ouch_v1_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 odx_odxequities_pts_ouch_v1_0.username = {}
 
 -- Size: Username
@@ -1525,7 +1628,7 @@ odx_odxequities_pts_ouch_v1_0.username.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = odx_odxequities_pts_ouch_v1_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.username, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -1535,7 +1638,10 @@ end
 -- Dissect Odx OdxEquities Pts Ouch 1.0
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 odx_odxequities_pts_ouch_v1_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -1552,7 +1658,10 @@ odx_odxequities_pts_ouch_v1_0.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 odx_odxequities_pts_ouch_v1_0.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1569,7 +1678,10 @@ odx_odxequities_pts_ouch_v1_0.server_heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- Order Rejected Message
+-- ***********************************************************************
+-- Order Rejected Message: An Order Rejected Message may be sent in response to an Enter Order
+-- Message if the order cannot be accepted
+
 odx_odxequities_pts_ouch_v1_0.order_rejected_message = {}
 
 -- Size: Order Rejected Message
@@ -1603,12 +1715,12 @@ end
 odx_odxequities_pts_ouch_v1_0.order_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_rejected_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.order_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.order_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1617,7 +1729,10 @@ odx_odxequities_pts_ouch_v1_0.order_rejected_message.dissect = function(buffer, 
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: An Order Executed Message informs that all or part of an order has been
+-- executed
+
 odx_odxequities_pts_ouch_v1_0.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -1663,12 +1778,12 @@ end
 odx_odxequities_pts_ouch_v1_0.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_executed_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1677,7 +1792,10 @@ odx_odxequities_pts_ouch_v1_0.order_executed_message.dissect = function(buffer, 
   end
 end
 
--- Order Aiq Canceled Message
+-- ***********************************************************************
+-- Order Aiq Canceled Message: An Order AIQ Canceled Message informs that an order has been canceled
+-- by the ODX PTS trading system to prevent a self-trade
+
 odx_odxequities_pts_ouch_v1_0.order_aiq_canceled_message = {}
 
 -- Size: Order Aiq Canceled Message
@@ -1727,12 +1845,12 @@ end
 odx_odxequities_pts_ouch_v1_0.order_aiq_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_aiq_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_aiq_canceled_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.order_aiq_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.order_aiq_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1741,7 +1859,9 @@ odx_odxequities_pts_ouch_v1_0.order_aiq_canceled_message.dissect = function(buff
   end
 end
 
--- Order Canceled Message
+-- ***********************************************************************
+-- Order Canceled Message: An Order Canceled Message informs that an order has been canceled
+
 odx_odxequities_pts_ouch_v1_0.order_canceled_message = {}
 
 -- Size: Order Canceled Message
@@ -1779,12 +1899,12 @@ end
 odx_odxequities_pts_ouch_v1_0.order_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_canceled_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.order_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.order_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1793,7 +1913,10 @@ odx_odxequities_pts_ouch_v1_0.order_canceled_message.dissect = function(buffer, 
   end
 end
 
--- Order Replaced Message
+-- ***********************************************************************
+-- Order Replaced Message: An Order Replaced Message acknowledges the receipt and acceptance of a
+-- valid Replace Order Message
+
 odx_odxequities_pts_ouch_v1_0.order_replaced_message = {}
 
 -- Size: Order Replaced Message
@@ -1867,12 +1990,12 @@ end
 odx_odxequities_pts_ouch_v1_0.order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_replaced_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1881,7 +2004,10 @@ odx_odxequities_pts_ouch_v1_0.order_replaced_message.dissect = function(buffer, 
   end
 end
 
--- Order Accepted Message
+-- ***********************************************************************
+-- Order Accepted Message: An Order Accepted Message acknowledges the receipt and acceptance of a
+-- valid Enter Order Message
+
 odx_odxequities_pts_ouch_v1_0.order_accepted_message = {}
 
 -- Size: Order Accepted Message
@@ -1971,12 +2097,12 @@ end
 odx_odxequities_pts_ouch_v1_0.order_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.order_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.order_accepted_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.order_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.order_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1985,7 +2111,9 @@ odx_odxequities_pts_ouch_v1_0.order_accepted_message.dissect = function(buffer, 
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: A System Event Message signals a ODX PTS system wide event
+
 odx_odxequities_pts_ouch_v1_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -2015,12 +2143,12 @@ end
 odx_odxequities_pts_ouch_v1_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.system_event_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2029,7 +2157,10 @@ odx_odxequities_pts_ouch_v1_0.system_event_message.dissect = function(buffer, of
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 odx_odxequities_pts_ouch_v1_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2053,7 +2184,11 @@ odx_odxequities_pts_ouch_v1_0.sequenced_message.dissect = function(buffer, offse
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 odx_odxequities_pts_ouch_v1_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2092,8 +2227,8 @@ odx_odxequities_pts_ouch_v1_0.sequenced_data_packet.fields = function(buffer, of
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2105,8 +2240,8 @@ odx_odxequities_pts_ouch_v1_0.sequenced_data_packet.fields = function(buffer, of
         odx_odxequities_pts_ouch_v1_0.stream_occurrence = odx_odxequities_pts_ouch_v1_0.stream_occurrence + 1
         local value = memo[odx_odxequities_pts_ouch_v1_0.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2128,11 +2263,11 @@ odx_odxequities_pts_ouch_v1_0.sequenced_data_packet.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = odx_odxequities_pts_ouch_v1_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = odx_odxequities_pts_ouch_v1_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2143,7 +2278,10 @@ odx_odxequities_pts_ouch_v1_0.sequenced_data_packet.dissect = function(buffer, o
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 odx_odxequities_pts_ouch_v1_0.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2169,12 +2307,12 @@ end
 odx_odxequities_pts_ouch_v1_0.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.login_rejected_packet, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2183,7 +2321,10 @@ odx_odxequities_pts_ouch_v1_0.login_rejected_packet.dissect = function(buffer, o
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 odx_odxequities_pts_ouch_v1_0.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2220,12 +2361,12 @@ end
 odx_odxequities_pts_ouch_v1_0.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.login_accepted_packet, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2234,7 +2375,10 @@ odx_odxequities_pts_ouch_v1_0.login_accepted_packet.dissect = function(buffer, o
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 odx_odxequities_pts_ouch_v1_0.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2273,12 +2417,12 @@ end
 odx_odxequities_pts_ouch_v1_0.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.debug_packet, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2287,7 +2431,9 @@ odx_odxequities_pts_ouch_v1_0.debug_packet.dissect = function(buffer, offset, pa
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 odx_odxequities_pts_ouch_v1_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2310,7 +2456,9 @@ odx_odxequities_pts_ouch_v1_0.server_payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 odx_odxequities_pts_ouch_v1_0.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2340,12 +2488,12 @@ end
 odx_odxequities_pts_ouch_v1_0.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.server_packet_header, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2354,7 +2502,9 @@ odx_odxequities_pts_ouch_v1_0.server_packet_header.dissect = function(buffer, of
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 odx_odxequities_pts_ouch_v1_0.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2387,16 +2537,16 @@ odx_odxequities_pts_ouch_v1_0.server_soup_bin_tcp_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(odx_odxequities_pts_ouch_v1_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_odx_odxequities_pts_ouch_v1_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_odx_odxequities_pts_ouch_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = odx_odxequities_pts_ouch_v1_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2433,7 +2583,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 odx_odxequities_pts_ouch_v1_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2485,7 +2637,10 @@ odx_odxequities_pts_ouch_v1_0.server_packet.dissect = function(buffer, packet, p
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 odx_odxequities_pts_ouch_v1_0.logout_request = {}
 
 -- Display: Logout Request
@@ -2502,7 +2657,10 @@ odx_odxequities_pts_ouch_v1_0.logout_request.dissect = function(buffer, offset, 
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 odx_odxequities_pts_ouch_v1_0.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2519,7 +2677,9 @@ odx_odxequities_pts_ouch_v1_0.client_heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- Cancel Order Message
+-- ***********************************************************************
+-- Cancel Order Message: A Cancel Order Message is used to request that an order be canceled
+
 odx_odxequities_pts_ouch_v1_0.cancel_order_message = {}
 
 -- Size: Cancel Order Message
@@ -2549,12 +2709,12 @@ end
 odx_odxequities_pts_ouch_v1_0.cancel_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.cancel_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.cancel_order_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.cancel_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.cancel_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2563,7 +2723,9 @@ odx_odxequities_pts_ouch_v1_0.cancel_order_message.dissect = function(buffer, of
   end
 end
 
--- Replace Order Message
+-- ***********************************************************************
+-- Replace Order Message: A Replace Order Message is used to modify an existing order
+
 odx_odxequities_pts_ouch_v1_0.replace_order_message = {}
 
 -- Size: Replace Order Message
@@ -2613,12 +2775,12 @@ end
 odx_odxequities_pts_ouch_v1_0.replace_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.replace_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.replace_order_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.replace_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.replace_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2627,7 +2789,10 @@ odx_odxequities_pts_ouch_v1_0.replace_order_message.dissect = function(buffer, o
   end
 end
 
--- Enter Order Message
+-- ***********************************************************************
+-- Enter Order Message: An Enter Order Message is used to enter a new order into the ODX PTS
+-- execution system
+
 odx_odxequities_pts_ouch_v1_0.enter_order_message = {}
 
 -- Size: Enter Order Message
@@ -2705,12 +2870,12 @@ end
 odx_odxequities_pts_ouch_v1_0.enter_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.enter_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.enter_order_message, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.enter_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.enter_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2719,7 +2884,10 @@ odx_odxequities_pts_ouch_v1_0.enter_order_message.dissect = function(buffer, off
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 odx_odxequities_pts_ouch_v1_0.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -2739,7 +2907,10 @@ odx_odxequities_pts_ouch_v1_0.unsequenced_message.dissect = function(buffer, off
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 odx_odxequities_pts_ouch_v1_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -2777,11 +2948,11 @@ odx_odxequities_pts_ouch_v1_0.unsequenced_data_packet.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = odx_odxequities_pts_ouch_v1_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = odx_odxequities_pts_ouch_v1_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2792,7 +2963,10 @@ odx_odxequities_pts_ouch_v1_0.unsequenced_data_packet.dissect = function(buffer,
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 odx_odxequities_pts_ouch_v1_0.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -2830,12 +3004,12 @@ end
 odx_odxequities_pts_ouch_v1_0.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.login_request_packet, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2844,7 +3018,9 @@ odx_odxequities_pts_ouch_v1_0.login_request_packet.dissect = function(buffer, of
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 odx_odxequities_pts_ouch_v1_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -2866,7 +3042,9 @@ odx_odxequities_pts_ouch_v1_0.client_payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 odx_odxequities_pts_ouch_v1_0.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -2896,12 +3074,12 @@ end
 odx_odxequities_pts_ouch_v1_0.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.client_packet_header, buffer(offset, 0))
     local index = odx_odxequities_pts_ouch_v1_0.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_ouch_v1_0.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2910,7 +3088,9 @@ odx_odxequities_pts_ouch_v1_0.client_packet_header.dissect = function(buffer, of
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 odx_odxequities_pts_ouch_v1_0.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -2943,16 +3123,16 @@ odx_odxequities_pts_ouch_v1_0.client_soup_bin_tcp_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_odx_odxequities_pts_ouch_v1_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(odx_odxequities_pts_ouch_v1_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_odx_odxequities_pts_ouch_v1_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_odx_odxequities_pts_ouch_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = odx_odxequities_pts_ouch_v1_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2989,7 +3169,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 odx_odxequities_pts_ouch_v1_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3137,12 +3319,12 @@ function omi_odx_odxequities_pts_ouch_v1_0.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_odx_odxequities_pts_ouch_v1_0, buffer(), omi_odx_odxequities_pts_ouch_v1_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0, buffer(), omi_odx_odxequities_pts_ouch_v1_0.description, "("..buffer:len().." Bytes)")
     return odx_odxequities_pts_ouch_v1_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_odx_odxequities_pts_ouch_v1_0, buffer(), omi_odx_odxequities_pts_ouch_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_odx_odxequities_pts_ouch_v1_0, buffer(), omi_odx_odxequities_pts_ouch_v1_0.description, "("..buffer:len().." Bytes)")
   return odx_odxequities_pts_ouch_v1_0.server_packet.dissect(buffer, packet, protocol)
 end
 

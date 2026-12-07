@@ -211,6 +211,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -254,7 +268,9 @@ end
 -- Neeq NeeqSecurities TcpMarketData BjseBinary 1.1 Fields
 -----------------------------------------------------------------------
 
--- Appl Beg Seq Num
+-- ***********************************************************************
+-- Appl Beg Seq Num: Starting sequence number, effective when ResendType = 1
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num = {}
 
 -- Size: Appl Beg Seq Num
@@ -275,12 +291,15 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.dissect = fun
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_beg_seq_num, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_beg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl End Seq Num
+-- ***********************************************************************
+-- Appl End Seq Num: Ending sequence number, effective when ResendType = 1; when 0 the gateway sets
+-- it to the highest sequence number of the channel it holds in memory
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num = {}
 
 -- Size: Appl End Seq Num
@@ -301,12 +320,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.dissect = fun
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_end_seq_num, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl Last Seq Num
+-- ***********************************************************************
+-- Appl Last Seq Num: Sequence number of the last market data message
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num = {}
 
 -- Size: Appl Last Seq Num
@@ -327,12 +348,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.dissect = fu
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_last_seq_num, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl Seq Num
+-- ***********************************************************************
+-- Appl Seq Num: Message sequence number, counting from 1
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num = {}
 
 -- Size: Appl Seq Num
@@ -353,12 +376,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.dissect = functio
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_seq_num, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Appl Seq Num
+-- ***********************************************************************
+-- Ask Appl Seq Num: Sell order index, counting from 1; 0 means no corresponding order
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num = {}
 
 -- Size: Ask Appl Seq Num
@@ -379,12 +404,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.dissect = fun
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.ask_appl_seq_num, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.ask_appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Value Trade
+-- ***********************************************************************
+-- Auction Value Trade: Matching trade value
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade = {}
 
 -- Size: Auction Value Trade
@@ -411,12 +438,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.dissect = 
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.auction_value_trade, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.auction_value_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Volume Trade
+-- ***********************************************************************
+-- Auction Volume Trade: Matching trade volume
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade = {}
 
 -- Size: Auction Volume Trade
@@ -443,12 +472,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.dissect =
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.auction_volume_trade, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.auction_volume_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Appl Seq Num
+-- ***********************************************************************
+-- Bid Appl Seq Num: Buy order index, counting from 1; 0 means no corresponding order
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num = {}
 
 -- Size: Bid Appl Seq Num
@@ -469,12 +500,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.dissect = fun
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bid_appl_seq_num, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bid_appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Body Length
+-- ***********************************************************************
+-- Body Length: The length of a message body
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.body_length = {}
 
 -- Size: Body Length
@@ -495,12 +528,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.body_length.dissect = function
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.body_length.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.body_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.body_length, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.body_length, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Reason
+-- ***********************************************************************
+-- Business Reject Reason: Reject reason
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason = {}
 
 -- Size: Business Reject Reason
@@ -521,12 +556,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.dissect
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.business_reject_reason, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.business_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Ref Id
+-- ***********************************************************************
+-- Business Reject Ref Id: Business layer ID of the rejected message
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_ref_id = {}
 
 -- Size: Business Reject Ref Id
@@ -544,12 +581,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_ref_id.dissect
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.business_reject_ref_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.business_reject_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Text
+-- ***********************************************************************
+-- Business Reject Text: Reject reason text, up to 50 bytes that may include Chinese characters
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_text = {}
 
 -- Size: Business Reject Text
@@ -567,12 +606,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_text.dissect =
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.business_reject_text, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.business_reject_text, range, value, display)
 
   return offset + length, value
 end
 
--- Channel No
+-- ***********************************************************************
+-- Channel No: Channel code
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.channel_no = {}
 
 -- Size: Channel No
@@ -593,12 +634,15 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.dissect = function(
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.channel_no, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.channel_no, range, value, display)
 
   return offset + length, value
 end
 
--- Checksum
+-- ***********************************************************************
+-- Checksum: The checksum of a message, the sum of every byte from the start of the message header
+-- through the end of the message body taken modulo 256
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.checksum = {}
 
 -- Size: Checksum
@@ -619,7 +663,7 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.checksum.dissect = function(bu
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.checksum.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.checksum, range, value, display)
+  local item = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.checksum, range, value, display)
 
   -- Verified only where the reader asks: the sum of the bytes covered, its own left out
   if neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.verify_checksums then
@@ -627,21 +671,23 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.checksum.dissect = function(bu
     local computed = checksum_sum(buffer(start, buffer:len() - start), offset - start, length, 256)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
--- Confirm Id
+-- ***********************************************************************
+-- Confirm Id: Trade agreement number
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id = {}
 
 -- Size: Confirm Id
@@ -662,12 +708,15 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.dissect = function(
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.confirm_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.confirm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Default Appl Ver Id
+-- ***********************************************************************
+-- Default Appl Ver Id: Binary protocol version, in the form n.xy; the communication version of this
+-- specification is 1.00
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.default_appl_ver_id = {}
 
 -- Size: Default Appl Ver Id
@@ -685,12 +734,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.default_appl_ver_id.dissect = 
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.default_appl_ver_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.default_appl_ver_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.default_appl_ver_id, range, value, display)
 
   return offset + length, value
 end
 
--- End Of Channel
+-- ***********************************************************************
+-- End Of Channel: End of channel flag
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel = {}
 
 -- Size: End Of Channel
@@ -716,12 +767,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.dissect = funct
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.end_of_channel, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.end_of_channel, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: Execution type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.exec_type = {}
 
 -- Size: Exec Type
@@ -747,12 +800,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.dissect = function(b
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.parse(range, neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.exec_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Days
+-- ***********************************************************************
+-- Expiration Days: Term in days
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days = {}
 
 -- Size: Expiration Days
@@ -773,12 +828,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.dissect = func
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.expiration_days, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.expiration_days, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Type
+-- ***********************************************************************
+-- Expiration Type: Term type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type = {}
 
 -- Size: Expiration Type
@@ -803,12 +860,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.dissect = func
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.expiration_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.expiration_type, range, value, display)
 
   return offset + length, value
 end
 
--- Headline
+-- ***********************************************************************
+-- Headline: Announcement title, up to 128 bytes that may include Chinese characters
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.headline = {}
 
 -- Size: Headline
@@ -826,12 +885,15 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.headline.dissect = function(bu
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.headline.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.headline, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.headline, range, value, display)
 
   return offset + length, value
 end
 
--- Heart Bt Int
+-- ***********************************************************************
+-- Heart Bt Int: Heartbeat interval in seconds, provided to the gateway by the Vendor Supplied
+-- System at logon
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int = {}
 
 -- Size: Heart Bt Int
@@ -852,12 +914,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.dissect = functio
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.heart_bt_int, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.heart_bt_int, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Px
+-- ***********************************************************************
+-- Md Entry Px: Price, N18(5)
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -884,12 +948,16 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.dissect = function
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entry_px, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entry_px, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Size
+-- ***********************************************************************
+-- Md Entry Size: Quantity. In a spot bond trading snapshot the last price entry (MDEntryType 2)
+-- uses it for the trading method that produced the price: 0.001 = matching, 0.002 = click, 0.003 =
+-- negotiated, 0.004 = inquiry, 0.005 = bidding
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -916,12 +984,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.dissect = functi
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Type
+-- ***********************************************************************
+-- Md Entry Type: Market data entry type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -964,12 +1034,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_type.dissect = functi
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Md Price Level
+-- ***********************************************************************
+-- Md Price Level: Bid or offer book level
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level = {}
 
 -- Size: Md Price Level
@@ -990,12 +1062,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.dissect = funct
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_price_level, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_price_level, range, value, display)
 
   return offset + length, value
 end
 
--- Md Stream Id
+-- ***********************************************************************
+-- Md Stream Id: Market data category
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_id = {}
 
 -- Size: Md Stream Id
@@ -1025,12 +1099,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_id.dissect = functio
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_stream_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of a message
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.msg_type = {}
 
 -- Size: Msg Type
@@ -1072,12 +1148,15 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.dissect = function(bu
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.msg_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- News Id
+-- ***********************************************************************
+-- News Id: Announcement identifier, effective when ResendType = 2; an empty string requests the
+-- announcement summary
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.news_id = {}
 
 -- Size: News Id
@@ -1095,12 +1174,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.news_id.dissect = function(buf
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.news_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.news_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.news_id, range, value, display)
 
   return offset + length, value
 end
 
--- News Type
+-- ***********************************************************************
+-- News Type: Announcement type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.news_type = {}
 
 -- Size: News Type
@@ -1131,12 +1212,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.news_type.dissect = function(b
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.news_type.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.news_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.news_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.news_type, range, value, display)
 
   return offset + length, value
 end
 
--- No Md Entries
+-- ***********************************************************************
+-- No Md Entries: Number of market data entries
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries = {}
 
 -- Size: No Md Entries
@@ -1157,12 +1240,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.dissect = functi
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_md_entries, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_md_entries, range, value, display)
 
   return offset + length, value
 end
 
--- No Md Stream Id
+-- ***********************************************************************
+-- No Md Stream Id: Number of market data categories
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id = {}
 
 -- Size: No Md Stream Id
@@ -1183,12 +1268,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.dissect = func
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_md_stream_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_md_stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- No Orders
+-- ***********************************************************************
+-- No Orders: Number of orders disclosed at the price level; 0 means not disclosed
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_orders = {}
 
 -- Size: No Orders
@@ -1209,12 +1296,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.dissect = function(b
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_orders, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_orders, range, value, display)
 
   return offset + length, value
 end
 
--- No Sub Trading Phase Codes
+-- ***********************************************************************
+-- No Sub Trading Phase Codes: Number of trading phase subdivisions, reserved
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes = {}
 
 -- Size: No Sub Trading Phase Codes
@@ -1235,12 +1324,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.dis
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_sub_trading_phase_codes, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_sub_trading_phase_codes, range, value, display)
 
   return offset + length, value
 end
 
--- No Switch
+-- ***********************************************************************
+-- No Switch: Number of switches
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_switch = {}
 
 -- Size: No Switch
@@ -1261,12 +1352,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.dissect = function(b
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_switch, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_switch, range, value, display)
 
   return offset + length, value
 end
 
--- Num Trades
+-- ***********************************************************************
+-- Num Trades: Number of trades
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.num_trades = {}
 
 -- Size: Num Trades
@@ -1287,12 +1380,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.dissect = function(
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.num_trades, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.num_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Orders
+-- ***********************************************************************
+-- Number Of Orders: Total number of orders at the price level; 0 means not disclosed
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders = {}
 
 -- Size: Number Of Orders
@@ -1313,12 +1408,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.dissect = fun
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.number_of_orders, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.number_of_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type
+-- ***********************************************************************
+-- Ord Type: Order type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ord_type = {}
 
 -- Size: Ord Type
@@ -1345,12 +1442,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.dissect = function(bu
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.parse(range, neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.ord_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Order quantity
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.order_qty = {}
 
 -- Size: Order Qty
@@ -1377,12 +1476,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.dissect = function(b
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.order_qty, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Time
+-- ***********************************************************************
+-- Orig Time: Time the channel heartbeat was generated
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.orig_time = {}
 
 -- Size: Orig Time
@@ -1411,7 +1512,7 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.orig_time.dissect = function(b
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Orig Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -1426,12 +1527,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.orig_time.dissect = function(b
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Password
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.password = {}
 
 -- Size: Password
@@ -1449,12 +1552,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.password.dissect = function(bu
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.password, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Close Px
+-- ***********************************************************************
+-- Pre Close Px: Previous close price
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px = {}
 
 -- Size: Pre Close Px
@@ -1481,12 +1586,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.dissect = functio
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.pre_close_px, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.pre_close_px, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Order price
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.price = {}
 
 -- Size: Price
@@ -1513,12 +1620,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.price.dissect = function(buffe
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.price.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Raw Data
+-- ***********************************************************************
+-- Raw Data: Binary data, its length given by the leading RawDataLength
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data = {}
 
 -- Display: Raw Data
@@ -1532,12 +1641,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data.dissect = function(bu
   local value = range:bytes():tohex(false, " ")
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data.display(value, packet, parent, size)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.raw_data, range, range:raw(), display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.raw_data, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Raw Data Format
+-- ***********************************************************************
+-- Raw Data Format: Binary data format, such as TXT, PDF or DOC
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_format = {}
 
 -- Size: Raw Data Format
@@ -1555,12 +1666,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_format.dissect = func
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_format.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.raw_data_format, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.raw_data_format, range, value, display)
 
   return offset + length, value
 end
 
--- Raw Data Length
+-- ***********************************************************************
+-- Raw Data Length: Binary data length
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length = {}
 
 -- Size: Raw Data Length
@@ -1581,12 +1694,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.dissect = func
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.raw_data_length, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.raw_data_length, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Msg Type
+-- ***********************************************************************
+-- Ref Msg Type: Message type of the rejected message
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type = {}
 
 -- Size: Ref Msg Type
@@ -1607,12 +1722,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.dissect = functio
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.ref_msg_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.ref_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Seq Num
+-- ***********************************************************************
+-- Ref Seq Num: Sequence number of the rejected message
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num = {}
 
 -- Size: Ref Seq Num
@@ -1633,12 +1750,15 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.dissect = function
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.ref_seq_num, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.ref_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Text
+-- ***********************************************************************
+-- Reject Text: Effective only on the gateway reply; when the request is rejected, the error code is
+-- returned here
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.reject_text = {}
 
 -- Size: Reject Text
@@ -1656,12 +1776,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.reject_text.dissect = function
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.reject_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.reject_text, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.reject_text, range, value, display)
 
   return offset + length, value
 end
 
--- Resend Status
+-- ***********************************************************************
+-- Resend Status: Retransmission status, effective only on the gateway reply
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.resend_status = {}
 
 -- Size: Resend Status
@@ -1689,12 +1811,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.dissect = functi
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.resend_status, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.resend_status, range, value, display)
 
   return offset + length, value
 end
 
--- Resend Type
+-- ***********************************************************************
+-- Resend Type: Retransmission type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.resend_type = {}
 
 -- Size: Resend Type
@@ -1720,12 +1844,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.dissect = function
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.resend_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.resend_type, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Security code, six digits behind two leading spaces
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_id = {}
 
 -- Size: Security Id
@@ -1743,12 +1869,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_id.dissect = function
   local value = trim_left_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Source
+-- ***********************************************************************
+-- Security Id Source: Security code source, behind one leading space
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_id_source = {}
 
 -- Size: Security Id Source
@@ -1770,12 +1898,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_id_source.dissect = f
   local value = trim_left_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_id_source, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Security Switch Status
+-- ***********************************************************************
+-- Security Switch Status: Switch status
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status = {}
 
 -- Size: Security Switch Status
@@ -1801,12 +1931,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.dissect
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_switch_status, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_switch_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Switch Type
+-- ***********************************************************************
+-- Security Switch Type: Switch type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type = {}
 
 -- Size: Security Switch Type
@@ -1841,12 +1973,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.dissect =
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_switch_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_switch_type, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Security short name
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1864,12 +1998,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_symbol.dissect = func
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Comp Id
+-- ***********************************************************************
+-- Sender Comp Id: Sender code
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sender_comp_id = {}
 
 -- Size: Sender Comp Id
@@ -1887,12 +2023,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sender_comp_id.dissect = funct
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sender_comp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.sender_comp_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.sender_comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Status
+-- ***********************************************************************
+-- Session Status: Session status at logout
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.session_status = {}
 
 -- Size: Session Status
@@ -1929,12 +2067,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.session_status.dissect = funct
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.session_status.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.session_status, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.session_status, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Period
+-- ***********************************************************************
+-- Settl Period: Settlement period
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.settl_period = {}
 
 -- Size: Settl Period
@@ -1962,12 +2102,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.dissect = functio
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.parse(range, neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.settl_period, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.settl_period, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Type
+-- ***********************************************************************
+-- Settl Type: Settlement method
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.settl_type = {}
 
 -- Size: Settl Type
@@ -1993,12 +2135,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.dissect = function(
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.parse(range, neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.settl_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.settl_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.side = {}
 
 -- Size: Side
@@ -2026,12 +2170,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.side.dissect = function(buffer
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.side.parse(range, neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.side, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Num
+-- ***********************************************************************
+-- Stock Num: Number of securities
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.stock_num = {}
 
 -- Size: Stock Num
@@ -2052,12 +2198,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.dissect = function(b
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.stock_num, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.stock_num, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Trading Phase Code
+-- ***********************************************************************
+-- Sub Trading Phase Code: Trading phase code of the trading type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_code = {}
 
 -- Size: Sub Trading Phase Code
@@ -2075,12 +2223,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_code.dissect
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_code, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_code, range, value, display)
 
   return offset + length, value
 end
 
--- Target Comp Id
+-- ***********************************************************************
+-- Target Comp Id: Receiver code
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.target_comp_id = {}
 
 -- Size: Target Comp Id
@@ -2098,12 +2248,15 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.target_comp_id.dissect = funct
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.target_comp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.target_comp_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.target_comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Further explanation of the logout reason, up to 200 bytes that may include Chinese
+-- characters
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text = {}
 
 -- Size: Text
@@ -2121,12 +2274,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text.dissect = function(buffer
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.text, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Total Value Trade
+-- ***********************************************************************
+-- Total Value Trade: Total trade value
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade = {}
 
 -- Size: Total Value Trade
@@ -2153,12 +2308,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.dissect = fu
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.total_value_trade, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.total_value_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Trade
+-- ***********************************************************************
+-- Total Volume Trade: Total trade volume
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade = {}
 
 -- Size: Total Volume Trade
@@ -2185,12 +2342,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.dissect = f
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.total_volume_trade, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.total_volume_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Money
+-- ***********************************************************************
+-- Trade Money: Trade value in yuan
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_money = {}
 
 -- Size: Trade Money
@@ -2217,12 +2376,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.dissect = function
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trade_money, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trade_money, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_price = {}
 
 -- Size: Trade Price
@@ -2249,12 +2410,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.dissect = function
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trade_price, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Qty
+-- ***********************************************************************
+-- Trade Qty: Trade quantity
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty = {}
 
 -- Size: Trade Qty
@@ -2281,12 +2444,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.dissect = function(b
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.translate(raw)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trade_qty, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trade_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Time
+-- ***********************************************************************
+-- Trade Time: Time of the most recent trade
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_time = {}
 
 -- Size: Trade Time
@@ -2315,7 +2480,7 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_time.dissect = function(
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trade Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2330,12 +2495,17 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trade_time.dissect = function(
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Trading Phase Code
+-- ***********************************************************************
+-- Trading Phase Code: Trading phase code of the product. Only the first two characters are used:
+-- character 0 is the phase, S = start before the open, O = opening call auction, T = continuous
+-- trading, E = closed, H = temporary halt, V = volatility interruption; character 1 is 0 = cannot
+-- trade normally (before the open, suspended all day or after the close) or 1 = can trade normally
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trading_phase_code = {}
 
 -- Size: Trading Phase Code
@@ -2353,12 +2523,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trading_phase_code.dissect = f
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trading_phase_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trading_phase_code, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trading_phase_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trading_type = {}
 
 -- Size: Trading Type
@@ -2387,12 +2559,14 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.dissect = functio
   local value = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.parse(range)
   local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trading_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.trading_type, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Order time
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.transact_time = {}
 
 -- Size: Transact Time
@@ -2421,7 +2595,7 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.transact_time.dissect = functi
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2436,7 +2610,7 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.transact_time.dissect = functi
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
@@ -2446,7 +2620,10 @@ end
 -- Dissect Neeq NeeqSecurities TcpMarketData BjseBinary 1.1
 -----------------------------------------------------------------------
 
--- Message Tail
+-- ***********************************************************************
+-- Message Tail: Bjse Bjqg Message Tail, defining the checksum of a message, transmitted without
+-- encryption
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_tail = {}
 
 -- Size: Message Tail
@@ -2472,12 +2649,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_tail.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.message_tail, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.message_tail, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_tail.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_tail.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2486,7 +2663,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_tail.dissect = functio
   end
 end
 
--- Securities Lending Trade Tick Message
+-- ***********************************************************************
+-- Securities Lending Trade Tick Message: Trade tick of refinancing securities lending, market data
+-- category 023, published in real time; it has no extension fields and is not yet enabled.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_message = {}
 
 -- Size: Securities Lending Trade Tick Message
@@ -2556,12 +2736,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.securities_lending_trade_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.securities_lending_trade_tick_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2570,7 +2750,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_
   end
 end
 
--- Bond Spot Negotiated Trade Tick Message
+-- ***********************************************************************
+-- Bond Spot Negotiated Trade Tick Message: Trade tick of negotiated trading in spot bond trading,
+-- market data category 012, published in real time.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tick_message = {}
 
 -- Size: Bond Spot Negotiated Trade Tick Message
@@ -2648,12 +2831,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_tick_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2662,7 +2845,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tic
   end
 end
 
--- Bond Spot Matching Large Trade Tick Message
+-- ***********************************************************************
+-- Bond Spot Matching Large Trade Tick Message: Trade tick of large lot matching in spot bond
+-- trading, market data category 011, published in real time.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade_tick_message = {}
 
 -- Size: Bond Spot Matching Large Trade Tick Message
@@ -2740,12 +2926,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bond_spot_matching_large_trade_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bond_spot_matching_large_trade_tick_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2754,7 +2940,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade
   end
 end
 
--- Securities Lending Order Tick Message
+-- ***********************************************************************
+-- Securities Lending Order Tick Message: Order tick of refinancing securities lending, market data
+-- category 023, published in real time; not yet enabled.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_order_tick_message = {}
 
 -- Size: Securities Lending Order Tick Message
@@ -2820,12 +3009,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_order_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.securities_lending_order_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.securities_lending_order_tick_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_order_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_order_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2834,7 +3023,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_order_tick_
   end
 end
 
--- Agreement Trading Order Tick Message
+-- ***********************************************************************
+-- Agreement Trading Order Tick Message: Order tick of agreement trading on the trading support
+-- platform, market data category 021, published in real time; not yet enabled.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_message = {}
 
 -- Size: Agreement Trading Order Tick Message
@@ -2896,12 +3088,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.agreement_trading_order_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.agreement_trading_order_tick_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2910,7 +3102,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_m
   end
 end
 
--- Bond Spot Matching Large Order Tick Message
+-- ***********************************************************************
+-- Bond Spot Matching Large Order Tick Message: Order tick of large lot matching in spot bond
+-- trading, market data category 011, published in real time.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order_tick_message = {}
 
 -- Size: Bond Spot Matching Large Order Tick Message
@@ -2980,12 +3175,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bond_spot_matching_large_order_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bond_spot_matching_large_order_tick_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2994,7 +3189,9 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order
   end
 end
 
--- Index Md Entries
+-- ***********************************************************************
+-- Index Md Entries: Market data entries giving the index points
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_md_entries = {}
 
 -- Size: Index Md Entries
@@ -3013,8 +3210,8 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_md_entries.fields = func
 
   -- Implicit Index Md Entries Index
   if index_md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.index_md_entries_index, index_md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.index_md_entries_index, index_md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: char[2]
@@ -3030,12 +3227,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_md_entries.dissect = function(buffer, offset, packet, parent, index_md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.index_md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.index_md_entries, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_md_entries.fields(buffer, offset, packet, parent, index_md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3044,7 +3241,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_md_entries.dissect = fun
   end
 end
 
--- Index Snapshot Message
+-- ***********************************************************************
+-- Index Snapshot Message: Snapshot of Beijing Stock Exchange indices and volume statistics, market
+-- data category 030, published every 3 seconds; not yet enabled.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_snapshot_message = {}
 
 -- Calculate size of: Index Snapshot Message
@@ -3134,12 +3334,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.index_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.index_snapshot_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3148,7 +3348,9 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.index_snapshot_message.dissect
   end
 end
 
--- Orders
+-- ***********************************************************************
+-- Orders: The individual order quantities disclosed at this price level
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.orders = {}
 
 -- Size: Orders
@@ -3166,8 +3368,8 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.orders.fields = function(buffe
 
   -- Implicit Orders Index
   if orders_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.orders_index, orders_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.orders_index, orders_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Qty: Qty
@@ -3180,12 +3382,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.orders.dissect = function(buffer, offset, packet, parent, orders_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.orders, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.orders, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.orders.fields(buffer, offset, packet, parent, orders_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.orders.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3194,7 +3396,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.orders.dissect = function(buff
   end
 end
 
--- Md Entries
+-- ***********************************************************************
+-- Md Entries: Market data entries disclosing the order book, with the orders at each price level
+-- nested inside
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entries = {}
 
 -- Calculate size of: Md Entries
@@ -3231,8 +3436,8 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entries.fields = function(b
 
   -- Implicit Md Entries Index
   if md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entries_index, md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entries_index, md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: char[2]
@@ -3265,12 +3470,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entries.dissect = function(buffer, offset, packet, parent, md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_entries, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entries.fields(buffer, offset, packet, parent, md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3279,7 +3484,11 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_entries.dissect = function(
   end
 end
 
--- Auction Trading Snapshot Message
+-- ***********************************************************************
+-- Auction Trading Snapshot Message: Snapshot of centralized auction trading of stocks, convertible
+-- bonds and other cash products, market data category 020, published every 3 seconds; not yet
+-- enabled.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_trading_snapshot_message = {}
 
 -- Calculate size of: Auction Trading Snapshot Message
@@ -3370,12 +3579,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_trading_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.auction_trading_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.auction_trading_snapshot_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_trading_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_trading_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3384,7 +3593,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.auction_trading_snapshot_messa
   end
 end
 
--- Sub Trading Phase Codes
+-- ***********************************************************************
+-- Sub Trading Phase Codes: One entry per trading phase subdivision, giving its code and trading
+-- type
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_codes = {}
 
 -- Size: Sub Trading Phase Codes
@@ -3403,8 +3615,8 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.fields
 
   -- Implicit Sub Trading Phase Codes Index
   if sub_trading_phase_codes_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_codes_index, sub_trading_phase_codes_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_codes_index, sub_trading_phase_codes_index)
+    tree.set_generated(iteration)
   end
 
   -- Sub Trading Phase Code: char[8]
@@ -3420,12 +3632,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.dissect = function(buffer, offset, packet, parent, sub_trading_phase_codes_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_codes, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_codes, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.fields(buffer, offset, packet, parent, sub_trading_phase_codes_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3434,7 +3646,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.dissec
   end
 end
 
--- Bond Spot Trading Snapshot Message
+-- ***********************************************************************
+-- Bond Spot Trading Snapshot Message: Snapshot of spot bond trading, market data category 010,
+-- published every 3 seconds.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_message = {}
 
 -- Calculate size of: Bond Spot Trading Snapshot Message
@@ -3554,12 +3769,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bond_spot_trading_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.bond_spot_trading_snapshot_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3568,7 +3783,13 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_mes
   end
 end
 
--- Announcement Message
+-- ***********************************************************************
+-- Announcement Message: Carries an announcement file; an empty NewsID marks the announcement
+-- summary, a text list of NewsNo, NewsID, Headline, RawDataLength, OrigTime and NewsType for every
+-- announcement issued. Under the multicast distribution protocol with announcement landing enabled,
+-- each announcement is sent as a summary that carries no content and has RawDataLength fixed to 0,
+-- its content being stored as a file.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.announcement_message = {}
 
 -- Calculate size of: Announcement Message
@@ -3635,12 +3856,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.announcement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.announcement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.announcement_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.announcement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.announcement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3649,7 +3870,9 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.announcement_message.dissect =
   end
 end
 
--- Switch
+-- ***********************************************************************
+-- Switch: One entry per security switch, giving its type and status
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.switch = {}
 
 -- Size: Switch
@@ -3668,8 +3891,8 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.switch.fields = function(buffe
 
   -- Implicit Switch Index
   if switch_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.switch_index, switch_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.switch_index, switch_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Switch Type: uInt16
@@ -3685,12 +3908,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.switch.dissect = function(buffer, offset, packet, parent, switch_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.switch, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.switch, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.switch.fields(buffer, offset, packet, parent, switch_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.switch.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3699,7 +3922,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.switch.dissect = function(buff
   end
 end
 
--- Security Real Time Status Message
+-- ***********************************************************************
+-- Security Real Time Status Message: Real time status of a security, published every 10 minutes;
+-- the switch types are not yet enabled.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_real_time_status_message = {}
 
 -- Calculate size of: Security Real Time Status Message
@@ -3764,12 +3990,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_real_time_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_real_time_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_real_time_status_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_real_time_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_real_time_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3778,7 +4004,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.security_real_time_status_mess
   end
 end
 
--- Business Reject Message
+-- ***********************************************************************
+-- Business Reject Message: Rejects an application message that satisfies the session layer rules
+-- but not the business layer rules, mainly an invalid retransmission request.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_message = {}
 
 -- Size: Business Reject Message
@@ -3820,12 +4049,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.business_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.business_reject_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3834,7 +4063,9 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_message.dissec
   end
 end
 
--- Md Stream I Ds
+-- ***********************************************************************
+-- Md Stream I Ds: One entry per market data category carried on the channel
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_i_ds = {}
 
 -- Size: Md Stream I Ds
@@ -3854,8 +4085,8 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_i_ds.fields = functi
 
   -- Implicit Md Stream I Ds Index
   if md_stream_i_ds_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_stream_i_ds_index, md_stream_i_ds_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_stream_i_ds_index, md_stream_i_ds_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Stream Id: char[3]
@@ -3874,12 +4105,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_i_ds.dissect = function(buffer, offset, packet, parent, md_stream_i_ds_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_stream_i_ds, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_stream_i_ds, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_i_ds.fields(buffer, offset, packet, parent, md_stream_i_ds_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_i_ds.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3888,7 +4119,9 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_i_ds.dissect = funct
   end
 end
 
--- Snapshot Channel Statistics Message
+-- ***********************************************************************
+-- Snapshot Channel Statistics Message: Sent by each snapshot channel every 15 seconds.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message = {}
 
 -- Calculate size of: Snapshot Channel Statistics Message
@@ -3938,12 +4171,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.snapshot_channel_statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.snapshot_channel_statistics_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3952,7 +4185,11 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_me
   end
 end
 
--- Retransmission Message
+-- ***********************************************************************
+-- Retransmission Message: Sent by the Vendor Supplied System to request tick data or announcements
+-- again; the gateway returns the data and then the same message type to mark the retransmission
+-- complete or report why it failed, so both sides transmit this message type.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.retransmission_message = {}
 
 -- Size: Retransmission Message
@@ -4002,12 +4239,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.retransmission_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.retransmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.retransmission_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.retransmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.retransmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4016,7 +4253,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.retransmission_message.dissect
   end
 end
 
--- Channel Heartbeat Message
+-- ***********************************************************************
+-- Channel Heartbeat Message: Sent on a market data channel every 3 seconds, carrying the sequence
+-- number of the last tick message on the channel.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.channel_heartbeat_message = {}
 
 -- Size: Channel Heartbeat Message
@@ -4054,12 +4294,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.channel_heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.channel_heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.channel_heartbeat_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.channel_heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.channel_heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4068,7 +4308,11 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.channel_heartbeat_message.diss
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Sent by either side when it is idle so that the other can check the Tcp
+-- connection, so both sides transmit this message type. BodyLength is 0 and the message carries no
+-- body.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -4085,7 +4329,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.heartbeat_message.dissect = fu
   return offset
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Sent by the gateway to refuse a logon request it does not accept; the Vendor
+-- Supplied System may also send it to end the connection, so both sides transmit this message type.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logout_message = {}
 
 -- Size: Logout Message
@@ -4115,12 +4362,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.logout_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4129,7 +4376,11 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logout_message.dissect = funct
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: The first message the Vendor Supplied System sends to the market quotation
+-- gateway, which confirms a successful logon with a Logon of its own, so both sides transmit this
+-- message type.
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logon_message = {}
 
 -- Size: Logon Message
@@ -4171,12 +4422,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.logon_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4185,7 +4436,9 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.logon_message.dissect = functi
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.payload = {}
 
 -- Dispatch: Payload
@@ -4220,7 +4473,10 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.payload.dissect = function(buf
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Bjse Bjqg Message Header, defining the type and body length of a message,
+-- transmitted without encryption
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_header = {}
 
 -- Size: Message Header
@@ -4250,12 +4506,12 @@ end
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.message_header, buffer(offset, 0))
     local index = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4264,7 +4520,9 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message_header.dissect = funct
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Bjse Bjqg Session Message
+
 neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message = {}
 
 -- Verify required size of Tcp packet
@@ -4310,14 +4568,14 @@ function omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.dissector(buffer,
 
   -- Dissect each message the segment carries
   while offset < length do
-    local protocol = parent:add(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1, buffer(offset), omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.description, "("..(length - offset).." Bytes)")
+    local protocol = tree.add(parent, omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1, buffer(offset), omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.description, "("..(length - offset).." Bytes)")
     local consumed = neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.message.dissect(buffer(offset):tvb(), packet, protocol)
 
     if consumed == nil or consumed <= 0 then
       return offset
     end
 
-    protocol:set_len(consumed)
+    tree.set_len(protocol, consumed)
     offset = offset + consumed
   end
 

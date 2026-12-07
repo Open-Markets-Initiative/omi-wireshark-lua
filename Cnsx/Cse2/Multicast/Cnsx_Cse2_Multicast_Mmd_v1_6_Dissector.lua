@@ -171,6 +171,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -228,7 +242,9 @@ end
 -- Cnsx Cse2 Multicast Mmd 1.6 Fields
 -----------------------------------------------------------------------
 
--- Anonymous Setting
+-- ***********************************************************************
+-- Anonymous Setting: "Y" for Anonymous enabled, "N" for Anonymous disabled.
+
 cnsx_cse2_multicast_mmd_v1_6.anonymous_setting = {}
 
 -- Size: Anonymous Setting
@@ -254,12 +270,14 @@ cnsx_cse2_multicast_mmd_v1_6.anonymous_setting.dissect = function(buffer, offset
   local value = cnsx_cse2_multicast_mmd_v1_6.anonymous_setting.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.anonymous_setting.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.anonymous_setting, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.anonymous_setting, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid
+-- ***********************************************************************
+-- Best Bid: Best buy price.
+
 cnsx_cse2_multicast_mmd_v1_6.best_bid = {}
 
 -- Size: Best Bid
@@ -286,12 +304,14 @@ cnsx_cse2_multicast_mmd_v1_6.best_bid.dissect = function(buffer, offset, packet,
   local value = cnsx_cse2_multicast_mmd_v1_6.best_bid.translate(raw)
   local display = cnsx_cse2_multicast_mmd_v1_6.best_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_bid, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Size
+-- ***********************************************************************
+-- Best Bid Size: Total quantity at the best buy price.
+
 cnsx_cse2_multicast_mmd_v1_6.best_bid_size = {}
 
 -- Size: Best Bid Size
@@ -312,12 +332,14 @@ cnsx_cse2_multicast_mmd_v1_6.best_bid_size.dissect = function(buffer, offset, pa
   local value = cnsx_cse2_multicast_mmd_v1_6.best_bid_size.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.best_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_bid_size, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Best Offer
+-- ***********************************************************************
+-- Best Offer: Best sell price.
+
 cnsx_cse2_multicast_mmd_v1_6.best_offer = {}
 
 -- Size: Best Offer
@@ -344,12 +366,14 @@ cnsx_cse2_multicast_mmd_v1_6.best_offer.dissect = function(buffer, offset, packe
   local value = cnsx_cse2_multicast_mmd_v1_6.best_offer.translate(raw)
   local display = cnsx_cse2_multicast_mmd_v1_6.best_offer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_offer, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_offer, range, value, display)
 
   return offset + length, value
 end
 
--- Best Offer Size
+-- ***********************************************************************
+-- Best Offer Size: Total quantity at the best sell price.
+
 cnsx_cse2_multicast_mmd_v1_6.best_offer_size = {}
 
 -- Size: Best Offer Size
@@ -370,12 +394,14 @@ cnsx_cse2_multicast_mmd_v1_6.best_offer_size.dissect = function(buffer, offset, 
   local value = cnsx_cse2_multicast_mmd_v1_6.best_offer_size.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.best_offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_offer_size, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of entire block of messages including this header
+
 cnsx_cse2_multicast_mmd_v1_6.block_length = {}
 
 -- Size: Block Length
@@ -396,12 +422,14 @@ cnsx_cse2_multicast_mmd_v1_6.block_length.dissect = function(buffer, offset, pac
   local value = cnsx_cse2_multicast_mmd_v1_6.block_length.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.block_length, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Block Number Of Messages
+-- ***********************************************************************
+-- Block Number Of Messages: Number of messages to follow this header
+
 cnsx_cse2_multicast_mmd_v1_6.block_number_of_messages = {}
 
 -- Size: Block Number Of Messages
@@ -422,12 +450,14 @@ cnsx_cse2_multicast_mmd_v1_6.block_number_of_messages.dissect = function(buffer,
   local value = cnsx_cse2_multicast_mmd_v1_6.block_number_of_messages.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.block_number_of_messages.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.block_number_of_messages, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.block_number_of_messages, range, value, display)
 
   return offset + length, value
 end
 
--- Block Start Sequence
+-- ***********************************************************************
+-- Block Start Sequence: Sequence of first message to follow this header
+
 cnsx_cse2_multicast_mmd_v1_6.block_start_sequence = {}
 
 -- Size: Block Start Sequence
@@ -448,12 +478,14 @@ cnsx_cse2_multicast_mmd_v1_6.block_start_sequence.dissect = function(buffer, off
   local value = cnsx_cse2_multicast_mmd_v1_6.block_start_sequence.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.block_start_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.block_start_sequence, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.block_start_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Ccp Session Trade
+-- ***********************************************************************
+-- Ccp Session Trade: "Y" = CCP Session Trade, "N" = Not CCP Session Trade.
+
 cnsx_cse2_multicast_mmd_v1_6.ccp_session_trade = {}
 
 -- Size: Ccp Session Trade
@@ -479,12 +511,14 @@ cnsx_cse2_multicast_mmd_v1_6.ccp_session_trade.dissect = function(buffer, offset
   local value = cnsx_cse2_multicast_mmd_v1_6.ccp_session_trade.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.ccp_session_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.ccp_session_trade, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.ccp_session_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Firm Id
+-- ***********************************************************************
+-- Contra Firm Id: 3 digit integer FirmId. "001" means anonymous.
+
 cnsx_cse2_multicast_mmd_v1_6.contra_firm_id = {}
 
 -- Size: Contra Firm Id
@@ -502,12 +536,14 @@ cnsx_cse2_multicast_mmd_v1_6.contra_firm_id.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.contra_firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.contra_firm_id, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.contra_firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Type of cross the trade resulted from.
+
 cnsx_cse2_multicast_mmd_v1_6.cross_type = {}
 
 -- Size: Cross Type
@@ -556,12 +592,14 @@ cnsx_cse2_multicast_mmd_v1_6.cross_type.dissect = function(buffer, offset, packe
   local value = cnsx_cse2_multicast_mmd_v1_6.cross_type.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.cross_type, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency.
+
 cnsx_cse2_multicast_mmd_v1_6.currency = {}
 
 -- Size: Currency
@@ -579,12 +617,14 @@ cnsx_cse2_multicast_mmd_v1_6.currency.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.currency, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Cusip
+-- ***********************************************************************
+-- Cusip: CUSIP code.
+
 cnsx_cse2_multicast_mmd_v1_6.cusip = {}
 
 -- Size: Cusip
@@ -602,12 +642,14 @@ cnsx_cse2_multicast_mmd_v1_6.cusip.dissect = function(buffer, offset, packet, pa
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.cusip.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.cusip, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.cusip, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Event Code (see System Event Codes).
+
 cnsx_cse2_multicast_mmd_v1_6.event_code = {}
 
 -- Size: Event Code
@@ -639,12 +681,14 @@ cnsx_cse2_multicast_mmd_v1_6.event_code.dissect = function(buffer, offset, packe
   local value = cnsx_cse2_multicast_mmd_v1_6.event_code.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.event_code, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Timestamp
+-- ***********************************************************************
+-- Exchange Timestamp: Official exchange time. Milliseconds since EPOCH (Jan 1, 0:0:0, 1970).
+
 cnsx_cse2_multicast_mmd_v1_6.exchange_timestamp = {}
 
 -- Size: Exchange Timestamp
@@ -665,12 +709,14 @@ cnsx_cse2_multicast_mmd_v1_6.exchange_timestamp.dissect = function(buffer, offse
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Number of shares executed.
+
 cnsx_cse2_multicast_mmd_v1_6.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -691,12 +737,14 @@ cnsx_cse2_multicast_mmd_v1_6.executed_quantity.dissect = function(buffer, offset
   local value = cnsx_cse2_multicast_mmd_v1_6.executed_quantity.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Price
+-- ***********************************************************************
+-- Execution Price: Price at which the execution occurred.
+
 cnsx_cse2_multicast_mmd_v1_6.execution_price = {}
 
 -- Size: Execution Price
@@ -723,12 +771,14 @@ cnsx_cse2_multicast_mmd_v1_6.execution_price.dissect = function(buffer, offset, 
   local value = cnsx_cse2_multicast_mmd_v1_6.execution_price.translate(raw)
   local display = cnsx_cse2_multicast_mmd_v1_6.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.execution_price, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry
+-- ***********************************************************************
+-- Expiry: YYYYMMDD. 0 represents no expiry date.
+
 cnsx_cse2_multicast_mmd_v1_6.expiry = {}
 
 -- Size: Expiry
@@ -758,12 +808,14 @@ cnsx_cse2_multicast_mmd_v1_6.expiry.dissect = function(buffer, offset, packet, p
   local value = cnsx_cse2_multicast_mmd_v1_6.expiry.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.expiry.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.expiry, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.expiry, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: 3 digit integer FirmId. "001" means anonymous.
+
 cnsx_cse2_multicast_mmd_v1_6.firm_id = {}
 
 -- Size: Firm Id
@@ -781,12 +833,14 @@ cnsx_cse2_multicast_mmd_v1_6.firm_id.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.firm_id, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Full Sec Name
+-- ***********************************************************************
+-- Full Sec Name: Long security name.
+
 cnsx_cse2_multicast_mmd_v1_6.full_sec_name = {}
 
 -- Size: Full Sec Name
@@ -804,12 +858,14 @@ cnsx_cse2_multicast_mmd_v1_6.full_sec_name.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.full_sec_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.full_sec_name, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.full_sec_name, range, value, display)
 
   return offset + length, value
 end
 
--- Gmf Setting
+-- ***********************************************************************
+-- Gmf Setting: "Y" for GMF enabled, "N" for GMF disabled.
+
 cnsx_cse2_multicast_mmd_v1_6.gmf_setting = {}
 
 -- Size: Gmf Setting
@@ -835,12 +891,14 @@ cnsx_cse2_multicast_mmd_v1_6.gmf_setting.dissect = function(buffer, offset, pack
   local value = cnsx_cse2_multicast_mmd_v1_6.gmf_setting.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.gmf_setting.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.gmf_setting, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.gmf_setting, range, value, display)
 
   return offset + length, value
 end
 
--- Gmf Volume
+-- ***********************************************************************
+-- Gmf Volume: Volume of GMF order.
+
 cnsx_cse2_multicast_mmd_v1_6.gmf_volume = {}
 
 -- Size: Gmf Volume
@@ -861,12 +919,14 @@ cnsx_cse2_multicast_mmd_v1_6.gmf_volume.dissect = function(buffer, offset, packe
   local value = cnsx_cse2_multicast_mmd_v1_6.gmf_volume.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.gmf_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.gmf_volume, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.gmf_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: ID for symbol grouping. 0: System Level event.
+
 cnsx_cse2_multicast_mmd_v1_6.group = {}
 
 -- Size: Group
@@ -887,12 +947,14 @@ cnsx_cse2_multicast_mmd_v1_6.group.dissect = function(buffer, offset, packet, pa
   local value = cnsx_cse2_multicast_mmd_v1_6.group.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.group, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Listing
+-- ***********************************************************************
+-- Listing: YYYYMMDD. 0 represents no listing date.
+
 cnsx_cse2_multicast_mmd_v1_6.listing = {}
 
 -- Size: Listing
@@ -922,12 +984,14 @@ cnsx_cse2_multicast_mmd_v1_6.listing.dissect = function(buffer, offset, packet, 
   local value = cnsx_cse2_multicast_mmd_v1_6.listing.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.listing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.listing, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.listing, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: Listing market of the security.
+
 cnsx_cse2_multicast_mmd_v1_6.listing_market = {}
 
 -- Size: Listing Market
@@ -956,12 +1020,14 @@ cnsx_cse2_multicast_mmd_v1_6.listing_market.dissect = function(buffer, offset, p
   local value = cnsx_cse2_multicast_mmd_v1_6.listing_market.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.listing_market, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Tier
+-- ***********************************************************************
+-- Listing Tier: Listing tier of the security.
+
 cnsx_cse2_multicast_mmd_v1_6.listing_tier = {}
 
 -- Size: Listing Tier
@@ -988,12 +1054,15 @@ cnsx_cse2_multicast_mmd_v1_6.listing_tier.dissect = function(buffer, offset, pac
   local value = cnsx_cse2_multicast_mmd_v1_6.listing_tier.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.listing_tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.listing_tier, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.listing_tier, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Lot size for the Symbol. Based on Reference price, lot size will be calculated at Start
+-- of Day.
+
 cnsx_cse2_multicast_mmd_v1_6.lot_size = {}
 
 -- Size: Lot Size
@@ -1014,12 +1083,14 @@ cnsx_cse2_multicast_mmd_v1_6.lot_size.dissect = function(buffer, offset, packet,
   local value = cnsx_cse2_multicast_mmd_v1_6.lot_size.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.lot_size, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Name
+-- ***********************************************************************
+-- Market Maker Name: Market Maker name.
+
 cnsx_cse2_multicast_mmd_v1_6.market_maker_name = {}
 
 -- Size: Market Maker Name
@@ -1037,12 +1108,14 @@ cnsx_cse2_multicast_mmd_v1_6.market_maker_name.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.market_maker_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.market_maker_name, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.market_maker_name, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Phone Number
+-- ***********************************************************************
+-- Market Maker Phone Number: Market Maker phone number.
+
 cnsx_cse2_multicast_mmd_v1_6.market_maker_phone_number = {}
 
 -- Size: Market Maker Phone Number
@@ -1060,12 +1133,14 @@ cnsx_cse2_multicast_mmd_v1_6.market_maker_phone_number.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.market_maker_phone_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.market_maker_phone_number, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.market_maker_phone_number, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Unique match identifier.
+
 cnsx_cse2_multicast_mmd_v1_6.match_number = {}
 
 -- Size: Match Number
@@ -1083,12 +1158,14 @@ cnsx_cse2_multicast_mmd_v1_6.match_number.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.match_number, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Text
+-- ***********************************************************************
+-- Message Text: Message Text.
+
 cnsx_cse2_multicast_mmd_v1_6.message_text = {}
 
 -- Size: Message Text
@@ -1106,12 +1183,14 @@ cnsx_cse2_multicast_mmd_v1_6.message_text.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.message_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_text, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Type
+
 cnsx_cse2_multicast_mmd_v1_6.message_type = {}
 
 -- Size: Message Type
@@ -1150,12 +1229,14 @@ cnsx_cse2_multicast_mmd_v1_6.message_type.dissect = function(buffer, offset, pac
   local value = cnsx_cse2_multicast_mmd_v1_6.message_type.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_type, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Millisecond
+-- ***********************************************************************
+-- Millisecond: Millisecond portion of the time when this time message was generated.
+
 cnsx_cse2_multicast_mmd_v1_6.millisecond = {}
 
 -- Size: Millisecond
@@ -1176,12 +1257,14 @@ cnsx_cse2_multicast_mmd_v1_6.millisecond.dissect = function(buffer, offset, pack
   local value = cnsx_cse2_multicast_mmd_v1_6.millisecond.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.millisecond.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.millisecond, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.millisecond, range, value, display)
 
   return offset + length, value
 end
 
--- Moc Eligible
+-- ***********************************************************************
+-- Moc Eligible: "N" = Not MOC Eligible.
+
 cnsx_cse2_multicast_mmd_v1_6.moc_eligible = {}
 
 -- Size: Moc Eligible
@@ -1206,12 +1289,15 @@ cnsx_cse2_multicast_mmd_v1_6.moc_eligible.dissect = function(buffer, offset, pac
   local value = cnsx_cse2_multicast_mmd_v1_6.moc_eligible.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.moc_eligible.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.moc_eligible, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.moc_eligible, range, value, display)
 
   return offset + length, value
 end
 
--- Moc Trade Marker
+-- ***********************************************************************
+-- Moc Trade Marker: To indicate which trades are MOC or LOC trades. "Y" = MOC or LOC trade, "N" =
+-- Not MOC or LOC trade.
+
 cnsx_cse2_multicast_mmd_v1_6.moc_trade_marker = {}
 
 -- Size: Moc Trade Marker
@@ -1237,12 +1323,14 @@ cnsx_cse2_multicast_mmd_v1_6.moc_trade_marker.dissect = function(buffer, offset,
   local value = cnsx_cse2_multicast_mmd_v1_6.moc_trade_marker.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.moc_trade_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.moc_trade_marker, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.moc_trade_marker, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Flag
+-- ***********************************************************************
+-- Odd Lot Flag: "Y" = Odd lot order, "N" = Not an odd lot.
+
 cnsx_cse2_multicast_mmd_v1_6.odd_lot_flag = {}
 
 -- Size: Odd Lot Flag
@@ -1268,12 +1356,14 @@ cnsx_cse2_multicast_mmd_v1_6.odd_lot_flag.dissect = function(buffer, offset, pac
   local value = cnsx_cse2_multicast_mmd_v1_6.odd_lot_flag.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.odd_lot_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.odd_lot_flag, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.odd_lot_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Trade
+-- ***********************************************************************
+-- Opening Trade: "Y" = Opening Trade, "N" = Not Opening Trade.
+
 cnsx_cse2_multicast_mmd_v1_6.opening_trade = {}
 
 -- Size: Opening Trade
@@ -1299,12 +1389,14 @@ cnsx_cse2_multicast_mmd_v1_6.opening_trade.dissect = function(buffer, offset, pa
   local value = cnsx_cse2_multicast_mmd_v1_6.opening_trade.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.opening_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.opening_trade, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.opening_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: Unique reference number assigned to the new order.
+
 cnsx_cse2_multicast_mmd_v1_6.order_number = {}
 
 -- Size: Order Number
@@ -1322,12 +1414,14 @@ cnsx_cse2_multicast_mmd_v1_6.order_number.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_number, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Verb
+-- ***********************************************************************
+-- Order Verb: "B" Buy, "S" Sell.
+
 cnsx_cse2_multicast_mmd_v1_6.order_verb = {}
 
 -- Size: Order Verb
@@ -1353,12 +1447,14 @@ cnsx_cse2_multicast_mmd_v1_6.order_verb.dissect = function(buffer, offset, packe
   local value = cnsx_cse2_multicast_mmd_v1_6.order_verb.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.order_verb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_verb, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_verb, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Closing Price
+-- ***********************************************************************
+-- Previous Closing Price: Adjusted previous closing price.
+
 cnsx_cse2_multicast_mmd_v1_6.previous_closing_price = {}
 
 -- Size: Previous Closing Price
@@ -1385,12 +1481,14 @@ cnsx_cse2_multicast_mmd_v1_6.previous_closing_price.dissect = function(buffer, o
   local value = cnsx_cse2_multicast_mmd_v1_6.previous_closing_price.translate(raw)
   local display = cnsx_cse2_multicast_mmd_v1_6.previous_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.previous_closing_price, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.previous_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the new order.
+
 cnsx_cse2_multicast_mmd_v1_6.price = {}
 
 -- Size: Price
@@ -1417,12 +1515,14 @@ cnsx_cse2_multicast_mmd_v1_6.price.dissect = function(buffer, offset, packet, pa
   local value = cnsx_cse2_multicast_mmd_v1_6.price.translate(raw)
   local display = cnsx_cse2_multicast_mmd_v1_6.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.price, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Timestamp
+-- ***********************************************************************
+-- Priority Timestamp: Priority timestamp. Milliseconds since EPOCH (Jan 1, 0:0:0, 1970).
+
 cnsx_cse2_multicast_mmd_v1_6.priority_timestamp = {}
 
 -- Size: Priority Timestamp
@@ -1443,12 +1543,14 @@ cnsx_cse2_multicast_mmd_v1_6.priority_timestamp.dissect = function(buffer, offse
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Total quantity of the order being added to the book.
+
 cnsx_cse2_multicast_mmd_v1_6.quantity = {}
 
 -- Size: Quantity
@@ -1469,12 +1571,14 @@ cnsx_cse2_multicast_mmd_v1_6.quantity.dissect = function(buffer, offset, packet,
   local value = cnsx_cse2_multicast_mmd_v1_6.quantity.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.quantity, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason the trade was broken (see Broken Trade Reasons).
+
 cnsx_cse2_multicast_mmd_v1_6.reason = {}
 
 -- Size: Reason
@@ -1500,12 +1604,14 @@ cnsx_cse2_multicast_mmd_v1_6.reason.dissect = function(buffer, offset, packet, p
   local value = cnsx_cse2_multicast_mmd_v1_6.reason.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.reason, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Sec Name
+-- ***********************************************************************
+-- Sec Name: Short security name.
+
 cnsx_cse2_multicast_mmd_v1_6.sec_name = {}
 
 -- Size: Sec Name
@@ -1523,12 +1629,14 @@ cnsx_cse2_multicast_mmd_v1_6.sec_name.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.sec_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.sec_name, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.sec_name, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Number of seconds since midnight (Eastern Time) of the first day of the system cycle.
+
 cnsx_cse2_multicast_mmd_v1_6.second = {}
 
 -- Size: Second
@@ -1543,8 +1651,8 @@ cnsx_cse2_multicast_mmd_v1_6.second.current = nil
 -- Generated: Second
 cnsx_cse2_multicast_mmd_v1_6.second.generated = function(value, range, packet, parent)
   local display = cnsx_cse2_multicast_mmd_v1_6.second.display(value)
-  local second = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.second, range, value, display)
-  second:set_generated()
+  local second = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.second, range, value, display)
+  tree.set_generated(second)
 end
 
 -- Display: Second
@@ -1559,12 +1667,14 @@ cnsx_cse2_multicast_mmd_v1_6.second.dissect = function(buffer, offset, packet, p
   local value = cnsx_cse2_multicast_mmd_v1_6.second.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.second, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Sets The Last Price
+-- ***********************************************************************
+-- Sets The Last Price: "Y" = Last sale, "N" = Not last sale.
+
 cnsx_cse2_multicast_mmd_v1_6.sets_the_last_price = {}
 
 -- Size: Sets The Last Price
@@ -1590,12 +1700,16 @@ cnsx_cse2_multicast_mmd_v1_6.sets_the_last_price.dissect = function(buffer, offs
   local value = cnsx_cse2_multicast_mmd_v1_6.sets_the_last_price.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.sets_the_last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.sets_the_last_price, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.sets_the_last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Term
+-- ***********************************************************************
+-- Settlement Term: Override Settlement Term. "T" = Cash Today (T+0), "N" = Non-Net, "R" =
+-- Non-Resident, or a Special Settlement Date in YYYYMMDD format. Left blank " " if default
+-- settlement.
+
 cnsx_cse2_multicast_mmd_v1_6.settlement_term = {}
 
 -- Size: Settlement Term
@@ -1613,12 +1727,14 @@ cnsx_cse2_multicast_mmd_v1_6.settlement_term.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.settlement_term.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.settlement_term, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.settlement_term, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Group
+-- ***********************************************************************
+-- Stock Group: Stock Group.
+
 cnsx_cse2_multicast_mmd_v1_6.stock_group = {}
 
 -- Size: Stock Group
@@ -1644,12 +1760,15 @@ cnsx_cse2_multicast_mmd_v1_6.stock_group.dissect = function(buffer, offset, pack
   local value = cnsx_cse2_multicast_mmd_v1_6.stock_group.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.stock_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.stock_group, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.stock_group, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Length
+-- ***********************************************************************
+-- Sub Length: Message length including this field. The exchange may append fields to a message, so
+-- this and not a table total bounds it
+
 cnsx_cse2_multicast_mmd_v1_6.sub_length = {}
 
 -- Size: Sub Length
@@ -1670,12 +1789,14 @@ cnsx_cse2_multicast_mmd_v1_6.sub_length.dissect = function(buffer, offset, packe
   local value = cnsx_cse2_multicast_mmd_v1_6.sub_length.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.sub_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.sub_length, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.sub_length, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol.
+
 cnsx_cse2_multicast_mmd_v1_6.symbol = {}
 
 -- Size: Symbol
@@ -1693,12 +1814,14 @@ cnsx_cse2_multicast_mmd_v1_6.symbol.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = cnsx_cse2_multicast_mmd_v1_6.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.symbol, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Time Offset
+-- ***********************************************************************
+-- Time Offset: Nanoseconds since last Timestamp-Seconds message.
+
 cnsx_cse2_multicast_mmd_v1_6.time_offset = {}
 
 -- Size: Time Offset
@@ -1719,12 +1842,14 @@ cnsx_cse2_multicast_mmd_v1_6.time_offset.dissect = function(buffer, offset, pack
   local value = cnsx_cse2_multicast_mmd_v1_6.time_offset.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.time_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.time_offset, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.time_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Attribute
+-- ***********************************************************************
+-- Trade Attribute: "B" for ByPass order, " " default.
+
 cnsx_cse2_multicast_mmd_v1_6.trade_attribute = {}
 
 -- Size: Trade Attribute
@@ -1752,12 +1877,14 @@ cnsx_cse2_multicast_mmd_v1_6.trade_attribute.dissect = function(buffer, offset, 
   local value = cnsx_cse2_multicast_mmd_v1_6.trade_attribute.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.trade_attribute.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.trade_attribute, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.trade_attribute, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Current trading state for symbol (see Trading Action).
+
 cnsx_cse2_multicast_mmd_v1_6.trading_state = {}
 
 -- Size: Trading State
@@ -1784,12 +1911,14 @@ cnsx_cse2_multicast_mmd_v1_6.trading_state.dissect = function(buffer, offset, pa
   local value = cnsx_cse2_multicast_mmd_v1_6.trading_state.parse(range)
   local display = cnsx_cse2_multicast_mmd_v1_6.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.trading_state, range, value, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 cnsx_cse2_multicast_mmd_v1_6.timestamp = {}
 
 -- Translate: Timestamp
@@ -1833,12 +1962,12 @@ cnsx_cse2_multicast_mmd_v1_6.timestamp.composite = function(buffer, offset, stor
   local time_offset = range:uint()
   local value = cnsx_cse2_multicast_mmd_v1_6.timestamp.translate(time_offset, stored_second)
   local display = cnsx_cse2_multicast_mmd_v1_6.timestamp.display(time_offset, stored_second, packet)
-  parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.timestamp, range, value, display)
 
   cnsx_cse2_multicast_mmd_v1_6.second.generated(stored_second, range, packet, parent)
 
   display = cnsx_cse2_multicast_mmd_v1_6.time_offset.display(time_offset)
-  parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.time_offset, range, time_offset, display)
+  tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.time_offset, range, time_offset, display)
 
   return offset + length, value
 end
@@ -1861,7 +1990,9 @@ end
 -- Dissect Cnsx Cse2 Multicast Mmd 1.6
 -----------------------------------------------------------------------
 
--- General Message
+-- ***********************************************************************
+-- General Message: Free text bulletin from the exchange.
+
 cnsx_cse2_multicast_mmd_v1_6.general_message = {}
 
 -- Size: General Message
@@ -1891,12 +2022,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.general_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.general_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.general_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.general_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.general_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1905,7 +2036,9 @@ cnsx_cse2_multicast_mmd_v1_6.general_message.dissect = function(buffer, offset, 
   end
 end
 
--- Closing Price Message
+-- ***********************************************************************
+-- Closing Price Message: The closing price for a symbol.
+
 cnsx_cse2_multicast_mmd_v1_6.closing_price_message = {}
 
 -- Size: Closing Price Message
@@ -1939,12 +2072,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.closing_price_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1953,7 +2086,10 @@ cnsx_cse2_multicast_mmd_v1_6.closing_price_message.dissect = function(buffer, of
   end
 end
 
--- Best Bid Offer Message
+-- ***********************************************************************
+-- Best Bid Offer Message: The best bid and offer for a symbol with the quantity at each. During an
+-- auction with an indicative price set, the indicative price overwrites both sides.
+
 cnsx_cse2_multicast_mmd_v1_6.best_bid_offer_message = {}
 
 -- Size: Best Bid Offer Message
@@ -2003,12 +2139,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.best_bid_offer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_bid_offer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.best_bid_offer_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.best_bid_offer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.best_bid_offer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2017,7 +2153,10 @@ cnsx_cse2_multicast_mmd_v1_6.best_bid_offer_message.dissect = function(buffer, o
   end
 end
 
--- Order Replace Message
+-- ***********************************************************************
+-- Order Replace Message: An order on the book replaced with a new quantity and price, keeping its
+-- order number.
+
 cnsx_cse2_multicast_mmd_v1_6.order_replace_message = {}
 
 -- Size: Order Replace Message
@@ -2059,12 +2198,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.order_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_replace_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.order_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.order_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2073,7 +2212,9 @@ cnsx_cse2_multicast_mmd_v1_6.order_replace_message.dissect = function(buffer, of
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: An order cancelled and removed from the displayed book.
+
 cnsx_cse2_multicast_mmd_v1_6.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2107,12 +2248,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_delete_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2121,7 +2262,10 @@ cnsx_cse2_multicast_mmd_v1_6.order_delete_message.dissect = function(buffer, off
   end
 end
 
--- Broken Trade Message
+-- ***********************************************************************
+-- Broken Trade Message: A previously transmitted execution that has been broken, naming the match
+-- number it cancels.
+
 cnsx_cse2_multicast_mmd_v1_6.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -2159,12 +2303,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.broken_trade_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2173,7 +2317,10 @@ cnsx_cse2_multicast_mmd_v1_6.broken_trade_message.dissect = function(buffer, off
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: A trade that does not change the displayed book, carrying the full attribution and
+-- classification of the execution.
+
 cnsx_cse2_multicast_mmd_v1_6.trade_message = {}
 
 -- Size: Trade Message
@@ -2259,12 +2406,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.trade_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2273,7 +2420,10 @@ cnsx_cse2_multicast_mmd_v1_6.trade_message.dissect = function(buffer, offset, pa
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: An order on the book executed in whole or in part at a price
+-- other than the one it was displayed at.
+
 cnsx_cse2_multicast_mmd_v1_6.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -2319,12 +2469,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2333,7 +2483,10 @@ cnsx_cse2_multicast_mmd_v1_6.order_executed_with_price_message.dissect = functio
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: An order on the book executed in whole or in part at the price it was
+-- displayed at.
+
 cnsx_cse2_multicast_mmd_v1_6.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2375,12 +2528,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.order_executed_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2389,7 +2542,9 @@ cnsx_cse2_multicast_mmd_v1_6.order_executed_message.dissect = function(buffer, o
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: A new order added to the displayed book.
+
 cnsx_cse2_multicast_mmd_v1_6.add_order_message = {}
 
 -- Size: Add Order Message
@@ -2455,12 +2610,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.add_order_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2469,7 +2624,10 @@ cnsx_cse2_multicast_mmd_v1_6.add_order_message.dissect = function(buffer, offset
   end
 end
 
--- Trading Action Message
+-- ***********************************************************************
+-- Trading Action Message: Current trading state for a symbol. A symbol suspended intra-day with "V"
+-- is unsuspended with "N".
+
 cnsx_cse2_multicast_mmd_v1_6.trading_action_message = {}
 
 -- Size: Trading Action Message
@@ -2507,12 +2665,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.trading_action_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2521,7 +2679,10 @@ cnsx_cse2_multicast_mmd_v1_6.trading_action_message.dissect = function(buffer, o
   end
 end
 
--- Symbol Dynamics Message
+-- ***********************************************************************
+-- Symbol Dynamics Message: Values and rules for a symbol that can be updated intra-day. Sent for
+-- every symbol in the morning, and again during the day if a symbol changes.
+
 cnsx_cse2_multicast_mmd_v1_6.symbol_dynamics_message = {}
 
 -- Size: Symbol Dynamics Message
@@ -2571,12 +2732,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.symbol_dynamics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.symbol_dynamics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.symbol_dynamics_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.symbol_dynamics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.symbol_dynamics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2585,7 +2746,10 @@ cnsx_cse2_multicast_mmd_v1_6.symbol_dynamics_message.dissect = function(buffer, 
   end
 end
 
--- Symbol Directory Message
+-- ***********************************************************************
+-- Symbol Directory Message: Static properties of a symbol. Sent for every symbol in the morning,
+-- and again during the day if a symbol changes.
+
 cnsx_cse2_multicast_mmd_v1_6.symbol_directory_message = {}
 
 -- Size: Symbol Directory Message
@@ -2671,12 +2835,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.symbol_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.symbol_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.symbol_directory_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.symbol_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.symbol_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2685,7 +2849,10 @@ cnsx_cse2_multicast_mmd_v1_6.symbol_directory_message.dissect = function(buffer,
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Signals a market or data feed handler event, either for the system as a
+-- whole or for one symbol group.
+
 cnsx_cse2_multicast_mmd_v1_6.system_event_message = {}
 
 -- Size: System Event Message
@@ -2723,12 +2890,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.system_event_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2737,7 +2904,10 @@ cnsx_cse2_multicast_mmd_v1_6.system_event_message.dissect = function(buffer, off
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: Anchors the feed clock. Every following message states its own time as nanoseconds
+-- elapsed since this message.
+
 cnsx_cse2_multicast_mmd_v1_6.time_message = {}
 
 -- Size: Time Message
@@ -2774,12 +2944,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.time_message, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2788,7 +2958,9 @@ cnsx_cse2_multicast_mmd_v1_6.time_message.dissect = function(buffer, offset, pac
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cnsx_cse2_multicast_mmd_v1_6.payload = {}
 
 -- Dispatch: Payload
@@ -2820,7 +2992,9 @@ cnsx_cse2_multicast_mmd_v1_6.payload.dissect = function(buffer, offset, packet, 
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Two byte sub header prefixing every message, carrying its length and its type
+
 cnsx_cse2_multicast_mmd_v1_6.message_header = {}
 
 -- Size: Message Header
@@ -2850,12 +3024,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_header, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2864,7 +3038,9 @@ cnsx_cse2_multicast_mmd_v1_6.message_header.dissect = function(buffer, offset, p
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Cnsx Mmd sub message: a two byte sub header and a payload the message type selects
+
 cnsx_cse2_multicast_mmd_v1_6.message = {}
 
 -- Display: Message
@@ -2878,14 +3054,14 @@ cnsx_cse2_multicast_mmd_v1_6.message.fields = function(buffer, offset, packet, p
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cnsx_cse2_multicast_mmd_v1_6.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_sequence_number, UInt64.new(cnsx_cse2_multicast_mmd_v1_6.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.message_sequence_number, UInt64.new(cnsx_cse2_multicast_mmd_v1_6.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2909,16 +3085,16 @@ cnsx_cse2_multicast_mmd_v1_6.message.dissect = function(buffer, offset, packet, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(cnsx_cse2_multicast_mmd_v1_6.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_cnsx_cse2_multicast_mmd_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cnsx_cse2_multicast_mmd_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cnsx_cse2_multicast_mmd_v1_6.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2934,7 +3110,10 @@ cnsx_cse2_multicast_mmd_v1_6.message.dissect = function(buffer, offset, packet, 
   end
 end
 
--- Block Header
+-- ***********************************************************************
+-- Block Header: Prefix of a block of messages, carrying the unique information to identify and
+-- route them
+
 cnsx_cse2_multicast_mmd_v1_6.block_header = {}
 
 -- Size: Block Header
@@ -2971,12 +3150,12 @@ end
 cnsx_cse2_multicast_mmd_v1_6.block_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6.fields.block_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6.fields.block_header, buffer(offset, 0))
     local index = cnsx_cse2_multicast_mmd_v1_6.block_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cnsx_cse2_multicast_mmd_v1_6.block_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2985,7 +3164,9 @@ cnsx_cse2_multicast_mmd_v1_6.block_header.dissect = function(buffer, offset, pac
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Cnsx Mmd Udp Packet: a block header followed by Number of Messages message(s)
+
 cnsx_cse2_multicast_mmd_v1_6.packet = {}
 
 -- Verify required size of Udp packet
@@ -3042,7 +3223,7 @@ function omi_cnsx_cse2_multicast_mmd_v1_6.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_cnsx_cse2_multicast_mmd_v1_6.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cnsx_cse2_multicast_mmd_v1_6, buffer(), omi_cnsx_cse2_multicast_mmd_v1_6.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cnsx_cse2_multicast_mmd_v1_6, buffer(), omi_cnsx_cse2_multicast_mmd_v1_6.description, "("..buffer:len().." Bytes)")
   return cnsx_cse2_multicast_mmd_v1_6.packet.dissect(buffer, packet, protocol)
 end
 

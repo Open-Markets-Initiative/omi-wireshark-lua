@@ -454,6 +454,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -481,7 +495,9 @@ end
 -- Txse TxseEquities Seed Rake 1.0 Fields
 -----------------------------------------------------------------------
 
--- Cancel Reason
+-- ***********************************************************************
+-- Cancel Reason: Enum CancelReason.
+
 txse_txseequities_seed_rake_v1_0.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -523,12 +539,14 @@ txse_txseequities_seed_rake_v1_0.cancel_reason.dissect = function(buffer, offset
   local value = txse_txseequities_seed_rake_v1_0.cancel_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Rejected Reason
+-- ***********************************************************************
+-- Cancel Rejected Reason: Enum CancelRejectedReason.
+
 txse_txseequities_seed_rake_v1_0.cancel_rejected_reason = {}
 
 -- Size: Cancel Rejected Reason
@@ -591,12 +609,14 @@ txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.dissect = function(buffe
   local value = txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_rejected_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_rejected_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Count
+-- ***********************************************************************
+-- Canceled Count: The number of orders canceled from the request.
+
 txse_txseequities_seed_rake_v1_0.canceled_count = {}
 
 -- Size: Canceled Count
@@ -617,12 +637,15 @@ txse_txseequities_seed_rake_v1_0.canceled_count.dissect = function(buffer, offse
   local value = txse_txseequities_seed_rake_v1_0.canceled_count.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.canceled_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.canceled_count, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.canceled_count, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Qty
+-- ***********************************************************************
+-- Canceled Qty: The quantity that was decremented or canceled from this order as a result of the
+-- self-match prevention instruction.
+
 txse_txseequities_seed_rake_v1_0.canceled_qty = {}
 
 -- Size: Canceled Qty
@@ -643,12 +666,14 @@ txse_txseequities_seed_rake_v1_0.canceled_qty.dissect = function(buffer, offset,
   local value = txse_txseequities_seed_rake_v1_0.canceled_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.canceled_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.canceled_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.canceled_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Cl Ord Id
+-- ***********************************************************************
+-- Cl Ord Id: Client-specified order identifier that must increase with each new order.
+
 txse_txseequities_seed_rake_v1_0.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -669,12 +694,15 @@ txse_txseequities_seed_rake_v1_0.cl_ord_id.dissect = function(buffer, offset, pa
   local value = txse_txseequities_seed_rake_v1_0.cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: The quantity of the displayed replenished reserve order. Only present on reserve
+-- orders.
+
 txse_txseequities_seed_rake_v1_0.display_qty = {}
 
 -- Size: Display Qty
@@ -695,12 +723,14 @@ txse_txseequities_seed_rake_v1_0.display_qty.dissect = function(buffer, offset, 
   local value = txse_txseequities_seed_rake_v1_0.display_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.display_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Id
+-- ***********************************************************************
+-- Exec Id: Execution identifier.
+
 txse_txseequities_seed_rake_v1_0.exec_id = {}
 
 -- Size: Exec Id
@@ -721,12 +751,14 @@ txse_txseequities_seed_rake_v1_0.exec_id.dissect = function(buffer, offset, pack
   local value = txse_txseequities_seed_rake_v1_0.exec_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.exec_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Price
+-- ***********************************************************************
+-- Exec Price: The price at which these shares were executed.
+
 txse_txseequities_seed_rake_v1_0.exec_price = {}
 
 -- Size: Exec Price
@@ -753,12 +785,14 @@ txse_txseequities_seed_rake_v1_0.exec_price.dissect = function(buffer, offset, p
   local value = txse_txseequities_seed_rake_v1_0.exec_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.exec_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.exec_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.exec_price, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Qty
+-- ***********************************************************************
+-- Exec Qty: Number of shares that were executed.
+
 txse_txseequities_seed_rake_v1_0.exec_qty = {}
 
 -- Size: Exec Qty
@@ -779,12 +813,14 @@ txse_txseequities_seed_rake_v1_0.exec_qty.dissect = function(buffer, offset, pac
   local value = txse_txseequities_seed_rake_v1_0.exec_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.exec_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.exec_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.exec_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Known Sequence Number
+-- ***********************************************************************
+-- Highest Known Sequence Number: The highest sequence number the server knows at the time of logon
+
 txse_txseequities_seed_rake_v1_0.highest_known_sequence_number = {}
 
 -- Size: Highest Known Sequence Number
@@ -805,12 +841,15 @@ txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.dissect = functio
   local value = txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.highest_known_sequence_number, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.highest_known_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Instance
+-- ***********************************************************************
+-- Instance: Informational only. A unique ID for this RAKE server instance. Differs between primary
+-- and backup; a change on successive intra-day connections indicates the server has been restarted.
+
 txse_txseequities_seed_rake_v1_0.instance = {}
 
 -- Size: Instance
@@ -831,12 +870,14 @@ txse_txseequities_seed_rake_v1_0.instance.dissect = function(buffer, offset, pac
   local value = txse_txseequities_seed_rake_v1_0.instance.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.instance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.instance, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.instance, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Number of shares that were still available to execute after the modify.
+
 txse_txseequities_seed_rake_v1_0.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -857,12 +898,14 @@ txse_txseequities_seed_rake_v1_0.leaves_qty.dissect = function(buffer, offset, p
   local value = txse_txseequities_seed_rake_v1_0.leaves_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Display Price
+-- ***********************************************************************
+-- Limit Order Accepted Display Price: Optional display price, when different from limit price.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price = {}
 
 -- Size: Limit Order Accepted Display Price
@@ -889,12 +932,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.dissect = fu
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_display_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_display_price, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Expire Time
+-- ***********************************************************************
+-- Limit Order Accepted Expire Time: Timestamp at which the order's open quantity will be canceled,
+-- valid only with GTT time in force.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_expire_time = {}
 
 -- Size: Limit Order Accepted Expire Time
@@ -915,12 +961,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_expire_time.dissect = func
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Limit Order Accepted Locate Broker
+-- ***********************************************************************
+-- Limit Order Accepted Locate Broker: Identifies the broker that has loaned the stock to settle the
+-- short sale.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_locate_broker = {}
 
 -- Size: Limit Order Accepted Locate Broker
@@ -938,12 +987,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_locate_broker.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Max Floor Qty
+-- ***********************************************************************
+-- Limit Order Accepted Max Floor Qty: Quantity to be displayed at one time with remaining quantity
+-- not displayed on the book.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty = {}
 
 -- Size: Limit Order Accepted Max Floor Qty
@@ -964,12 +1016,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.dissect = fu
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_max_floor_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_max_floor_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Max Replenish Qty Range
+-- ***********************************************************************
+-- Limit Order Accepted Max Replenish Qty Range: Defines the maximum range to be used when
+-- calculating a random refresh quantity.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range = {}
 
 -- Size: Limit Order Accepted Max Replenish Qty Range
@@ -990,12 +1045,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.di
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_max_replenish_qty_range, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_max_replenish_qty_range, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Max Replenish Time Range
+-- ***********************************************************************
+-- Limit Order Accepted Max Replenish Time Range: Defines the maximum range to be used when
+-- calculating a random refresh time, in nanoseconds.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range = {}
 
 -- Size: Limit Order Accepted Max Replenish Time Range
@@ -1016,12 +1074,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.d
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_max_replenish_time_range, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_max_replenish_time_range, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Member Group
+-- ***********************************************************************
+-- Limit Order Accepted Member Group: Member supplied grouping.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_member_group = {}
 
 -- Size: Limit Order Accepted Member Group
@@ -1039,12 +1099,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_member_group.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_member_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_member_group, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_member_group, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Min Qty
+-- ***********************************************************************
+-- Limit Order Accepted Min Qty: Number of shares that must be executed to execute any shares.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty = {}
 
 -- Size: Limit Order Accepted Min Qty
@@ -1065,12 +1127,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.dissect = function
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_min_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Mpid
+-- ***********************************************************************
+-- Limit Order Accepted Mpid: Market Participant Identifier.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_mpid = {}
 
 -- Size: Limit Order Accepted Mpid
@@ -1088,12 +1152,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_mpid.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_mpid, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Price Slide Instruction
+-- ***********************************************************************
+-- Limit Order Accepted Price Slide Instruction: Enum LimitOrderAcceptedPriceSlideInstruction.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction = {}
 
 -- Size: Limit Order Accepted Price Slide Instruction
@@ -1121,12 +1187,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.di
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_price_slide_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_price_slide_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Rank Price
+-- ***********************************************************************
+-- Limit Order Accepted Rank Price: Optional rank price, when different from limit price.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price = {}
 
 -- Size: Limit Order Accepted Rank Price
@@ -1153,12 +1221,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.dissect = funct
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_rank_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_rank_price, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Reference Price Target
+-- ***********************************************************************
+-- Limit Order Accepted Reference Price Target: The target relative to the reference base price in
+-- basis points of the NBBO spread.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target = {}
 
 -- Size: Limit Order Accepted Reference Price Target
@@ -1179,12 +1250,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.dis
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_reference_price_target, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_reference_price_target, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Self Match Instruction
+-- ***********************************************************************
+-- Limit Order Accepted Self Match Instruction: Enum LimitOrderAcceptedSelfMatchInstruction.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction = {}
 
 -- Size: Limit Order Accepted Self Match Instruction
@@ -1214,12 +1287,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.dis
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_self_match_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_self_match_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted Self Match Scope
+-- ***********************************************************************
+-- Limit Order Accepted Self Match Scope: Enum SelfMatchScope.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope = {}
 
 -- Size: Limit Order Accepted Self Match Scope
@@ -1240,12 +1315,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.dissect =
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_self_match_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_self_match_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Accepted User Data
+-- ***********************************************************************
+-- Limit Order Accepted User Data: Pass-through field for use by clients, not used by the Exchange.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data = {}
 
 -- Size: Limit Order Accepted User Data
@@ -1266,12 +1343,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.dissect = functi
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_user_data, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_user_data, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Expire Time
+-- ***********************************************************************
+-- Limit Order Expire Time: Timestamp at which the order's open quantity will be canceled, valid
+-- only with GTT time in force.
+
 txse_txseequities_seed_rake_v1_0.limit_order_expire_time = {}
 
 -- Size: Limit Order Expire Time
@@ -1292,12 +1372,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_expire_time.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Limit Order Locate Broker
+-- ***********************************************************************
+-- Limit Order Locate Broker: Identifies the broker that has loaned the stock to settle the short
+-- sale.
+
 txse_txseequities_seed_rake_v1_0.limit_order_locate_broker = {}
 
 -- Size: Limit Order Locate Broker
@@ -1315,12 +1398,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_locate_broker.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.limit_order_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Max Floor Qty
+-- ***********************************************************************
+-- Limit Order Max Floor Qty: Quantity to be displayed at one time with remaining quantity not
+-- displayed on the book.
+
 txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty = {}
 
 -- Size: Limit Order Max Floor Qty
@@ -1341,12 +1427,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.dissect = function(bu
   local value = txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_max_floor_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_max_floor_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Max Replenish Qty Range
+-- ***********************************************************************
+-- Limit Order Max Replenish Qty Range: Defines the maximum range to be used when calculating a
+-- random refresh quantity.
+
 txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range = {}
 
 -- Size: Limit Order Max Replenish Qty Range
@@ -1367,12 +1456,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.dissect = f
   local value = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_max_replenish_qty_range, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_max_replenish_qty_range, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Max Replenish Time Range
+-- ***********************************************************************
+-- Limit Order Max Replenish Time Range: Defines the maximum range to be used when calculating a
+-- random refresh time, in nanoseconds.
+
 txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range = {}
 
 -- Size: Limit Order Max Replenish Time Range
@@ -1393,12 +1485,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.dissect = 
   local value = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_max_replenish_time_range, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_max_replenish_time_range, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Member Group
+-- ***********************************************************************
+-- Limit Order Member Group: Member supplied grouping.
+
 txse_txseequities_seed_rake_v1_0.limit_order_member_group = {}
 
 -- Size: Limit Order Member Group
@@ -1416,12 +1510,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_member_group.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.limit_order_member_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_member_group, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_member_group, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Min Qty
+-- ***********************************************************************
+-- Limit Order Min Qty: Number of shares that must be executed to execute any shares.
+
 txse_txseequities_seed_rake_v1_0.limit_order_min_qty = {}
 
 -- Size: Limit Order Min Qty
@@ -1442,12 +1538,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_min_qty.dissect = function(buffer, 
   local value = txse_txseequities_seed_rake_v1_0.limit_order_min_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_min_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Mpid
+-- ***********************************************************************
+-- Limit Order Mpid: Market Participant Identifier. Upper-case alpha only.
+
 txse_txseequities_seed_rake_v1_0.limit_order_mpid = {}
 
 -- Size: Limit Order Mpid
@@ -1465,12 +1563,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_mpid.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.limit_order_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_mpid, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Price Slide Instruction
+-- ***********************************************************************
+-- Limit Order Price Slide Instruction: Enum LimitOrderPriceSlideInstruction.
+
 txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction = {}
 
 -- Size: Limit Order Price Slide Instruction
@@ -1498,12 +1598,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.dissect = f
   local value = txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_price_slide_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_price_slide_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Reference Price Target
+-- ***********************************************************************
+-- Limit Order Reference Price Target: The target relative to the reference base price in basis
+-- points of the NBBO spread.
+
 txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target = {}
 
 -- Size: Limit Order Reference Price Target
@@ -1524,12 +1627,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.dissect = fu
   local value = txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_reference_price_target, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_reference_price_target, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Expire Time
+-- ***********************************************************************
+-- Limit Order Rejected Expire Time: Timestamp at which the order will be canceled.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time = {}
 
 -- Size: Limit Order Rejected Expire Time
@@ -1550,12 +1655,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time.dissect = func
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Limit Order Rejected Locate Broker
+-- ***********************************************************************
+-- Limit Order Rejected Locate Broker: Locate broker.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_locate_broker = {}
 
 -- Size: Limit Order Rejected Locate Broker
@@ -1573,12 +1680,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_locate_broker.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Max Floor Qty
+-- ***********************************************************************
+-- Limit Order Rejected Max Floor Qty: Quantity to be displayed at one time.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty = {}
 
 -- Size: Limit Order Rejected Max Floor Qty
@@ -1599,12 +1708,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.dissect = fu
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_max_floor_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_max_floor_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Max Replenish Qty Range
+-- ***********************************************************************
+-- Limit Order Rejected Max Replenish Qty Range: Maximum range for random refresh quantity.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range = {}
 
 -- Size: Limit Order Rejected Max Replenish Qty Range
@@ -1625,12 +1736,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.di
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_max_replenish_qty_range, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_max_replenish_qty_range, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Max Replenish Time Range
+-- ***********************************************************************
+-- Limit Order Rejected Max Replenish Time Range: Maximum range for random refresh time.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range = {}
 
 -- Size: Limit Order Rejected Max Replenish Time Range
@@ -1651,12 +1764,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.d
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_max_replenish_time_range, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_max_replenish_time_range, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Member Group
+-- ***********************************************************************
+-- Limit Order Rejected Member Group: Member supplied grouping.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_member_group = {}
 
 -- Size: Limit Order Rejected Member Group
@@ -1674,12 +1789,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_member_group.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_member_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_member_group, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_member_group, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Min Qty
+-- ***********************************************************************
+-- Limit Order Rejected Min Qty: Minimum quantity to execute.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty = {}
 
 -- Size: Limit Order Rejected Min Qty
@@ -1700,12 +1817,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.dissect = function
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_min_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Mpid
+-- ***********************************************************************
+-- Limit Order Rejected Mpid: Market Participant Identifier.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_mpid = {}
 
 -- Size: Limit Order Rejected Mpid
@@ -1723,12 +1842,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_mpid.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_mpid, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Price Slide Instruction
+-- ***********************************************************************
+-- Limit Order Rejected Price Slide Instruction: Enum LimitOrderRejectedPriceSlideInstruction.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction = {}
 
 -- Size: Limit Order Rejected Price Slide Instruction
@@ -1756,12 +1877,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.di
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_price_slide_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_price_slide_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Reason
+-- ***********************************************************************
+-- Limit Order Rejected Reason: Enum LimitOrderRejectedReason.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason = {}
 
 -- Size: Limit Order Rejected Reason
@@ -1824,12 +1947,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.dissect = function(
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Reference Price Target
+-- ***********************************************************************
+-- Limit Order Rejected Reference Price Target: Basis points relative to the NBBO spread.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target = {}
 
 -- Size: Limit Order Rejected Reference Price Target
@@ -1850,12 +1975,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.dis
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_reference_price_target, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_reference_price_target, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Self Match Instruction
+-- ***********************************************************************
+-- Limit Order Rejected Self Match Instruction: Enum LimitOrderRejectedSelfMatchInstruction.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction = {}
 
 -- Size: Limit Order Rejected Self Match Instruction
@@ -1885,12 +2012,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.dis
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_self_match_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_self_match_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected Self Match Scope
+-- ***********************************************************************
+-- Limit Order Rejected Self Match Scope: Enum SelfMatchScope.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope = {}
 
 -- Size: Limit Order Rejected Self Match Scope
@@ -1911,12 +2040,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.dissect =
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_self_match_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_self_match_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Rejected User Data
+-- ***********************************************************************
+-- Limit Order Rejected User Data: Pass-through field.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data = {}
 
 -- Size: Limit Order Rejected User Data
@@ -1937,12 +2068,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.dissect = functi
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_user_data, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_user_data, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Self Match Instruction
+-- ***********************************************************************
+-- Limit Order Self Match Instruction: Enum LimitOrderSelfMatchInstruction. Determines the behavior
+-- when orders from the same entity would match.
+
 txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction = {}
 
 -- Size: Limit Order Self Match Instruction
@@ -1972,12 +2106,15 @@ txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.dissect = fu
   local value = txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_self_match_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_self_match_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Self Match Scope
+-- ***********************************************************************
+-- Limit Order Self Match Scope: Enum SelfMatchScope. Determines the scope for self-match
+-- prevention.
+
 txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope = {}
 
 -- Size: Limit Order Self Match Scope
@@ -1998,12 +2135,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.dissect = function
   local value = txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_self_match_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_self_match_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order User Data
+-- ***********************************************************************
+-- Limit Order User Data: Pass-through field for use by clients, not used by the Exchange.
+
 txse_txseequities_seed_rake_v1_0.limit_order_user_data = {}
 
 -- Size: Limit Order User Data
@@ -2024,12 +2163,16 @@ txse_txseequities_seed_rake_v1_0.limit_order_user_data.dissect = function(buffer
   local value = txse_txseequities_seed_rake_v1_0.limit_order_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_user_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_user_data, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_user_data, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Indicator
+-- ***********************************************************************
+-- Liquidity Indicator: Enum LiquidityIndicator. Added in 0.14.draft; absent in pre-0.14 senders, so
+-- it is a length-tolerant trailing field - present only when the frame extends past the preceding
+-- fields.
+
 txse_txseequities_seed_rake_v1_0.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -2058,12 +2201,15 @@ txse_txseequities_seed_rake_v1_0.liquidity_indicator.dissect = function(buffer, 
   local value = txse_txseequities_seed_rake_v1_0.liquidity_indicator.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: Enum ListingMarket. Added in 0.20.draft; absent in pre-0.20 senders, so it is a
+-- length-tolerant trailing field - present only when the frame extends past lotSize.
+
 txse_txseequities_seed_rake_v1_0.listing_market = {}
 
 -- Size: Listing Market
@@ -2089,12 +2235,14 @@ txse_txseequities_seed_rake_v1_0.listing_market.dissect = function(buffer, offse
   local value = txse_txseequities_seed_rake_v1_0.listing_market.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.listing_market, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Logon Response Code
+-- ***********************************************************************
+-- Logon Response Code: Success or failure code from a Logon Request
+
 txse_txseequities_seed_rake_v1_0.logon_response_code = {}
 
 -- Size: Logon Response Code
@@ -2124,12 +2272,14 @@ txse_txseequities_seed_rake_v1_0.logon_response_code.dissect = function(buffer, 
   local value = txse_txseequities_seed_rake_v1_0.logon_response_code.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.logon_response_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.logon_response_code, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.logon_response_code, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: The number of shares constituting one round lot.
+
 txse_txseequities_seed_rake_v1_0.lot_size = {}
 
 -- Size: Lot Size
@@ -2150,12 +2300,14 @@ txse_txseequities_seed_rake_v1_0.lot_size.dissect = function(buffer, offset, pac
   local value = txse_txseequities_seed_rake_v1_0.lot_size.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.lot_size, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Market Hours State
+-- ***********************************************************************
+-- Market Hours State: Enum MarketHoursState.
+
 txse_txseequities_seed_rake_v1_0.market_hours_state = {}
 
 -- Size: Market Hours State
@@ -2184,12 +2336,14 @@ txse_txseequities_seed_rake_v1_0.market_hours_state.dissect = function(buffer, o
   local value = txse_txseequities_seed_rake_v1_0.market_hours_state.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_hours_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_hours_state, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_hours_state, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Accepted Locate Broker
+-- ***********************************************************************
+-- Market Order Accepted Locate Broker: Locate broker.
+
 txse_txseequities_seed_rake_v1_0.market_order_accepted_locate_broker = {}
 
 -- Size: Market Order Accepted Locate Broker
@@ -2207,12 +2361,14 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_locate_broker.dissect = f
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Accepted Member Group
+-- ***********************************************************************
+-- Market Order Accepted Member Group: Member supplied grouping.
+
 txse_txseequities_seed_rake_v1_0.market_order_accepted_member_group = {}
 
 -- Size: Market Order Accepted Member Group
@@ -2230,12 +2386,14 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_member_group.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_member_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_member_group, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_member_group, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Accepted Mpid
+-- ***********************************************************************
+-- Market Order Accepted Mpid: Market Participant Identifier.
+
 txse_txseequities_seed_rake_v1_0.market_order_accepted_mpid = {}
 
 -- Size: Market Order Accepted Mpid
@@ -2253,12 +2411,14 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_mpid.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_mpid, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Accepted Self Match Instruction
+-- ***********************************************************************
+-- Market Order Accepted Self Match Instruction: Enum MarketOrderAcceptedSelfMatchInstruction.
+
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction = {}
 
 -- Size: Market Order Accepted Self Match Instruction
@@ -2288,12 +2448,14 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.di
   local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_self_match_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_self_match_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Accepted Self Match Scope
+-- ***********************************************************************
+-- Market Order Accepted Self Match Scope: Enum SelfMatchScope.
+
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope = {}
 
 -- Size: Market Order Accepted Self Match Scope
@@ -2314,12 +2476,14 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.dissect 
   local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_self_match_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_self_match_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Accepted User Data
+-- ***********************************************************************
+-- Market Order Accepted User Data: Pass-through field.
+
 txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data = {}
 
 -- Size: Market Order Accepted User Data
@@ -2340,12 +2504,15 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.dissect = funct
   local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_user_data, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_user_data, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Locate Broker
+-- ***********************************************************************
+-- Market Order Locate Broker: Identifies the broker that has loaned the stock to settle the short
+-- sale.
+
 txse_txseequities_seed_rake_v1_0.market_order_locate_broker = {}
 
 -- Size: Market Order Locate Broker
@@ -2363,12 +2530,14 @@ txse_txseequities_seed_rake_v1_0.market_order_locate_broker.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.market_order_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Member Group
+-- ***********************************************************************
+-- Market Order Member Group: Member supplied grouping.
+
 txse_txseequities_seed_rake_v1_0.market_order_member_group = {}
 
 -- Size: Market Order Member Group
@@ -2386,12 +2555,14 @@ txse_txseequities_seed_rake_v1_0.market_order_member_group.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.market_order_member_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_member_group, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_member_group, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Mpid
+-- ***********************************************************************
+-- Market Order Mpid: Market Participant Identifier.
+
 txse_txseequities_seed_rake_v1_0.market_order_mpid = {}
 
 -- Size: Market Order Mpid
@@ -2409,12 +2580,14 @@ txse_txseequities_seed_rake_v1_0.market_order_mpid.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.market_order_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_mpid, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Rejected Locate Broker
+-- ***********************************************************************
+-- Market Order Rejected Locate Broker: Locate broker.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_locate_broker = {}
 
 -- Size: Market Order Rejected Locate Broker
@@ -2432,12 +2605,14 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_locate_broker.dissect = f
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Rejected Member Group
+-- ***********************************************************************
+-- Market Order Rejected Member Group: Member supplied grouping.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_member_group = {}
 
 -- Size: Market Order Rejected Member Group
@@ -2455,12 +2630,14 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_member_group.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_member_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_member_group, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_member_group, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Rejected Mpid
+-- ***********************************************************************
+-- Market Order Rejected Mpid: Market Participant Identifier.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_mpid = {}
 
 -- Size: Market Order Rejected Mpid
@@ -2478,12 +2655,14 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_mpid.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_mpid, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Rejected Reason
+-- ***********************************************************************
+-- Market Order Rejected Reason: Enum MarketOrderRejectedReason.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_reason = {}
 
 -- Size: Market Order Rejected Reason
@@ -2546,12 +2725,14 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.dissect = function
   local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Rejected Self Match Instruction
+-- ***********************************************************************
+-- Market Order Rejected Self Match Instruction: Enum MarketOrderRejectedSelfMatchInstruction.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction = {}
 
 -- Size: Market Order Rejected Self Match Instruction
@@ -2581,12 +2762,14 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.di
   local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_self_match_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_self_match_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Rejected Self Match Scope
+-- ***********************************************************************
+-- Market Order Rejected Self Match Scope: Enum SelfMatchScope.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope = {}
 
 -- Size: Market Order Rejected Self Match Scope
@@ -2607,12 +2790,14 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.dissect 
   local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_self_match_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_self_match_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Rejected User Data
+-- ***********************************************************************
+-- Market Order Rejected User Data: Pass-through field.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data = {}
 
 -- Size: Market Order Rejected User Data
@@ -2633,12 +2818,14 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.dissect = funct
   local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_user_data, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_user_data, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Self Match Instruction
+-- ***********************************************************************
+-- Market Order Self Match Instruction: Enum MarketOrderSelfMatchInstruction.
+
 txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction = {}
 
 -- Size: Market Order Self Match Instruction
@@ -2668,12 +2855,14 @@ txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.dissect = f
   local value = txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_self_match_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_self_match_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Self Match Scope
+-- ***********************************************************************
+-- Market Order Self Match Scope: Enum SelfMatchScope.
+
 txse_txseequities_seed_rake_v1_0.market_order_self_match_scope = {}
 
 -- Size: Market Order Self Match Scope
@@ -2694,12 +2883,14 @@ txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.dissect = functio
   local value = txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_self_match_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_self_match_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order User Data
+-- ***********************************************************************
+-- Market Order User Data: Pass-through field for use by clients, not used by the Exchange.
+
 txse_txseequities_seed_rake_v1_0.market_order_user_data = {}
 
 -- Size: Market Order User Data
@@ -2720,12 +2911,14 @@ txse_txseequities_seed_rake_v1_0.market_order_user_data.dissect = function(buffe
   local value = txse_txseequities_seed_rake_v1_0.market_order_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_user_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_user_data, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_user_data, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Accepted Cl Ord Id
+-- ***********************************************************************
+-- Mass Cancel Accepted Cl Ord Id: Scopes the mass cancel to this specific order.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id = {}
 
 -- Size: Mass Cancel Accepted Cl Ord Id
@@ -2746,12 +2939,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.dissect = functi
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_cl_ord_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Accepted Member Group
+-- ***********************************************************************
+-- Mass Cancel Accepted Member Group: Member supplied grouping.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_member_group = {}
 
 -- Size: Mass Cancel Accepted Member Group
@@ -2769,12 +2964,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_member_group.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_member_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_member_group, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_member_group, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Accepted Mpid
+-- ***********************************************************************
+-- Mass Cancel Accepted Mpid: Market Participant Identifier.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_mpid = {}
 
 -- Size: Mass Cancel Accepted Mpid
@@ -2792,12 +2989,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_mpid.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_mpid, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Accepted Scope
+-- ***********************************************************************
+-- Mass Cancel Accepted Scope: Enum MassCancelAcceptedScope.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope = {}
 
 -- Size: Mass Cancel Accepted Scope
@@ -2823,12 +3022,15 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.dissect = function(b
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Accepted Sender Comp
+-- ***********************************************************************
+-- Mass Cancel Accepted Sender Comp: Narrows the cancel to orders entered on the specified order
+-- entry port.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_sender_comp = {}
 
 -- Size: Mass Cancel Accepted Sender Comp
@@ -2846,12 +3048,15 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_sender_comp.dissect = func
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_sender_comp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_sender_comp, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_sender_comp, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Cl Ord Id
+-- ***********************************************************************
+-- Mass Cancel Cl Ord Id: Scopes the mass cancel to this specific order. SenderComp is required when
+-- ClOrdId is supplied.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id = {}
 
 -- Size: Mass Cancel Cl Ord Id
@@ -2872,12 +3077,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.dissect = function(buffer
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_cl_ord_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Id
+-- ***********************************************************************
+-- Mass Cancel Id: An identifier assigned by the Exchange for this Mass Cancel request.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_id = {}
 
 -- Size: Mass Cancel Id
@@ -2898,12 +3105,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_id.dissect = function(buffer, offse
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Member Group
+-- ***********************************************************************
+-- Mass Cancel Member Group: Member supplied grouping.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_member_group = {}
 
 -- Size: Mass Cancel Member Group
@@ -2921,12 +3130,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_member_group.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_member_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_member_group, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_member_group, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Mpid
+-- ***********************************************************************
+-- Mass Cancel Mpid: Market Participant Identifier.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_mpid = {}
 
 -- Size: Mass Cancel Mpid
@@ -2944,12 +3155,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_mpid.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_mpid, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Rejected Cl Ord Id
+-- ***********************************************************************
+-- Mass Cancel Rejected Cl Ord Id: Scopes the mass cancel to this specific order.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id = {}
 
 -- Size: Mass Cancel Rejected Cl Ord Id
@@ -2970,12 +3183,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.dissect = functi
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_cl_ord_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Rejected Member Group
+-- ***********************************************************************
+-- Mass Cancel Rejected Member Group: Member supplied grouping.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_member_group = {}
 
 -- Size: Mass Cancel Rejected Member Group
@@ -2993,12 +3208,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_member_group.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_member_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_member_group, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_member_group, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Rejected Mpid
+-- ***********************************************************************
+-- Mass Cancel Rejected Mpid: Market Participant Identifier.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_mpid = {}
 
 -- Size: Mass Cancel Rejected Mpid
@@ -3016,12 +3233,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_mpid.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_mpid, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Rejected Reason
+-- ***********************************************************************
+-- Mass Cancel Rejected Reason: Enum MassCancelRejectedReason.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason = {}
 
 -- Size: Mass Cancel Rejected Reason
@@ -3084,12 +3303,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.dissect = function(
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Rejected Scope
+-- ***********************************************************************
+-- Mass Cancel Rejected Scope: Enum MassCancelRejectedScope.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope = {}
 
 -- Size: Mass Cancel Rejected Scope
@@ -3115,12 +3336,15 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.dissect = function(b
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Rejected Sender Comp
+-- ***********************************************************************
+-- Mass Cancel Rejected Sender Comp: Narrows the cancel to orders entered on the specified order
+-- entry port.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_sender_comp = {}
 
 -- Size: Mass Cancel Rejected Sender Comp
@@ -3138,12 +3362,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_sender_comp.dissect = func
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_sender_comp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_sender_comp, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_sender_comp, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Request Id
+-- ***********************************************************************
+-- Mass Cancel Request Id: Unique identifier assigned by the Member for this mass cancel request.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_request_id = {}
 
 -- Size: Mass Cancel Request Id
@@ -3164,12 +3390,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.dissect = function(buffe
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_request_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Scope
+-- ***********************************************************************
+-- Mass Cancel Scope: Enum MassCancelScope.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_scope = {}
 
 -- Size: Mass Cancel Scope
@@ -3195,12 +3423,15 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_scope.dissect = function(buffer, of
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Sender Comp
+-- ***********************************************************************
+-- Mass Cancel Sender Comp: Narrows the cancel to orders entered on the specified order entry port
+-- (SenderComp).
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_sender_comp = {}
 
 -- Size: Mass Cancel Sender Comp
@@ -3218,12 +3449,14 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_sender_comp.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_sender_comp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_sender_comp, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_sender_comp, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Id
+-- ***********************************************************************
+-- Matching Engine Id: The matching engine to which this symbol is assigned for the trading session.
+
 txse_txseequities_seed_rake_v1_0.matching_engine_id = {}
 
 -- Size: Matching Engine Id
@@ -3244,12 +3477,14 @@ txse_txseequities_seed_rake_v1_0.matching_engine_id.dissect = function(buffer, o
   local value = txse_txseequities_seed_rake_v1_0.matching_engine_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.matching_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.matching_engine_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of rake message not including this field
+
 txse_txseequities_seed_rake_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -3270,12 +3505,15 @@ txse_txseequities_seed_rake_v1_0.message_length.dissect = function(buffer, offse
   local value = txse_txseequities_seed_rake_v1_0.message_length.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Higher-level protocol message type code identifying the payload that follows.
+-- Interpretation is protocol-specific.
+
 txse_txseequities_seed_rake_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -3324,12 +3562,15 @@ txse_txseequities_seed_rake_v1_0.message_type.dissect = function(buffer, offset,
   local value = txse_txseequities_seed_rake_v1_0.message_type.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Modify Order Locate Broker
+-- ***********************************************************************
+-- Modify Order Locate Broker: Identifies the broker that has loaned the stock to settle the short
+-- sale.
+
 txse_txseequities_seed_rake_v1_0.modify_order_locate_broker = {}
 
 -- Size: Modify Order Locate Broker
@@ -3347,12 +3588,14 @@ txse_txseequities_seed_rake_v1_0.modify_order_locate_broker.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.modify_order_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Modify Order Order Qty
+-- ***********************************************************************
+-- Modify Order Order Qty: Quantity can remain the same or decrease. Quantity cannot increase.
+
 txse_txseequities_seed_rake_v1_0.modify_order_order_qty = {}
 
 -- Size: Modify Order Order Qty
@@ -3373,12 +3616,14 @@ txse_txseequities_seed_rake_v1_0.modify_order_order_qty.dissect = function(buffe
   local value = txse_txseequities_seed_rake_v1_0.modify_order_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_order_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_order_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Modify Rejected Locate Broker
+-- ***********************************************************************
+-- Modify Rejected Locate Broker: Locate broker.
+
 txse_txseequities_seed_rake_v1_0.modify_rejected_locate_broker = {}
 
 -- Size: Modify Rejected Locate Broker
@@ -3396,12 +3641,14 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_locate_broker.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.modify_rejected_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Modify Rejected Order Qty
+-- ***********************************************************************
+-- Modify Rejected Order Qty: Quantity can remain the same or decrease.
+
 txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty = {}
 
 -- Size: Modify Rejected Order Qty
@@ -3422,12 +3669,14 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.dissect = function(bu
   local value = txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_order_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Modify Rejected Reason
+-- ***********************************************************************
+-- Modify Rejected Reason: Enum ModifyRejectedReason.
+
 txse_txseequities_seed_rake_v1_0.modify_rejected_reason = {}
 
 -- Size: Modify Rejected Reason
@@ -3490,12 +3739,16 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_reason.dissect = function(buffe
   local value = txse_txseequities_seed_rake_v1_0.modify_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_rejected_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: 1-based numbering. Use 0 to skip currently stored messages; use 1 to replay
+-- all messages; otherwise send the next sequence number expected to receive from the Exchange to
+-- recover from a disconnection
+
 txse_txseequities_seed_rake_v1_0.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -3516,12 +3769,14 @@ txse_txseequities_seed_rake_v1_0.next_sequence_number.dissect = function(buffer,
   local value = txse_txseequities_seed_rake_v1_0.next_sequence_number.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Number Stream Ids
+-- ***********************************************************************
+-- Number Stream Ids: The total number of stream ids that will be used in this trading session
+
 txse_txseequities_seed_rake_v1_0.number_stream_ids = {}
 
 -- Size: Number Stream Ids
@@ -3542,12 +3797,14 @@ txse_txseequities_seed_rake_v1_0.number_stream_ids.dissect = function(buffer, of
   local value = txse_txseequities_seed_rake_v1_0.number_stream_ids.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.number_stream_ids.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.number_stream_ids, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.number_stream_ids, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Exchange-assigned order identifier.
+
 txse_txseequities_seed_rake_v1_0.order_id = {}
 
 -- Size: Order Id
@@ -3568,12 +3825,14 @@ txse_txseequities_seed_rake_v1_0.order_id.dissect = function(buffer, offset, pac
   local value = txse_txseequities_seed_rake_v1_0.order_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Modified Locate Broker
+-- ***********************************************************************
+-- Order Modified Locate Broker: Locate broker.
+
 txse_txseequities_seed_rake_v1_0.order_modified_locate_broker = {}
 
 -- Size: Order Modified Locate Broker
@@ -3591,12 +3850,14 @@ txse_txseequities_seed_rake_v1_0.order_modified_locate_broker.dissect = function
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.order_modified_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Order Modified Order Qty
+-- ***********************************************************************
+-- Order Modified Order Qty: Quantity can remain the same or decrease.
+
 txse_txseequities_seed_rake_v1_0.order_modified_order_qty = {}
 
 -- Size: Order Modified Order Qty
@@ -3617,12 +3878,14 @@ txse_txseequities_seed_rake_v1_0.order_modified_order_qty.dissect = function(buf
   local value = txse_txseequities_seed_rake_v1_0.order_modified_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_modified_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_order_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Order quantity.
+
 txse_txseequities_seed_rake_v1_0.order_qty = {}
 
 -- Size: Order Qty
@@ -3643,12 +3906,14 @@ txse_txseequities_seed_rake_v1_0.order_qty.dissect = function(buffer, offset, pa
   local value = txse_txseequities_seed_rake_v1_0.order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Display Price
+-- ***********************************************************************
+-- Order Replaced Display Price: Optional display price, when different from limit price.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_display_price = {}
 
 -- Size: Order Replaced Display Price
@@ -3675,12 +3940,14 @@ txse_txseequities_seed_rake_v1_0.order_replaced_display_price.dissect = function
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_display_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_display_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_display_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_display_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Locate Broker
+-- ***********************************************************************
+-- Order Replaced Locate Broker: Locate broker.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_locate_broker = {}
 
 -- Size: Order Replaced Locate Broker
@@ -3698,12 +3965,14 @@ txse_txseequities_seed_rake_v1_0.order_replaced_locate_broker.dissect = function
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Max Floor Qty
+-- ***********************************************************************
+-- Order Replaced Max Floor Qty: Quantity to be displayed at one time.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty = {}
 
 -- Size: Order Replaced Max Floor Qty
@@ -3724,12 +3993,14 @@ txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.dissect = function
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_max_floor_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_max_floor_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Order Qty
+-- ***********************************************************************
+-- Order Replaced Order Qty: Quantity can remain the same, decrease or increase.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_order_qty = {}
 
 -- Size: Order Replaced Order Qty
@@ -3750,12 +4021,14 @@ txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.dissect = function(buf
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_order_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Price
+-- ***********************************************************************
+-- Order Replaced Price: New limit price.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_price = {}
 
 -- Size: Order Replaced Price
@@ -3782,12 +4055,14 @@ txse_txseequities_seed_rake_v1_0.order_replaced_price.dissect = function(buffer,
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Price Slide Instruction
+-- ***********************************************************************
+-- Order Replaced Price Slide Instruction: Enum OrderReplacedPriceSlideInstruction.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction = {}
 
 -- Size: Order Replaced Price Slide Instruction
@@ -3815,12 +4090,14 @@ txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.dissect 
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_price_slide_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_price_slide_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Rank Price
+-- ***********************************************************************
+-- Order Replaced Rank Price: Optional rank price, when different from limit price.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_rank_price = {}
 
 -- Size: Order Replaced Rank Price
@@ -3847,12 +4124,14 @@ txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.dissect = function(bu
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_rank_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_rank_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Reference Price Target
+-- ***********************************************************************
+-- Order Replaced Reference Price Target: Basis points relative to the NBBO spread.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target = {}
 
 -- Size: Order Replaced Reference Price Target
@@ -3873,12 +4152,14 @@ txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.dissect =
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_reference_price_target, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_reference_price_target, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Self Match Instruction
+-- ***********************************************************************
+-- Order Replaced Self Match Instruction: Enum OrderReplacedSelfMatchInstruction.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction = {}
 
 -- Size: Order Replaced Self Match Instruction
@@ -3908,12 +4189,14 @@ txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.dissect =
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_self_match_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_self_match_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Self Match Scope
+-- ***********************************************************************
+-- Order Replaced Self Match Scope: Enum SelfMatchScope.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope = {}
 
 -- Size: Order Replaced Self Match Scope
@@ -3934,12 +4217,15 @@ txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.dissect = funct
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_self_match_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_self_match_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Order Restated Display Price
+-- ***********************************************************************
+-- Order Restated Display Price: The display price, when different from rank price. Only present on
+-- re-priced orders.
+
 txse_txseequities_seed_rake_v1_0.order_restated_display_price = {}
 
 -- Size: Order Restated Display Price
@@ -3966,12 +4252,14 @@ txse_txseequities_seed_rake_v1_0.order_restated_display_price.dissect = function
   local value = txse_txseequities_seed_rake_v1_0.order_restated_display_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_restated_display_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_display_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_display_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Restated Rank Price
+-- ***********************************************************************
+-- Order Restated Rank Price: The rank price. Only present on re-priced orders.
+
 txse_txseequities_seed_rake_v1_0.order_restated_rank_price = {}
 
 -- Size: Order Restated Rank Price
@@ -3998,12 +4286,14 @@ txse_txseequities_seed_rake_v1_0.order_restated_rank_price.dissect = function(bu
   local value = txse_txseequities_seed_rake_v1_0.order_restated_rank_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_restated_rank_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_rank_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_rank_price, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Cl Ord Id
+-- ***********************************************************************
+-- Orig Cl Ord Id: The ClOrdId of the order to be canceled.
+
 txse_txseequities_seed_rake_v1_0.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -4024,12 +4314,14 @@ txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.dissect = function(buffer, offse
   local value = txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Code identifying this packet type
+
 txse_txseequities_seed_rake_v1_0.packet_type = {}
 
 -- Size: Packet Type
@@ -4061,12 +4353,14 @@ txse_txseequities_seed_rake_v1_0.packet_type.dissect = function(buffer, offset, 
   local value = txse_txseequities_seed_rake_v1_0.packet_type.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.packet_type, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price.
+
 txse_txseequities_seed_rake_v1_0.price = {}
 
 -- Size: Price
@@ -4093,12 +4387,15 @@ txse_txseequities_seed_rake_v1_0.price.dissect = function(buffer, offset, packet
   local value = txse_txseequities_seed_rake_v1_0.price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Order Locate Broker
+-- ***********************************************************************
+-- Replace Order Locate Broker: Identifies the broker that has loaned the stock to settle the short
+-- sale.
+
 txse_txseequities_seed_rake_v1_0.replace_order_locate_broker = {}
 
 -- Size: Replace Order Locate Broker
@@ -4116,12 +4413,15 @@ txse_txseequities_seed_rake_v1_0.replace_order_locate_broker.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.replace_order_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Order Max Floor Qty
+-- ***********************************************************************
+-- Replace Order Max Floor Qty: Quantity to be displayed at one time with remaining quantity not
+-- displayed on the book.
+
 txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty = {}
 
 -- Size: Replace Order Max Floor Qty
@@ -4142,12 +4442,14 @@ txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.dissect = function(
   local value = txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_max_floor_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_max_floor_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Order Order Qty
+-- ***********************************************************************
+-- Replace Order Order Qty: Quantity can remain the same, decrease or increase.
+
 txse_txseequities_seed_rake_v1_0.replace_order_order_qty = {}
 
 -- Size: Replace Order Order Qty
@@ -4168,12 +4470,14 @@ txse_txseequities_seed_rake_v1_0.replace_order_order_qty.dissect = function(buff
   local value = txse_txseequities_seed_rake_v1_0.replace_order_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_order_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Order Price
+-- ***********************************************************************
+-- Replace Order Price: New limit price.
+
 txse_txseequities_seed_rake_v1_0.replace_order_price = {}
 
 -- Size: Replace Order Price
@@ -4200,12 +4504,14 @@ txse_txseequities_seed_rake_v1_0.replace_order_price.dissect = function(buffer, 
   local value = txse_txseequities_seed_rake_v1_0.replace_order_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Order Price Slide Instruction
+-- ***********************************************************************
+-- Replace Order Price Slide Instruction: Enum ReplaceOrderPriceSlideInstruction.
+
 txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction = {}
 
 -- Size: Replace Order Price Slide Instruction
@@ -4233,12 +4539,15 @@ txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.dissect =
   local value = txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_price_slide_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_price_slide_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Order Reference Price Target
+-- ***********************************************************************
+-- Replace Order Reference Price Target: The target relative to the reference base price in basis
+-- points of the NBBO spread.
+
 txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target = {}
 
 -- Size: Replace Order Reference Price Target
@@ -4259,12 +4568,14 @@ txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.dissect = 
   local value = txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_reference_price_target, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_reference_price_target, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Order Self Match Instruction
+-- ***********************************************************************
+-- Replace Order Self Match Instruction: Enum ReplaceOrderSelfMatchInstruction.
+
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction = {}
 
 -- Size: Replace Order Self Match Instruction
@@ -4294,12 +4605,14 @@ txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.dissect = 
   local value = txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_self_match_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_self_match_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Order Self Match Scope
+-- ***********************************************************************
+-- Replace Order Self Match Scope: Enum SelfMatchScope.
+
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope = {}
 
 -- Size: Replace Order Self Match Scope
@@ -4320,12 +4633,14 @@ txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.dissect = functi
   local value = txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_self_match_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_self_match_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Rejected Locate Broker
+-- ***********************************************************************
+-- Replace Rejected Locate Broker: Locate broker.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_locate_broker = {}
 
 -- Size: Replace Rejected Locate Broker
@@ -4343,12 +4658,14 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_locate_broker.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_locate_broker, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Rejected Max Floor Qty
+-- ***********************************************************************
+-- Replace Rejected Max Floor Qty: Quantity to be displayed at one time.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty = {}
 
 -- Size: Replace Rejected Max Floor Qty
@@ -4369,12 +4686,14 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.dissect = functi
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_max_floor_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_max_floor_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Rejected Order Qty
+-- ***********************************************************************
+-- Replace Rejected Order Qty: Quantity.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty = {}
 
 -- Size: Replace Rejected Order Qty
@@ -4395,12 +4714,14 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.dissect = function(b
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_order_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Rejected Price
+-- ***********************************************************************
+-- Replace Rejected Price: New limit price.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_price = {}
 
 -- Size: Replace Rejected Price
@@ -4427,12 +4748,14 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_price.dissect = function(buffe
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_price, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Rejected Price Slide Instruction
+-- ***********************************************************************
+-- Replace Rejected Price Slide Instruction: Enum ReplaceRejectedPriceSlideInstruction.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction = {}
 
 -- Size: Replace Rejected Price Slide Instruction
@@ -4460,12 +4783,14 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.dissec
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_price_slide_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_price_slide_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Rejected Reason
+-- ***********************************************************************
+-- Replace Rejected Reason: Enum ReplaceRejectedReason.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_reason = {}
 
 -- Size: Replace Rejected Reason
@@ -4528,12 +4853,14 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_reason.dissect = function(buff
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Rejected Reference Price Target
+-- ***********************************************************************
+-- Replace Rejected Reference Price Target: Basis points relative to the NBBO spread.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target = {}
 
 -- Size: Replace Rejected Reference Price Target
@@ -4554,12 +4881,14 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.dissect
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_reference_price_target, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_reference_price_target, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Rejected Self Match Instruction
+-- ***********************************************************************
+-- Replace Rejected Self Match Instruction: Enum ReplaceRejectedSelfMatchInstruction.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction = {}
 
 -- Size: Replace Rejected Self Match Instruction
@@ -4589,12 +4918,14 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.dissect
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_self_match_instruction, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_self_match_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Rejected Self Match Scope
+-- ***********************************************************************
+-- Replace Rejected Self Match Scope: Enum SelfMatchScope.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope = {}
 
 -- Size: Replace Rejected Self Match Scope
@@ -4615,12 +4946,14 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.dissect = fun
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_self_match_scope, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_self_match_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Restatement Reason
+-- ***********************************************************************
+-- Restatement Reason: Enum RestatementReason.
+
 txse_txseequities_seed_rake_v1_0.restatement_reason = {}
 
 -- Size: Restatement Reason
@@ -4647,12 +4980,14 @@ txse_txseequities_seed_rake_v1_0.restatement_reason.dissect = function(buffer, o
   local value = txse_txseequities_seed_rake_v1_0.restatement_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.restatement_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Comp
+-- ***********************************************************************
+-- Sender Comp: Unique id of the sender, assigned by exchange
+
 txse_txseequities_seed_rake_v1_0.sender_comp = {}
 
 -- Size: Sender Comp
@@ -4670,12 +5005,14 @@ txse_txseequities_seed_rake_v1_0.sender_comp.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.sender_comp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.sender_comp, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.sender_comp, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: The currently active trading session
+
 txse_txseequities_seed_rake_v1_0.session = {}
 
 -- Size: Session
@@ -4696,12 +5033,14 @@ txse_txseequities_seed_rake_v1_0.session.dissect = function(buffer, offset, pack
   local value = txse_txseequities_seed_rake_v1_0.session.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.session, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Session Trading State
+-- ***********************************************************************
+-- Session Trading State: Enum SessionTradingState.
+
 txse_txseequities_seed_rake_v1_0.session_trading_state = {}
 
 -- Size: Session Trading State
@@ -4728,12 +5067,14 @@ txse_txseequities_seed_rake_v1_0.session_trading_state.dissect = function(buffer
   local value = txse_txseequities_seed_rake_v1_0.session_trading_state.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.session_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.session_trading_state, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.session_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Restriction State
+-- ***********************************************************************
+-- Short Sale Restriction State: Enum ShortSaleRestrictionState.
+
 txse_txseequities_seed_rake_v1_0.short_sale_restriction_state = {}
 
 -- Size: Short Sale Restriction State
@@ -4762,12 +5103,14 @@ txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.dissect = function
   local value = txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.short_sale_restriction_state, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.short_sale_restriction_state, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: The internal exchange stream id that created this message
+
 txse_txseequities_seed_rake_v1_0.stream_id = {}
 
 -- Size: Stream Id
@@ -4788,12 +5131,14 @@ txse_txseequities_seed_rake_v1_0.stream_id.dissect = function(buffer, offset, pa
   local value = txse_txseequities_seed_rake_v1_0.stream_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.stream_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Suffix
+-- ***********************************************************************
+-- Suffix: Security identifier suffix represented in CMS format.
+
 txse_txseequities_seed_rake_v1_0.suffix = {}
 
 -- Size: Suffix
@@ -4811,12 +5156,14 @@ txse_txseequities_seed_rake_v1_0.suffix.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.suffix.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.suffix, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.suffix, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security identifier root represented in CMS format.
+
 txse_txseequities_seed_rake_v1_0.symbol = {}
 
 -- Size: Symbol
@@ -4834,12 +5181,14 @@ txse_txseequities_seed_rake_v1_0.symbol.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Id
+-- ***********************************************************************
+-- Symbol Id: Symbol identifier.
+
 txse_txseequities_seed_rake_v1_0.symbol_id = {}
 
 -- Size: Symbol Id
@@ -4860,12 +5209,14 @@ txse_txseequities_seed_rake_v1_0.symbol_id.dissect = function(buffer, offset, pa
   local value = txse_txseequities_seed_rake_v1_0.symbol_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.symbol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Status Operational Halt Reason
+-- ***********************************************************************
+-- Symbol Status Operational Halt Reason: Enum SymbolStatusOperationalHaltReason.
+
 txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason = {}
 
 -- Size: Symbol Status Operational Halt Reason
@@ -4890,12 +5241,14 @@ txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.dissect =
   local value = txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_operational_halt_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_operational_halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Status Regulatory Halt Reason
+-- ***********************************************************************
+-- Symbol Status Regulatory Halt Reason: Enum SymbolStatusRegulatoryHaltReason.
+
 txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason = {}
 
 -- Size: Symbol Status Regulatory Halt Reason
@@ -4958,12 +5311,14 @@ txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.dissect = 
   local value = txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_regulatory_halt_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_regulatory_halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Trading State
+-- ***********************************************************************
+-- Symbol Trading State: Enum SymbolTradingState.
+
 txse_txseequities_seed_rake_v1_0.symbol_trading_state = {}
 
 -- Size: Symbol Trading State
@@ -4990,12 +5345,14 @@ txse_txseequities_seed_rake_v1_0.symbol_trading_state.dissect = function(buffer,
   local value = txse_txseequities_seed_rake_v1_0.symbol_trading_state.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_trading_state, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.symbol_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Free form human readable text
+
 txse_txseequities_seed_rake_v1_0.text = {}
 
 -- Display: Text
@@ -5009,12 +5366,14 @@ txse_txseequities_seed_rake_v1_0.text.dissect = function(buffer, offset, packet,
   local value = range:string()
   local display = txse_txseequities_seed_rake_v1_0.text.display(value, packet, parent, size)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.text, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.text, range, value, display)
 
   return offset + size, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Assigned by exchange
+
 txse_txseequities_seed_rake_v1_0.token = {}
 
 -- Size: Token
@@ -5032,12 +5391,14 @@ txse_txseequities_seed_rake_v1_0.token.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_seed_rake_v1_0.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.token, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Status Operational Halt Reason
+-- ***********************************************************************
+-- Trading Session Status Operational Halt Reason: Enum TradingSessionStatusOperationalHaltReason.
+
 txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason = {}
 
 -- Size: Trading Session Status Operational Halt Reason
@@ -5062,12 +5423,14 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.
   local value = txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_operational_halt_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_operational_halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Status Regulatory Halt Reason
+-- ***********************************************************************
+-- Trading Session Status Regulatory Halt Reason: Enum TradingSessionStatusRegulatoryHaltReason.
+
 txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason = {}
 
 -- Size: Trading Session Status Regulatory Halt Reason
@@ -5130,12 +5493,14 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.d
   local value = txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_regulatory_halt_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_regulatory_halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Transaction time.
+
 txse_txseequities_seed_rake_v1_0.transact_time = {}
 
 -- Size: Transact Time
@@ -5156,7 +5521,7 @@ txse_txseequities_seed_rake_v1_0.transact_time.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -5166,7 +5531,10 @@ end
 -- Dissect Txse TxseEquities Seed Rake 1.0
 -----------------------------------------------------------------------
 
--- Mass Cancel Result Message
+-- ***********************************************************************
+-- Mass Cancel Result Message: Confirms sweep completion. Sent after all affected orders have been
+-- canceled.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_result_message = {}
 
 -- Size: Mass Cancel Result Message
@@ -5204,12 +5572,12 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_result_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_result_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_result_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.mass_cancel_result_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.mass_cancel_result_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5218,7 +5586,10 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_result_message.dissect = function(b
   end
 end
 
--- Mass Cancel Rejected Bit Fields
+-- ***********************************************************************
+-- Mass Cancel Rejected Bit Fields: Bitfield used in MassCancel, MassCancelAccepted, and
+-- MassCancelRejected messages.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields = {}
 
 -- Size: Mass Cancel Rejected Bit Fields
@@ -5243,10 +5614,10 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.bits = function(range, value, packet, parent)
 
   -- Exclude Auction Orders: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.exclude_auction_orders, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.exclude_auction_orders, range, value)
 
   -- Reserved 7: 7 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_7, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_7, range, value)
 end
 
 -- Dissect: Mass Cancel Rejected Bit Fields
@@ -5255,7 +5626,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.dissect = funct
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_bit_fields, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.bits(range, value, packet, element)
@@ -5264,7 +5635,10 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.dissect = funct
   return offset + size, value
 end
 
--- Mass Cancel Rejected Presence Bits
+-- ***********************************************************************
+-- Mass Cancel Rejected Presence Bits: Presence bit flags for optional fields in the enclosing
+-- message.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits = {}
 
 -- Size: Mass Cancel Rejected Presence Bits
@@ -5301,19 +5675,19 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Mass Cancel Rejected Mpid: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_rejected_mpid, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_rejected_mpid, range, value)
 
   -- Has Mass Cancel Rejected Sender Comp: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_rejected_sender_comp, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_rejected_sender_comp, range, value)
 
   -- Has Mass Cancel Rejected Member Group: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_rejected_member_group, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_rejected_member_group, range, value)
 
   -- Has Mass Cancel Rejected Cl Ord Id: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_rejected_cl_ord_id, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_rejected_cl_ord_id, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
 end
 
 -- Dissect: Mass Cancel Rejected Presence Bits
@@ -5322,7 +5696,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.dissect = fu
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.bits(range, value, packet, element)
@@ -5331,7 +5705,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.dissect = fu
   return offset + size, value
 end
 
--- Mass Cancel Rejected Message
+-- ***********************************************************************
+-- Mass Cancel Rejected Message: The Mass Cancel has been rejected.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_message = {}
 
 -- Calculate size of: Mass Cancel Rejected Message
@@ -5451,12 +5827,12 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5465,7 +5841,10 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_message.dissect = function
   end
 end
 
--- Mass Cancel Accepted Bit Fields
+-- ***********************************************************************
+-- Mass Cancel Accepted Bit Fields: Bitfield used in MassCancel, MassCancelAccepted, and
+-- MassCancelRejected messages.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields = {}
 
 -- Size: Mass Cancel Accepted Bit Fields
@@ -5490,10 +5869,10 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.bits = function(range, value, packet, parent)
 
   -- Exclude Auction Orders: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.exclude_auction_orders, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.exclude_auction_orders, range, value)
 
   -- Reserved 7: 7 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_7, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_7, range, value)
 end
 
 -- Dissect: Mass Cancel Accepted Bit Fields
@@ -5502,7 +5881,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.dissect = funct
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_bit_fields, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.bits(range, value, packet, element)
@@ -5511,7 +5890,10 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.dissect = funct
   return offset + size, value
 end
 
--- Mass Cancel Accepted Presence Bits
+-- ***********************************************************************
+-- Mass Cancel Accepted Presence Bits: Presence bit flags for optional fields in the enclosing
+-- message.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits = {}
 
 -- Size: Mass Cancel Accepted Presence Bits
@@ -5548,19 +5930,19 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Mass Cancel Accepted Mpid: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_accepted_mpid, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_accepted_mpid, range, value)
 
   -- Has Mass Cancel Accepted Sender Comp: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_accepted_sender_comp, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_accepted_sender_comp, range, value)
 
   -- Has Mass Cancel Accepted Member Group: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_accepted_member_group, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_accepted_member_group, range, value)
 
   -- Has Mass Cancel Accepted Cl Ord Id: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_accepted_cl_ord_id, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_accepted_cl_ord_id, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
 end
 
 -- Dissect: Mass Cancel Accepted Presence Bits
@@ -5569,7 +5951,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.dissect = fu
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.bits(range, value, packet, element)
@@ -5578,7 +5960,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.dissect = fu
   return offset + size, value
 end
 
--- Mass Cancel Accepted Message
+-- ***********************************************************************
+-- Mass Cancel Accepted Message: The Mass Cancel has been accepted and is being processed.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_message = {}
 
 -- Calculate size of: Mass Cancel Accepted Message
@@ -5698,12 +6082,12 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5712,7 +6096,12 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_message.dissect = function
   end
 end
 
--- Self Match Prevented Message
+-- ***********************************************************************
+-- Self Match Prevented Message: Notification that a self-match was detected and prevented according
+-- to the order's self-match prevention instructions. The message reports the quantity that would
+-- have executed, the quantity that was canceled, and the remaining quantity still active on the
+-- book.
+
 txse_txseequities_seed_rake_v1_0.self_match_prevented_message = {}
 
 -- Size: Self Match Prevented Message
@@ -5776,12 +6165,12 @@ end
 txse_txseequities_seed_rake_v1_0.self_match_prevented_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.self_match_prevented_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.self_match_prevented_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.self_match_prevented_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.self_match_prevented_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5790,7 +6179,9 @@ txse_txseequities_seed_rake_v1_0.self_match_prevented_message.dissect = function
   end
 end
 
--- Order Restated Presence Bits
+-- ***********************************************************************
+-- Order Restated Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.order_restated_presence_bits = {}
 
 -- Size: Order Restated Presence Bits
@@ -5823,16 +6214,16 @@ end
 txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Order Restated Rank Price: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_restated_rank_price, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_restated_rank_price, range, value)
 
   -- Has Order Restated Display Price: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_restated_display_price, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_restated_display_price, range, value)
 
   -- Has Display Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_display_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_display_qty, range, value)
 
   -- Reserved 5: 5 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
 end
 
 -- Dissect: Order Restated Presence Bits
@@ -5841,7 +6232,7 @@ txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.dissect = function
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.bits(range, value, packet, element)
@@ -5850,7 +6241,12 @@ txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.dissect = function
   return offset + size, value
 end
 
--- Order Restated Message
+-- ***********************************************************************
+-- Order Restated Message: Informational message from the Exchange. Sent when the Exchange performs
+-- work on the Member's order, such as repricing after entry or a reserve replenishment. For a
+-- replenishment, the OrderId refers to the new displayed portion of the order. For a repricing, the
+-- OrderId is the new OrderId for the entire order. This message is informational.
+
 txse_txseequities_seed_rake_v1_0.order_restated_message = {}
 
 -- Calculate size of: Order Restated Message
@@ -5949,12 +6345,12 @@ end
 txse_txseequities_seed_rake_v1_0.order_restated_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.order_restated_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.order_restated_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5963,7 +6359,9 @@ txse_txseequities_seed_rake_v1_0.order_restated_message.dissect = function(buffe
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: An order has executed.
+
 txse_txseequities_seed_rake_v1_0.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -6023,12 +6421,12 @@ end
 txse_txseequities_seed_rake_v1_0.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_executed_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6037,7 +6435,10 @@ txse_txseequities_seed_rake_v1_0.order_executed_message.dissect = function(buffe
   end
 end
 
--- Replace Rejected Bit Fields
+-- ***********************************************************************
+-- Replace Rejected Bit Fields: Bitfield used in ReplaceOrder, OrderReplaced, and ReplaceRejected
+-- messages.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields = {}
 
 -- Size: Replace Rejected Bit Fields
@@ -6074,22 +6475,22 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Is Iso: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
 
   -- Is Post Only: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
 
   -- Cancel At Entry If Crossed: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
 
   -- Reserved 9: 9 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_9, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_9, range, value)
 end
 
 -- Dissect: Replace Rejected Bit Fields
@@ -6098,7 +6499,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.dissect = function(
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_bit_fields, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.bits(range, value, packet, element)
@@ -6107,7 +6508,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.dissect = function(
   return offset + size, value
 end
 
--- Replace Rejected Presence Bits
+-- ***********************************************************************
+-- Replace Rejected Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits = {}
 
 -- Size: Replace Rejected Presence Bits
@@ -6160,31 +6563,31 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Replace Rejected Price: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_price, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_price, range, value)
 
   -- Has Replace Rejected Order Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_order_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_order_qty, range, value)
 
   -- Has Replace Rejected Max Floor Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_max_floor_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_max_floor_qty, range, value)
 
   -- Has Replace Rejected Self Match Scope: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_self_match_scope, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_self_match_scope, range, value)
 
   -- Has Replace Rejected Self Match Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_self_match_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_self_match_instruction, range, value)
 
   -- Has Replace Rejected Price Slide Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_price_slide_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_price_slide_instruction, range, value)
 
   -- Has Replace Rejected Reference Price Target: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_reference_price_target, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_reference_price_target, range, value)
 
   -- Has Replace Rejected Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_rejected_locate_broker, range, value)
 
   -- Reserved 8: 8 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_8, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_8, range, value)
 end
 
 -- Dissect: Replace Rejected Presence Bits
@@ -6193,7 +6596,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.dissect = functi
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_presence_bits, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.bits(range, value, packet, element)
@@ -6202,7 +6605,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.dissect = functi
   return offset + size, value
 end
 
--- Replace Rejected Message
+-- ***********************************************************************
+-- Replace Rejected Message: The requested ReplaceOrder has been rejected.
+
 txse_txseequities_seed_rake_v1_0.replace_rejected_message = {}
 
 -- Calculate size of: Replace Rejected Message
@@ -6386,12 +6791,12 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.replace_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.replace_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6400,7 +6805,10 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_message.dissect = function(buf
   end
 end
 
--- Order Replaced Bit Fields
+-- ***********************************************************************
+-- Order Replaced Bit Fields: Bitfield used in ReplaceOrder, OrderReplaced, and ReplaceRejected
+-- messages.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields = {}
 
 -- Size: Order Replaced Bit Fields
@@ -6437,22 +6845,22 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Is Iso: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
 
   -- Is Post Only: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
 
   -- Cancel At Entry If Crossed: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
 
   -- Reserved 9: 9 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_9, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_9, range, value)
 end
 
 -- Dissect: Order Replaced Bit Fields
@@ -6461,7 +6869,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.dissect = function(bu
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_bit_fields, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.bits(range, value, packet, element)
@@ -6470,7 +6878,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.dissect = function(bu
   return offset + size, value
 end
 
--- Order Replaced Presence Bits
+-- ***********************************************************************
+-- Order Replaced Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits = {}
 
 -- Size: Order Replaced Presence Bits
@@ -6531,37 +6941,37 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Order Replaced Price: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_price, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_price, range, value)
 
   -- Has Order Replaced Order Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_order_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_order_qty, range, value)
 
   -- Has Order Replaced Max Floor Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_max_floor_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_max_floor_qty, range, value)
 
   -- Has Order Replaced Self Match Scope: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_self_match_scope, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_self_match_scope, range, value)
 
   -- Has Order Replaced Self Match Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_self_match_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_self_match_instruction, range, value)
 
   -- Has Order Replaced Price Slide Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_price_slide_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_price_slide_instruction, range, value)
 
   -- Has Order Replaced Reference Price Target: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_reference_price_target, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_reference_price_target, range, value)
 
   -- Has Order Replaced Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_locate_broker, range, value)
 
   -- Has Order Replaced Rank Price: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_rank_price, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_rank_price, range, value)
 
   -- Has Order Replaced Display Price: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_display_price, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_replaced_display_price, range, value)
 
   -- Reserved 6: 6 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_6, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_6, range, value)
 end
 
 -- Dissect: Order Replaced Presence Bits
@@ -6570,7 +6980,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.dissect = function
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_presence_bits, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.bits(range, value, packet, element)
@@ -6579,7 +6989,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.dissect = function
   return offset + size, value
 end
 
--- Order Replaced Message
+-- ***********************************************************************
+-- Order Replaced Message: Replace an existing order with a new order.
+
 txse_txseequities_seed_rake_v1_0.order_replaced_message = {}
 
 -- Calculate size of: Order Replaced Message
@@ -6800,12 +7212,12 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6814,7 +7226,10 @@ txse_txseequities_seed_rake_v1_0.order_replaced_message.dissect = function(buffe
   end
 end
 
--- Modify Rejected Bit Fields
+-- ***********************************************************************
+-- Modify Rejected Bit Fields: Bitfield used in ModifyOrder, OrderModified, and ModifyRejected
+-- messages.
+
 txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields = {}
 
 -- Size: Modify Rejected Bit Fields
@@ -6839,13 +7254,13 @@ end
 txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
 end
 
 -- Dissect: Modify Rejected Bit Fields
@@ -6854,7 +7269,7 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.dissect = function(b
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_bit_fields, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.bits(range, value, packet, element)
@@ -6863,7 +7278,9 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.dissect = function(b
   return offset + size, value
 end
 
--- Modify Rejected Presence Bits
+-- ***********************************************************************
+-- Modify Rejected Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits = {}
 
 -- Size: Modify Rejected Presence Bits
@@ -6896,16 +7313,16 @@ end
 txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Modify Rejected Order Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_rejected_order_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_rejected_order_qty, range, value)
 
   -- Has Modify Rejected Bit Fields: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_rejected_bit_fields, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_rejected_bit_fields, range, value)
 
   -- Has Modify Rejected Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_rejected_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_rejected_locate_broker, range, value)
 
   -- Reserved 5: 5 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
 end
 
 -- Dissect: Modify Rejected Presence Bits
@@ -6914,7 +7331,7 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.dissect = functio
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.bits(range, value, packet, element)
@@ -6923,7 +7340,9 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.dissect = functio
   return offset + size, value
 end
 
--- Modify Rejected Message
+-- ***********************************************************************
+-- Modify Rejected Message: The requested ModifyOrder has been rejected.
+
 txse_txseequities_seed_rake_v1_0.modify_rejected_message = {}
 
 -- Calculate size of: Modify Rejected Message
@@ -7024,12 +7443,12 @@ end
 txse_txseequities_seed_rake_v1_0.modify_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.modify_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.modify_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7038,7 +7457,10 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_message.dissect = function(buff
   end
 end
 
--- Order Modified Bit Fields
+-- ***********************************************************************
+-- Order Modified Bit Fields: Bitfield used in ModifyOrder, OrderModified, and ModifyRejected
+-- messages.
+
 txse_txseequities_seed_rake_v1_0.order_modified_bit_fields = {}
 
 -- Size: Order Modified Bit Fields
@@ -7063,13 +7485,13 @@ end
 txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
 end
 
 -- Dissect: Order Modified Bit Fields
@@ -7078,7 +7500,7 @@ txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.dissect = function(bu
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_bit_fields, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.bits(range, value, packet, element)
@@ -7087,7 +7509,9 @@ txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.dissect = function(bu
   return offset + size, value
 end
 
--- Order Modified Presence Bits
+-- ***********************************************************************
+-- Order Modified Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.order_modified_presence_bits = {}
 
 -- Size: Order Modified Presence Bits
@@ -7120,16 +7544,16 @@ end
 txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Order Modified Order Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_modified_order_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_modified_order_qty, range, value)
 
   -- Has Order Modified Bit Fields: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_modified_bit_fields, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_modified_bit_fields, range, value)
 
   -- Has Order Modified Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_order_modified_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_order_modified_locate_broker, range, value)
 
   -- Reserved 5: 5 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
 end
 
 -- Dissect: Order Modified Presence Bits
@@ -7138,7 +7562,7 @@ txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.dissect = function
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.bits(range, value, packet, element)
@@ -7147,7 +7571,9 @@ txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.dissect = function
   return offset + size, value
 end
 
--- Order Modified Message
+-- ***********************************************************************
+-- Order Modified Message: An order has been modified.
+
 txse_txseequities_seed_rake_v1_0.order_modified_message = {}
 
 -- Calculate size of: Order Modified Message
@@ -7253,12 +7679,12 @@ end
 txse_txseequities_seed_rake_v1_0.order_modified_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.order_modified_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.order_modified_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7267,7 +7693,9 @@ txse_txseequities_seed_rake_v1_0.order_modified_message.dissect = function(buffe
   end
 end
 
--- Cancel Rejected Message
+-- ***********************************************************************
+-- Cancel Rejected Message: The requested CancelOrder has been rejected.
+
 txse_txseequities_seed_rake_v1_0.cancel_rejected_message = {}
 
 -- Size: Cancel Rejected Message
@@ -7301,12 +7729,12 @@ end
 txse_txseequities_seed_rake_v1_0.cancel_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_rejected_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.cancel_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.cancel_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7315,7 +7743,11 @@ txse_txseequities_seed_rake_v1_0.cancel_rejected_message.dissect = function(buff
   end
 end
 
--- Order Canceled Message
+-- ***********************************************************************
+-- Order Canceled Message: This order has been canceled. No shares are left on the Exchange. The
+-- Member will receive this message in response to a CancelOrder message, as well as unsolicited
+-- messages from the Exchange for various reasons.
+
 txse_txseequities_seed_rake_v1_0.order_canceled_message = {}
 
 -- Size: Order Canceled Message
@@ -7353,12 +7785,12 @@ end
 txse_txseequities_seed_rake_v1_0.order_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_canceled_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.order_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.order_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7367,7 +7799,10 @@ txse_txseequities_seed_rake_v1_0.order_canceled_message.dissect = function(buffe
   end
 end
 
--- Market Order Rejected Bit Fields
+-- ***********************************************************************
+-- Market Order Rejected Bit Fields: Bitfield used in MarketOrder, MarketOrderAccepted, and
+-- MarketOrderRejected messages.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields = {}
 
 -- Size: Market Order Rejected Bit Fields
@@ -7392,19 +7827,19 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Time In Force: 4 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
 
   -- Order Capacity: 3 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
 
   -- Reserved 5: 5 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
 end
 
 -- Dissect: Market Order Rejected Bit Fields
@@ -7413,7 +7848,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.dissect = func
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_bit_fields, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.bits(range, value, packet, element)
@@ -7422,7 +7857,10 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.dissect = func
   return offset + size, value
 end
 
--- Market Order Rejected Presence Bits
+-- ***********************************************************************
+-- Market Order Rejected Presence Bits: Presence bit flags for optional fields in the enclosing
+-- message.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits = {}
 
 -- Size: Market Order Rejected Presence Bits
@@ -7467,25 +7905,25 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Market Order Rejected Self Match Scope: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_self_match_scope, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_self_match_scope, range, value)
 
   -- Has Market Order Rejected Self Match Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_self_match_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_self_match_instruction, range, value)
 
   -- Has Market Order Rejected User Data: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_user_data, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_user_data, range, value)
 
   -- Has Market Order Rejected Mpid: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_mpid, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_mpid, range, value)
 
   -- Has Market Order Rejected Member Group: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_member_group, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_member_group, range, value)
 
   -- Has Market Order Rejected Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_rejected_locate_broker, range, value)
 
   -- Reserved 10: 10 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_10, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_10, range, value)
 end
 
 -- Dissect: Market Order Rejected Presence Bits
@@ -7494,7 +7932,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.dissect = f
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_presence_bits, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.bits(range, value, packet, element)
@@ -7503,7 +7941,9 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.dissect = f
   return offset + size, value
 end
 
--- Market Order Rejected Message
+-- ***********************************************************************
+-- Market Order Rejected Message: The submitted market order has been rejected by the Exchange.
+
 txse_txseequities_seed_rake_v1_0.market_order_rejected_message = {}
 
 -- Calculate size of: Market Order Rejected Message
@@ -7660,12 +8100,12 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.market_order_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7674,7 +8114,10 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_message.dissect = functio
   end
 end
 
--- Market Order Accepted Bit Fields
+-- ***********************************************************************
+-- Market Order Accepted Bit Fields: Bitfield used in MarketOrder, MarketOrderAccepted, and
+-- MarketOrderRejected messages.
+
 txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields = {}
 
 -- Size: Market Order Accepted Bit Fields
@@ -7699,19 +8142,19 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Time In Force: 4 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
 
   -- Order Capacity: 3 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
 
   -- Reserved 5: 5 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
 end
 
 -- Dissect: Market Order Accepted Bit Fields
@@ -7720,7 +8163,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.dissect = func
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_bit_fields, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.bits(range, value, packet, element)
@@ -7729,7 +8172,10 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.dissect = func
   return offset + size, value
 end
 
--- Market Order Accepted Presence Bits
+-- ***********************************************************************
+-- Market Order Accepted Presence Bits: Presence bit flags for optional fields in the enclosing
+-- message.
+
 txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits = {}
 
 -- Size: Market Order Accepted Presence Bits
@@ -7774,25 +8220,25 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Market Order Accepted Self Match Scope: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_self_match_scope, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_self_match_scope, range, value)
 
   -- Has Market Order Accepted Self Match Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_self_match_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_self_match_instruction, range, value)
 
   -- Has Market Order Accepted User Data: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_user_data, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_user_data, range, value)
 
   -- Has Market Order Accepted Mpid: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_mpid, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_mpid, range, value)
 
   -- Has Market Order Accepted Member Group: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_member_group, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_member_group, range, value)
 
   -- Has Market Order Accepted Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_accepted_locate_broker, range, value)
 
   -- Reserved 10: 10 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_10, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_10, range, value)
 end
 
 -- Dissect: Market Order Accepted Presence Bits
@@ -7801,7 +8247,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.dissect = f
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_presence_bits, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.bits(range, value, packet, element)
@@ -7810,7 +8256,9 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.dissect = f
   return offset + size, value
 end
 
--- Market Order Accepted Message
+-- ***********************************************************************
+-- Market Order Accepted Message: Acknowledges acceptance of a submitted MarketOrder.
+
 txse_txseequities_seed_rake_v1_0.market_order_accepted_message = {}
 
 -- Calculate size of: Market Order Accepted Message
@@ -7967,12 +8415,12 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.market_order_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7981,7 +8429,10 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_message.dissect = functio
   end
 end
 
--- Limit Order Rejected Bit Fields
+-- ***********************************************************************
+-- Limit Order Rejected Bit Fields: Bitfield used in LimitOrder, LimitOrderAccepted, and
+-- LimitOrderRejected messages.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields = {}
 
 -- Size: Limit Order Rejected Bit Fields
@@ -8022,31 +8473,31 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Time In Force: 4 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
 
   -- Order Capacity: 3 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
 
   -- Is Iso: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
 
   -- Is Hidden: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_hidden, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_hidden, range, value)
 
   -- Is Post Only: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
 
   -- Cancel At Entry If Crossed: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
 
   -- Reserved 17: 17 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_17, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_17, range, value)
 end
 
 -- Dissect: Limit Order Rejected Bit Fields
@@ -8055,7 +8506,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.dissect = funct
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_bit_fields, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.bits(range, value, packet, element)
@@ -8064,7 +8515,10 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.dissect = funct
   return offset + size, value
 end
 
--- Limit Order Rejected Presence Bits
+-- ***********************************************************************
+-- Limit Order Rejected Presence Bits: Presence bit flags for optional fields in the enclosing
+-- message.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits = {}
 
 -- Size: Limit Order Rejected Presence Bits
@@ -8137,46 +8591,46 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Limit Order Rejected Self Match Scope: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_self_match_scope, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_self_match_scope, range, value)
 
   -- Has Limit Order Rejected Self Match Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_self_match_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_self_match_instruction, range, value)
 
   -- Has Limit Order Rejected Price Slide Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_price_slide_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_price_slide_instruction, range, value)
 
   -- Has Limit Order Rejected Min Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_min_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_min_qty, range, value)
 
   -- Has Limit Order Rejected Max Floor Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_max_floor_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_max_floor_qty, range, value)
 
   -- Has Limit Order Rejected Max Replenish Qty Range: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_max_replenish_qty_range, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_max_replenish_qty_range, range, value)
 
   -- Has Limit Order Rejected Max Replenish Time Range: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_max_replenish_time_range, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_max_replenish_time_range, range, value)
 
   -- Has Limit Order Rejected Reference Price Target: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_reference_price_target, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_reference_price_target, range, value)
 
   -- Has Limit Order Rejected Expire Time: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_expire_time, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_expire_time, range, value)
 
   -- Has Limit Order Rejected User Data: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_user_data, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_user_data, range, value)
 
   -- Has Limit Order Rejected Mpid: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_mpid, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_mpid, range, value)
 
   -- Has Limit Order Rejected Member Group: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_member_group, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_member_group, range, value)
 
   -- Has Limit Order Rejected Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_rejected_locate_broker, range, value)
 
   -- Reserved 19: 19 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_19, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_19, range, value)
 end
 
 -- Dissect: Limit Order Rejected Presence Bits
@@ -8185,7 +8639,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.dissect = fu
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_presence_bits, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.bits(range, value, packet, element)
@@ -8194,7 +8648,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.dissect = fu
   return offset + size, value
 end
 
--- Limit Order Rejected Message
+-- ***********************************************************************
+-- Limit Order Rejected Message: The submitted limit order has been rejected by the Exchange.
+
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_message = {}
 
 -- Calculate size of: Limit Order Rejected Message
@@ -8468,12 +8924,12 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.limit_order_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8482,7 +8938,10 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_message.dissect = function
   end
 end
 
--- Limit Order Accepted Bit Fields
+-- ***********************************************************************
+-- Limit Order Accepted Bit Fields: Bitfield used in LimitOrder, LimitOrderAccepted, and
+-- LimitOrderRejected messages.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields = {}
 
 -- Size: Limit Order Accepted Bit Fields
@@ -8523,31 +8982,31 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Time In Force: 4 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
 
   -- Order Capacity: 3 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
 
   -- Is Iso: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
 
   -- Is Hidden: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_hidden, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_hidden, range, value)
 
   -- Is Post Only: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
 
   -- Cancel At Entry If Crossed: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
 
   -- Reserved 17: 17 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_17, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_17, range, value)
 end
 
 -- Dissect: Limit Order Accepted Bit Fields
@@ -8556,7 +9015,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.dissect = funct
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_bit_fields, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.bits(range, value, packet, element)
@@ -8565,7 +9024,10 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.dissect = funct
   return offset + size, value
 end
 
--- Limit Order Accepted Presence Bits
+-- ***********************************************************************
+-- Limit Order Accepted Presence Bits: Presence bit flags for optional fields in the enclosing
+-- message.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits = {}
 
 -- Size: Limit Order Accepted Presence Bits
@@ -8646,52 +9108,52 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Limit Order Accepted Self Match Scope: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_self_match_scope, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_self_match_scope, range, value)
 
   -- Has Limit Order Accepted Self Match Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_self_match_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_self_match_instruction, range, value)
 
   -- Has Limit Order Accepted Price Slide Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_price_slide_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_price_slide_instruction, range, value)
 
   -- Has Limit Order Accepted Min Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_min_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_min_qty, range, value)
 
   -- Has Limit Order Accepted Max Floor Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_max_floor_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_max_floor_qty, range, value)
 
   -- Has Limit Order Accepted Max Replenish Qty Range: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_max_replenish_qty_range, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_max_replenish_qty_range, range, value)
 
   -- Has Limit Order Accepted Max Replenish Time Range: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_max_replenish_time_range, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_max_replenish_time_range, range, value)
 
   -- Has Limit Order Accepted Reference Price Target: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_reference_price_target, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_reference_price_target, range, value)
 
   -- Has Limit Order Accepted Expire Time: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_expire_time, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_expire_time, range, value)
 
   -- Has Limit Order Accepted User Data: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_user_data, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_user_data, range, value)
 
   -- Has Limit Order Accepted Mpid: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_mpid, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_mpid, range, value)
 
   -- Has Limit Order Accepted Member Group: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_member_group, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_member_group, range, value)
 
   -- Has Limit Order Accepted Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_locate_broker, range, value)
 
   -- Has Limit Order Accepted Rank Price: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_rank_price, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_rank_price, range, value)
 
   -- Has Limit Order Accepted Display Price: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_display_price, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_accepted_display_price, range, value)
 
   -- Reserved 17: 17 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_17, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_17, range, value)
 end
 
 -- Dissect: Limit Order Accepted Presence Bits
@@ -8700,7 +9162,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.dissect = fu
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_presence_bits, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.bits(range, value, packet, element)
@@ -8709,7 +9171,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.dissect = fu
   return offset + size, value
 end
 
--- Limit Order Accepted Message
+-- ***********************************************************************
+-- Limit Order Accepted Message: Acknowledges acceptance of a submitted LimitOrder.
+
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_message = {}
 
 -- Calculate size of: Limit Order Accepted Message
@@ -9015,12 +9479,12 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.limit_order_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9029,7 +9493,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_message.dissect = function
   end
 end
 
--- Symbol Status Presence Bits
+-- ***********************************************************************
+-- Symbol Status Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits = {}
 
 -- Size: Symbol Status Presence Bits
@@ -9058,13 +9524,13 @@ end
 txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Symbol Status Operational Halt Reason: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_symbol_status_operational_halt_reason, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_symbol_status_operational_halt_reason, range, value)
 
   -- Has Symbol Status Regulatory Halt Reason: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_symbol_status_regulatory_halt_reason, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_symbol_status_regulatory_halt_reason, range, value)
 
   -- Reserved 6: 6 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_6, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_6, range, value)
 end
 
 -- Dissect: Symbol Status Presence Bits
@@ -9073,7 +9539,7 @@ txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.dissect = function(
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.bits(range, value, packet, element)
@@ -9082,7 +9548,13 @@ txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.dissect = function(
   return offset + size, value
 end
 
--- Symbol Status Message
+-- ***********************************************************************
+-- Symbol Status Message: Symbol-specific trading status representing the current state and
+-- restrictions for an individual security. A SymbolStatus is sent for every symbol, including those
+-- that open in the TRADING state. Clients must treat a symbol as operationally HALTED while
+-- awaiting the first SymbolStatus. Subsequent SymbolStatus messages are sent whenever the trading
+-- state or short-sale restriction changes.
+
 txse_txseequities_seed_rake_v1_0.symbol_status_message = {}
 
 -- Calculate size of: Symbol Status Message
@@ -9165,12 +9637,12 @@ end
 txse_txseequities_seed_rake_v1_0.symbol_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.symbol_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.symbol_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9179,7 +9651,9 @@ txse_txseequities_seed_rake_v1_0.symbol_status_message.dissect = function(buffer
   end
 end
 
--- Define Symbol Bit Fields
+-- ***********************************************************************
+-- Define Symbol Bit Fields: Bitfield used in DefineSymbol message.
+
 txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields = {}
 
 -- Size: Define Symbol Bit Fields
@@ -9204,10 +9678,10 @@ end
 txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.bits = function(range, value, packet, parent)
 
   -- Is Test: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_test, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_test, range, value)
 
   -- Reserved 7: 7 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_7, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_7, range, value)
 end
 
 -- Dissect: Define Symbol Bit Fields
@@ -9216,7 +9690,7 @@ txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.dissect = function(buf
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.define_symbol_bit_fields, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.define_symbol_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.bits(range, value, packet, element)
@@ -9225,7 +9699,12 @@ txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.dissect = function(buf
   return offset + size, value
 end
 
--- Define Symbol Message
+-- ***********************************************************************
+-- Define Symbol Message: Symbol definition containing instrument details and trading parameters. A
+-- DefineSymbol will be followed by a SymbolStatus message establishing the initial trading state
+-- for the symbol. Clients must treat a symbol as operationally HALTED while awaiting the
+-- accompanying SymbolStatus.
+
 txse_txseequities_seed_rake_v1_0.define_symbol_message = {}
 
 -- Size: Define Symbol Message
@@ -9285,12 +9764,12 @@ end
 txse_txseequities_seed_rake_v1_0.define_symbol_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.define_symbol_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.define_symbol_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.define_symbol_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.define_symbol_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9299,7 +9778,10 @@ txse_txseequities_seed_rake_v1_0.define_symbol_message.dissect = function(buffer
   end
 end
 
--- Trading Session Status Presence Bits
+-- ***********************************************************************
+-- Trading Session Status Presence Bits: Presence bit flags for optional fields in the enclosing
+-- message.
+
 txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits = {}
 
 -- Size: Trading Session Status Presence Bits
@@ -9328,13 +9810,13 @@ end
 txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Trading Session Status Operational Halt Reason: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_trading_session_status_operational_halt_reason, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_trading_session_status_operational_halt_reason, range, value)
 
   -- Has Trading Session Status Regulatory Halt Reason: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_trading_session_status_regulatory_halt_reason, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_trading_session_status_regulatory_halt_reason, range, value)
 
   -- Reserved 6: 6 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_6, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_6, range, value)
 end
 
 -- Dissect: Trading Session Status Presence Bits
@@ -9343,7 +9825,7 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.dissect = 
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.bits(range, value, packet, element)
@@ -9352,7 +9834,10 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.dissect = 
   return offset + size, value
 end
 
--- Trading Session Status Message
+-- ***********************************************************************
+-- Trading Session Status Message: Market-wide status representing the overall state of the trading
+-- session.
+
 txse_txseequities_seed_rake_v1_0.trading_session_status_message = {}
 
 -- Calculate size of: Trading Session Status Message
@@ -9430,12 +9915,12 @@ end
 txse_txseequities_seed_rake_v1_0.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.trading_session_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.trading_session_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9444,7 +9929,9 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_message.dissect = functi
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 txse_txseequities_seed_rake_v1_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -9480,7 +9967,9 @@ txse_txseequities_seed_rake_v1_0.sequenced_message.dissect = function(buffer, of
   return offset
 end
 
--- Tcp Sequenced Message
+-- ***********************************************************************
+-- Tcp Sequenced Message: A sequenced message from the exchange
+
 txse_txseequities_seed_rake_v1_0.tcp_sequenced_message = {}
 
 -- Read runtime size of: Tcp Sequenced Message
@@ -9521,11 +10010,11 @@ txse_txseequities_seed_rake_v1_0.tcp_sequenced_message.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.tcp_sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.tcp_sequenced_message, buffer(offset, 0))
     local current = txse_txseequities_seed_rake_v1_0.tcp_sequenced_message.fields(buffer, offset, packet, parent, size_of_tcp_sequenced_message)
-    parent:set_len(size_of_tcp_sequenced_message)
+    tree.set_len(parent, size_of_tcp_sequenced_message)
     local display = txse_txseequities_seed_rake_v1_0.tcp_sequenced_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9536,7 +10025,9 @@ txse_txseequities_seed_rake_v1_0.tcp_sequenced_message.dissect = function(buffer
   end
 end
 
--- Logon Response Message
+-- ***********************************************************************
+-- Logon Response Message: Response to a logon request
+
 txse_txseequities_seed_rake_v1_0.logon_response_message = {}
 
 -- Size: Logon Response Message
@@ -9582,12 +10073,12 @@ end
 txse_txseequities_seed_rake_v1_0.logon_response_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.logon_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.logon_response_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.logon_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.logon_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9596,7 +10087,9 @@ txse_txseequities_seed_rake_v1_0.logon_response_message.dissect = function(buffe
   end
 end
 
--- End Of Session Message
+-- ***********************************************************************
+-- End Of Session Message: The exchange trading session has ended
+
 txse_txseequities_seed_rake_v1_0.end_of_session_message = {}
 
 -- Display: End Of Session Message
@@ -9613,7 +10106,9 @@ txse_txseequities_seed_rake_v1_0.end_of_session_message.dissect = function(buffe
   return offset
 end
 
--- Debug Message
+-- ***********************************************************************
+-- Debug Message: human readable debug message
+
 txse_txseequities_seed_rake_v1_0.debug_message = {}
 
 -- Calculate size of: Debug Message
@@ -9652,12 +10147,12 @@ end
 txse_txseequities_seed_rake_v1_0.debug_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.debug_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.debug_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.debug_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.debug_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9666,7 +10161,9 @@ txse_txseequities_seed_rake_v1_0.debug_message.dissect = function(buffer, offset
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 txse_txseequities_seed_rake_v1_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -9687,7 +10184,10 @@ txse_txseequities_seed_rake_v1_0.server_payload.dissect = function(buffer, offse
   return offset
 end
 
--- Rake Message Header
+-- ***********************************************************************
+-- Rake Message Header: Rake Tcp per-message header carrying the frame length and packet-level
+-- dispatch byte
+
 txse_txseequities_seed_rake_v1_0.rake_message_header = {}
 
 -- Size: Rake Message Header
@@ -9717,12 +10217,12 @@ end
 txse_txseequities_seed_rake_v1_0.rake_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.rake_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.rake_message_header, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.rake_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.rake_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9731,7 +10231,9 @@ txse_txseequities_seed_rake_v1_0.rake_message_header.dissect = function(buffer, 
   end
 end
 
--- Server Rake Tcp Message
+-- ***********************************************************************
+-- Server Rake Tcp Message: Rake Tcp Message sent by the Exchange to the Member
+
 txse_txseequities_seed_rake_v1_0.server_rake_tcp_message = {}
 
 -- Display: Server Rake Tcp Message
@@ -9764,16 +10266,16 @@ txse_txseequities_seed_rake_v1_0.server_rake_tcp_message.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.server_rake_tcp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.server_rake_tcp_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_seed_rake_v1_0.server_rake_tcp_message.fields, bounded, offset, packet, parent, size_of_server_rake_tcp_message)
     if not decoded then
       undecoded(failure, parent, omi_txse_txseequities_seed_rake_v1_0.experts.undecoded, "Server Rake Tcp Message does not decode within its "..size_of_server_rake_tcp_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Rake Tcp Message reads "..(failure - offset).." of its "..size_of_server_rake_tcp_message.." bytes")
     end
-    parent:set_len(size_of_server_rake_tcp_message)
+    tree.set_len(parent, size_of_server_rake_tcp_message)
     local display = txse_txseequities_seed_rake_v1_0.server_rake_tcp_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9810,7 +10312,9 @@ local server_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Rake Packet sent by the Exchange
+
 txse_txseequities_seed_rake_v1_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -9854,7 +10358,10 @@ txse_txseequities_seed_rake_v1_0.server_packet.dissect = function(buffer, packet
   return index
 end
 
--- Mass Cancel Bit Fields
+-- ***********************************************************************
+-- Mass Cancel Bit Fields: Bitfield used in MassCancel, MassCancelAccepted, and MassCancelRejected
+-- messages.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields = {}
 
 -- Size: Mass Cancel Bit Fields
@@ -9879,10 +10386,10 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.bits = function(range, value, packet, parent)
 
   -- Exclude Auction Orders: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.exclude_auction_orders, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.exclude_auction_orders, range, value)
 
   -- Reserved 7: 7 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_7, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_7, range, value)
 end
 
 -- Dissect: Mass Cancel Bit Fields
@@ -9891,7 +10398,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.dissect = function(buffe
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_bit_fields, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.bits(range, value, packet, element)
@@ -9900,7 +10407,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.dissect = function(buffe
   return offset + size, value
 end
 
--- Mass Cancel Presence Bits
+-- ***********************************************************************
+-- Mass Cancel Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits = {}
 
 -- Size: Mass Cancel Presence Bits
@@ -9937,19 +10446,19 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Mass Cancel Mpid: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_mpid, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_mpid, range, value)
 
   -- Has Mass Cancel Sender Comp: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_sender_comp, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_sender_comp, range, value)
 
   -- Has Mass Cancel Member Group: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_member_group, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_member_group, range, value)
 
   -- Has Mass Cancel Cl Ord Id: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_cl_ord_id, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_mass_cancel_cl_ord_id, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
 end
 
 -- Dissect: Mass Cancel Presence Bits
@@ -9958,7 +10467,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.dissect = function(bu
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.bits(range, value, packet, element)
@@ -9967,7 +10476,10 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.dissect = function(bu
   return offset + size, value
 end
 
--- Mass Cancel Message
+-- ***********************************************************************
+-- Mass Cancel Message: Cancels all resting orders matching the specified scope and optional
+-- filters.
+
 txse_txseequities_seed_rake_v1_0.mass_cancel_message = {}
 
 -- Calculate size of: Mass Cancel Message
@@ -10077,12 +10589,12 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.mass_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.mass_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10091,7 +10603,10 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_message.dissect = function(buffer, 
   end
 end
 
--- Replace Order Bit Fields
+-- ***********************************************************************
+-- Replace Order Bit Fields: Bitfield used in ReplaceOrder, OrderReplaced, and ReplaceRejected
+-- messages.
+
 txse_txseequities_seed_rake_v1_0.replace_order_bit_fields = {}
 
 -- Size: Replace Order Bit Fields
@@ -10128,22 +10643,22 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Is Iso: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
 
   -- Is Post Only: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
 
   -- Cancel At Entry If Crossed: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
 
   -- Reserved 9: 9 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_9, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_9, range, value)
 end
 
 -- Dissect: Replace Order Bit Fields
@@ -10152,7 +10667,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.dissect = function(buf
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_bit_fields, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.bits(range, value, packet, element)
@@ -10161,7 +10676,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.dissect = function(buf
   return offset + size, value
 end
 
--- Replace Order Presence Bits
+-- ***********************************************************************
+-- Replace Order Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.replace_order_presence_bits = {}
 
 -- Size: Replace Order Presence Bits
@@ -10214,31 +10731,31 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Replace Order Price: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_price, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_price, range, value)
 
   -- Has Replace Order Order Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_order_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_order_qty, range, value)
 
   -- Has Replace Order Max Floor Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_max_floor_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_max_floor_qty, range, value)
 
   -- Has Replace Order Self Match Scope: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_self_match_scope, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_self_match_scope, range, value)
 
   -- Has Replace Order Self Match Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_self_match_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_self_match_instruction, range, value)
 
   -- Has Replace Order Price Slide Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_price_slide_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_price_slide_instruction, range, value)
 
   -- Has Replace Order Reference Price Target: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_reference_price_target, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_reference_price_target, range, value)
 
   -- Has Replace Order Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_replace_order_locate_broker, range, value)
 
   -- Reserved 8: 8 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_8, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_8, range, value)
 end
 
 -- Dissect: Replace Order Presence Bits
@@ -10247,7 +10764,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.dissect = function(
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_presence_bits, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.bits(range, value, packet, element)
@@ -10256,7 +10773,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.dissect = function(
   return offset + size, value
 end
 
--- Replace Order Message
+-- ***********************************************************************
+-- Replace Order Message: Replace an existing order with a new order, always losing priority.
+
 txse_txseequities_seed_rake_v1_0.replace_order_message = {}
 
 -- Calculate size of: Replace Order Message
@@ -10430,12 +10949,12 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.replace_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.replace_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10444,7 +10963,10 @@ txse_txseequities_seed_rake_v1_0.replace_order_message.dissect = function(buffer
   end
 end
 
--- Modify Order Bit Fields
+-- ***********************************************************************
+-- Modify Order Bit Fields: Bitfield used in ModifyOrder, OrderModified, and ModifyRejected
+-- messages.
+
 txse_txseequities_seed_rake_v1_0.modify_order_bit_fields = {}
 
 -- Size: Modify Order Bit Fields
@@ -10469,13 +10991,13 @@ end
 txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_4, range, value)
 end
 
 -- Dissect: Modify Order Bit Fields
@@ -10484,7 +11006,7 @@ txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.dissect = function(buff
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_bit_fields, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.bits(range, value, packet, element)
@@ -10493,7 +11015,9 @@ txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.dissect = function(buff
   return offset + size, value
 end
 
--- Modify Order Presence Bits
+-- ***********************************************************************
+-- Modify Order Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.modify_order_presence_bits = {}
 
 -- Size: Modify Order Presence Bits
@@ -10526,16 +11050,16 @@ end
 txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Modify Order Order Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_order_order_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_order_order_qty, range, value)
 
   -- Has Modify Order Bit Fields: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_order_bit_fields, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_order_bit_fields, range, value)
 
   -- Has Modify Order Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_order_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_modify_order_locate_broker, range, value)
 
   -- Reserved 5: 5 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
 end
 
 -- Dissect: Modify Order Presence Bits
@@ -10544,7 +11068,7 @@ txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.dissect = function(b
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.bits(range, value, packet, element)
@@ -10553,7 +11077,9 @@ txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.dissect = function(b
   return offset + size, value
 end
 
--- Modify Order Message
+-- ***********************************************************************
+-- Modify Order Message: Request to modify an existing order without losing book priority.
+
 txse_txseequities_seed_rake_v1_0.modify_order_message = {}
 
 -- Calculate size of: Modify Order Message
@@ -10644,12 +11170,12 @@ end
 txse_txseequities_seed_rake_v1_0.modify_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.modify_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.modify_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10658,7 +11184,9 @@ txse_txseequities_seed_rake_v1_0.modify_order_message.dissect = function(buffer,
   end
 end
 
--- Cancel Order Message
+-- ***********************************************************************
+-- Cancel Order Message: Cancel all outstanding shares of an order.
+
 txse_txseequities_seed_rake_v1_0.cancel_order_message = {}
 
 -- Size: Cancel Order Message
@@ -10684,12 +11212,12 @@ end
 txse_txseequities_seed_rake_v1_0.cancel_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_order_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.cancel_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.cancel_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10698,7 +11226,10 @@ txse_txseequities_seed_rake_v1_0.cancel_order_message.dissect = function(buffer,
   end
 end
 
--- Market Order Bit Fields
+-- ***********************************************************************
+-- Market Order Bit Fields: Bitfield used in MarketOrder, MarketOrderAccepted, and
+-- MarketOrderRejected messages.
+
 txse_txseequities_seed_rake_v1_0.market_order_bit_fields = {}
 
 -- Size: Market Order Bit Fields
@@ -10723,19 +11254,19 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Time In Force: 4 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
 
   -- Order Capacity: 3 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
 
   -- Reserved 5: 5 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_5, range, value)
 end
 
 -- Dissect: Market Order Bit Fields
@@ -10744,7 +11275,7 @@ txse_txseequities_seed_rake_v1_0.market_order_bit_fields.dissect = function(buff
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.market_order_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_bit_fields.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_bit_fields, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.market_order_bit_fields.bits(range, value, packet, element)
@@ -10753,7 +11284,9 @@ txse_txseequities_seed_rake_v1_0.market_order_bit_fields.dissect = function(buff
   return offset + size, value
 end
 
--- Market Order Presence Bits
+-- ***********************************************************************
+-- Market Order Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.market_order_presence_bits = {}
 
 -- Size: Market Order Presence Bits
@@ -10798,25 +11331,25 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Market Order Self Match Scope: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_self_match_scope, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_self_match_scope, range, value)
 
   -- Has Market Order Self Match Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_self_match_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_self_match_instruction, range, value)
 
   -- Has Market Order User Data: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_user_data, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_user_data, range, value)
 
   -- Has Market Order Mpid: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_mpid, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_mpid, range, value)
 
   -- Has Market Order Member Group: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_member_group, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_member_group, range, value)
 
   -- Has Market Order Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_market_order_locate_broker, range, value)
 
   -- Reserved 10: 10 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_10, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_10, range, value)
 end
 
 -- Dissect: Market Order Presence Bits
@@ -10825,7 +11358,7 @@ txse_txseequities_seed_rake_v1_0.market_order_presence_bits.dissect = function(b
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.market_order_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_presence_bits.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_presence_bits, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.market_order_presence_bits.bits(range, value, packet, element)
@@ -10834,7 +11367,9 @@ txse_txseequities_seed_rake_v1_0.market_order_presence_bits.dissect = function(b
   return offset + size, value
 end
 
--- Market Order Message
+-- ***********************************************************************
+-- Market Order Message: Client-specified market order.
+
 txse_txseequities_seed_rake_v1_0.market_order_message = {}
 
 -- Calculate size of: Market Order Message
@@ -10981,12 +11516,12 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.market_order_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.market_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.market_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10995,7 +11530,10 @@ txse_txseequities_seed_rake_v1_0.market_order_message.dissect = function(buffer,
   end
 end
 
--- Limit Order Bit Fields
+-- ***********************************************************************
+-- Limit Order Bit Fields: Bitfield used in LimitOrder, LimitOrderAccepted, and LimitOrderRejected
+-- messages.
+
 txse_txseequities_seed_rake_v1_0.limit_order_bit_fields = {}
 
 -- Size: Limit Order Bit Fields
@@ -11036,31 +11574,31 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.bits = function(range, value, packet, parent)
 
   -- Side: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.side, range, value)
 
   -- Is Locate Required: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required, range, value)
 
   -- Time In Force: 4 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.time_in_force, range, value)
 
   -- Order Capacity: 3 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity, range, value)
 
   -- Is Iso: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_iso, range, value)
 
   -- Is Hidden: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_hidden, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_hidden, range, value)
 
   -- Is Post Only: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.is_post_only, range, value)
 
   -- Cancel At Entry If Crossed: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.cancel_at_entry_if_crossed, range, value)
 
   -- Reserved 17: 17 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_17, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_17, range, value)
 end
 
 -- Dissect: Limit Order Bit Fields
@@ -11069,7 +11607,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.dissect = function(buffe
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_bit_fields, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.bits(range, value, packet, element)
@@ -11078,7 +11616,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.dissect = function(buffe
   return offset + size, value
 end
 
--- Limit Order Presence Bits
+-- ***********************************************************************
+-- Limit Order Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_seed_rake_v1_0.limit_order_presence_bits = {}
 
 -- Size: Limit Order Presence Bits
@@ -11151,46 +11691,46 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Limit Order Self Match Scope: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_self_match_scope, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_self_match_scope, range, value)
 
   -- Has Limit Order Self Match Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_self_match_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_self_match_instruction, range, value)
 
   -- Has Limit Order Price Slide Instruction: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_price_slide_instruction, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_price_slide_instruction, range, value)
 
   -- Has Limit Order Min Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_min_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_min_qty, range, value)
 
   -- Has Limit Order Max Floor Qty: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_max_floor_qty, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_max_floor_qty, range, value)
 
   -- Has Limit Order Max Replenish Qty Range: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_max_replenish_qty_range, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_max_replenish_qty_range, range, value)
 
   -- Has Limit Order Max Replenish Time Range: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_max_replenish_time_range, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_max_replenish_time_range, range, value)
 
   -- Has Limit Order Reference Price Target: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_reference_price_target, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_reference_price_target, range, value)
 
   -- Has Limit Order Expire Time: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_expire_time, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_expire_time, range, value)
 
   -- Has Limit Order User Data: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_user_data, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_user_data, range, value)
 
   -- Has Limit Order Mpid: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_mpid, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_mpid, range, value)
 
   -- Has Limit Order Member Group: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_member_group, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_member_group, range, value)
 
   -- Has Limit Order Locate Broker: 1 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_locate_broker, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.has_limit_order_locate_broker, range, value)
 
   -- Reserved 19: 19 Bit
-  parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.reserved_19, range, value)
+  tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.reserved_19, range, value)
 end
 
 -- Dissect: Limit Order Presence Bits
@@ -11199,7 +11739,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.dissect = function(bu
   local range = buffer(offset, size)
   local value = txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.display(range, value, packet, parent)
-  local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_presence_bits, range, display)
+  local element = tree.add_le(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.bits(range, value, packet, element)
@@ -11208,7 +11748,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.dissect = function(bu
   return offset + size, value
 end
 
--- Limit Order Message
+-- ***********************************************************************
+-- Limit Order Message: Client-specified limit order.
+
 txse_txseequities_seed_rake_v1_0.limit_order_message = {}
 
 -- Calculate size of: Limit Order Message
@@ -11472,12 +12014,12 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_message, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.limit_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.limit_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11486,7 +12028,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_message.dissect = function(buffer, 
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 txse_txseequities_seed_rake_v1_0.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -11509,7 +12053,9 @@ txse_txseequities_seed_rake_v1_0.unsequenced_message.dissect = function(buffer, 
   return offset
 end
 
--- Tcp Unsequenced Message
+-- ***********************************************************************
+-- Tcp Unsequenced Message: Send message from member to higher level protocol at exchange
+
 txse_txseequities_seed_rake_v1_0.tcp_unsequenced_message = {}
 
 -- Read runtime size of: Tcp Unsequenced Message
@@ -11547,11 +12093,11 @@ txse_txseequities_seed_rake_v1_0.tcp_unsequenced_message.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.tcp_unsequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.tcp_unsequenced_message, buffer(offset, 0))
     local current = txse_txseequities_seed_rake_v1_0.tcp_unsequenced_message.fields(buffer, offset, packet, parent, size_of_tcp_unsequenced_message)
-    parent:set_len(size_of_tcp_unsequenced_message)
+    tree.set_len(parent, size_of_tcp_unsequenced_message)
     local display = txse_txseequities_seed_rake_v1_0.tcp_unsequenced_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11562,7 +12108,10 @@ txse_txseequities_seed_rake_v1_0.tcp_unsequenced_message.dissect = function(buff
   end
 end
 
--- Logon Request Packet
+-- ***********************************************************************
+-- Logon Request Packet: Must be the first message a Member sends to the Exchange after establishing
+-- a TCP/IP connection
+
 txse_txseequities_seed_rake_v1_0.logon_request_packet = {}
 
 -- Size: Logon Request Packet
@@ -11600,12 +12149,12 @@ end
 txse_txseequities_seed_rake_v1_0.logon_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.logon_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.logon_request_packet, buffer(offset, 0))
     local index = txse_txseequities_seed_rake_v1_0.logon_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_seed_rake_v1_0.logon_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11614,7 +12163,9 @@ txse_txseequities_seed_rake_v1_0.logon_request_packet.dissect = function(buffer,
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 txse_txseequities_seed_rake_v1_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -11633,7 +12184,9 @@ txse_txseequities_seed_rake_v1_0.client_payload.dissect = function(buffer, offse
   return offset
 end
 
--- Client Rake Tcp Message
+-- ***********************************************************************
+-- Client Rake Tcp Message: Rake Tcp Message sent by the Member to the Exchange
+
 txse_txseequities_seed_rake_v1_0.client_rake_tcp_message = {}
 
 -- Display: Client Rake Tcp Message
@@ -11666,16 +12219,16 @@ txse_txseequities_seed_rake_v1_0.client_rake_tcp_message.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.client_rake_tcp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0.fields.client_rake_tcp_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_seed_rake_v1_0.client_rake_tcp_message.fields, bounded, offset, packet, parent, size_of_client_rake_tcp_message)
     if not decoded then
       undecoded(failure, parent, omi_txse_txseequities_seed_rake_v1_0.experts.undecoded, "Client Rake Tcp Message does not decode within its "..size_of_client_rake_tcp_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Rake Tcp Message reads "..(failure - offset).." of its "..size_of_client_rake_tcp_message.." bytes")
     end
-    parent:set_len(size_of_client_rake_tcp_message)
+    tree.set_len(parent, size_of_client_rake_tcp_message)
     local display = txse_txseequities_seed_rake_v1_0.client_rake_tcp_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11712,7 +12265,9 @@ local client_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Rake Packet sent by the Member
+
 txse_txseequities_seed_rake_v1_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -11857,12 +12412,12 @@ function omi_txse_txseequities_seed_rake_v1_0.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_txse_txseequities_seed_rake_v1_0, buffer(), omi_txse_txseequities_seed_rake_v1_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0, buffer(), omi_txse_txseequities_seed_rake_v1_0.description, "("..buffer:len().." Bytes)")
     return txse_txseequities_seed_rake_v1_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_txse_txseequities_seed_rake_v1_0, buffer(), omi_txse_txseequities_seed_rake_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_txse_txseequities_seed_rake_v1_0, buffer(), omi_txse_txseequities_seed_rake_v1_0.description, "("..buffer:len().." Bytes)")
   return txse_txseequities_seed_rake_v1_0.server_packet.dissect(buffer, packet, protocol)
 end
 

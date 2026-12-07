@@ -126,6 +126,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -172,7 +186,9 @@ end
 -- CixAts CixAspen Snapshot TcpOut 1.1 Fields
 -----------------------------------------------------------------------
 
--- Board Lot Size
+-- ***********************************************************************
+-- Board Lot Size: Board Lot Size in Shares
+
 cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size = {}
 
 -- Size: Board Lot Size
@@ -193,12 +209,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.dissect = function(buffer, o
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.board_lot_size, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.board_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Broker
+-- ***********************************************************************
+-- Broker: Three digit number Broker Number or 001 for anonymous
+
 cixats_cixaspen_snapshot_tcpout_v1_1.broker = {}
 
 -- Size: Broker
@@ -216,12 +234,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.broker.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.broker, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.broker, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Broker
+-- ***********************************************************************
+-- Contra Broker: Three digit number Broker Number of the contra order or 001 for anonymous
+
 cixats_cixaspen_snapshot_tcpout_v1_1.contra_broker = {}
 
 -- Size: Contra Broker
@@ -239,12 +259,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.contra_broker.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.contra_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.contra_broker, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.contra_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Event
+-- ***********************************************************************
+-- Event: Session state event code
+
 cixats_cixaspen_snapshot_tcpout_v1_1.event = {}
 
 -- Size: Event
@@ -273,12 +295,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.event.dissect = function(buffer, offset, pa
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.event.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.event, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.event, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Market Issued Unique Execution ID
+
 cixats_cixaspen_snapshot_tcpout_v1_1.execution_id = {}
 
 -- Size: Execution Id
@@ -299,12 +323,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.dissect = function(buffer, off
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Feed Identifier
+-- ***********************************************************************
+-- Feed Identifier: Unique code for feed
+
 cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier = {}
 
 -- Size: Feed Identifier
@@ -334,12 +360,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.dissect = function(buffer, 
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.feed_identifier, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.feed_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Info
+-- ***********************************************************************
+-- Info: optional text
+
 cixats_cixaspen_snapshot_tcpout_v1_1.info = {}
 
 -- Size: Info
@@ -357,12 +385,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.info.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.info.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.info, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.info, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message including this field
+
 cixats_cixaspen_snapshot_tcpout_v1_1.length = {}
 
 -- Size: Length
@@ -383,12 +413,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.length.dissect = function(buffer, offset, p
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.length.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.length, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: Code identifying the primary listing market
+
 cixats_cixaspen_snapshot_tcpout_v1_1.listing_market = {}
 
 -- Size: Listing Market
@@ -416,12 +448,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.dissect = function(buffer, o
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.listing_market, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Market Day Identifier
+-- ***********************************************************************
+-- Market Day Identifier: Unique identifier for trading day
+
 cixats_cixaspen_snapshot_tcpout_v1_1.market_day_identifier = {}
 
 -- Size: Market Day Identifier
@@ -441,25 +475,27 @@ cixats_cixaspen_snapshot_tcpout_v1_1.market_day_identifier.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
+    tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
+    local item = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
     item:add_proto_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.market_day_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.market_day_identifier, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.market_day_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying the encapsulated message type
+
 cixats_cixaspen_snapshot_tcpout_v1_1.message_type = {}
 
 -- Size: Message Type
@@ -491,12 +527,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.message_type.dissect = function(buffer, off
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.message_type.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.message_type, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence
+-- ***********************************************************************
+-- Next Sequence: Ascii sequence number of the next Binary Data Message
+
 cixats_cixaspen_snapshot_tcpout_v1_1.next_sequence = {}
 
 -- Size: Next Sequence
@@ -516,25 +554,27 @@ cixats_cixaspen_snapshot_tcpout_v1_1.next_sequence.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.next_sequence, range, value, "Next Sequence: No Value")
+    tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.next_sequence, range, value, "Next Sequence: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.next_sequence, range, value, "Next Sequence: Not Applicable")
+    local item = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.next_sequence, range, value, "Next Sequence: Not Applicable")
     item:add_proto_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, "Next Sequence is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.next_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.next_sequence, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.next_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Market Issued Unique Order ID
+
 cixats_cixaspen_snapshot_tcpout_v1_1.order_id = {}
 
 -- Size: Order Id
@@ -555,12 +595,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.order_id.dissect = function(buffer, offset,
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.order_id.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_id, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Code identifying the TcpOut packet type
+
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_type = {}
 
 -- Size: Packet Type
@@ -590,12 +632,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.dissect = function(buffer, offs
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.packet_type, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pass
+-- ***********************************************************************
+-- Pass: Password
+
 cixats_cixaspen_snapshot_tcpout_v1_1.pass = {}
 
 -- Size: Pass
@@ -613,12 +657,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.pass.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.pass.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.pass, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.pass, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price - 6 implied decimals
+
 cixats_cixaspen_snapshot_tcpout_v1_1.price = {}
 
 -- Size: Price
@@ -645,12 +691,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.price.dissect = function(buffer, offset, pa
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.price.translate(raw)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Quantity - 6 implied decimals
+
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity = {}
 
 -- Size: Quantity
@@ -677,12 +725,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.quantity.dissect = function(buffer, offset,
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.quantity.translate(raw)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.quantity, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Canceled
+-- ***********************************************************************
+-- Quantity Canceled: Quantity canceled - Quantity 6 implied decimals
+
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled = {}
 
 -- Size: Quantity Canceled
@@ -709,12 +759,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.dissect = function(buffer
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.translate(raw)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.quantity_canceled, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.quantity_canceled, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Code
+-- ***********************************************************************
+-- Reason Code: Reject Reason
+
 cixats_cixaspen_snapshot_tcpout_v1_1.reason_code = {}
 
 -- Size: Reason Code
@@ -741,12 +793,15 @@ cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.dissect = function(buffer, offs
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.reason_code, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence
+-- ***********************************************************************
+-- Requested Sequence: Requested starting sequence, 0 starts at the latest message and snapshot
+-- connections must specify 1
+
 cixats_cixaspen_snapshot_tcpout_v1_1.requested_sequence = {}
 
 -- Size: Requested Sequence
@@ -766,25 +821,27 @@ cixats_cixaspen_snapshot_tcpout_v1_1.requested_sequence.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.requested_sequence, range, value, "Requested Sequence: No Value")
+    tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.requested_sequence, range, value, "Requested Sequence: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.requested_sequence, range, value, "Requested Sequence: Not Applicable")
+    local item = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.requested_sequence, range, value, "Requested Sequence: Not Applicable")
     item:add_proto_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, "Requested Sequence is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.requested_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.requested_sequence, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.requested_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -805,12 +862,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.dissect = function(buffer, offse
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use
+
 cixats_cixaspen_snapshot_tcpout_v1_1.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -828,12 +887,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.reserved_2.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.reserved_2, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.reserved_2, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Multicast output feed sequence number of the previous message, where this snapshot ends
+
 cixats_cixaspen_snapshot_tcpout_v1_1.sequence = {}
 
 -- Size: Sequence
@@ -854,12 +915,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.sequence.dissect = function(buffer, offset,
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.sequence.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.sequence, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order
+
 cixats_cixaspen_snapshot_tcpout_v1_1.side = {}
 
 -- Size: Side
@@ -885,12 +948,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.side.dissect = function(buffer, offset, pac
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.side.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.side, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- State
+-- ***********************************************************************
+-- State: Symbol trading state
+
 cixats_cixaspen_snapshot_tcpout_v1_1.state = {}
 
 -- Size: State
@@ -916,12 +981,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.state.dissect = function(buffer, offset, pa
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.state.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.state, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.state, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Stock Symbol
+
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol = {}
 
 -- Size: Symbol
@@ -939,12 +1006,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.symbol.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Id
+-- ***********************************************************************
+-- Symbol Id: Symbol Index
+
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id = {}
 
 -- Size: Symbol Id
@@ -965,12 +1034,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.dissect = function(buffer, offset
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_id, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds Since Epoch (UTC)
+
 cixats_cixaspen_snapshot_tcpout_v1_1.timestamp = {}
 
 -- Size: Timestamp
@@ -991,12 +1062,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.timestamp.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- User
+-- ***********************************************************************
+-- User: Username
+
 cixats_cixaspen_snapshot_tcpout_v1_1.user = {}
 
 -- Size: User
@@ -1014,7 +1087,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.user.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.user.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.user, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.user, range, value, display)
 
   return offset + length, value
 end
@@ -1024,7 +1097,9 @@ end
 -- Dissect CixAts CixAspen Snapshot TcpOut 1.1
 -----------------------------------------------------------------------
 
--- End Of Snapshot Message
+-- ***********************************************************************
+-- End Of Snapshot Message: Sent once the snapshot has completed
+
 cixats_cixaspen_snapshot_tcpout_v1_1.end_of_snapshot_message = {}
 
 -- Size: End Of Snapshot Message
@@ -1050,12 +1125,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.end_of_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.end_of_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.end_of_snapshot_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.end_of_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.end_of_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1064,7 +1139,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.end_of_snapshot_message.dissect = function(
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Sent when an order is executed
+
 cixats_cixaspen_snapshot_tcpout_v1_1.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -1118,12 +1195,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_executed_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1132,7 +1209,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.order_executed_message.dissect = function(b
   end
 end
 
--- Order Cancel All Message
+-- ***********************************************************************
+-- Order Cancel All Message: Sent when the order is canceled in its entirety
+
 cixats_cixaspen_snapshot_tcpout_v1_1.order_cancel_all_message = {}
 
 -- Size: Order Cancel All Message
@@ -1162,12 +1241,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.order_cancel_all_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_cancel_all_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_cancel_all_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.order_cancel_all_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.order_cancel_all_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1176,7 +1255,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.order_cancel_all_message.dissect = function
   end
 end
 
--- Order Partial Cancel Message
+-- ***********************************************************************
+-- Order Partial Cancel Message: Part of a resting order is canceled
+
 cixats_cixaspen_snapshot_tcpout_v1_1.order_partial_cancel_message = {}
 
 -- Size: Order Partial Cancel Message
@@ -1210,12 +1291,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.order_partial_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_partial_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_partial_cancel_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.order_partial_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.order_partial_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1224,7 +1305,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.order_partial_cancel_message.dissect = func
   end
 end
 
--- New Order Add Message
+-- ***********************************************************************
+-- New Order Add Message: A new resting order added to the book
+
 cixats_cixaspen_snapshot_tcpout_v1_1.new_order_add_message = {}
 
 -- Size: New Order Add Message
@@ -1282,12 +1365,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.new_order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.new_order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.new_order_add_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.new_order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.new_order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1296,7 +1379,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.new_order_add_message.dissect = function(bu
   end
 end
 
--- Symbol State Message
+-- ***********************************************************************
+-- Symbol State Message: Individual symbol trading state (halts)
+
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_state_message = {}
 
 -- Size: Symbol State Message
@@ -1342,12 +1427,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_state_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.symbol_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.symbol_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1356,7 +1441,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.symbol_state_message.dissect = function(buf
   end
 end
 
--- Symbol Information Message
+-- ***********************************************************************
+-- Symbol Information Message: Reference data for each symbol that may be traded
+
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_information_message = {}
 
 -- Size: Symbol Information Message
@@ -1398,12 +1485,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_information_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.symbol_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.symbol_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1412,7 +1499,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.symbol_information_message.dissect = functi
   end
 end
 
--- Market Event Message
+-- ***********************************************************************
+-- Market Event Message: Transitions in the overall session state
+
 cixats_cixaspen_snapshot_tcpout_v1_1.market_event_message = {}
 
 -- Size: Market Event Message
@@ -1446,12 +1535,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.market_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.market_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.market_event_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.market_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.market_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1460,7 +1549,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.market_event_message.dissect = function(buf
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cixats_cixaspen_snapshot_tcpout_v1_1.payload = {}
 
 -- Dispatch: Payload
@@ -1485,7 +1576,10 @@ cixats_cixaspen_snapshot_tcpout_v1_1.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Binary Data Message
+-- ***********************************************************************
+-- Binary Data Message: Carries one encapsulated application message as a Message Type byte followed
+-- by its payload
+
 cixats_cixaspen_snapshot_tcpout_v1_1.binary_data_message = {}
 
 -- Read runtime size of: Binary Data Message
@@ -1523,11 +1617,11 @@ cixats_cixaspen_snapshot_tcpout_v1_1.binary_data_message.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.binary_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.binary_data_message, buffer(offset, 0))
     local current = cixats_cixaspen_snapshot_tcpout_v1_1.binary_data_message.fields(buffer, offset, packet, parent, size_of_binary_data_message)
-    parent:set_len(size_of_binary_data_message)
+    tree.set_len(parent, size_of_binary_data_message)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.binary_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1538,7 +1632,10 @@ cixats_cixaspen_snapshot_tcpout_v1_1.binary_data_message.dissect = function(buff
   end
 end
 
--- Server Heartbeat Message
+-- ***********************************************************************
+-- Server Heartbeat Message: The server sends heartbeats to the client whenever there is otherwise
+-- no data for a period of time
+
 cixats_cixaspen_snapshot_tcpout_v1_1.server_heartbeat_message = {}
 
 -- Display: Server Heartbeat Message
@@ -1555,7 +1652,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.server_heartbeat_message.dissect = function
   return offset
 end
 
--- Login Reject Message
+-- ***********************************************************************
+-- Login Reject Message: Sent by the server to reject a Login Message
+
 cixats_cixaspen_snapshot_tcpout_v1_1.login_reject_message = {}
 
 -- Size: Login Reject Message
@@ -1581,12 +1680,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.login_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.login_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.login_reject_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.login_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.login_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1595,7 +1694,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.login_reject_message.dissect = function(buf
   end
 end
 
--- Successful Login Message
+-- ***********************************************************************
+-- Successful Login Message: Sent by the server to accept a Login Message
+
 cixats_cixaspen_snapshot_tcpout_v1_1.successful_login_message = {}
 
 -- Size: Successful Login Message
@@ -1629,12 +1730,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.successful_login_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.successful_login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.successful_login_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.successful_login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.successful_login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1643,7 +1744,10 @@ cixats_cixaspen_snapshot_tcpout_v1_1.successful_login_message.dissect = function
   end
 end
 
--- Client Heartbeat Message
+-- ***********************************************************************
+-- Client Heartbeat Message: Clients should send heartbeats to the server at least once per second,
+-- connections are terminated by the server if it stops receiving heartbeats
+
 cixats_cixaspen_snapshot_tcpout_v1_1.client_heartbeat_message = {}
 
 -- Display: Client Heartbeat Message
@@ -1660,7 +1764,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.client_heartbeat_message.dissect = function
   return offset
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: The client must login to the server before it will receive data
+
 cixats_cixaspen_snapshot_tcpout_v1_1.login_message = {}
 
 -- Size: Login Message
@@ -1702,12 +1808,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.login_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.login_message, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1716,7 +1822,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.login_message.dissect = function(buffer, of
   end
 end
 
--- Packet Payload
+-- ***********************************************************************
+-- Packet Payload: Branch
+
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_payload = {}
 
 -- Dispatch: Packet Payload
@@ -1739,7 +1847,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.packet_payload.dissect = function(buffer, o
   return offset
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: TcpOut packet header
+
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_header = {}
 
 -- Size: Packet Header
@@ -1769,12 +1879,12 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.packet_header, buffer(offset, 0))
     local index = cixats_cixaspen_snapshot_tcpout_v1_1.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1783,7 +1893,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.packet_header.dissect = function(buffer, of
   end
 end
 
--- Tcp Packet
+-- ***********************************************************************
+-- Tcp Packet: Length delimited TcpOut packet
+
 cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet = {}
 
 -- Display: Tcp Packet
@@ -1816,16 +1928,16 @@ cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.fields, bounded, offset, packet, parent, size_of_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded, "Tcp Packet does not decode within its "..size_of_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Packet reads "..(failure - offset).." of its "..size_of_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_tcp_packet)
+    tree.set_len(parent, size_of_tcp_packet)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1862,7 +1974,9 @@ local tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: TcpOut Packet
+
 cixats_cixaspen_snapshot_tcpout_v1_1.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1921,7 +2035,7 @@ function omi_cixats_cixaspen_snapshot_tcpout_v1_1.dissector(buffer, packet, pare
   packet.cols.protocol = omi_cixats_cixaspen_snapshot_tcpout_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1, buffer(), omi_cixats_cixaspen_snapshot_tcpout_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1, buffer(), omi_cixats_cixaspen_snapshot_tcpout_v1_1.description, "("..buffer:len().." Bytes)")
   return cixats_cixaspen_snapshot_tcpout_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

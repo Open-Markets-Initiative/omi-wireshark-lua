@@ -76,6 +76,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -92,7 +106,9 @@ end
 -- Eurex T7 Edci Fbe 1 Fields
 -----------------------------------------------------------------------
 
--- Body Len
+-- ***********************************************************************
+-- Body Len: body length field
+
 eurex_t7_edci_fbe_v1.body_len = {}
 
 -- Size: Body Len
@@ -113,12 +129,14 @@ eurex_t7_edci_fbe_v1.body_len.dissect = function(buffer, offset, packet, parent)
   local value = eurex_t7_edci_fbe_v1.body_len.parse(range)
   local display = eurex_t7_edci_fbe_v1.body_len.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v1.fields.body_len, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v1.fields.body_len, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Template Id
+
 eurex_t7_edci_fbe_v1.template_id = {}
 
 -- Size: Template Id
@@ -139,7 +157,7 @@ eurex_t7_edci_fbe_v1.template_id.dissect = function(buffer, offset, packet, pare
   local value = eurex_t7_edci_fbe_v1.template_id.parse(range)
   local display = eurex_t7_edci_fbe_v1.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_eurex_t7_edci_fbe_v1.fields.template_id, range, value, display)
+  tree.add(parent, omi_eurex_t7_edci_fbe_v1.fields.template_id, range, value, display)
 
   return offset + length, value
 end
@@ -149,7 +167,9 @@ end
 -- Dissect Eurex T7 Edci Fbe 1
 -----------------------------------------------------------------------
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Eurex T7 Edci message header
+
 eurex_t7_edci_fbe_v1.message_header = {}
 
 -- Size: Message Header
@@ -179,12 +199,12 @@ end
 eurex_t7_edci_fbe_v1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_eurex_t7_edci_fbe_v1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v1.fields.message_header, buffer(offset, 0))
     local index = eurex_t7_edci_fbe_v1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = eurex_t7_edci_fbe_v1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -193,7 +213,9 @@ eurex_t7_edci_fbe_v1.message_header.dissect = function(buffer, offset, packet, p
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Eurex T7 Edci Message sent by Eurex to the participant
+
 eurex_t7_edci_fbe_v1.server_message = {}
 
 -- Display: Server Message
@@ -223,16 +245,16 @@ eurex_t7_edci_fbe_v1.server_message.dissect = function(buffer, offset, packet, p
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v1.fields.server_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v1.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(eurex_t7_edci_fbe_v1.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, omi_eurex_t7_edci_fbe_v1.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_eurex_t7_edci_fbe_v1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
-    parent:set_len(size_of_server_message)
+    tree.set_len(parent, size_of_server_message)
     local display = eurex_t7_edci_fbe_v1.server_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -269,7 +291,9 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: T7 Tcp Message Block sent by Eurex to the participant
+
 eurex_t7_edci_fbe_v1.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -313,7 +337,9 @@ eurex_t7_edci_fbe_v1.server_packet.dissect = function(buffer, packet, parent)
   return index
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Eurex T7 Edci Message sent by the participant to Eurex
+
 eurex_t7_edci_fbe_v1.client_message = {}
 
 -- Display: Client Message
@@ -343,16 +369,16 @@ eurex_t7_edci_fbe_v1.client_message.dissect = function(buffer, offset, packet, p
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_eurex_t7_edci_fbe_v1.fields.client_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_eurex_t7_edci_fbe_v1.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(eurex_t7_edci_fbe_v1.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, omi_eurex_t7_edci_fbe_v1.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_eurex_t7_edci_fbe_v1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
-    parent:set_len(size_of_client_message)
+    tree.set_len(parent, size_of_client_message)
     local display = eurex_t7_edci_fbe_v1.client_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -389,7 +415,9 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: T7 Tcp Message Block sent by the participant to Eurex
+
 eurex_t7_edci_fbe_v1.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -529,12 +557,12 @@ function omi_eurex_t7_edci_fbe_v1.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_eurex_t7_edci_fbe_v1, buffer(), omi_eurex_t7_edci_fbe_v1.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_eurex_t7_edci_fbe_v1, buffer(), omi_eurex_t7_edci_fbe_v1.description, "("..buffer:len().." Bytes)")
     return eurex_t7_edci_fbe_v1.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_eurex_t7_edci_fbe_v1, buffer(), omi_eurex_t7_edci_fbe_v1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_eurex_t7_edci_fbe_v1, buffer(), omi_eurex_t7_edci_fbe_v1.description, "("..buffer:len().." Bytes)")
   return eurex_t7_edci_fbe_v1.server_packet.dissect(buffer, packet, protocol)
 end
 

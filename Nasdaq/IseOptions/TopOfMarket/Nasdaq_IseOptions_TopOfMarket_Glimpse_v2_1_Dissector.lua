@@ -200,6 +200,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -292,7 +306,10 @@ end
 -- Nasdaq IseOptions TopOfMarket Glimpse 2.1 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -312,25 +329,27 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.accepted_sequence_number.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.accepted_session = {}
 
 -- Size: Accepted Session
@@ -348,12 +367,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.accepted_session.dissect = function(b
   local value = trim_left_spaces(range:string())
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Cust Size Long
+-- ***********************************************************************
+-- Ask Cust Size Long: Customer quantity on the ask side. Not supported on Nasdaq Texas Options
+-- (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_cust_size_long = {}
 
 -- Size: Ask Cust Size Long
@@ -374,12 +396,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_cust_size_long.dissect = function
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_cust_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_cust_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_cust_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_cust_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Cust Size Short
+-- ***********************************************************************
+-- Ask Cust Size Short: Customer quantity on the ask side. Not supported on Nasdaq Texas Options
+-- (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_cust_size_short = {}
 
 -- Size: Ask Cust Size Short
@@ -400,12 +425,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_cust_size_short.dissect = functio
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_cust_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_cust_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_cust_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_cust_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Market Order Size Long
+-- ***********************************************************************
+-- Ask Market Order Size Long: Number of market order contracts on the ask side
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_market_order_size_long = {}
 
 -- Size: Ask Market Order Size Long
@@ -426,12 +453,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_market_order_size_long.dissect = 
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_market_order_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_market_order_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_market_order_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_market_order_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Market Order Size Short
+-- ***********************************************************************
+-- Ask Market Order Size Short: Number of market order contracts on the ask side
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_market_order_size_short = {}
 
 -- Size: Ask Market Order Size Short
@@ -452,12 +481,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_market_order_size_short.dissect =
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_market_order_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_market_order_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_market_order_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_market_order_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Long
+-- ***********************************************************************
+-- Ask Price Long: Best ask price in fixed point format with 6 whole number places followed by 4
+-- decimal digits
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_price_long = {}
 
 -- Size: Ask Price Long
@@ -484,12 +516,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_price_long.dissect = function(buf
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_price_long.translate(raw)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Short
+-- ***********************************************************************
+-- Ask Price Short: Best ask price in fixed point format with 3 whole number places followed by 2
+-- decimal digits
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_price_short = {}
 
 -- Size: Ask Price Short
@@ -516,12 +551,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_price_short.dissect = function(bu
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_price_short.translate(raw)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask ProCust Size Long
+-- ***********************************************************************
+-- Ask ProCust Size Long: Customer professional quantity on the ask side. Not supported on Nasdaq
+-- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_procust_size_long = {}
 
 -- Size: Ask ProCust Size Long
@@ -542,12 +580,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_procust_size_long.dissect = funct
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_procust_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_procust_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_procust_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_procust_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask ProCust Size Short
+-- ***********************************************************************
+-- Ask ProCust Size Short: Customer professional quantity on the ask side. Not supported on Nasdaq
+-- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_procust_size_short = {}
 
 -- Size: Ask ProCust Size Short
@@ -568,12 +609,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_procust_size_short.dissect = func
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_procust_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_procust_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_procust_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_procust_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size Long
+-- ***********************************************************************
+-- Ask Size Long: Aggregated number of contracts on the ask side being displayed in the options
+-- market at the current time.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_size_long = {}
 
 -- Size: Ask Size Long
@@ -594,12 +638,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_size_long.dissect = function(buff
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size Short
+-- ***********************************************************************
+-- Ask Size Short: Aggregated number of contracts on the ask side being displayed in the options
+-- market at the current time.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_size_short = {}
 
 -- Size: Ask Size Short
@@ -620,12 +667,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_size_short.dissect = function(buf
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.ask_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.ask_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Cust Size Long
+-- ***********************************************************************
+-- Bid Cust Size Long: Customer quantity on the bid side. Not supported on Nasdaq Texas Options
+-- (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_cust_size_long = {}
 
 -- Size: Bid Cust Size Long
@@ -646,12 +696,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_cust_size_long.dissect = function
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_cust_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_cust_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_cust_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_cust_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Cust Size Short
+-- ***********************************************************************
+-- Bid Cust Size Short: Customer quantity on the bid side. Not supported on Nasdaq Texas Options
+-- (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_cust_size_short = {}
 
 -- Size: Bid Cust Size Short
@@ -672,12 +725,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_cust_size_short.dissect = functio
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_cust_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_cust_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_cust_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_cust_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Market Order Size Long
+-- ***********************************************************************
+-- Bid Market Order Size Long: Number of market order contracts on the bid side
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_market_order_size_long = {}
 
 -- Size: Bid Market Order Size Long
@@ -698,12 +753,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_market_order_size_long.dissect = 
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_market_order_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_market_order_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_market_order_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_market_order_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Market Order Size Short
+-- ***********************************************************************
+-- Bid Market Order Size Short: Number of market order contracts on the bid side
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_market_order_size_short = {}
 
 -- Size: Bid Market Order Size Short
@@ -724,12 +781,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_market_order_size_short.dissect =
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_market_order_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_market_order_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_market_order_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_market_order_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Long
+-- ***********************************************************************
+-- Bid Price Long: Best bid price in fixed point format with 6 whole number places followed by 4
+-- decimal digits
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_price_long = {}
 
 -- Size: Bid Price Long
@@ -756,12 +816,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_price_long.dissect = function(buf
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_price_long.translate(raw)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Short
+-- ***********************************************************************
+-- Bid Price Short: Best bid price in fixed point format with 3 whole number places followed by 2
+-- decimal digits
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_price_short = {}
 
 -- Size: Bid Price Short
@@ -788,12 +851,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_price_short.dissect = function(bu
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_price_short.translate(raw)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid ProCust Size Long
+-- ***********************************************************************
+-- Bid ProCust Size Long: Customer professional quantity on the bid side. Not supported on Nasdaq
+-- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_procust_size_long = {}
 
 -- Size: Bid ProCust Size Long
@@ -814,12 +880,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_procust_size_long.dissect = funct
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_procust_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_procust_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_procust_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_procust_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid ProCust Size Short
+-- ***********************************************************************
+-- Bid ProCust Size Short: Customer professional quantity on the bid side. Not supported on Nasdaq
+-- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_procust_size_short = {}
 
 -- Size: Bid ProCust Size Short
@@ -840,12 +909,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_procust_size_short.dissect = func
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_procust_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_procust_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_procust_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_procust_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Long
+-- ***********************************************************************
+-- Bid Size Long: Aggregated number of contracts on the bid side being displayed in the options
+-- market at the current time.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_size_long = {}
 
 -- Size: Bid Size Long
@@ -866,12 +938,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_size_long.dissect = function(buff
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Short
+-- ***********************************************************************
+-- Bid Size Short: Aggregated number of contracts on the bid side being displayed in the options
+-- market at the current time.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_size_short = {}
 
 -- Size: Bid Size Short
@@ -892,12 +967,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_size_short.dissect = function(buf
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.bid_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.bid_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -926,12 +1003,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet_type.dissect = function
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet_type.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Type
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.closing_type = {}
 
 -- Size: Closing Type
@@ -958,12 +1037,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.closing_type.dissect = function(buffe
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.closing_type.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.closing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.closing_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.closing_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Current Trading State
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.current_trading_state = {}
 
 -- Size: Current Trading State
@@ -995,12 +1076,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.current_trading_state.dissect = funct
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.current_trading_state.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.current_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.current_trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.current_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Cust Size Long
+-- ***********************************************************************
+-- Cust Size Long: Customer quantity on the bid or ask side. Not supported on Nasdaq Texas Options
+-- (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.cust_size_long = {}
 
 -- Size: Cust Size Long
@@ -1021,12 +1105,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.cust_size_long.dissect = function(buf
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.cust_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.cust_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.cust_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.cust_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Cust Size Short
+-- ***********************************************************************
+-- Cust Size Short: Customer quantity on the bid or ask side. Not supported on Nasdaq Texas Options
+-- (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.cust_size_short = {}
 
 -- Size: Cust Size Short
@@ -1047,12 +1134,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.cust_size_short.dissect = function(bu
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.cust_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.cust_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.cust_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.cust_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.debug_text = {}
 
 -- Display: Debug Text
@@ -1066,12 +1155,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.debug_text.dissect = function(buffer,
   local value = range:string()
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Refer to System Event Codes below
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.event_code = {}
 
 -- Size: Event Code
@@ -1103,12 +1194,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.event_code.dissect = function(buffer,
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.event_code.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Day
+-- ***********************************************************************
+-- Expiration Day: Day of the Month of expiration (1-31)
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_day = {}
 
 -- Size: Expiration Day
@@ -1129,12 +1222,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_day.dissect = function(buf
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_day.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.expiration_day, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.expiration_day, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Month
+-- ***********************************************************************
+-- Expiration Month: Expiration Month of the option (1-12)
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_month = {}
 
 -- Size: Expiration Month
@@ -1155,12 +1250,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_month.dissect = function(b
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_month.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.expiration_month, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.expiration_month, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Year
+-- ***********************************************************************
+-- Expiration Year: Last two digits of the year of the option expiration
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_year = {}
 
 -- Size: Expiration Year
@@ -1181,12 +1278,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_year.dissect = function(bu
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_year.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.expiration_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.expiration_year, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.expiration_year, range, value, display)
 
   return offset + length, value
 end
 
--- Explicit Strike Price
+-- ***********************************************************************
+-- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.explicit_strike_price = {}
 
 -- Size: Explicit Strike Price
@@ -1213,12 +1312,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.explicit_strike_price.dissect = funct
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.explicit_strike_price.translate(raw)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.explicit_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.explicit_strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.explicit_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Integer ID of the option, as defined in the Options Directory Message.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1239,12 +1340,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.instrument_id.dissect = function(buff
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.instrument_id.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Size Long
+-- ***********************************************************************
+-- Market Order Size Long: Number of market order contracts on the bid or ask side
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.market_order_size_long = {}
 
 -- Size: Market Order Size Long
@@ -1265,12 +1368,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.market_order_size_long.dissect = func
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.market_order_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.market_order_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.market_order_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.market_order_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Size Short
+-- ***********************************************************************
+-- Market Order Size Short: Number of market order contracts on the bid or ask side
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.market_order_size_short = {}
 
 -- Size: Market Order Size Short
@@ -1291,12 +1396,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.market_order_size_short.dissect = fun
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.market_order_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.market_order_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.market_order_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.market_order_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: Minimum Price Variation
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.mpv = {}
 
 -- Size: Mpv
@@ -1323,12 +1430,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.mpv.dissect = function(buffer, offset
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.mpv.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.mpv, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Type
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.option_type = {}
 
 -- Size: Option Type
@@ -1355,12 +1464,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.option_type.dissect = function(buffer
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.option_type.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.option_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.packet_length = {}
 
 -- Size: Packet Length
@@ -1381,12 +1492,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.packet_length.dissect = function(buff
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.packet_length.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.password = {}
 
 -- Size: Password
@@ -1404,12 +1517,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.password.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: Best bid or ask price in fixed point format with 6 whole number places followed by 4
+-- decimal digits, the side determined by Message Type.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.price_long = {}
 
 -- Size: Price Long
@@ -1436,12 +1552,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.price_long.dissect = function(buffer,
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.price_long.translate(raw)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: Best bid or Ask price in fixed point format with 3 whole number places followed by 2
+-- decimal digits
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.price_short = {}
 
 -- Size: Price Short
@@ -1468,12 +1587,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.price_short.dissect = function(buffer
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.price_short.translate(raw)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- ProCust Size Long
+-- ***********************************************************************
+-- ProCust Size Long: Customer professional quantity on the bid or ask side. Not supported on Nasdaq
+-- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.procust_size_long = {}
 
 -- Size: ProCust Size Long
@@ -1494,12 +1616,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.procust_size_long.dissect = function(
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.procust_size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.procust_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.procust_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.procust_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- ProCust Size Short
+-- ***********************************************************************
+-- ProCust Size Short: Customer professional quantity on the bid or ask side. Not supported on
+-- Nasdaq Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.procust_size_short = {}
 
 -- Size: ProCust Size Short
@@ -1520,12 +1645,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.procust_size_short.dissect = function
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.procust_size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.procust_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.procust_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.procust_size_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Condition
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.quote_condition = {}
 
 -- Size: Quote Condition
@@ -1556,12 +1683,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.quote_condition.dissect = function(bu
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.quote_condition.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1587,12 +1716,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.reject_reason_code.dissect = function
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.reject_reason_code.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1612,25 +1744,28 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.requested_sequence_number.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.requested_session = {}
 
 -- Size: Requested Session
@@ -1648,12 +1783,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.requested_session.dissect = function(
   local value = trim_left_spaces(range:string())
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -1674,12 +1811,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.reserved_16.dissect = function(buffer
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.reserved_16.parse(range):tohex(false, " ")
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Denotes the option root symbol (security symbol)
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1697,12 +1836,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.security_symbol.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1736,12 +1877,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_message_type.dissect = func
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_message_type.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1771,12 +1914,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet_type.dissect = function
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet_type.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Size Long
+-- ***********************************************************************
+-- Size Long: Aggregated number of contracts on the bid or ask side being displayed in the options
+-- market at the current time.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.size_long = {}
 
 -- Size: Size Long
@@ -1797,12 +1943,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.size_long.dissect = function(buffer, 
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.size_long.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Size Short
+-- ***********************************************************************
+-- Size Short: Aggregated number of contracts on the bid or ask side being displayed in the options
+-- market at the current time.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.size_short = {}
 
 -- Size: Size Short
@@ -1823,12 +1972,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.size_short.dissect = function(buffer,
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.size_short.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Snapshot Sequence Number
+-- ***********************************************************************
+-- Snapshot Sequence Number: Top of Market Feed sequence number when the Glimpse snapshot was taken.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.snapshot_sequence_number = {}
 
 -- Size: Snapshot Sequence Number
@@ -1846,12 +1997,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.snapshot_sequence_number.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.snapshot_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.snapshot_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.snapshot_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since midnight.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.timestamp = {}
 
 -- Size: Timestamp
@@ -1903,12 +2056,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.timestamp.dissect = function(buffer, 
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.timestamp.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Tracking Number
+-- ***********************************************************************
+-- Tracking Number: Internal system tracking number
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.tracking_number = {}
 
 -- Size: Tracking Number
@@ -1929,12 +2084,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.tracking_number.dissect = function(bu
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.tracking_number.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.tracking_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.tracking_number, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.tracking_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tradable
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.tradable = {}
 
 -- Size: Tradable
@@ -1960,12 +2117,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.tradable.dissect = function(buffer, o
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.tradable.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.tradable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.tradable, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.tradable, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within the
+-- Exchange System.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -1983,12 +2143,15 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.underlying_symbol.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -2002,12 +2165,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_message.dissect = functio
   local value = range:bytes():tohex(false, " ")
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2028,12 +2193,14 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_message_type.dissect = fu
   local value = nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_message_type.parse(range)
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.username = {}
 
 -- Size: Username
@@ -2051,7 +2218,7 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.username.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -2061,7 +2228,10 @@ end
 -- Dissect Nasdaq IseOptions TopOfMarket Glimpse 2.1
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.end_of_session = {}
 
 -- Display: End Of Session
@@ -2078,7 +2248,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.end_of_session.dissect = function(buf
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -2095,7 +2268,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_heartbeat.dissect = function(b
   return offset
 end
 
--- Snapshot Message
+-- ***********************************************************************
+-- Snapshot Message: The Snapshot message reflects the Top of Market sequence number at the time the
+-- GLIMPSE spin was requested.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.snapshot_message = {}
 
 -- Size: Snapshot Message
@@ -2121,12 +2297,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.snapshot_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2135,7 +2311,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.snapshot_message.dissect = function(b
   end
 end
 
--- Best Bid Or Ask Update Long Form Message
+-- ***********************************************************************
+-- Best Bid Or Ask Update Long Form Message: Best Bid OR Ask Update message with 4 byte Price and
+-- Size fields, bid side.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_long_form_message = {}
 
 -- Size: Best Bid Or Ask Update Long Form Message
@@ -2193,12 +2372,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_long_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.best_bid_or_ask_update_long_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.best_bid_or_ask_update_long_form_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_long_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_long_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2207,7 +2386,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_long_form_mess
   end
 end
 
--- Best Bid Or Ask Update Short Form Message
+-- ***********************************************************************
+-- Best Bid Or Ask Update Short Form Message: Best Bid OR Ask Update message with 2 byte Price and
+-- Size fields, bid side.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_short_form_message = {}
 
 -- Size: Best Bid Or Ask Update Short Form Message
@@ -2265,12 +2447,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_short_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.best_bid_or_ask_update_short_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.best_bid_or_ask_update_short_form_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_short_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_short_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2279,7 +2461,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_short_form_mes
   end
 end
 
--- Best Bid And Ask Update Long Form Message
+-- ***********************************************************************
+-- Best Bid And Ask Update Long Form Message: Best Bid AND Ask Update message with 4 byte Price and
+-- Size fields.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_long_form_message = {}
 
 -- Size: Best Bid And Ask Update Long Form Message
@@ -2357,12 +2542,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_long_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.best_bid_and_ask_update_long_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.best_bid_and_ask_update_long_form_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_long_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_long_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2371,7 +2556,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_long_form_mes
   end
 end
 
--- Best Bid And Ask Update Short Form Message
+-- ***********************************************************************
+-- Best Bid And Ask Update Short Form Message: Best Bid AND Ask Update message with 2 byte Price and
+-- Size fields.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_short_form_message = {}
 
 -- Size: Best Bid And Ask Update Short Form Message
@@ -2449,12 +2637,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_short_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.best_bid_and_ask_update_short_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.best_bid_and_ask_update_short_form_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_short_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_short_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2463,7 +2651,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_short_form_me
   end
 end
 
--- Trading Action Message
+-- ***********************************************************************
+-- Trading Action Message: The options system uses this administrative message to indicate the
+-- current trading status of an index or equity option within the options market.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.trading_action_message = {}
 
 -- Size: Trading Action Message
@@ -2501,12 +2692,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.trading_action_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2515,7 +2706,9 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.trading_action_message.dissect = func
   end
 end
 
--- Derivative Directory Message
+-- ***********************************************************************
+-- Derivative Directory Message: Derivative Directory Message for active options symbols.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.derivative_directory_message = {}
 
 -- Size: Derivative Directory Message
@@ -2597,12 +2790,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.derivative_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.derivative_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.derivative_directory_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.derivative_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.derivative_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2611,7 +2804,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.derivative_directory_message.dissect 
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to signal a market or data feed
+-- handler event.
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.system_event_message = {}
 
 -- Size: System Event Message
@@ -2645,12 +2841,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2659,7 +2855,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.system_event_message.dissect = functi
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2686,7 +2885,11 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_message.dissect = function(
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2725,8 +2928,8 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_data_packet.fields = functi
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2738,8 +2941,8 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_data_packet.fields = functi
         nasdaq_iseoptions_topofmarket_glimpse_v2_1.stream_occurrence = nasdaq_iseoptions_topofmarket_glimpse_v2_1.stream_occurrence + 1
         local value = memo[nasdaq_iseoptions_topofmarket_glimpse_v2_1.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2761,11 +2964,11 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_data_packet.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2776,7 +2979,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.sequenced_data_packet.dissect = funct
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2802,12 +3008,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2816,7 +3022,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_rejected_packet.dissect = funct
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2853,12 +3062,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2867,7 +3076,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_accepted_packet.dissect = funct
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2906,12 +3118,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2920,7 +3132,9 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.debug_packet.dissect = function(buffe
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2943,7 +3157,9 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_payload.dissect = function(buf
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2973,12 +3189,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2987,7 +3203,9 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet_header.dissect = functi
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -3020,16 +3238,16 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_soup_bin_tcp_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3066,7 +3284,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3118,7 +3338,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet.dissect = function(buff
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.logout_request = {}
 
 -- Display: Logout Request
@@ -3135,7 +3358,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.logout_request.dissect = function(buf
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -3152,7 +3378,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_heartbeat.dissect = function(b
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3196,11 +3425,11 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_data_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3211,7 +3440,10 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.unsequenced_data_packet.dissect = fun
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -3249,12 +3481,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3263,7 +3495,9 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.login_request_packet.dissect = functi
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -3285,7 +3519,9 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_payload.dissect = function(buf
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -3315,12 +3551,12 @@ end
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3329,7 +3565,9 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet_header.dissect = functi
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -3362,16 +3600,16 @@ nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_soup_bin_tcp_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3408,7 +3646,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3556,12 +3796,12 @@ function omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.dissector(buffer, packet
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1, buffer(), omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1, buffer(), omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.description, "("..buffer:len().." Bytes)")
     return nasdaq_iseoptions_topofmarket_glimpse_v2_1.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1, buffer(), omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1, buffer(), omi_nasdaq_iseoptions_topofmarket_glimpse_v2_1.description, "("..buffer:len().." Bytes)")
   return nasdaq_iseoptions_topofmarket_glimpse_v2_1.server_packet.dissect(buffer, packet, protocol)
 end
 

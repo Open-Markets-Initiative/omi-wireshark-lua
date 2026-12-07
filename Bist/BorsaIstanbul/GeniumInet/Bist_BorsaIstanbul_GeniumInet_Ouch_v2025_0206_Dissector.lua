@@ -200,6 +200,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -292,7 +306,10 @@ end
 -- Bist BorsaIstanbul GeniumInet Ouch 2025.0206 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -312,25 +329,27 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.accepted_sequence_number.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.accepted_session = {}
 
 -- Size: Accepted Session
@@ -348,12 +367,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.accepted_session.dissect = functio
   local value = trim_left_spaces(range:string())
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Bid price. Number of decimals and allowed tick steps are given by the Order book
+-- Directory message in ITCH
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_price = {}
 
 -- Size: Bid Price
@@ -374,12 +396,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_price.dissect = function(buffe
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.bid_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Bid quantity
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_size = {}
 
 -- Size: Bid Size
@@ -400,12 +424,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_size.dissect = function(buffer
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.bid_size, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Client Account
+-- ***********************************************************************
+-- Client Account: Pass-thru field. Mandatory for Fund orders (Agency/Fund Code). Account Info
+-- should use this field for the derivatives market
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_account = {}
 
 -- Size: Client Account
@@ -423,12 +450,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_account.dissect = function(
   local value = trim_right_spaces(range:string(ENC_ISO_8859_9))
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_account, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_account, range, value, display)
 
   return offset + length, value
 end
 
--- Client Category
+-- ***********************************************************************
+-- Client Category: Type of client. Not used by the derivatives market
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_category = {}
 
 -- Size: Client Category
@@ -459,12 +488,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_category.dissect = function
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_category.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_category, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_category, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -493,12 +524,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_type.dissect = funct
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Info
+-- ***********************************************************************
+-- Customer Info: Pass-thru client reference field. Non-printable ASCII characters should not exist
+-- in this field
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.customer_info = {}
 
 -- Size: Customer Info
@@ -516,12 +550,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.customer_info.dissect = function(b
   local value = trim_right_spaces(range:string(ENC_ISO_8859_9))
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.customer_info.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.customer_info, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.customer_info, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_text = {}
 
 -- Display: Debug Text
@@ -535,12 +571,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_text.dissect = function(buff
   local value = range:string()
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.debug_text, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Display Quantity
+-- ***********************************************************************
+-- Display Quantity: Display quantity if reserved order, otherwise set to zero (0)
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.display_quantity = {}
 
 -- Size: Display Quantity
@@ -561,12 +599,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.display_quantity.dissect = functio
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.display_quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.display_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.display_quantity, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.display_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Info Alpha 16
+-- ***********************************************************************
+-- Exchange Info Alpha 16: Client account number
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.exchange_info_alpha_16 = {}
 
 -- Size: Exchange Info Alpha 16
@@ -584,12 +624,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.exchange_info_alpha_16.dissect = f
   local value = trim_right_spaces(range:string(ENC_ISO_8859_9))
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.exchange_info_alpha_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.exchange_info_alpha_16, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.exchange_info_alpha_16, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Info Alpha 32
+-- ***********************************************************************
+-- Exchange Info Alpha 32: Client account number. Only the first 16 bytes are used. Account Info
+-- should use this field for the equity market
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.exchange_info_alpha_32 = {}
 
 -- Size: Exchange Info Alpha 32
@@ -607,12 +650,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.exchange_info_alpha_32.dissect = f
   local value = trim_right_spaces(range:string(ENC_ISO_8859_9))
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.exchange_info_alpha_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.exchange_info_alpha_32, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.exchange_info_alpha_32, range, value, display)
 
   return offset + length, value
 end
 
--- Existing Order Token
+-- ***********************************************************************
+-- Existing Order Token: Should be the Order Token from the original Enter Order, not from any
+-- intermediate replaces
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.existing_order_token = {}
 
 -- Size: Existing Order Token
@@ -630,12 +676,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.existing_order_token.dissect = fun
   local value = trim_right_spaces(range:string(ENC_ISO_8859_9))
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.existing_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.existing_order_token, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.existing_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Backend-generated identifier, unique per trade message
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.match_id = {}
 
 -- Size: Match Id
@@ -656,12 +704,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.match_id.dissect = function(buffer
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.match_id.parse(range):tohex(false, " ")
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.match_id, range, range:raw(), display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.match_id, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: UNIX time (number of nanoseconds since 1970-01-01 00:00:00 UTC)
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -682,12 +732,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.nanoseconds.dissect = function(buf
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- No Quote Entries
+-- ***********************************************************************
+-- No Quote Entries: Number of double-sided quotes in the following QuoteSet repeating group.
+-- Currently restricted to a maximum of 5
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.no_quote_entries = {}
 
 -- Size: No Quote Entries
@@ -708,12 +761,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.no_quote_entries.dissect = functio
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.no_quote_entries.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.no_quote_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.no_quote_entries, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.no_quote_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Off Hours
+-- ***********************************************************************
+-- Off Hours: Off-hours indicator. Used by the derivatives market
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.off_hours = {}
 
 -- Size: Off Hours
@@ -739,12 +794,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.off_hours.dissect = function(buffe
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.off_hours.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.off_hours.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.off_hours, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.off_hours, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price
+-- ***********************************************************************
+-- Offer Price: Offer price. Number of decimals and allowed tick steps are given by the Order book
+-- Directory message in ITCH
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_price = {}
 
 -- Size: Offer Price
@@ -765,12 +823,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_price.dissect = function(buf
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.offer_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size
+-- ***********************************************************************
+-- Offer Size: Offer quantity
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_size = {}
 
 -- Size: Offer Size
@@ -791,12 +851,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_size.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.offer_size, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close
+-- ***********************************************************************
+-- Open Close: Position update for the account
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.open_close = {}
 
 -- Size: Open Close
@@ -823,12 +885,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.open_close.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.open_close.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.open_close, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Order book identifier
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_book_id = {}
 
 -- Size: Order Book Id
@@ -849,12 +913,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_book_id.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The identifier assigned to the order by the system
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_id = {}
 
 -- Size: Order Id
@@ -875,12 +941,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_id.dissect = function(buffer
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order State
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_state = {}
 
 -- Size: Order State
@@ -908,12 +976,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_state.dissect = function(buf
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_state.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_state, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_state, range, value, display)
 
   return offset + length, value
 end
 
--- Order Token
+-- ***********************************************************************
+-- Order Token: Client-generated order identifier
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_token = {}
 
 -- Size: Order Token
@@ -931,12 +1001,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_token.dissect = function(buf
   local value = trim_right_spaces(range:string(ENC_ISO_8859_9))
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_token, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.packet_length = {}
 
 -- Size: Packet Length
@@ -957,12 +1029,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.packet_length.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.packet_length.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.packet_length, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.password = {}
 
 -- Size: Password
@@ -980,12 +1054,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.password.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.password, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Trade Quantity
+-- ***********************************************************************
+-- Pre Trade Quantity: Pre-trade quantity
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.pre_trade_quantity = {}
 
 -- Size: Pre Trade Quantity
@@ -1006,12 +1082,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.pre_trade_quantity.dissect = funct
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.pre_trade_quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.pre_trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.pre_trade_quantity, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.pre_trade_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Order Token
+-- ***********************************************************************
+-- Previous Order Token: Order token of the order that was replaced
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.previous_order_token = {}
 
 -- Size: Previous Order Token
@@ -1029,12 +1107,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.previous_order_token.dissect = fun
   local value = trim_right_spaces(range:string(ENC_ISO_8859_9))
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.previous_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.previous_order_token, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.previous_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Signed integer price. Number of decimals and allowed tick steps are given by the Order
+-- book Directory message in ITCH
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.price = {}
 
 -- Size: Price
@@ -1055,12 +1136,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.price.dissect = function(buffer, o
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.price.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Order quantity. Must be a multiple of the Round Lot Size for the order book
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.quantity = {}
 
 -- Size: Quantity
@@ -1081,12 +1164,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.quantity.dissect = function(buffer
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quantity, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Side
+-- ***********************************************************************
+-- Quote Side: Side of the acknowledged quote
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_side = {}
 
 -- Size: Quote Side
@@ -1112,12 +1197,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_side.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_side.parse(range, ENC_ISO_8859_9)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quote_side, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quote_side, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Status
+-- ***********************************************************************
+-- Quote Status: Identifies the status of the mass quote acknowledgement
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_status = {}
 
 -- Size: Quote Status
@@ -1147,12 +1234,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_status.dissect = function(bu
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_status.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quote_status, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quote_status, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: System change reason code for the cancellation
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reason = {}
 
 -- Size: Reason
@@ -1228,12 +1317,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reason.dissect = function(buffer, 
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reason.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reason, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Code
+-- ***********************************************************************
+-- Reject Code: Backend error code. See System Error Messages Reference for more information
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_code = {}
 
 -- Size: Reject Code
@@ -1254,12 +1345,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_code.dissect = function(buf
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_code.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reject_code, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1285,12 +1378,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_reason_code.dissect = funct
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_reason_code.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Open Close
+-- ***********************************************************************
+-- Replace Open Close: Position update for the account
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_open_close = {}
 
 -- Size: Replace Open Close
@@ -1318,12 +1413,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_open_close.dissect = funct
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_open_close.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.replace_open_close, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.replace_open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Replacement Order Token
+-- ***********************************************************************
+-- Replacement Order Token: Client-generated replacement order identifier. Must not be a token
+-- previously used in Enter Order or Replace Order transactions
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.replacement_order_token = {}
 
 -- Size: Replacement Order Token
@@ -1341,12 +1439,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.replacement_order_token.dissect = 
   local value = trim_right_spaces(range:string(ENC_ISO_8859_9))
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.replacement_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.replacement_order_token, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.replacement_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1366,25 +1467,28 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.requested_sequence_number.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.requested_session = {}
 
 -- Size: Requested Session
@@ -1402,12 +1506,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.requested_session.dissect = functi
   local value = trim_left_spaces(range:string())
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.requested_session, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved Numeric Unsigned 16
+-- ***********************************************************************
+-- Reserved Numeric Unsigned 16: Reserved for future use
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_16 = {}
 
 -- Size: Reserved Numeric Unsigned 16
@@ -1428,12 +1534,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_16.disse
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_16.parse(range):tohex(false, " ")
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reserved_numeric_unsigned_16, range, range:raw(), display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reserved_numeric_unsigned_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved Numeric Unsigned 2
+-- ***********************************************************************
+-- Reserved Numeric Unsigned 2: Reserved for future use
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_2 = {}
 
 -- Size: Reserved Numeric Unsigned 2
@@ -1454,12 +1562,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_2.dissec
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_2.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reserved_numeric_unsigned_2, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reserved_numeric_unsigned_2, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved Numeric Unsigned 8
+-- ***********************************************************************
+-- Reserved Numeric Unsigned 8: Reserved for future use
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_8 = {}
 
 -- Size: Reserved Numeric Unsigned 8
@@ -1480,12 +1590,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_8.dissec
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_8.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reserved_numeric_unsigned_8, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.reserved_numeric_unsigned_8, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1516,12 +1628,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_message_type.dissect = f
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_message_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1551,12 +1665,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_type.dissect = funct
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Order side
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.side = {}
 
 -- Size: Side
@@ -1583,12 +1699,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.side.dissect = function(buffer, of
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.side.parse(range, ENC_ISO_8859_9)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.side, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Smp Id
+-- ***********************************************************************
+-- Smp Id: Defines that the order is eligible for self-match prevention. For SMP Level 1, assigned
+-- by member; for SMP Level 2, assigned by the exchange
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_id = {}
 
 -- Size: Smp Id
@@ -1606,12 +1725,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_id.dissect = function(buffer, 
   local value = trim_right_spaces(range:string(ENC_ISO_8859_9))
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.smp_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.smp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Smp Level
+-- ***********************************************************************
+-- Smp Level: Indicates the scope of self-match prevention
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_level = {}
 
 -- Size: Smp Level
@@ -1638,12 +1759,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_level.dissect = function(buffe
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_level.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.smp_level, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.smp_level, range, value, display)
 
   return offset + length, value
 end
 
--- Smp Method
+-- ***********************************************************************
+-- Smp Method: Indicates the action that should be undertaken by the trading system in case of a
+-- potential self-match
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_method = {}
 
 -- Size: Smp Method
@@ -1671,12 +1795,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_method.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_method.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.smp_method, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.smp_method, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.time_in_force = {}
 
 -- Size: Time In Force
@@ -1703,12 +1829,15 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.time_in_force.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.time_in_force.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Signed integer trade price. Number of decimals is given by the Order book Directory
+-- message in ITCH
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.trade_price = {}
 
 -- Size: Trade Price
@@ -1729,12 +1858,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.trade_price.dissect = function(buf
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.trade_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.trade_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Traded Quantity
+-- ***********************************************************************
+-- Traded Quantity: Quantity executed in this trade
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.traded_quantity = {}
 
 -- Size: Traded Quantity
@@ -1755,12 +1886,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.traded_quantity.dissect = function
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.traded_quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.traded_quantity, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1789,12 +1922,14 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_message_type.dissect =
   local value = bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_message_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.username = {}
 
 -- Size: Username
@@ -1812,7 +1947,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.username.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.username, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -1822,7 +1957,10 @@ end
 -- Dissect Bist BorsaIstanbul GeniumInet Ouch 2025.0206
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.end_of_session = {}
 
 -- Display: End Of Session
@@ -1839,7 +1977,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.end_of_session.dissect = function(
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1856,7 +1997,12 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_heartbeat.dissect = functio
   return offset
 end
 
--- Mass Quote Rejection
+-- ***********************************************************************
+-- Mass Quote Rejection: A negative response to a Mass Quote message. If an individual quote in the
+-- mass quote is rejected, a single Mass Quote Rejection is sent for that quote with the Order Book
+-- Id populated. If all quotes in the mass quote message are rejected, only one Mass Quote Rejection
+-- is sent for the whole request, without an Order Book Id.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_rejection = {}
 
 -- Size: Mass Quote Rejection
@@ -1894,12 +2040,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_rejection.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.mass_quote_rejection, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.mass_quote_rejection, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_rejection.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_rejection.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1908,7 +2054,12 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_rejection.dissect = fun
   end
 end
 
--- Mass Quote Acknowledgement
+-- ***********************************************************************
+-- Mass Quote Acknowledgement: A positive response to a Mass Quote message. Every quote in a mass
+-- quote message must be responded to with an individual message (Mass Quote Acknowledgement or Mass
+-- Quote Rejection). If the individual quote in mass quote is accepted, the system sends two Mass
+-- Quote Acknowledgement messages, for bid and offer side.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_acknowledgement = {}
 
 -- Size: Mass Quote Acknowledgement
@@ -1962,12 +2113,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.mass_quote_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.mass_quote_acknowledgement, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1976,7 +2127,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_acknowledgement.dissect
   end
 end
 
--- Order Executed
+-- ***********************************************************************
+-- Order Executed: Returned when a partial or full fill occurs. In case of a combination order fill,
+-- one Order Executed message will be received per leg.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_executed = {}
 
 -- Size: Order Executed
@@ -2030,12 +2184,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_executed.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_executed, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_executed, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_executed.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_executed.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2044,7 +2198,12 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_executed.dissect = function(
   end
 end
 
--- Order Canceled
+-- ***********************************************************************
+-- Order Canceled: Informs that an order has been canceled. This could be acknowledging a Cancel
+-- Order message, or the result of system cancellation. Order Canceled messages are sent when orders
+-- are suspended due to connection loss; more than one Order Canceled message may be received for
+-- the same order.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_canceled = {}
 
 -- Size: Order Canceled
@@ -2090,12 +2249,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_canceled.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_canceled, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_canceled, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_canceled.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_canceled.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2104,7 +2263,12 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_canceled.dissect = function(
   end
 end
 
--- Order Replaced
+-- ***********************************************************************
+-- Order Replaced: Acknowledges the receipt and acceptance of a valid Replace Order message. The
+-- data fields from the Replace Order message are echoed back, though accepted values may differ
+-- from entered values for some fields. Uses the Order State field to denote that a replace was
+-- accepted and then automatically canceled when the Order State is Not on book.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_replaced = {}
 
 -- Size: Order Replaced
@@ -2194,12 +2358,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_replaced.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_replaced, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_replaced, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_replaced.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_replaced.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2208,7 +2372,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_replaced.dissect = function(
   end
 end
 
--- Order Rejected
+-- ***********************************************************************
+-- Order Rejected: Used to reject Enter Order messages, Cancel Order messages, and Replace Order
+-- messages.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_rejected = {}
 
 -- Size: Order Rejected
@@ -2242,12 +2409,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_rejected.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_rejected, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_rejected, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_rejected.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_rejected.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2256,7 +2423,12 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_rejected.dissect = function(
   end
 end
 
--- Order Accepted
+-- ***********************************************************************
+-- Order Accepted: Acknowledges the receipt and acceptance of a valid Enter Order message. The data
+-- fields from the Enter Order message are echoed back, though accepted values may differ from
+-- entered values for some fields. Accepted messages are guaranteed to come before any Executed or
+-- Canceled messages for an order.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_accepted = {}
 
 -- Size: Order Accepted
@@ -2358,12 +2530,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_accepted.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_accepted, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.order_accepted, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_accepted.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_accepted.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2372,7 +2544,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_accepted.dissect = function(
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2396,7 +2571,11 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_message.dissect = functi
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2435,8 +2614,8 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_data_packet.fields = fun
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2448,8 +2627,8 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_data_packet.fields = fun
         bist_borsaistanbul_geniuminet_ouch_v2025_0206.stream_occurrence = bist_borsaistanbul_geniuminet_ouch_v2025_0206.stream_occurrence + 1
         local value = memo[bist_borsaistanbul_geniuminet_ouch_v2025_0206.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2471,11 +2650,11 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_data_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.sequenced_data_packet, buffer(offset, 0))
     local current = bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2486,7 +2665,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_data_packet.dissect = fu
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2512,12 +2694,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.login_rejected_packet, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2526,7 +2708,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_rejected_packet.dissect = fu
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2563,12 +2748,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.login_accepted_packet, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2577,7 +2762,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_accepted_packet.dissect = fu
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2616,12 +2804,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.debug_packet, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2630,7 +2818,9 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_packet.dissect = function(bu
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2653,7 +2843,9 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_payload.dissect = function(
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2683,12 +2875,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.server_packet_header, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2697,7 +2889,9 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_header.dissect = fun
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2730,16 +2924,16 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_soup_bin_tcp_packet.dissect
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2776,7 +2970,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2828,7 +3024,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet.dissect = function(b
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.logout_request = {}
 
 -- Display: Logout Request
@@ -2845,7 +3044,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.logout_request.dissect = function(
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2862,7 +3064,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_heartbeat.dissect = functio
   return offset
 end
 
--- Quote Set
+-- ***********************************************************************
+-- Quote Set: One double-sided quote entry in a repeating Mass Quote QuoteSet group. Repeats No
+-- Quote Entries times, up to a maximum of 5, within the containing Mass Quote message.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_set = {}
 
 -- Size: Quote Set
@@ -2884,8 +3089,8 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_set.fields = function(buffer
 
   -- Implicit Quote Set Index
   if quote_set_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quote_set_index, quote_set_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quote_set_index, quote_set_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Book Id: Numeric unsigned
@@ -2910,12 +3115,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_set.dissect = function(buffer, offset, packet, parent, quote_set_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quote_set, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.quote_set, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_set.fields(buffer, offset, packet, parent, quote_set_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_set.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2924,7 +3129,13 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_set.dissect = function(buffe
   end
 end
 
--- Mass Quote
+-- ***********************************************************************
+-- Mass Quote: Used by market makers to send two-sided quotes into a market. Allows submission of
+-- multiple quotes (currently restricted to 5) in a single message. Quotes for different securities
+-- must belong to the same partition. One quote (two-sided) per participant per instrument is
+-- allowed. Quotes can be replaced or cancelled by sending a new Mass Quote for the same
+-- instrument(s).
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote = {}
 
 -- Calculate size of: Mass Quote
@@ -2984,12 +3195,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.mass_quote, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.mass_quote, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2998,7 +3209,11 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote.dissect = function(buff
   end
 end
 
--- Cancel By Order Id
+-- ***********************************************************************
+-- Cancel By Order Id: Cancels any order in the book, regardless of which session it was inserted
+-- over, using the system-generated Order ID. The response to a successful Cancel by Order Id is an
+-- Order Canceled message. Failed requests are rejected with the Order Rejected message.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_by_order_id = {}
 
 -- Size: Cancel By Order Id
@@ -3032,12 +3247,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_by_order_id.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.cancel_by_order_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.cancel_by_order_id, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_by_order_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_by_order_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3046,7 +3261,11 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_by_order_id.dissect = funct
   end
 end
 
--- Cancel Order
+-- ***********************************************************************
+-- Cancel Order: Cancels an existing order entered via OUCH. Partial cancels are not supported; use
+-- Replace Order to modify an existing order. The response to a successful Cancel Order is an Order
+-- Canceled message. Failed Cancel Order messages are rejected with the Order Rejected message.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_order = {}
 
 -- Size: Cancel Order
@@ -3072,12 +3291,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_order.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.cancel_order, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.cancel_order, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_order.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_order.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3086,7 +3305,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_order.dissect = function(bu
   end
 end
 
--- Replace Order
+-- ***********************************************************************
+-- Replace Order: Modifies an existing order entered via OUCH. The response is an Order Replaced
+-- message if the modification was successful, or an Order Rejected message if the replace failed.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_order = {}
 
 -- Size: Replace Order
@@ -3152,12 +3374,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_order.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.replace_order, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.replace_order, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_order.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_order.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3166,7 +3388,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_order.dissect = function(b
   end
 end
 
--- Enter Order
+-- ***********************************************************************
+-- Enter Order: Enters a new order into the system. The response to a successful Enter Order is an
+-- Order Accepted message. If the order is rejected, the Order Rejected message will be returned.
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.enter_order = {}
 
 -- Size: Enter Order
@@ -3256,12 +3481,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.enter_order.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.enter_order, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.enter_order, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.enter_order.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.enter_order.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3270,7 +3495,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.enter_order.dissect = function(buf
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -3292,7 +3520,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_message.dissect = func
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3330,11 +3561,11 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_data_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3345,7 +3576,10 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_data_packet.dissect = 
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -3383,12 +3617,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.login_request_packet, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3397,7 +3631,9 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_request_packet.dissect = fun
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -3419,7 +3655,9 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_payload.dissect = function(
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -3449,12 +3687,12 @@ end
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_packet_header, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3463,7 +3701,9 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_header.dissect = fun
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -3496,16 +3736,16 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_soup_bin_tcp_packet.dissect
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3542,7 +3782,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3690,12 +3932,12 @@ function omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.dissector(buffer, pac
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206, buffer(), omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206, buffer(), omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.description, "("..buffer:len().." Bytes)")
     return bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206, buffer(), omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206, buffer(), omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206.description, "("..buffer:len().." Bytes)")
   return bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet.dissect(buffer, packet, protocol)
 end
 

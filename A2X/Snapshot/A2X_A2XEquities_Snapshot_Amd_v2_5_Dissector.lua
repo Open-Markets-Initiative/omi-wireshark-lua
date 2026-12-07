@@ -118,6 +118,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -134,7 +148,9 @@ end
 -- A2X A2XEquities Snapshot Amd 2.5 Fields
 -----------------------------------------------------------------------
 
--- Closing Buy Qty
+-- ***********************************************************************
+-- Closing Buy Qty: Total order quantity on the buy side during the closing market
+
 a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty = {}
 
 -- Size: Closing Buy Qty
@@ -160,12 +176,14 @@ a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.dissect = function(buffer, off
   local value = a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.closing_buy_qty, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.closing_buy_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Sell Qty
+-- ***********************************************************************
+-- Closing Sell Qty: Total order quantity on the sell side during the closing market
+
 a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty = {}
 
 -- Size: Closing Sell Qty
@@ -191,12 +209,14 @@ a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.dissect = function(buffer, of
   local value = a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.closing_sell_qty, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.closing_sell_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Entries
+-- ***********************************************************************
+-- Entries: Number of open orders in the book for this security
+
 a2x_a2xequities_snapshot_amd_v2_5.entries = {}
 
 -- Size: Entries
@@ -217,12 +237,14 @@ a2x_a2xequities_snapshot_amd_v2_5.entries.dissect = function(buffer, offset, pac
   local value = a2x_a2xequities_snapshot_amd_v2_5.entries.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.entries, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.entries, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Indicative auction price
+
 a2x_a2xequities_snapshot_amd_v2_5.indicative_price = {}
 
 -- Size: Indicative Price
@@ -249,12 +271,14 @@ a2x_a2xequities_snapshot_amd_v2_5.indicative_price.dissect = function(buffer, of
   local value = a2x_a2xequities_snapshot_amd_v2_5.indicative_price.translate(raw)
   local display = a2x_a2xequities_snapshot_amd_v2_5.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: number of messages in this packet
+
 a2x_a2xequities_snapshot_amd_v2_5.message_count = {}
 
 -- Size: Message Count
@@ -275,12 +299,14 @@ a2x_a2xequities_snapshot_amd_v2_5.message_count.dissect = function(buffer, offse
   local value = a2x_a2xequities_snapshot_amd_v2_5.message_count.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message_count, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of market data message, including header
+
 a2x_a2xequities_snapshot_amd_v2_5.msg_length = {}
 
 -- Size: Msg Length
@@ -301,12 +327,14 @@ a2x_a2xequities_snapshot_amd_v2_5.msg_length.dissect = function(buffer, offset, 
   local value = a2x_a2xequities_snapshot_amd_v2_5.msg_length.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.msg_length, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Message type identifier
+
 a2x_a2xequities_snapshot_amd_v2_5.msg_type = {}
 
 -- Size: Msg Type
@@ -335,12 +363,14 @@ a2x_a2xequities_snapshot_amd_v2_5.msg_type.dissect = function(buffer, offset, pa
   local value = a2x_a2xequities_snapshot_amd_v2_5.msg_type.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.msg_type, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Ref
+-- ***********************************************************************
+-- Order Ref: Order reference number
+
 a2x_a2xequities_snapshot_amd_v2_5.order_ref = {}
 
 -- Size: Order Ref
@@ -361,12 +391,14 @@ a2x_a2xequities_snapshot_amd_v2_5.order_ref.dissect = function(buffer, offset, p
   local value = a2x_a2xequities_snapshot_amd_v2_5.order_ref.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.order_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.order_ref, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.order_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the order
+
 a2x_a2xequities_snapshot_amd_v2_5.price = {}
 
 -- Size: Price
@@ -393,12 +425,14 @@ a2x_a2xequities_snapshot_amd_v2_5.price.dissect = function(buffer, offset, packe
   local value = a2x_a2xequities_snapshot_amd_v2_5.price.translate(raw)
   local display = a2x_a2xequities_snapshot_amd_v2_5.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.price, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of open shares
+
 a2x_a2xequities_snapshot_amd_v2_5.quantity = {}
 
 -- Size: Quantity
@@ -419,12 +453,14 @@ a2x_a2xequities_snapshot_amd_v2_5.quantity.dissect = function(buffer, offset, pa
   local value = a2x_a2xequities_snapshot_amd_v2_5.quantity.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.quantity, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Security Count
+-- ***********************************************************************
+-- Security Count: Number of securities reported in this snapshot
+
 a2x_a2xequities_snapshot_amd_v2_5.security_count = {}
 
 -- Size: Security Count
@@ -445,12 +481,14 @@ a2x_a2xequities_snapshot_amd_v2_5.security_count.dissect = function(buffer, offs
   local value = a2x_a2xequities_snapshot_amd_v2_5.security_count.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.security_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.security_count, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.security_count, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Numeric identifier of the relevant security
+
 a2x_a2xequities_snapshot_amd_v2_5.security_id = {}
 
 -- Size: Security Id
@@ -471,12 +509,14 @@ a2x_a2xequities_snapshot_amd_v2_5.security_id.dissect = function(buffer, offset,
   local value = a2x_a2xequities_snapshot_amd_v2_5.security_id.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.security_id, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Seq No
+-- ***********************************************************************
+-- Seq No: Sequence number of this message in the market data stream for the current trading day
+
 a2x_a2xequities_snapshot_amd_v2_5.seq_no = {}
 
 -- Size: Seq No
@@ -497,12 +537,14 @@ a2x_a2xequities_snapshot_amd_v2_5.seq_no.dissect = function(buffer, offset, pack
   local value = a2x_a2xequities_snapshot_amd_v2_5.seq_no.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.seq_no, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order
+
 a2x_a2xequities_snapshot_amd_v2_5.side = {}
 
 -- Size: Side
@@ -528,12 +570,15 @@ a2x_a2xequities_snapshot_amd_v2_5.side.dissect = function(buffer, offset, packet
   local value = a2x_a2xequities_snapshot_amd_v2_5.side.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.side, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Seq No
+-- ***********************************************************************
+-- Stream Seq No: The sequence number of the last message in the continuous stream which relates to
+-- this snapshot
+
 a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no = {}
 
 -- Size: Stream Seq No
@@ -554,12 +599,14 @@ a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.dissect = function(buffer, offse
   local value = a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.stream_seq_no, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.stream_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Timestamp of this snapshot
+
 a2x_a2xequities_snapshot_amd_v2_5.timestamp = {}
 
 -- Size: Timestamp
@@ -580,12 +627,14 @@ a2x_a2xequities_snapshot_amd_v2_5.timestamp.dissect = function(buffer, offset, p
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading status of the security
+
 a2x_a2xequities_snapshot_amd_v2_5.trading_status = {}
 
 -- Size: Trading Status
@@ -614,7 +663,7 @@ a2x_a2xequities_snapshot_amd_v2_5.trading_status.dissect = function(buffer, offs
   local value = a2x_a2xequities_snapshot_amd_v2_5.trading_status.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.trading_status, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
@@ -624,7 +673,10 @@ end
 -- Dissect A2X A2XEquities Snapshot Amd 2.5
 -----------------------------------------------------------------------
 
--- Mac Book Entry Message
+-- ***********************************************************************
+-- Mac Book Entry Message: During the MaC phase, A2X will publish the volume of the first 5 valid
+-- best bid and offer orders per security in chronological order using the MaC Book Entry Message.
+
 a2x_a2xequities_snapshot_amd_v2_5.mac_book_entry_message = {}
 
 -- Size: Mac Book Entry Message
@@ -666,12 +718,12 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.mac_book_entry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.mac_book_entry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.mac_book_entry_message, buffer(offset, 0))
     local index = a2x_a2xequities_snapshot_amd_v2_5.mac_book_entry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_snapshot_amd_v2_5.mac_book_entry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -680,7 +732,10 @@ a2x_a2xequities_snapshot_amd_v2_5.mac_book_entry_message.dissect = function(buff
   end
 end
 
--- Book Entry Message
+-- ***********************************************************************
+-- Book Entry Message: An appropriate number of Book Entry messages is published after each Book
+-- Status message to provide details of each order and allow the book to be built.
+
 a2x_a2xequities_snapshot_amd_v2_5.book_entry_message = {}
 
 -- Size: Book Entry Message
@@ -722,12 +777,12 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.book_entry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.book_entry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.book_entry_message, buffer(offset, 0))
     local index = a2x_a2xequities_snapshot_amd_v2_5.book_entry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_snapshot_amd_v2_5.book_entry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -736,7 +791,9 @@ a2x_a2xequities_snapshot_amd_v2_5.book_entry_message.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Market Flags
+
 a2x_a2xequities_snapshot_amd_v2_5.market_flags = {}
 
 -- Size: Market Flags
@@ -769,16 +826,16 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.market_flags.bits = function(range, value, packet, parent)
 
   -- Trading: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.trading, range, value)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.trading, range, value)
 
   -- Mac Open: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.mac_open, range, value)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.mac_open, range, value)
 
   -- Mac Run: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.mac_run, range, value)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.mac_run, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.unused_5, range, value)
+  tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.unused_5, range, value)
 end
 
 -- Dissect: Market Flags
@@ -787,7 +844,7 @@ a2x_a2xequities_snapshot_amd_v2_5.market_flags.dissect = function(buffer, offset
   local range = buffer(offset, size)
   local value = a2x_a2xequities_snapshot_amd_v2_5.market_flags.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.market_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.market_flags, range, display)
+  local element = tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.market_flags, range, display)
 
   if show.structs then
     a2x_a2xequities_snapshot_amd_v2_5.market_flags.bits(range, value, packet, element)
@@ -796,7 +853,11 @@ a2x_a2xequities_snapshot_amd_v2_5.market_flags.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- Book Status Message
+-- ***********************************************************************
+-- Book Status Message: A Book Status message is published to report the trading and market status
+-- of each security and the number of open orders on the order book for the security at the time of
+-- the snapshot.
+
 a2x_a2xequities_snapshot_amd_v2_5.book_status_message = {}
 
 -- Size: Book Status Message
@@ -846,12 +907,12 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.book_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.book_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.book_status_message, buffer(offset, 0))
     local index = a2x_a2xequities_snapshot_amd_v2_5.book_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_snapshot_amd_v2_5.book_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -860,7 +921,10 @@ a2x_a2xequities_snapshot_amd_v2_5.book_status_message.dissect = function(buffer,
   end
 end
 
--- Snapshot Start Message
+-- ***********************************************************************
+-- Snapshot Start Message: A Snapshot Start message is published as the first message in a snapshot
+-- to identify the sequence number in the continuous stream that this snapshot relates to.
+
 a2x_a2xequities_snapshot_amd_v2_5.snapshot_start_message = {}
 
 -- Size: Snapshot Start Message
@@ -894,12 +958,12 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.snapshot_start_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.snapshot_start_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.snapshot_start_message, buffer(offset, 0))
     local index = a2x_a2xequities_snapshot_amd_v2_5.snapshot_start_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_snapshot_amd_v2_5.snapshot_start_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -908,7 +972,10 @@ a2x_a2xequities_snapshot_amd_v2_5.snapshot_start_message.dissect = function(buff
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: The Heartbeat message carries no data; it is simply a message header with
+-- msgType of 1.
+
 a2x_a2xequities_snapshot_amd_v2_5.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -925,7 +992,9 @@ a2x_a2xequities_snapshot_amd_v2_5.heartbeat_message.dissect = function(buffer, o
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 a2x_a2xequities_snapshot_amd_v2_5.payload = {}
 
 -- Dispatch: Payload
@@ -947,7 +1016,9 @@ a2x_a2xequities_snapshot_amd_v2_5.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: A2X message header
+
 a2x_a2xequities_snapshot_amd_v2_5.message_header = {}
 
 -- Size: Message Header
@@ -981,12 +1052,12 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message_header, buffer(offset, 0))
     local index = a2x_a2xequities_snapshot_amd_v2_5.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_snapshot_amd_v2_5.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -995,7 +1066,9 @@ a2x_a2xequities_snapshot_amd_v2_5.message_header.dissect = function(buffer, offs
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: A2X Amd Message
+
 a2x_a2xequities_snapshot_amd_v2_5.message = {}
 
 -- Display: Message
@@ -1009,8 +1082,8 @@ a2x_a2xequities_snapshot_amd_v2_5.message.fields = function(buffer, offset, pack
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 3 fields
@@ -1034,16 +1107,16 @@ a2x_a2xequities_snapshot_amd_v2_5.message.dissect = function(buffer, offset, pac
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(a2x_a2xequities_snapshot_amd_v2_5.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_a2x_a2xequities_snapshot_amd_v2_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_a2x_a2xequities_snapshot_amd_v2_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = a2x_a2xequities_snapshot_amd_v2_5.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1059,7 +1132,9 @@ a2x_a2xequities_snapshot_amd_v2_5.message.dissect = function(buffer, offset, pac
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: A2X Udp Packet
+
 a2x_a2xequities_snapshot_amd_v2_5.packet = {}
 
 -- Verify required size of Udp packet
@@ -1102,7 +1177,7 @@ function omi_a2x_a2xequities_snapshot_amd_v2_5.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_a2x_a2xequities_snapshot_amd_v2_5.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5, buffer(), omi_a2x_a2xequities_snapshot_amd_v2_5.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_a2x_a2xequities_snapshot_amd_v2_5, buffer(), omi_a2x_a2xequities_snapshot_amd_v2_5.description, "("..buffer:len().." Bytes)")
   return a2x_a2xequities_snapshot_amd_v2_5.packet.dissect(buffer, packet, protocol)
 end
 

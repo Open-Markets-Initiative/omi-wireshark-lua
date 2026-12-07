@@ -145,6 +145,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -202,7 +216,10 @@ end
 -- Miax PearlEquities DepthOfMarket Mach 1.3.a Fields
 -----------------------------------------------------------------------
 
--- Attributable Id
+-- ***********************************************************************
+-- Attributable Id: MPID of the firm if attributed as such. “RTAL” if attributed as such.
+-- Space-filled if no attribution specified on the order by firm.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.attributable_id = {}
 
 -- Size: Attributable Id
@@ -230,12 +247,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.attributable_id.dissect = function(
     display = "Attributable Id: No Value"
   end
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.attributable_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.attributable_id, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format. Eg: 16:00:00
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.closing_time = {}
 
 -- Size: Closing Time
@@ -253,12 +272,15 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.closing_time.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Number
+-- ***********************************************************************
+-- Correction Number: Trade correction number. Set to zero for new trades. Increments by 1 for each
+-- subsequent correction.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.correction_number = {}
 
 -- Size: Correction Number
@@ -279,12 +301,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.correction_number.dissect = functio
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.correction_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.correction_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Do M Version
+-- ***********************************************************************
+-- Do M Version: Eg: DoM1.0
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.do_m_version = {}
 
 -- Size: Do M Version
@@ -302,12 +326,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.do_m_version.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.do_m_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.do_m_version, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.do_m_version, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Round Lot size in shares.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.lot_size = {}
 
 -- Size: Lot Size
@@ -328,12 +354,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.lot_size.dissect = function(buffer,
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.lot_size.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.lot_size, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Mach Packet Length
+-- ***********************************************************************
+-- Mach Packet Length: Length of the packet. This includes the header and application data
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_length = {}
 
 -- Size: Mach Packet Length
@@ -354,12 +382,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_length.dissect = functi
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_length.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.mach_packet_length, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.mach_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Mach Packet Type
+-- ***********************************************************************
+-- Mach Packet Type: Mach protocol packet type
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_type = {}
 
 -- Size: Mach Packet Type
@@ -387,12 +417,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_type.dissect = function
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_type.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.mach_packet_type, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.mach_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: Market State enum
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.market_state = {}
 
 -- Size: Market State
@@ -420,12 +452,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.market_state.dissect = function(buf
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.market_state.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.market_state, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.message_type = {}
 
 -- Size: Message Type
@@ -460,12 +494,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.message_type.dissect = function(buf
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.message_type.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds part of the time that applies to this message.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -486,12 +522,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.nanoseconds.dissect = function(buff
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.nanoseconds.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.opening_time = {}
 
 -- Size: Opening Time
@@ -509,12 +547,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.opening_time.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Matching engine assigned Order ID.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.order_id = {}
 
 -- Size: Order Id
@@ -535,12 +575,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.order_id.dissect = function(buffer,
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.order_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Side
+-- ***********************************************************************
+-- Order Side: Side of order
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.order_side = {}
 
 -- Size: Order Side
@@ -566,12 +608,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.order_side.dissect = function(buffe
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.order_side.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_side, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_side, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Displayed price.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.price = {}
 
 -- Size: Price
@@ -598,12 +642,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.price.dissect = function(buffer, of
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.price.translate(raw)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.price, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Market Code
+-- ***********************************************************************
+-- Primary Market Code: Primary Market Code Enum
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.primary_market_code = {}
 
 -- Size: Primary Market Code
@@ -645,12 +691,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.primary_market_code.dissect = funct
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.primary_market_code.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.primary_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.primary_market_code, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.primary_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -671,12 +719,15 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.reserved_1.dissect = function(buffe
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.reserved_1.parse(range):tohex(false, " ")
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
+-- message gets sent again.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.seconds = {}
 
 -- Size: Seconds
@@ -693,8 +744,8 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.seconds.generated = function(value,
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.seconds
   if miax_pearlequities_depthofmarket_mach_v1_3_a.timestamp_format == 3 then field = omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.seconds_utc end
-  local seconds = parent:add(field, range, NSTime.new(value, 0))
-  seconds:set_generated()
+  local seconds = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(seconds)
 end
 
 -- Dissect: Seconds
@@ -709,12 +760,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.seconds.dissect = function(buffer, 
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this data packet
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -735,12 +788,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.sequence_number.dissect = function(
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.sequence_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Current trading session identifier.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.session_id = {}
 
 -- Size: Session Id
@@ -761,12 +816,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.session_id.dissect = function(buffe
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.session_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.session_number = {}
 
 -- Size: Session Number
@@ -787,12 +844,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.session_number.dissect = function(b
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.session_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.session_number, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Restriction
+-- ***********************************************************************
+-- Short Sale Restriction: Current state of short sale restriction.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.short_sale_restriction = {}
 
 -- Size: Short Sale Restriction
@@ -818,12 +877,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.short_sale_restriction.dissect = fu
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.short_sale_restriction.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.short_sale_restriction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.short_sale_restriction, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.short_sale_restriction, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Number of displayed shares of the order.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.size = {}
 
 -- Size: Size
@@ -844,12 +905,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.size.dissect = function(buffer, off
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.size.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.size, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Spare
+-- ***********************************************************************
+-- Spare: Reserved for future use
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.spare = {}
 
 -- Size: Spare
@@ -870,12 +933,15 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.spare.dissect = function(buffer, of
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.spare.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.spare.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.spare, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.spare, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Id
+-- ***********************************************************************
+-- Symbol Id: Symbol ID mapped to a given symbol. It is assigned per trading session and is valid
+-- for that session.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_id = {}
 
 -- Size: Symbol Id
@@ -896,12 +962,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_id.dissect = function(buffer
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.symbol_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.symbol_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- System Status
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.system_status = {}
 
 -- Size: System Status
@@ -929,12 +997,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.system_status.dissect = function(bu
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.system_status.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Test Security Indicator
+-- ***********************************************************************
+-- Test Security Indicator: 'Y' – Yes, 'N' – No
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.test_security_indicator = {}
 
 -- Size: Test Security Indicator
@@ -960,12 +1030,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.test_security_indicator.dissect = f
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.test_security_indicator.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.test_security_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.test_security_indicator, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.test_security_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Ticker Symbol
+-- ***********************************************************************
+-- Ticker Symbol: Ticker symbol for the security in NASDAQ Integrated Platform format.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.ticker_symbol = {}
 
 -- Size: Ticker Symbol
@@ -983,12 +1055,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.ticker_symbol.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.ticker_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.ticker_symbol, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.ticker_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique ID assigned by the Matching Engine.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.trade_id = {}
 
 -- Size: Trade Id
@@ -1009,12 +1083,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.trade_id.dissect = function(buffer,
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.trade_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status enums
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.trading_status = {}
 
 -- Size: Trading Status
@@ -1043,12 +1119,14 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.trading_status.dissect = function(b
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.trading_status.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.timestamp = {}
 
 -- Translate: Timestamp
@@ -1073,12 +1151,12 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.timestamp.composite = function(buff
   local nanoseconds = range:le_uint()
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.timestamp.translate(nanoseconds, stored_seconds)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.timestamp, range, value, display)
 
   miax_pearlequities_depthofmarket_mach_v1_3_a.seconds.generated(stored_seconds, range, packet, parent)
 
   display = miax_pearlequities_depthofmarket_mach_v1_3_a.nanoseconds.display(nanoseconds)
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1101,7 +1179,10 @@ end
 -- Dissect Miax PearlEquities DepthOfMarket Mach 1.3.a
 -----------------------------------------------------------------------
 
--- Trade Cancel Message
+-- ***********************************************************************
+-- Trade Cancel Message: This message format is used to publish cancellation of a trade which was
+-- previously published via an Order Execution Message or a Trade Message.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.trade_cancel_message = {}
 
 -- Size: Trade Cancel Message
@@ -1147,12 +1228,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trade_cancel_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1161,7 +1242,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.trade_cancel_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Trade Flags
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.trade_flags = {}
 
 -- Size: Trade Flags
@@ -1186,10 +1269,10 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.trade_flags.bits = function(range, value, packet, parent)
 
   -- Reportable: 1 Bit
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.reportable, range, value)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.reportable, range, value)
 
   -- Unused: 7 Bit Unsigned Fixed Width Integer
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.unused, range, value)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.unused, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -1198,7 +1281,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.trade_flags.dissect = function(buff
   local range = buffer(offset, size)
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.trade_flags.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trade_flags, range, display)
 
   if show.structs then
     miax_pearlequities_depthofmarket_mach_v1_3_a.trade_flags.bits(range, value, packet, element)
@@ -1207,7 +1290,11 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.trade_flags.dissect = function(buff
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: This message format is used to publish trade executions for orders not displayed
+-- on the book. Executions for orders routed and executed in another trading center and trade
+-- corrections are also published using this message.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.trade_message = {}
 
 -- Size: Trade Message
@@ -1257,12 +1344,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.trade_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1271,7 +1358,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.trade_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Order Execution Flags
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_flags = {}
 
 -- Size: Order Execution Flags
@@ -1296,10 +1385,10 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_flags.bits = function(range, value, packet, parent)
 
   -- Reportable: 1 Bit
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.reportable, range, value)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.reportable, range, value)
 
   -- Unused: 7 Bit Unsigned Fixed Width Integer
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.unused, range, value)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.unused, range, value)
 end
 
 -- Dissect: Order Execution Flags
@@ -1308,7 +1397,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_flags.dissect = fun
   local range = buffer(offset, size)
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_flags.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_execution_flags, range, display)
+  local element = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_execution_flags, range, display)
 
   if show.structs then
     miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_flags.bits(range, value, packet, element)
@@ -1317,7 +1406,12 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_flags.dissect = fun
   return offset + size, value
 end
 
--- Order Execution Message
+-- ***********************************************************************
+-- Order Execution Message: This message format is used when a displayed order on the book executes
+-- in whole or in part. The execution is identified by a unique Trade ID that is unique across the
+-- exchange for the trading day. Subsequent partial executions of the order would be published with
+-- the same Order ID but different Trade ID.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_message = {}
 
 -- Size: Order Execution Message
@@ -1367,12 +1461,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_execution_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1381,7 +1475,10 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.order_execution_message.dissect = f
   end
 end
 
--- Delete Order Message
+-- ***********************************************************************
+-- Delete Order Message: This message format is used to indicate that a displayed order has been
+-- removed from the MIAX PEARL Equities book.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.delete_order_message = {}
 
 -- Size: Delete Order Message
@@ -1415,12 +1512,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.delete_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.delete_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.delete_order_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.delete_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.delete_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1429,7 +1526,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.delete_order_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Modify Order Flags
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_flags = {}
 
 -- Size: Modify Order Flags
@@ -1454,10 +1553,10 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_flags.bits = function(range, value, packet, parent)
 
   -- Order Position: 1 Bit
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_position, range, value)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_position, range, value)
 
   -- Unused: 7 Bit Unsigned Fixed Width Integer
-  parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.unused, range, value)
+  tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.unused, range, value)
 end
 
 -- Dissect: Modify Order Flags
@@ -1466,7 +1565,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_flags.dissect = functi
   local range = buffer(offset, size)
   local value = miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_flags.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.modify_order_flags, range, display)
+  local element = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.modify_order_flags, range, display)
 
   if show.structs then
     miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_flags.bits(range, value, packet, element)
@@ -1475,7 +1574,10 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_flags.dissect = functi
   return offset + size, value
 end
 
--- Modify Order Message
+-- ***********************************************************************
+-- Modify Order Message: This message format is used to publish price/size changes for an existing
+-- displayed order on MIAX PEARL Equities book.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_message = {}
 
 -- Size: Modify Order Message
@@ -1521,12 +1623,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.modify_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.modify_order_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1535,7 +1637,11 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_message.dissect = func
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: This is the message format that will be used when a displayed order is
+-- received and added to MIAX PEARL Equities book. It includes an Order ID that is unique to the
+-- order across the exchange and across trading days.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.add_order_message = {}
 
 -- Size: Add Order Message
@@ -1585,12 +1691,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.add_order_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1599,7 +1705,10 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.add_order_message.dissect = functio
   end
 end
 
--- Symbol Clear Message
+-- ***********************************************************************
+-- Symbol Clear Message: This message format is used to indicate that the MIAX PEARL Equities book
+-- for a symbol has been cleared of all orders.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_clear_message = {}
 
 -- Size: Symbol Clear Message
@@ -1629,12 +1738,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.symbol_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.symbol_clear_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1643,7 +1752,10 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_clear_message.dissect = func
   end
 end
 
--- Security Trading Status Notification Message
+-- ***********************************************************************
+-- Security Trading Status Notification Message: This message is used to notify firms of changes to
+-- the trading status of a particular security.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.security_trading_status_notification_message = {}
 
 -- Size: Security Trading Status Notification Message
@@ -1685,12 +1797,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.security_trading_status_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.security_trading_status_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.security_trading_status_notification_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.security_trading_status_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.security_trading_status_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1699,7 +1811,11 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.security_trading_status_notificatio
   end
 end
 
--- System State Message
+-- ***********************************************************************
+-- System State Message: This is the message format that will be used to notify firms of the state
+-- changes of the system. This is a notification that applies to all symbols on the feed. Firms can
+-- use notifications as triggers in their system to ensure electronic synchronization of systems.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.system_state_message = {}
 
 -- Size: System State Message
@@ -1737,12 +1853,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.system_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.system_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.system_state_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.system_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.system_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1751,7 +1867,11 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.system_state_message.dissect = func
   end
 end
 
--- Symbol Update Message
+-- ***********************************************************************
+-- Symbol Update Message: This is the message format that will be used to disseminate all security
+-- symbols traded on MIAX PEARL Equities for the current trading session. The Symbol ID sent in this
+-- message will be disseminated in Top of Market and Last Sale messages.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_update_message = {}
 
 -- Size: Symbol Update Message
@@ -1817,12 +1937,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.symbol_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.symbol_update_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1831,7 +1951,10 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.symbol_update_message.dissect = fun
   end
 end
 
--- System Time Message
+-- ***********************************************************************
+-- System Time Message: This message is used to disseminate the “seconds” part of the timestamp that
+-- is applicable to all messages that are sent in the current second.
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.system_time_message = {}
 
 -- Size: System Time Message
@@ -1864,12 +1987,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.system_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.system_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.system_time_message, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.system_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.system_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1878,7 +2001,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.system_time_message.dissect = funct
   end
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Branch
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.data = {}
 
 -- Dispatch: Data
@@ -1906,7 +2031,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.data.dissect = function(buffer, off
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.application_message = {}
 
 -- Read runtime size of: Application Message
@@ -1944,11 +2071,11 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.application_message.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.application_message, buffer(offset, 0))
     local current = miax_pearlequities_depthofmarket_mach_v1_3_a.application_message.fields(buffer, offset, packet, parent, size_of_application_message)
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1959,7 +2086,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.application_message.dissect = funct
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.end_of_session = {}
 
 -- Display: End Of Session
@@ -1976,7 +2105,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.end_of_session.dissect = function(b
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach Start of session
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.start_of_session = {}
 
 -- Display: Start Of Session
@@ -1993,7 +2124,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.start_of_session.dissect = function
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2010,7 +2143,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.heartbeat.dissect = function(buffer
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.payload = {}
 
 -- Dispatch: Payload
@@ -2031,7 +2166,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.payload.dissect = function(buffer, 
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -2069,12 +2206,12 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2083,7 +2220,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.mach_packet_header.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.mach_message = {}
 
 -- Display: Mach Message
@@ -2116,16 +2255,16 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.mach_message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_pearlequities_depthofmarket_mach_v1_3_a.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_pearlequities_depthofmarket_mach_v1_3_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_pearlequities_depthofmarket_mach_v1_3_a.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2141,7 +2280,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_a.mach_message.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Packet
+
 miax_pearlequities_depthofmarket_mach_v1_3_a.packet = {}
 
 -- Verify required size of Udp packet
@@ -2215,7 +2356,7 @@ function omi_miax_pearlequities_depthofmarket_mach_v1_3_a.dissector(buffer, pack
   packet.cols.protocol = omi_miax_pearlequities_depthofmarket_mach_v1_3_a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_a, buffer(), omi_miax_pearlequities_depthofmarket_mach_v1_3_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a, buffer(), omi_miax_pearlequities_depthofmarket_mach_v1_3_a.description, "("..buffer:len().." Bytes)")
   return miax_pearlequities_depthofmarket_mach_v1_3_a.packet.dissect(buffer, packet, protocol)
 end
 

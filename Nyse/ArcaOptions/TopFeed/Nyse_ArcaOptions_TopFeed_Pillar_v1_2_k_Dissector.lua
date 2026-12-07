@@ -268,6 +268,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -301,7 +315,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.conversation.current = nil
 -- Nyse ArcaOptions TopFeed Pillar 1.2.k Fields
 -----------------------------------------------------------------------
 
--- Ask Customer Volume
+-- ***********************************************************************
+-- Ask Customer Volume: Total quantity of customer orders at the Ask price
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_customer_volume = {}
 
 -- Size: Ask Customer Volume
@@ -322,12 +338,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_customer_volume.dissect = function(bu
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_customer_volume.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_customer_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_customer_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_customer_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: The Ask price. Use the Price scale from the Series Index message.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price = {}
 
 -- Size: Ask Price
@@ -348,12 +366,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price.dissect = function(buffer, offs
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Volume
+-- ***********************************************************************
+-- Ask Volume: Total quantity available at the above Ask price
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_volume = {}
 
 -- Size: Ask Volume
@@ -374,12 +394,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_volume.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_volume.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: Auction ID for CUBE/COA
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_id = {}
 
 -- Size: Auction Id
@@ -400,12 +422,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_id.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_id.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Interest Clearing Price
+-- ***********************************************************************
+-- Auction Interest Clearing Price: The price at which all eligible auction-only interest would
+-- trade, subject to auction collars.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price = {}
 
 -- Size: Auction Interest Clearing Price
@@ -426,12 +451,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price.dissect =
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_interest_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_interest_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Status
+-- ***********************************************************************
+-- Auction Status: Indicates whether the auction will run
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_status = {}
 
 -- Size: Auction Status
@@ -458,12 +485,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_status.dissect = function(buffer,
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_status.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_status, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_status, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction type indicator
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_type = {}
 
 -- Size: Auction Type
@@ -504,12 +533,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_type.dissect = function(buffer, o
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Begin Seq Num
+-- ***********************************************************************
+-- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -530,12 +561,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.begin_seq_num.dissect = function(buffer, 
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.begin_seq_num.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Customer Volume
+-- ***********************************************************************
+-- Bid Customer Volume: Total quantity of customer orders at the Bid price
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_customer_volume = {}
 
 -- Size: Bid Customer Volume
@@ -556,12 +589,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_customer_volume.dissect = function(bu
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_customer_volume.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_customer_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_customer_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_customer_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The Bid price. Use the Price scale from the Series Index message.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price = {}
 
 -- Size: Bid Price
@@ -582,12 +617,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price.dissect = function(buffer, offs
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Volume
+-- ***********************************************************************
+-- Bid Volume: Total quantity available at the above Bid price.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_volume = {}
 
 -- Size: Bid Volume
@@ -608,12 +645,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_volume.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_volume.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: Customer or Firm capacity specified with the order. This field is only used for BOLD
+-- (Type = B).
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.capacity = {}
 
 -- Size: Capacity
@@ -666,12 +706,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.capacity.dissect = function(buffer, offse
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.capacity, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: The ID of the multicast channel over which the packet was sent.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.channel_id = {}
 
 -- Size: Channel Id
@@ -692,12 +734,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.channel_id.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.channel_id.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.channel_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Close
+-- ***********************************************************************
+-- Close: The Last price of the series for the day. Use the Price scale from the series index
+-- mapping.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.close = {}
 
 -- Size: Close
@@ -718,12 +763,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.close.dissect = function(buffer, offset, 
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.close.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.close, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.close, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Only Indicator
+-- ***********************************************************************
+-- Closing Only Indicator: Closing Only Indicator.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.closing_only_indicator = {}
 
 -- Size: Closing Only Indicator
@@ -761,12 +808,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.closing_only_indicator.dissect = function
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.closing_only_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.closing_only_indicator, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.closing_only_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Continuous Book Clearing Price
+-- ***********************************************************************
+-- Continuous Book Clearing Price: The price at which all interest on the book can trade, including
+-- auction and imbalance offset interest, and disregarding auction collars.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price = {}
 
 -- Size: Continuous Book Clearing Price
@@ -787,12 +837,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price.dissect = 
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.continuous_book_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.continuous_book_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Multiplier
+-- ***********************************************************************
+-- Contract Multiplier: Number of Underlying shares per option contract
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -813,12 +865,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.contract_multiplier.dissect = function(bu
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.contract_multiplier.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Current Refresh Pkt
+-- ***********************************************************************
+-- Current Refresh Pkt: The current refresh packet in the update
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.current_refresh_pkt = {}
 
 -- Size: Current Refresh Pkt
@@ -839,12 +893,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.current_refresh_pkt.dissect = function(bu
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.current_refresh_pkt.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.current_refresh_pkt, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.current_refresh_pkt, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
+-- message
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -879,12 +936,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.delivery_flag.dissect = function(buffer, 
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.delivery_flag.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq Num
+-- ***********************************************************************
+-- End Seq Num: The end sequence number of the range of messages to be retransmitted.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.end_seq_num = {}
 
 -- Size: End Seq Num
@@ -905,12 +964,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.end_seq_num.dissect = function(buffer, of
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.end_seq_num.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.end_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Eth Eligible
+-- ***********************************************************************
+-- Eth Eligible: The Outright series for the underlying symbol is eligible for Extended Trading
+-- Sessions. 0 - Not eligible, 1 - Eligible.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.eth_eligible = {}
 
 -- Size: Eth Eligible
@@ -936,12 +998,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.eth_eligible.dissect = function(buffer, o
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.eth_eligible.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.eth_eligible.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.eth_eligible, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.eth_eligible, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Code
+-- ***********************************************************************
+-- Exchange Code: For listed equity markets, the market where this symbol is listed.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.exchange_code = {}
 
 -- Size: Exchange Code
@@ -1003,12 +1067,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.exchange_code.dissect = function(buffer, 
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Condition
+-- ***********************************************************************
+-- Halt Condition: Halt condition.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.halt_condition = {}
 
 -- Size: Halt Condition
@@ -1091,12 +1157,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.halt_condition.dissect = function(buffer,
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.halt_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.halt_condition, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.halt_condition, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: The Highest price of the series for the day. Use the Price scale from the series
+-- mapping index.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price = {}
 
 -- Size: High Price
@@ -1117,12 +1186,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.high_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Id
+-- ***********************************************************************
+-- Id: ID of the originating Matching Engine partition to which this message applies.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.id = {}
 
 -- Size: Id
@@ -1143,12 +1214,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.id.dissect = function(buffer, offset, pac
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.id.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.id, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: The side of the TotalImbalanceQty
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -1189,12 +1262,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.imbalance_side.dissect = function(buffer,
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Match Price
+-- ***********************************************************************
+-- Indicative Match Price: The price at which the highest number of contracts would trade, subject
+-- to auction collars. It includes the non-displayed quantity of Reserve Orders.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price = {}
 
 -- Size: Indicative Match Price
@@ -1215,12 +1291,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price.dissect = function
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.indicative_match_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.indicative_match_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
+-- state of the order book as of this sequence number.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -1241,12 +1320,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.last_seq_num.dissect = function(buffer, o
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.last_seq_num.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Symbol Seq Num
+-- ***********************************************************************
+-- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
+-- symbol state as of this symbol sequence number.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.last_symbol_seq_num = {}
 
 -- Size: Last Symbol Seq Num
@@ -1267,12 +1349,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.last_symbol_seq_num.dissect = function(bu
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.last_symbol_seq_num.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.last_symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.last_symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Late Close Eligible
+-- ***********************************************************************
+-- Late Close Eligible: The Outright series for the underlying symbol is eligible for a later Core
+-- session close. 0 - Not eligible, 1 - Eligible.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.late_close_eligible = {}
 
 -- Size: Late Close Eligible
@@ -1298,12 +1383,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.late_close_eligible.dissect = function(bu
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.late_close_eligible.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.late_close_eligible.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.late_close_eligible, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.late_close_eligible, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: Leg Ratio. This field will repeat for each leg.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -1324,12 +1411,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_ratio_qty.dissect = function(buffer, 
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_ratio_qty.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Security Type
+-- ***********************************************************************
+-- Leg Security Type: Leg Security Type. This field will repeat for each leg.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_security_type = {}
 
 -- Size: Leg Security Type
@@ -1370,12 +1459,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_security_type.dissect = function(buff
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.leg_security_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.leg_security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Leg side. This field will repeat for each leg.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_side = {}
 
 -- Size: Leg Side
@@ -1413,12 +1504,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_side.dissect = function(buffer, offse
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.leg_side, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Round lot size in shares.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.lot_size = {}
 
 -- Size: Lot Size
@@ -1439,12 +1532,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.lot_size.dissect = function(buffer, offse
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.lot_size.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.lot_size, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: The Lowest price of the series for the day. Use the Price scale from the series
+-- mapping index.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price = {}
 
 -- Size: Low Price
@@ -1465,12 +1561,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price.dissect = function(buffer, offs
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.low_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Collar
+-- ***********************************************************************
+-- Lower Collar: Legal width offer for option
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.lower_collar = {}
 
 -- Size: Lower Collar
@@ -1491,12 +1589,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.lower_collar.dissect = function(buffer, o
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.lower_collar.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.lower_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.lower_collar, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.lower_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: ID of the Originating Market.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.market_id = {}
 
 -- Size: Market Id
@@ -1527,12 +1627,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.market_id.dissect = function(buffer, offs
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.market_id.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.market_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Imbalance Qty
+-- ***********************************************************************
+-- Market Imbalance Qty: The total market order imbalance quantity at the Indicative Match Price.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.market_imbalance_qty = {}
 
 -- Size: Market Imbalance Qty
@@ -1553,12 +1655,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.market_imbalance_qty.dissect = function(b
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.market_imbalance_qty.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.market_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.market_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: The current Market State.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.market_state = {}
 
 -- Size: Market State
@@ -1605,12 +1709,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.market_state.dissect = function(buffer, o
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.market_state, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Option maturity date - YYMMDD
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.maturity_date = {}
 
 -- Size: Maturity Date
@@ -1635,12 +1741,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.maturity_date.dissect = function(buffer, 
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.maturity_date.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: The size of this message in bytes
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.message_size = {}
 
 -- Size: Message Size
@@ -1661,12 +1769,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.message_size.dissect = function(buffer, o
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.message_size.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.message_type = {}
 
 -- Size: Message Type
@@ -1712,12 +1822,16 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.message_type.dissect = function(buffer, o
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.message_type.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: The minimum trade price increment for this security on the Pillar equity markets, in 100ths
+-- of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only
+-- populated for the Top and Deep feeds, not for the Complex feed.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.mpv = {}
 
 -- Size: Mpv
@@ -1738,12 +1852,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.mpv.dissect = function(buffer, offset, pa
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.mpv.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.mpv, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1764,12 +1880,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.nanoseconds.dissect = function(buffer, of
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.nanoseconds.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Next Source Seq Num
+-- ***********************************************************************
+-- Next Source Seq Num: The sequence number in the next message for this symbol
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.next_source_seq_num = {}
 
 -- Size: Next Source Seq Num
@@ -1790,12 +1908,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.next_source_seq_num.dissect = function(bu
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.next_source_seq_num.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.next_source_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.next_source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- No Of Legs
+-- ***********************************************************************
+-- No Of Legs: Number of legs in complex symbol. 2 - 12
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.no_of_legs = {}
 
 -- Size: No Of Legs
@@ -1816,12 +1936,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.no_of_legs.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.no_of_legs.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.no_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.no_of_legs, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.no_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msgs
+-- ***********************************************************************
+-- Number Msgs: The number of messages in this packet
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.number_msgs = {}
 
 -- Size: Number Msgs
@@ -1842,12 +1964,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.number_msgs.dissect = function(buffer, of
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.number_msgs.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.number_msgs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.number_msgs, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.number_msgs, range, value, display)
 
   return offset + length, value
 end
 
--- Open
+-- ***********************************************************************
+-- Open: The First price of the series for the day. Use the Price scale from the series mapping
+-- index.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.open = {}
 
 -- Size: Open
@@ -1868,12 +1993,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.open.dissect = function(buffer, offset, p
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.open.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.open.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.open, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.open, range, value, display)
 
   return offset + length, value
 end
 
--- Option Symbol Root
+-- ***********************************************************************
+-- Option Symbol Root: Root symbol for options in OCC symbology (EX. BRKB)
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.option_symbol_root = {}
 
 -- Size: Option Symbol Root
@@ -1907,12 +2034,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.option_symbol_root.dissect = function(buf
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.option_symbol_root.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.option_symbol_root, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.option_symbol_root, range, value, display)
 
   return offset + length, value
 end
 
--- Options Status Halt Condition
+-- ***********************************************************************
+-- Options Status Halt Condition: Halt condition for option series.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_halt_condition = {}
 
 -- Size: Options Status Halt Condition
@@ -1950,12 +2079,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_halt_condition.dissect = f
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_halt_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_status_halt_condition, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_status_halt_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Options Status Market State
+-- ***********************************************************************
+-- Options Status Market State: The current Market State.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_market_state = {}
 
 -- Size: Options Status Market State
@@ -2002,12 +2133,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_market_state.dissect = fun
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_status_market_state, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_status_market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Id
+-- ***********************************************************************
+-- Original Trade Id: The original TradeID of the Trade being cancelled.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.original_trade_id = {}
 
 -- Size: Original Trade Id
@@ -2028,12 +2161,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.original_trade_id.dissect = function(buff
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.original_trade_id.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.original_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.original_trade_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.original_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Qty
+-- ***********************************************************************
+-- Paired Qty: The number of contracts paired off at the Indicative Match Price.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.paired_qty = {}
 
 -- Size: Paired Qty
@@ -2054,12 +2189,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.paired_qty.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.paired_qty.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.paired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.paired_qty, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.paired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Participant
+-- ***********************************************************************
+-- Participant: OCC Number for the Clearing firm specified with the order. 0 when no OCC Number was
+-- specified. This field is only used for BOLD (Type = B).
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.participant = {}
 
 -- Size: Participant
@@ -2080,12 +2218,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.participant.dissect = function(buffer, of
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.participant.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.participant.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.participant, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.participant, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.pkt_size = {}
 
 -- Size: Pkt Size
@@ -2106,12 +2246,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.pkt_size.dissect = function(buffer, offse
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.pkt_size.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Price
+-- ***********************************************************************
+-- Prev Close Price: The previous day's closing price for this security.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.prev_close_price = {}
 
 -- Size: Prev Close Price
@@ -2132,12 +2274,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.prev_close_price.dissect = function(buffe
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.prev_close_price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.prev_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.prev_close_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.prev_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Volume
+-- ***********************************************************************
+-- Prev Close Volume: The previous day's closing volume for the security.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.prev_close_volume = {}
 
 -- Size: Prev Close Volume
@@ -2158,12 +2302,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.prev_close_volume.dissect = function(buff
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.prev_close_volume.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.prev_close_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.prev_close_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.prev_close_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the Trade. Use the Price scale from the series index mapping.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.price = {}
 
 -- Size: Price
@@ -2184,12 +2330,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.price.dissect = function(buffer, offset, 
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price 1
+-- ***********************************************************************
+-- Price 1: Default value is 0. SSR Triggering Trade Price or Indication Low Price depending on
+-- Security Status.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.price_1 = {}
 
 -- Size: Price 1
@@ -2210,12 +2359,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.price_1.dissect = function(buffer, offset
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.price_1.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.price_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_1, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_1, range, value, display)
 
   return offset + length, value
 end
 
--- Price 2
+-- ***********************************************************************
+-- Price 2: Default value is 0. Indication High Price if securityStatus = G or I.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.price_2 = {}
 
 -- Size: Price 2
@@ -2236,12 +2387,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.price_2.dissect = function(buffer, offset
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.price_2.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_2, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Price Resolution
+-- ***********************************************************************
+-- Price Resolution: Price resolution.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.price_resolution = {}
 
 -- Size: Price Resolution
@@ -2268,12 +2421,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.price_resolution.dissect = function(buffe
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.price_resolution.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.price_resolution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_resolution, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_resolution, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -2300,12 +2455,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.price_scale_code.dissect = function(buffe
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.price_scale_code.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.product_id = {}
 
 -- Size: Product Id
@@ -2326,12 +2483,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.product_id.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.product_id.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Put or Call indicator.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.put_or_call = {}
 
 -- Size: Put Or Call
@@ -2357,12 +2516,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.put_or_call.dissect = function(buffer, of
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.put_or_call.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Condition
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.quote_condition = {}
 
 -- Size: Quote Condition
@@ -2400,12 +2561,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.quote_condition.dissect = function(buffer
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Request Seq Num
+-- ***********************************************************************
+-- Request Seq Num: The sequence number of the request message sent by the client.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.request_seq_num = {}
 
 -- Size: Request Seq Num
@@ -2426,12 +2589,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.request_seq_num.dissect = function(buffer
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.request_seq_num.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.request_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.request_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.request_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2452,12 +2617,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_1.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -2478,12 +2645,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_2.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2504,12 +2673,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_4.dissect = function(buffer, off
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Retransmit Method
+-- ***********************************************************************
+-- Retransmit Method: The delivery method for the requested symbol index mapping information. 0 -
+-- deliver via UDP
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.retransmit_method = {}
 
 -- Size: Retransmit Method
@@ -2534,12 +2706,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.retransmit_method.dissect = function(buff
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.retransmit_method.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.retransmit_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.retransmit_method, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.retransmit_method, range, value, display)
 
   return offset + length, value
 end
 
--- Rfq Status
+-- ***********************************************************************
+-- Rfq Status: This status field is used for CUBE/COA (Type = C).
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.rfq_status = {}
 
 -- Size: Rfq Status
@@ -2577,12 +2751,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.rfq_status.dissect = function(buffer, off
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.rfq_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.rfq_status, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.rfq_status, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot
+-- ***********************************************************************
+-- Round Lot: Round Lots Accepted.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.round_lot = {}
 
 -- Size: Round Lot
@@ -2620,12 +2796,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.round_lot.dissect = function(buffer, offs
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.round_lot, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved for future use
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -2646,12 +2824,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.second_reserved_1.dissect = function(buff
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.second_reserved_1.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 4
+-- ***********************************************************************
+-- Second Reserved 4: Reserved for future use
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.second_reserved_4 = {}
 
 -- Size: Second Reserved 4
@@ -2672,12 +2852,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.second_reserved_4.dissect = function(buff
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.second_reserved_4.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.second_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.second_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.second_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.seconds = {}
 
 -- Size: Seconds
@@ -2698,12 +2880,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.seconds.dissect = function(buffer, offset
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: The new status that this security is transitioning to.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.security_status = {}
 
 -- Size: Security Status
@@ -2780,12 +2964,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.security_status.dissect = function(buffer
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.security_status, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Type of Security used by Pillar markets.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.security_type = {}
 
 -- Size: Security Type
@@ -2865,12 +3051,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.security_type.dissect = function(buffer, 
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.security_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: The message sequence number of the first message in this packet
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.seq_num = {}
 
 -- Size: Seq Num
@@ -2891,12 +3079,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.seq_num.dissect = function(buffer, offset
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.seq_num.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Series Index
+-- ***********************************************************************
+-- Series Index: The unique ID of this series within this market.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.series_index = {}
 
 -- Size: Series Index
@@ -2914,7 +3104,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.series_index.lookup = function(buffer, of
 
   if not show.records then
     nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_index_mapping_message.current = nil
-    parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_index, range, value, display)
+    tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_index, range, value, display)
 
     return offset + length, value
   end
@@ -2930,16 +3120,16 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.series_index.lookup = function(buffer, of
   -- A key with no record clears the last one, so nothing reads another key's values
   nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_index_mapping_message.current = record
 
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_index, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_index, range, value, display)
 
   if record ~= nil then
     if record.option_symbol_root ~= nil then
-      local entry_option_symbol_root = field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.option_symbol_root, record.option_symbol_root)
-      entry_option_symbol_root:set_generated()
+      local entry_option_symbol_root = tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.option_symbol_root, record.option_symbol_root)
+      tree.set_generated(entry_option_symbol_root)
     end
     if record.price_scale_code ~= nil then
-      local entry_price_scale_code = field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_scale_code, record.price_scale_code)
-      entry_price_scale_code:set_generated()
+      local entry_price_scale_code = tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_scale_code, record.price_scale_code)
+      tree.set_generated(entry_price_scale_code)
     end
   end
 
@@ -2958,12 +3148,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.series_index.dissect = function(buffer, o
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.series_index.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.series_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_index, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_index, range, value, display)
 
   return offset + length, value
 end
 
--- Series Seq Num
+-- ***********************************************************************
+-- Series Seq Num: The series sequence number.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.series_seq_num = {}
 
 -- Size: Series Seq Num
@@ -2984,12 +3176,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.series_seq_num.dissect = function(buffer,
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.series_seq_num.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.series_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Series Status
+-- ***********************************************************************
+-- Series Status: The new status that this series is transitioning to.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.series_status = {}
 
 -- Size: Series Status
@@ -3051,12 +3245,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.series_status.dissect = function(buffer, 
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.series_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_status, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_status, range, value, display)
 
   return offset + length, value
 end
 
--- Series Type
+-- ***********************************************************************
+-- Series Type: Identifies series type.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.series_type = {}
 
 -- Size: Series Type
@@ -3084,12 +3280,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.series_type.dissect = function(buffer, of
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.series_type.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.series_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session State
+-- ***********************************************************************
+-- Session State: Unused. Defaulted to 0x20.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.session_state = {}
 
 -- Size: Session State
@@ -3120,12 +3318,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.session_state.dissect = function(buffer, 
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.session_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.session_state, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.session_state, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the RFQ
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.side = {}
 
 -- Size: Side
@@ -3163,12 +3363,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.side.dissect = function(buffer, offset, p
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.side, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Id
+-- ***********************************************************************
+-- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
+-- NULL.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.source_id = {}
 
 -- Size: Source Id
@@ -3202,12 +3405,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.source_id.dissect = function(buffer, offs
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.source_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_id, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
+-- 00:00:00 UTC.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time = {}
 
 -- Size: Source Time
@@ -3224,8 +3430,8 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time.generated = function(value, r
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_time
   if nyse_arcaoptions_topfeed_pillar_v1_2_k.timestamp_format == 3 then field = omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_time_utc end
-  local source_time = parent:add(field, range, NSTime.new(value, 0))
-  source_time:set_generated()
+  local source_time = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(source_time)
 end
 
 -- Dissect: Source Time
@@ -3240,12 +3446,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time.dissect = function(buffer, of
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Source Time Ns
+-- ***********************************************************************
+-- Source Time Ns: The nanosecond offset (UTC Time) from the Time Reference message.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_ns = {}
 
 -- Size: Source Time Ns
@@ -3266,12 +3474,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_ns.dissect = function(buffer,
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_ns.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr State
+-- ***********************************************************************
+-- Ssr State: The current SSR state.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_state = {}
 
 -- Size: Ssr State
@@ -3309,12 +3519,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_state.dissect = function(buffer, offs
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ssr_state, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ssr_state, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Exchange Id
+-- ***********************************************************************
+-- Ssr Triggering Exchange Id: Only populated when securityStatus = A and this security is listed on
+-- this exchange. Otherwise defaulted to space (0x20).
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_triggering_exchange_id = {}
 
 -- Size: Ssr Triggering Exchange Id
@@ -3418,12 +3631,15 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_triggering_exchange_id.dissect = func
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_triggering_exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ssr_triggering_exchange_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ssr_triggering_exchange_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Volume
+-- ***********************************************************************
+-- Ssr Triggering Volume: Default value is 0. Only populated when securityStatus = A and this
+-- security is listed on this exchange.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_triggering_volume = {}
 
 -- Size: Ssr Triggering Volume
@@ -3444,12 +3660,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_triggering_volume.dissect = function(
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_triggering_volume.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ssr_triggering_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ssr_triggering_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: The reason why the request was rejected.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.status = {}
 
 -- Size: Status
@@ -3508,12 +3726,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.status.dissect = function(buffer, offset,
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.status, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price. ASCII 0-9 with optional decimal point. EG:51.75, 123 (Option only)
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.strike_price = {}
 
 -- Size: Strike Price
@@ -3547,12 +3767,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.strike_price.dissect = function(buffer, o
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol = {}
 
 -- Size: Symbol
@@ -3586,12 +3808,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol.dissect = function(buffer, offset,
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: The unique ID of this symbol for all products within this market.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index = {}
 
 -- Size: Symbol Index
@@ -3612,12 +3836,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index.dissect = function(buffer, o
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: Reserved for future use. Ignore any content.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -3638,12 +3864,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_seq_num.dissect = function(buffer,
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_seq_num.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: ID of the Originating matching engine server.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.system_id = {}
 
 -- Size: System Id
@@ -3664,12 +3892,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.system_id.dissect = function(buffer, offs
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.system_id.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.system_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 1
+-- ***********************************************************************
+-- Third Reserved 1: Reserved for future use
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.third_reserved_1 = {}
 
 -- Size: Third Reserved 1
@@ -3690,12 +3920,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.third_reserved_1.dissect = function(buffe
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.third_reserved_1.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.third_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.third_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.third_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Default value is 0. Format: HHMMSSmmm. SSR Trigger Time if securityStatus = A.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.time = {}
 
 -- Size: Time
@@ -3726,12 +3958,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.time.dissect = function(buffer, offset, p
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.time.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.time, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Total Imbalance Qty
+-- ***********************************************************************
+-- Total Imbalance Qty: The total imbalance quantity at the Indicative Match Price.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.total_imbalance_qty = {}
 
 -- Size: Total Imbalance Qty
@@ -3752,12 +3986,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.total_imbalance_qty.dissect = function(bu
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.total_imbalance_qty.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.total_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.total_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Quantity
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.total_quantity = {}
 
 -- Size: Total Quantity
@@ -3778,12 +4014,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.total_quantity.dissect = function(buffer,
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.total_quantity.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.total_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.total_quantity, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.total_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Total Refresh Pkts
+-- ***********************************************************************
+-- Total Refresh Pkts: The total number of refresh packets you should expect in the update
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.total_refresh_pkts = {}
 
 -- Size: Total Refresh Pkts
@@ -3804,12 +4042,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.total_refresh_pkts.dissect = function(buf
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.total_refresh_pkts.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.total_refresh_pkts, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.total_refresh_pkts, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: The cumulative volume for the outright series throughout the day.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.total_volume = {}
 
 -- Size: Total Volume
@@ -3830,12 +4070,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.total_volume.dissect = function(buffer, o
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.total_volume.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.total_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 1
+-- ***********************************************************************
+-- Trade Cond 1: Settlement related conditions.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_cond_1 = {}
 
 -- Size: Trade Cond 1
@@ -3921,12 +4163,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_cond_1.dissect = function(buffer, o
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_cond_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.trade_cond_1, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.trade_cond_1, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 2
+-- ***********************************************************************
+-- Trade Cond 2: Trade through exemption conditions.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_cond_2 = {}
 
 -- Size: Trade Cond 2
@@ -3967,12 +4211,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_cond_2.dissect = function(buffer, o
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_cond_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.trade_cond_2, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.trade_cond_2, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 4
+-- ***********************************************************************
+-- Trade Cond 4: Additional trade conditions.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_cond_4 = {}
 
 -- Size: Trade Cond 4
@@ -4010,12 +4256,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_cond_4.dissect = function(buffer, o
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_cond_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.trade_cond_4, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.trade_cond_4, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier for this trade.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_id = {}
 
 -- Size: Trade Id
@@ -4036,12 +4284,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_id.dissect = function(buffer, offse
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_id.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.trade_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Type
+-- ***********************************************************************
+-- Type: Order Type of CUBE/BOLD/COA
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.type = {}
 
 -- Size: Type
@@ -4091,12 +4341,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.type.dissect = function(buffer, offset, p
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.type, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Index
+-- ***********************************************************************
+-- Underlying Index: Underlying stock mapping index
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.underlying_index = {}
 
 -- Size: Underlying Index
@@ -4117,12 +4369,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.underlying_index.dissect = function(buffe
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.underlying_index.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.underlying_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.underlying_index, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.underlying_index, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Underlying symbol for options in NYSE symbology (EX. BRK B)
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -4156,12 +4410,16 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.underlying_symbol.dissect = function(buff
 
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Trade
+-- ***********************************************************************
+-- Unit Of Trade: The Unit of Trade in shares for this security on the Pillar equity markets. Valid
+-- values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex
+-- feed.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.unit_of_trade = {}
 
 -- Size: Unit Of Trade
@@ -4182,12 +4440,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.unit_of_trade.dissect = function(buffer, 
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.unit_of_trade.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.unit_of_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.unit_of_trade, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.unit_of_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Collar
+-- ***********************************************************************
+-- Upper Collar: Legal width bid for option
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.upper_collar = {}
 
 -- Size: Upper Collar
@@ -4208,12 +4468,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.upper_collar.dissect = function(buffer, o
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.upper_collar.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.upper_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.upper_collar, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.upper_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The volume of the trade in contracts.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.volume = {}
 
 -- Size: Volume
@@ -4234,12 +4496,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.volume.dissect = function(buffer, offset,
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.volume.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Working Price
+-- ***********************************************************************
+-- Working Price: RFQ Price
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.working_price = {}
 
 -- Size: Working Price
@@ -4260,12 +4524,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.working_price.dissect = function(buffer, 
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.working_price.parse(range)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.working_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.working_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.working_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price Calculate
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price_calculate = {}
 
 -- Display: Ask Price Calculate
@@ -4280,13 +4546,13 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price_calculate.composite = function(
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_price_calculate, range, value, display)
   local mantissa_display = nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price.display(mantissa)
 
-  field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.ask_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4303,7 +4569,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price_calculate.dissect = function(bu
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.ask_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Auction Interest Clearing Price Calculate
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price_calculate = {}
 
 -- Display: Auction Interest Clearing Price Calculate
@@ -4318,13 +4586,13 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price_calculate
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_interest_clearing_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_interest_clearing_price_calculate, range, value, display)
   local mantissa_display = nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price.display(mantissa)
 
-  field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_interest_clearing_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.auction_interest_clearing_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4341,7 +4609,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price_calculate
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.auction_interest_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Bid Price Calculate
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price_calculate = {}
 
 -- Display: Bid Price Calculate
@@ -4356,13 +4626,13 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price_calculate.composite = function(
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_price_calculate, range, value, display)
   local mantissa_display = nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price.display(mantissa)
 
-  field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.bid_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4379,7 +4649,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price_calculate.dissect = function(bu
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.bid_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Continuous Book Clearing Price Calculate
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price_calculate = {}
 
 -- Display: Continuous Book Clearing Price Calculate
@@ -4394,13 +4666,13 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price_calculate.
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.continuous_book_clearing_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.continuous_book_clearing_price_calculate, range, value, display)
   local mantissa_display = nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price.display(mantissa)
 
-  field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.continuous_book_clearing_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.continuous_book_clearing_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4417,7 +4689,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price_calculate.
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.continuous_book_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- High Price Calculate
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price_calculate = {}
 
 -- Display: High Price Calculate
@@ -4432,13 +4706,13 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price_calculate.composite = function
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.high_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.high_price_calculate, range, value, display)
   local mantissa_display = nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price.display(mantissa)
 
-  field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.high_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.high_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4455,7 +4729,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price_calculate.dissect = function(b
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.high_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Indicative Match Price Calculate
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price_calculate = {}
 
 -- Display: Indicative Match Price Calculate
@@ -4470,13 +4746,13 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price_calculate.composit
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.indicative_match_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.indicative_match_price_calculate, range, value, display)
   local mantissa_display = nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price.display(mantissa)
 
-  field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.indicative_match_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.indicative_match_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4493,7 +4769,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price_calculate.dissect 
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.indicative_match_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Low Price Calculate
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price_calculate = {}
 
 -- Display: Low Price Calculate
@@ -4508,13 +4786,13 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price_calculate.composite = function(
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.low_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.low_price_calculate, range, value, display)
   local mantissa_display = nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price.display(mantissa)
 
-  field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.low_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.low_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4531,7 +4809,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price_calculate.dissect = function(bu
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.low_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Price Calculate
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.price_calculate = {}
 
 -- Display: Price Calculate
@@ -4546,13 +4826,13 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.price_calculate.composite = function(buff
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price_calculate, range, value, display)
   local mantissa_display = nyse_arcaoptions_topfeed_pillar_v1_2_k.price.display(mantissa)
 
-  field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4569,7 +4849,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.price_calculate.dissect = function(buffer
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.timestamp = {}
 
 -- Translate: Timestamp
@@ -4594,12 +4876,12 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.timestamp.composite = function(buffer, of
   local source_time_ns = range:le_uint()
   local value = nyse_arcaoptions_topfeed_pillar_v1_2_k.timestamp.translate(source_time_ns, stored_source_time)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.timestamp.display(source_time_ns, stored_source_time, packet)
-  parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.timestamp, range, value, display)
 
   nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time.generated(stored_source_time, range, packet, parent)
 
   display = nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_ns.display(source_time_ns)
-  parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_time_ns, range, source_time_ns, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_time_ns, range, source_time_ns, display)
 
   return offset + length, value
 end
@@ -4617,7 +4899,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.timestamp.dissect = function(buffer, offs
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_ns.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Working Price Calculate
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.working_price_calculate = {}
 
 -- Display: Working Price Calculate
@@ -4632,13 +4916,13 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.working_price_calculate.composite = funct
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.working_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.working_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.working_price_calculate, range, value, display)
   local mantissa_display = nyse_arcaoptions_topfeed_pillar_v1_2_k.working_price.display(mantissa)
 
-  field_tree:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.working_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.working_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4660,7 +4944,10 @@ end
 -- Dissect Nyse ArcaOptions TopFeed Pillar 1.2.k
 -----------------------------------------------------------------------
 
--- Outright Series Summary Message
+-- ***********************************************************************
+-- Outright Series Summary Message: The outright series summary message is sent every 60 seconds, on
+-- a separate multicast channel from the main feed.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_summary_message = {}
 
 -- Size: Outright Series Summary Message
@@ -4721,12 +5008,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.outright_series_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.outright_series_summary_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4735,7 +5022,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_summary_message.dissect =
   end
 end
 
--- Series Rfq Message
+-- ***********************************************************************
+-- Series Rfq Message: The Request for Series RFQ message is published for outright series. It is
+-- generated by the matching engine to solicit interest in an auction or order.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.series_rfq_message = {}
 
 -- Size: Series Rfq Message
@@ -4812,12 +5102,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.series_rfq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_rfq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.series_rfq_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.series_rfq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.series_rfq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4826,7 +5116,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.series_rfq_message.dissect = function(buf
   end
 end
 
--- Options Imbalance Message
+-- ***********************************************************************
+-- Options Imbalance Message: Options Imbalance messages are published every 5 seconds during
+-- opening and reopening auctions to update price and volume information.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_imbalance_message = {}
 
 -- Size: Options Imbalance Message
@@ -4939,12 +5232,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_imbalance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_imbalance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_imbalance_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_imbalance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_imbalance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4953,7 +5246,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.options_imbalance_message.dissect = funct
   end
 end
 
--- Options Trade Correction Message
+-- ***********************************************************************
+-- Options Trade Correction Message: In the event that an earlier trade has been reported with one
+-- or multiple fields in error, an Options Trade Correction message is sent.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_correction_message = {}
 
 -- Size: Options Trade Correction Message
@@ -5042,12 +5338,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_trade_correction_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5056,7 +5352,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_correction_message.dissect 
   end
 end
 
--- Options Trade Cancel Message
+-- ***********************************************************************
+-- Options Trade Cancel Message: In the event that an earlier trade has been reported in error, an
+-- Options Trade Cancel message is sent.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_cancel_message = {}
 
 -- Size: Options Trade Cancel Message
@@ -5105,12 +5404,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_trade_cancel_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5119,7 +5418,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_cancel_message.dissect = fu
   end
 end
 
--- Options Trade Message
+-- ***********************************************************************
+-- Options Trade Message: An Options Trade message is sent when there is an execution on the order
+-- book.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_message = {}
 
 -- Size: Options Trade Message
@@ -5196,12 +5498,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_trade_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5210,7 +5512,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.options_trade_message.dissect = function(
   end
 end
 
--- Options Quote Message
+-- ***********************************************************************
+-- Options Quote Message: An Options quote message is sent when any event results in a new top of
+-- book value on either side of the market.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_quote_message = {}
 
 -- Size: Options Quote Message
@@ -5280,12 +5585,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_quote_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5294,7 +5599,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.options_quote_message.dissect = function(
   end
 end
 
--- Heartbeat Response Message
+-- ***********************************************************************
+-- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
+-- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.heartbeat_response_message = {}
 
 -- Size: Heartbeat Response Message
@@ -5320,12 +5628,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.heartbeat_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.heartbeat_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.heartbeat_response_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.heartbeat_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.heartbeat_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5334,7 +5642,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.heartbeat_response_message.dissect = func
   end
 end
 
--- Request Response Message
+-- ***********************************************************************
+-- Request Response Message: Sent immediately via TCP/IP in response to the client's request for
+-- retransmission, refresh or Symbol Mapping messages.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.request_response_message = {}
 
 -- Size: Request Response Message
@@ -5384,12 +5695,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.request_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.request_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.request_response_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.request_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.request_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5398,7 +5709,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.request_response_message.dissect = functi
   end
 end
 
--- Message Unavailable Message
+-- ***********************************************************************
+-- Message Unavailable Message: Sent over the Retransmission multicast channels to inform clients of
+-- unavailability of a range of messages.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.message_unavailable_message = {}
 
 -- Size: Message Unavailable Message
@@ -5436,12 +5750,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.message_unavailable_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_unavailable_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_unavailable_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.message_unavailable_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.message_unavailable_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5450,7 +5764,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.message_unavailable_message.dissect = fun
   end
 end
 
--- Symbol Index Mapping Request Message
+-- ***********************************************************************
+-- Symbol Index Mapping Request Message: Sent by clients via TCP/IP requesting the Symbol Index
+-- Mapping messages for one or all symbols in a specified channel.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_request_message = {}
 
 -- Size: Symbol Index Mapping Request Message
@@ -5492,12 +5809,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_index_mapping_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_index_mapping_request_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5506,7 +5823,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_request_message.diss
   end
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Sent by clients via TCP/IP to request a refresh of the state of one or
+-- all symbols in a specific channel.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -5544,12 +5864,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.refresh_request_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5558,7 +5878,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_request_message.dissect = functio
   end
 end
 
--- Full Refresh Header
+-- ***********************************************************************
+-- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.full_refresh_header = {}
 
 -- Size: Full Refresh Header
@@ -5588,12 +5910,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.full_refresh_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.full_refresh_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.full_refresh_header, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.full_refresh_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.full_refresh_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5602,7 +5924,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.full_refresh_header.dissect = function(bu
   end
 end
 
--- Refresh Header Message
+-- ***********************************************************************
+-- Refresh Header Message: The first message in each packet of refresh messages published over the
+-- Refresh multicast channels.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_header_message = {}
 
 -- Calculate size of: Refresh Header Message
@@ -5654,12 +5979,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.refresh_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.refresh_header_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5668,7 +5993,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.refresh_header_message.dissect = function
   end
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: Sent by clients via TCP/IP to request retransmission of missed
+-- messages.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -5710,12 +6038,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.retransmission_request_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5724,7 +6052,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.retransmission_request_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Complex Series Index Mapping Leg
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_leg = {}
 
 -- Size: Complex Series Index Mapping Leg
@@ -5745,8 +6075,8 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_leg.fields =
 
   -- Implicit Complex Series Index Mapping Leg Index
   if complex_series_index_mapping_leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.complex_series_index_mapping_leg_index, complex_series_index_mapping_leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.complex_series_index_mapping_leg_index, complex_series_index_mapping_leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol Index: Binary
@@ -5768,12 +6098,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_leg.dissect = function(buffer, offset, packet, parent, complex_series_index_mapping_leg_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.complex_series_index_mapping_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.complex_series_index_mapping_leg, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_leg.fields(buffer, offset, packet, parent, complex_series_index_mapping_leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5782,7 +6112,11 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_leg.dissect 
   end
 end
 
--- Complex Series Index Mapping Message
+-- ***********************************************************************
+-- Complex Series Index Mapping Message: Published over the real-time data channels at system
+-- startup or in the context of a refresh sequence. Provides referential data for a single specified
+-- options complex series.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_message = {}
 
 -- Calculate size of: Complex Series Index Mapping Message
@@ -5837,12 +6171,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.complex_series_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.complex_series_index_mapping_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5851,7 +6185,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.complex_series_index_mapping_message.diss
   end
 end
 
--- Options Status Message
+-- ***********************************************************************
+-- Options Status Message: Informs clients of changes in the status of a specific option outright
+-- series and complex series, such as Trading Halts.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_message = {}
 
 -- Size: Options Status Message
@@ -5908,12 +6245,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.options_status_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5922,7 +6259,11 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.options_status_message.dissect = function
   end
 end
 
--- Outright Series Index Mapping Message
+-- ***********************************************************************
+-- Outright Series Index Mapping Message: Published over the real-time data channels at system
+-- startup or in the context of a refresh sequence. Provides referential data for a single specified
+-- options outright series.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_index_mapping_message = {}
 
 -- Size: Outright Series Index Mapping Message
@@ -6015,12 +6356,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.outright_series_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.outright_series_index_mapping_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6029,7 +6370,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.outright_series_index_mapping_message.dis
   end
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: Informs clients of changes in the status of a specific security or
+-- underlying symbol, such as Trading Halts, Short Sale Restriction state changes, etc.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.security_status_message = {}
 
 -- Size: Security Status Message
@@ -6122,12 +6466,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.security_status_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6136,7 +6480,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.security_status_message.dissect = functio
   end
 end
 
--- Symbol Clear Message
+-- ***********************************************************************
+-- Symbol Clear Message: In case of a failure and recovery, the publisher may send a full state
+-- refresh for every symbol or series affected, preceded by a Symbol Clear message.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_clear_message = {}
 
 -- Size: Symbol Clear Message
@@ -6181,12 +6528,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_clear_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6195,7 +6542,11 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_clear_message.dissect = function(b
   end
 end
 
--- Symbol Index Mapping Message
+-- ***********************************************************************
+-- Symbol Index Mapping Message: Published over the real-time data channels at system startup or in
+-- the context of a refresh sequence. Provides referential data for a single specified symbol or
+-- underlying symbol.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_message = {}
 
 -- Size: Symbol Index Mapping Message
@@ -6289,12 +6640,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.symbol_index_mapping_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6303,7 +6654,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_message.dissect = fu
   end
 end
 
--- Source Time Reference Message
+-- ***********************************************************************
+-- Source Time Reference Message: Sent at the start of every second during periods of active data
+-- publication.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_reference_message = {}
 
 -- Size: Source Time Reference Message
@@ -6344,12 +6698,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_time_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.source_time_reference_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6358,7 +6712,10 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.source_time_reference_message.dissect = f
   end
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: Sent to reset the Message Sequence Number at start of day, or in
+-- response to failure recoveries.
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -6403,12 +6760,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6417,7 +6774,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.sequence_number_reset_message.dissect = f
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.payload = {}
 
 -- Dispatch: Payload
@@ -6456,7 +6815,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.payload.dissect = function(buffer, offset
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Pillar message header
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.message_header = {}
 
 -- Size: Message Header
@@ -6486,12 +6847,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_header, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6500,7 +6861,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.message_header.dissect = function(buffer,
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Pillar message
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.message = {}
 
 -- Read runtime size of: Message
@@ -6524,14 +6887,14 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.message.fields = function(buffer, offset,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nyse_arcaoptions_topfeed_pillar_v1_2_k.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_sequence_number, UInt64.new(nyse_arcaoptions_topfeed_pillar_v1_2_k.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message_sequence_number, UInt64.new(nyse_arcaoptions_topfeed_pillar_v1_2_k.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -6553,11 +6916,11 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.message.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.message, buffer(offset, 0))
     local current = nyse_arcaoptions_topfeed_pillar_v1_2_k.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6568,7 +6931,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.message.dissect = function(buffer, offset
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.heartbeat = {}
 
 -- Display: Heartbeat
@@ -6585,7 +6950,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.messages = {}
 
 -- Dispatch: Messages
@@ -6611,7 +6978,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.messages.dissect = function(buffer, offse
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was published to the multicast channel
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.send_time = {}
 
 -- Size: Send Time
@@ -6662,7 +7031,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.send_time.dissect = function(buffer, offs
     -- The preference picks the field declared in its time base
     local field = omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.send_time_utc
     if nyse_arcaoptions_topfeed_pillar_v1_2_k.timestamp_format == 2 then field = omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -6672,7 +7041,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.send_time.dissect = function(buffer, offs
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Pillar common client udp packet header
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.packet_header = {}
 
 -- Size: Packet Header
@@ -6717,12 +7088,12 @@ end
 nyse_arcaoptions_topfeed_pillar_v1_2_k.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.fields.packet_header, buffer(offset, 0))
     local index = nyse_arcaoptions_topfeed_pillar_v1_2_k.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_topfeed_pillar_v1_2_k.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6731,7 +7102,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_k.packet_header.dissect = function(buffer, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pillar common client udp packet
+
 nyse_arcaoptions_topfeed_pillar_v1_2_k.packet = {}
 
 -- Verify required size of Udp packet
@@ -6801,7 +7174,7 @@ function omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.dissector(buffer, packet, pa
   packet.cols.protocol = omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_arcaoptions_topfeed_pillar_v1_2_k, buffer(), omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_k, buffer(), omi_nyse_arcaoptions_topfeed_pillar_v1_2_k.description, "("..buffer:len().." Bytes)")
   return nyse_arcaoptions_topfeed_pillar_v1_2_k.packet.dissect(buffer, packet, protocol)
 end
 

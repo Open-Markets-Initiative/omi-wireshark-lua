@@ -120,6 +120,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -136,7 +150,9 @@ end
 -- Nyse NyseBonds Quote Pdp 1.2.a Fields
 -----------------------------------------------------------------------
 
--- Ask Price Numerator
+-- ***********************************************************************
+-- Ask Price Numerator: Ask price for the quote, scaled by the PriceScaleCode.
+
 nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator = {}
 
 -- Size: Ask Price Numerator
@@ -157,12 +173,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.dissect = function(buffer, o
   local value = nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.ask_price_numerator, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.ask_price_numerator, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: Size of the quote on the ask side, in shares.
+
 nyse_nysebonds_quote_pdp_v1_2_a.ask_size = {}
 
 -- Size: Ask Size
@@ -183,12 +201,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.ask_size.dissect = function(buffer, offset, pack
   local value = nyse_nysebonds_quote_pdp_v1_2_a.ask_size.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.ask_size, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Begin Seq Num
+-- ***********************************************************************
+-- Begin Seq Num: The first sequence number that is unavailable.
+
 nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -209,12 +229,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.dissect = function(buffer, offset,
   local value = nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Numerator
+-- ***********************************************************************
+-- Bid Price Numerator: Bid price for the quote, scaled by the PriceScaleCode.
+
 nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator = {}
 
 -- Size: Bid Price Numerator
@@ -235,12 +257,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.dissect = function(buffer, o
   local value = nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.bid_price_numerator, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.bid_price_numerator, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Size of the quote on the bid side, in shares.
+
 nyse_nysebonds_quote_pdp_v1_2_a.bid_size = {}
 
 -- Size: Bid Size
@@ -261,12 +285,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.bid_size.dissect = function(buffer, offset, pack
   local value = nyse_nysebonds_quote_pdp_v1_2_a.bid_size.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.bid_size, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Cusip
+-- ***********************************************************************
+-- Cusip: The bond Cusip.
+
 nyse_nysebonds_quote_pdp_v1_2_a.cusip = {}
 
 -- Size: Cusip
@@ -300,12 +326,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.cusip.dissect = function(buffer, offset, packet,
 
   local display = nyse_nysebonds_quote_pdp_v1_2_a.cusip.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.cusip, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.cusip, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq Num
+-- ***********************************************************************
+-- End Seq Num: The last sequence number that is unavailable.
+
 nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num = {}
 
 -- Size: End Seq Num
@@ -326,12 +354,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.dissect = function(buffer, offset, p
   local value = nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.end_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Id
+-- ***********************************************************************
+-- Exchange Id: The originating exchange of the quote.
+
 nyse_nysebonds_quote_pdp_v1_2_a.exchange_id = {}
 
 -- Size: Exchange Id
@@ -369,12 +399,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.exchange_id.dissect = function(buffer, offset, p
 
   local display = nyse_nysebonds_quote_pdp_v1_2_a.exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.exchange_id, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.exchange_id, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Reserved for future use
+
 nyse_nysebonds_quote_pdp_v1_2_a.filler = {}
 
 -- Size: Filler
@@ -395,12 +427,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.filler.dissect = function(buffer, offset, packet
   local value = nyse_nysebonds_quote_pdp_v1_2_a.filler.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.filler, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Filler Ascii 2
+-- ***********************************************************************
+-- Filler Ascii 2: Reserved for future use.
+
 nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_2 = {}
 
 -- Size: Filler Ascii 2
@@ -434,12 +468,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_2.dissect = function(buffer, offset
 
   local display = nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.filler_ascii_2, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.filler_ascii_2, range, value, display)
 
   return offset + length, value
 end
 
--- Filler Ascii 4
+-- ***********************************************************************
+-- Filler Ascii 4: Reserved for future use.
+
 nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_4 = {}
 
 -- Size: Filler Ascii 4
@@ -473,12 +509,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_4.dissect = function(buffer, offset
 
   local display = nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.filler_ascii_4, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.filler_ascii_4, range, value, display)
 
   return offset + length, value
 end
 
--- Flat Pricing
+-- ***********************************************************************
+-- Flat Pricing: Whether flat pricing or interest pricing is in effect.
+
 nyse_nysebonds_quote_pdp_v1_2_a.flat_pricing = {}
 
 -- Size: Flat Pricing
@@ -513,12 +551,15 @@ nyse_nysebonds_quote_pdp_v1_2_a.flat_pricing.dissect = function(buffer, offset, 
 
   local display = nyse_nysebonds_quote_pdp_v1_2_a.flat_pricing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.flat_pricing, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.flat_pricing, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Seq Num
+-- ***********************************************************************
+-- Msg Seq Num: The message sequence number assigned by Pdp for each product, used for gap
+-- detection. Also known as the Line Sequence Number
+
 nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -539,12 +580,15 @@ nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.dissect = function(buffer, offset, p
   local value = nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: The size of the message, header and body, in bytes. The value does not account for the
+-- MsgSize field size
+
 nyse_nysebonds_quote_pdp_v1_2_a.msg_size = {}
 
 -- Size: Msg Size
@@ -565,12 +609,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.msg_size.dissect = function(buffer, offset, pack
   local value = nyse_nysebonds_quote_pdp_v1_2_a.msg_size.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.msg_size, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: The type of this message
+
 nyse_nysebonds_quote_pdp_v1_2_a.msg_type = {}
 
 -- Size: Msg Type
@@ -600,12 +646,15 @@ nyse_nysebonds_quote_pdp_v1_2_a.msg_type.dissect = function(buffer, offset, pack
   local value = nyse_nysebonds_quote_pdp_v1_2_a.msg_type.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.msg_type, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Seq Number
+-- ***********************************************************************
+-- Next Seq Number: The sequence number the recipient should expect in the immediately succeeding
+-- data packet.
+
 nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number = {}
 
 -- Size: Next Seq Number
@@ -626,12 +675,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.dissect = function(buffer, offse
   local value = nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.next_seq_number, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.next_seq_number, range, value, display)
 
   return offset + length, value
 end
 
--- Num Body Entries
+-- ***********************************************************************
+-- Num Body Entries: The number of times the message body repeats in the message
+
 nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries = {}
 
 -- Size: Num Body Entries
@@ -652,12 +703,15 @@ nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.dissect = function(buffer, offs
   local value = nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.num_body_entries, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.num_body_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: The power of ten that is the common denominator for the price numerators in
+-- this message. A price of 27.56 is a numerator of 2756 with a PriceScaleCode of 2.
+
 nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -678,12 +732,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.dissect = function(buffer, offs
   local value = nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: The product value in the Pdp header. 117 identifies the Nyse Bonds Quotes feed
+
 nyse_nysebonds_quote_pdp_v1_2_a.product_id = {}
 
 -- Size: Product Id
@@ -704,12 +760,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.product_id.dissect = function(buffer, offset, pa
   local value = nyse_nysebonds_quote_pdp_v1_2_a.product_id.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Condition
+-- ***********************************************************************
+-- Quote Condition: The condition of the quote. Nyse Arca will only send quote condition R.
+
 nyse_nysebonds_quote_pdp_v1_2_a.quote_condition = {}
 
 -- Size: Quote Condition
@@ -774,12 +832,15 @@ nyse_nysebonds_quote_pdp_v1_2_a.quote_condition.dissect = function(buffer, offse
 
   local display = nyse_nysebonds_quote_pdp_v1_2_a.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Link Id
+-- ***********************************************************************
+-- Quote Link Id: Identifies a unique quote, allowing quotes to be correlated to the last sale. For
+-- future use.
+
 nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id = {}
 
 -- Size: Quote Link Id
@@ -800,12 +861,15 @@ nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.dissect = function(buffer, offset,
   local value = nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.quote_link_id, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.quote_link_id, range, value, display)
 
   return offset + length, value
 end
 
--- Retrans Flag
+-- ***********************************************************************
+-- Retrans Flag: Whether this is an original, retransmitted or replayed message. 1 is original, 2
+-- retransmitted, 5 a refresh retransmission
+
 nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag = {}
 
 -- Size: Retrans Flag
@@ -826,12 +890,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.dissect = function(buffer, offset, 
   local value = nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.retrans_flag, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.retrans_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: The security type for this message.
+
 nyse_nysebonds_quote_pdp_v1_2_a.security_type = {}
 
 -- Size: Security Type
@@ -866,12 +932,15 @@ nyse_nysebonds_quote_pdp_v1_2_a.security_type.dissect = function(buffer, offset,
 
   local display = nyse_nysebonds_quote_pdp_v1_2_a.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.security_type, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time the message was created by Pdp, in milliseconds since midnight of the same
+-- day
+
 nyse_nysebonds_quote_pdp_v1_2_a.send_time = {}
 
 -- Size: Send Time
@@ -923,12 +992,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.send_time.dissect = function(buffer, offset, pac
   local value = nyse_nysebonds_quote_pdp_v1_2_a.send_time.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.send_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.send_time, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.send_time, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The quote generation time, in milliseconds since midnight of the same day.
+
 nyse_nysebonds_quote_pdp_v1_2_a.source_time = {}
 
 -- Size: Source Time
@@ -973,12 +1044,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.source_time.dissect = function(buffer, offset, p
   local value = nyse_nysebonds_quote_pdp_v1_2_a.source_time.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.source_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.source_time, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.source_time, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: The bond symbol.
+
 nyse_nysebonds_quote_pdp_v1_2_a.symbol = {}
 
 -- Size: Symbol
@@ -1012,12 +1085,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.symbol.dissect = function(buffer, offset, packet
 
   local display = nyse_nysebonds_quote_pdp_v1_2_a.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.symbol, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: The numerical representation of the symbol.
+
 nyse_nysebonds_quote_pdp_v1_2_a.symbol_index = {}
 
 -- Size: Symbol Index
@@ -1038,12 +1113,14 @@ nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.dissect = function(buffer, offset, 
   local value = nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Action
+-- ***********************************************************************
+-- Trading Action: The current state of trading for this bond.
+
 nyse_nysebonds_quote_pdp_v1_2_a.trading_action = {}
 
 -- Size: Trading Action
@@ -1078,7 +1155,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.trading_action.dissect = function(buffer, offset
   local value = nyse_nysebonds_quote_pdp_v1_2_a.trading_action.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.trading_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.trading_action, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.trading_action, range, value, display)
 
   return offset + length, value
 end
@@ -1088,7 +1165,9 @@ end
 -- Dissect Nyse NyseBonds Quote Pdp 1.2.a
 -----------------------------------------------------------------------
 
--- Quote Message
+-- ***********************************************************************
+-- Quote Message: The L1 top of book quote for a bond.
+
 nyse_nysebonds_quote_pdp_v1_2_a.quote_message = {}
 
 -- Size: Quote Message
@@ -1166,12 +1245,12 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.quote_message, buffer(offset, 0))
     local index = nyse_nysebonds_quote_pdp_v1_2_a.quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_quote_pdp_v1_2_a.quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1180,7 +1259,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.quote_message.dissect = function(buffer, offset,
   end
 end
 
--- Symbol Index Mapping Message
+-- ***********************************************************************
+-- Symbol Index Mapping Message: Maps a symbol index to its bond symbol and Cusip.
+
 nyse_nysebonds_quote_pdp_v1_2_a.symbol_index_mapping_message = {}
 
 -- Size: Symbol Index Mapping Message
@@ -1218,12 +1299,12 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.symbol_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.symbol_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.symbol_index_mapping_message, buffer(offset, 0))
     local index = nyse_nysebonds_quote_pdp_v1_2_a.symbol_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_quote_pdp_v1_2_a.symbol_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1232,7 +1313,11 @@ nyse_nysebonds_quote_pdp_v1_2_a.symbol_index_mapping_message.dissect = function(
   end
 end
 
--- Refresh Quote Message
+-- ***********************************************************************
+-- Refresh Quote Message: Sent in response to a Refresh Quote Request, and automatically when there
+-- are intraday symbol additions. The same body as a Quote message with the symbol and Cusip
+-- appended.
+
 nyse_nysebonds_quote_pdp_v1_2_a.refresh_quote_message = {}
 
 -- Size: Refresh Quote Message
@@ -1318,12 +1403,12 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.refresh_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.refresh_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.refresh_quote_message, buffer(offset, 0))
     local index = nyse_nysebonds_quote_pdp_v1_2_a.refresh_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_quote_pdp_v1_2_a.refresh_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1332,7 +1417,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.refresh_quote_message.dissect = function(buffer,
   end
 end
 
--- Message Unavailable Message
+-- ***********************************************************************
+-- Message Unavailable Message: Sent when the requested messages cannot be retransmitted.
+
 nyse_nysebonds_quote_pdp_v1_2_a.message_unavailable_message = {}
 
 -- Size: Message Unavailable Message
@@ -1362,12 +1449,12 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.message_unavailable_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.message_unavailable_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.message_unavailable_message, buffer(offset, 0))
     local index = nyse_nysebonds_quote_pdp_v1_2_a.message_unavailable_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_quote_pdp_v1_2_a.message_unavailable_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1376,7 +1463,10 @@ nyse_nysebonds_quote_pdp_v1_2_a.message_unavailable_message.dissect = function(b
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Sent to subscribers connected to the Tcp retransmission server to show the
+-- connection is still alive. There is no message body.
+
 nyse_nysebonds_quote_pdp_v1_2_a.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -1393,7 +1483,10 @@ nyse_nysebonds_quote_pdp_v1_2_a.heartbeat_message.dissect = function(buffer, off
   return offset
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: Sent to reset the sequence number at start of day and in response
+-- to failures. The message carries its own valid sequence number in the header.
+
 nyse_nysebonds_quote_pdp_v1_2_a.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -1419,12 +1512,12 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = nyse_nysebonds_quote_pdp_v1_2_a.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_quote_pdp_v1_2_a.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1433,7 +1526,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.sequence_number_reset_message.dissect = function
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_nysebonds_quote_pdp_v1_2_a.payload = {}
 
 -- Dispatch: Payload
@@ -1456,7 +1551,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Nyse Pdp common message header
+
 nyse_nysebonds_quote_pdp_v1_2_a.message_header = {}
 
 -- Size: Message Header
@@ -1510,12 +1607,12 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.message_header, buffer(offset, 0))
     local index = nyse_nysebonds_quote_pdp_v1_2_a.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_quote_pdp_v1_2_a.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1524,7 +1621,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.message_header.dissect = function(buffer, offset
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Nyse Pdp message
+
 nyse_nysebonds_quote_pdp_v1_2_a.message = {}
 
 -- Display: Message
@@ -1557,16 +1656,16 @@ nyse_nysebonds_quote_pdp_v1_2_a.message.dissect = function(buffer, offset, packe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_nysebonds_quote_pdp_v1_2_a.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_nyse_nysebonds_quote_pdp_v1_2_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_nysebonds_quote_pdp_v1_2_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_nysebonds_quote_pdp_v1_2_a.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1582,7 +1681,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.message.dissect = function(buffer, offset, packe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Nyse Pdp udp packet
+
 nyse_nysebonds_quote_pdp_v1_2_a.packet = {}
 
 -- Verify required size of Udp packet
@@ -1648,7 +1749,7 @@ function omi_nyse_nysebonds_quote_pdp_v1_2_a.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_nyse_nysebonds_quote_pdp_v1_2_a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a, buffer(), omi_nyse_nysebonds_quote_pdp_v1_2_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_nysebonds_quote_pdp_v1_2_a, buffer(), omi_nyse_nysebonds_quote_pdp_v1_2_a.description, "("..buffer:len().." Bytes)")
   return nyse_nysebonds_quote_pdp_v1_2_a.packet.dissect(buffer, packet, protocol)
 end
 

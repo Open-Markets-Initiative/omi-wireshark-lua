@@ -146,6 +146,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -162,7 +176,9 @@ end
 -- Nse NseFo Recovery Tbt 6.8 Fields
 -----------------------------------------------------------------------
 
--- Buy Order Id
+-- ***********************************************************************
+-- Buy Order Id: Day Unique Order Reference Number for Buy-Side Order
+
 nse_nsefo_recovery_tbt_v6_8.buy_order_id = {}
 
 -- Size: Buy Order Id
@@ -183,12 +199,14 @@ nse_nsefo_recovery_tbt_v6_8.buy_order_id.dissect = function(buffer, offset, pack
   local value = nse_nsefo_recovery_tbt_v6_8.buy_order_id.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.buy_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.buy_order_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.buy_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Message Type
+-- ***********************************************************************
+-- Client Message Type: cMsgType. Code identifying message type [1, Char]
+
 nse_nsefo_recovery_tbt_v6_8.client_message_type = {}
 
 -- Size: Client Message Type
@@ -213,12 +231,14 @@ nse_nsefo_recovery_tbt_v6_8.client_message_type.dissect = function(buffer, offse
   local value = nse_nsefo_recovery_tbt_v6_8.client_message_type.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.client_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.client_message_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.client_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Requested Message Sequence Number
+
 nse_nsefo_recovery_tbt_v6_8.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -239,12 +259,14 @@ nse_nsefo_recovery_tbt_v6_8.end_sequence_number.dissect = function(buffer, offse
   local value = nse_nsefo_recovery_tbt_v6_8.end_sequence_number.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sequence No
+-- ***********************************************************************
+-- Last Sequence No: Last sent data sequence no. of the Stream
+
 nse_nsefo_recovery_tbt_v6_8.last_sequence_no = {}
 
 -- Size: Last Sequence No
@@ -265,12 +287,14 @@ nse_nsefo_recovery_tbt_v6_8.last_sequence_no.dissect = function(buffer, offset, 
   local value = nse_nsefo_recovery_tbt_v6_8.last_sequence_no.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.last_sequence_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.last_sequence_no, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.last_sequence_no, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total size of the packet including Stream Header and Stream Data [2, Short]
+
 nse_nsefo_recovery_tbt_v6_8.message_length = {}
 
 -- Size: Message Length
@@ -291,12 +315,14 @@ nse_nsefo_recovery_tbt_v6_8.message_length.dissect = function(buffer, offset, pa
   local value = nse_nsefo_recovery_tbt_v6_8.message_length.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.message_length, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: cMsgType. Code identifying message type [1, Char]
+
 nse_nsefo_recovery_tbt_v6_8.message_type = {}
 
 -- Size: Message Type
@@ -331,12 +357,14 @@ nse_nsefo_recovery_tbt_v6_8.message_type.dissect = function(buffer, offset, pack
   local value = nse_nsefo_recovery_tbt_v6_8.message_type.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.message_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day Unique Order Reference Number
+
 nse_nsefo_recovery_tbt_v6_8.order_id = {}
 
 -- Size: Order Id
@@ -357,12 +385,14 @@ nse_nsefo_recovery_tbt_v6_8.order_id.dissect = function(buffer, offset, packet, 
   local value = nse_nsefo_recovery_tbt_v6_8.order_id.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.order_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Order Type Values
+
 nse_nsefo_recovery_tbt_v6_8.order_type = {}
 
 -- Size: Order Type
@@ -388,12 +418,14 @@ nse_nsefo_recovery_tbt_v6_8.order_type.dissect = function(buffer, offset, packet
   local value = nse_nsefo_recovery_tbt_v6_8.order_type.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.order_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order (In Paise)
+
 nse_nsefo_recovery_tbt_v6_8.price = {}
 
 -- Size: Price
@@ -420,12 +452,14 @@ nse_nsefo_recovery_tbt_v6_8.price.dissect = function(buffer, offset, packet, par
   local value = nse_nsefo_recovery_tbt_v6_8.price.translate(raw)
   local display = nse_nsefo_recovery_tbt_v6_8.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Quantity of the order
+
 nse_nsefo_recovery_tbt_v6_8.quantity = {}
 
 -- Size: Quantity
@@ -446,12 +480,14 @@ nse_nsefo_recovery_tbt_v6_8.quantity.dissect = function(buffer, offset, packet, 
   local value = nse_nsefo_recovery_tbt_v6_8.quantity.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Request Status
+
 nse_nsefo_recovery_tbt_v6_8.request_status = {}
 
 -- Size: Request Status
@@ -477,12 +513,14 @@ nse_nsefo_recovery_tbt_v6_8.request_status.dissect = function(buffer, offset, pa
   local value = nse_nsefo_recovery_tbt_v6_8.request_status.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.request_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.request_status, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.request_status, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Order Id
+-- ***********************************************************************
+-- Sell Order Id: Day Unique Order Reference Number for Sell-Side Order
+
 nse_nsefo_recovery_tbt_v6_8.sell_order_id = {}
 
 -- Size: Sell Order Id
@@ -503,12 +541,15 @@ nse_nsefo_recovery_tbt_v6_8.sell_order_id.dissect = function(buffer, offset, pac
   local value = nse_nsefo_recovery_tbt_v6_8.sell_order_id.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.sell_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.sell_order_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.sell_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the packet for this Stream Id. For Equity Derivative (FO)
+-- segment, this field is unsigned int [4, Uint]
+
 nse_nsefo_recovery_tbt_v6_8.sequence_number = {}
 
 -- Size: Sequence Number
@@ -529,12 +570,14 @@ nse_nsefo_recovery_tbt_v6_8.sequence_number.dissect = function(buffer, offset, p
   local value = nse_nsefo_recovery_tbt_v6_8.sequence_number.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Requested Message Sequence Number
+
 nse_nsefo_recovery_tbt_v6_8.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -555,12 +598,14 @@ nse_nsefo_recovery_tbt_v6_8.start_sequence_number.dissect = function(buffer, off
   local value = nse_nsefo_recovery_tbt_v6_8.start_sequence_number.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Unique Stream Reference
+
 nse_nsefo_recovery_tbt_v6_8.stream_id = {}
 
 -- Size: Stream Id
@@ -581,12 +626,14 @@ nse_nsefo_recovery_tbt_v6_8.stream_id.dissect = function(buffer, offset, packet,
   local value = nse_nsefo_recovery_tbt_v6_8.stream_id.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.stream_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time in nanoseconds from 01-Jan-1980 00:00:00
+
 nse_nsefo_recovery_tbt_v6_8.timestamp = {}
 
 -- Size: Timestamp
@@ -611,18 +658,20 @@ nse_nsefo_recovery_tbt_v6_8.timestamp.dissect = function(buffer, offset, packet,
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_recovery_tbt_v6_8.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, nanos))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
     item:set_text("Timestamp: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_recovery_tbt_v6_8.zone_offset, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_recovery_tbt_v6_8.zone_offset, nanos))
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Unique Contract Identifier
+
 nse_nsefo_recovery_tbt_v6_8.token = {}
 
 -- Size: Token
@@ -643,12 +692,14 @@ nse_nsefo_recovery_tbt_v6_8.token.dissect = function(buffer, offset, packet, par
   local value = nse_nsefo_recovery_tbt_v6_8.token.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.token, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Trade Price (In Paise)
+
 nse_nsefo_recovery_tbt_v6_8.trade_price = {}
 
 -- Size: Trade Price
@@ -675,12 +726,14 @@ nse_nsefo_recovery_tbt_v6_8.trade_price.dissect = function(buffer, offset, packe
   local value = nse_nsefo_recovery_tbt_v6_8.trade_price.translate(raw)
   local display = nse_nsefo_recovery_tbt_v6_8.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Quantity
+
 nse_nsefo_recovery_tbt_v6_8.trade_quantity = {}
 
 -- Size: Trade Quantity
@@ -701,7 +754,7 @@ nse_nsefo_recovery_tbt_v6_8.trade_quantity.dissect = function(buffer, offset, pa
   local value = nse_nsefo_recovery_tbt_v6_8.trade_quantity.parse(range)
   local display = nse_nsefo_recovery_tbt_v6_8.trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.trade_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.trade_quantity, range, value, display)
 
   return offset + length, value
 end
@@ -711,7 +764,9 @@ end
 -- Dissect Nse NseFo Recovery Tbt 6.8
 -----------------------------------------------------------------------
 
--- Tick Data Recovery Request Message
+-- ***********************************************************************
+-- Tick Data Recovery Request Message: Sent to the Recovery Server whenever tick data is missed.
+
 nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_request_message = {}
 
 -- Size: Tick Data Recovery Request Message
@@ -745,12 +800,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.tick_data_recovery_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.tick_data_recovery_request_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -759,7 +814,9 @@ nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_request_message.dissect = functio
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nse_nsefo_recovery_tbt_v6_8.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -777,7 +834,10 @@ nse_nsefo_recovery_tbt_v6_8.client_payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Client request. First field is always Message Type and must be read/interpreted
+-- first.
+
 nse_nsefo_recovery_tbt_v6_8.client_message = {}
 
 -- Size: Client Message
@@ -825,12 +885,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.client_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.client_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.client_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.client_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.client_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -839,7 +899,9 @@ nse_nsefo_recovery_tbt_v6_8.client_message.dissect = function(buffer, offset, pa
   end
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Recovery request sent by the client. No header is required for this message.
+
 nse_nsefo_recovery_tbt_v6_8.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -857,7 +919,10 @@ nse_nsefo_recovery_tbt_v6_8.client_packet.dissect = function(buffer, packet, par
   return index
 end
 
--- Tick Data Recovery Response Message
+-- ***********************************************************************
+-- Tick Data Recovery Response Message: First message sent by the Recovery Server, indicating
+-- whether the request was processed successfully.
+
 nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_response_message = {}
 
 -- Size: Tick Data Recovery Response Message
@@ -883,12 +948,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.tick_data_recovery_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.tick_data_recovery_response_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -897,7 +962,10 @@ nse_nsefo_recovery_tbt_v6_8.tick_data_recovery_response_message.dissect = functi
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Heartbeat message will be sent when there is no data available for a few
+-- seconds. Only applicable for UDP TBT multicast channels.
+
 nse_nsefo_recovery_tbt_v6_8.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -923,12 +991,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.heartbeat_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -937,7 +1005,10 @@ nse_nsefo_recovery_tbt_v6_8.heartbeat_message.dissect = function(buffer, offset,
   end
 end
 
--- Trade Cancel Message
+-- ***********************************************************************
+-- Trade Cancel Message: For CM and FO segment only. This message is sent whenever a Trade gets
+-- cancelled.
+
 nse_nsefo_recovery_tbt_v6_8.trade_cancel_message = {}
 
 -- Size: Trade Cancel Message
@@ -983,12 +1054,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.trade_cancel_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -997,7 +1068,10 @@ nse_nsefo_recovery_tbt_v6_8.trade_cancel_message.dissect = function(buffer, offs
   end
 end
 
--- Spread Trade Message
+-- ***********************************************************************
+-- Spread Trade Message: FO and CD segments only. This message is sent whenever a spread order in
+-- the order book gets executed fully or partially.
+
 nse_nsefo_recovery_tbt_v6_8.spread_trade_message = {}
 
 -- Size: Spread Trade Message
@@ -1043,12 +1117,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.spread_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.spread_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.spread_trade_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.spread_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.spread_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1057,7 +1131,10 @@ nse_nsefo_recovery_tbt_v6_8.spread_trade_message.dissect = function(buffer, offs
   end
 end
 
--- Spread Order Cancellation Message
+-- ***********************************************************************
+-- Spread Order Cancellation Message: FO and CD segments only. For every spread order cancellation
+-- request, this message is sent.
+
 nse_nsefo_recovery_tbt_v6_8.spread_order_cancellation_message = {}
 
 -- Size: Spread Order Cancellation Message
@@ -1103,12 +1180,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.spread_order_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.spread_order_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.spread_order_cancellation_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.spread_order_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.spread_order_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1117,7 +1194,10 @@ nse_nsefo_recovery_tbt_v6_8.spread_order_cancellation_message.dissect = function
   end
 end
 
--- Spread Order Modification Message
+-- ***********************************************************************
+-- Spread Order Modification Message: FO and CD segments only. For every spread order modification
+-- request, this message is sent.
+
 nse_nsefo_recovery_tbt_v6_8.spread_order_modification_message = {}
 
 -- Size: Spread Order Modification Message
@@ -1163,12 +1243,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.spread_order_modification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.spread_order_modification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.spread_order_modification_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.spread_order_modification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.spread_order_modification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1177,7 +1257,10 @@ nse_nsefo_recovery_tbt_v6_8.spread_order_modification_message.dissect = function
   end
 end
 
--- New Spread Order Message
+-- ***********************************************************************
+-- New Spread Order Message: FO and CD segments only. For every new spread order request, this
+-- message is sent.
+
 nse_nsefo_recovery_tbt_v6_8.new_spread_order_message = {}
 
 -- Size: New Spread Order Message
@@ -1223,12 +1306,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.new_spread_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.new_spread_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.new_spread_order_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.new_spread_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.new_spread_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1237,7 +1320,10 @@ nse_nsefo_recovery_tbt_v6_8.new_spread_order_message.dissect = function(buffer, 
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: This message is sent whenever an order in the order book gets executed fully or
+-- partially.
+
 nse_nsefo_recovery_tbt_v6_8.trade_message = {}
 
 -- Size: Trade Message
@@ -1283,12 +1369,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.trade_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1297,7 +1383,9 @@ nse_nsefo_recovery_tbt_v6_8.trade_message.dissect = function(buffer, offset, pac
   end
 end
 
--- Order Cancellation Message
+-- ***********************************************************************
+-- Order Cancellation Message: For every order cancellation request, this message is sent.
+
 nse_nsefo_recovery_tbt_v6_8.order_cancellation_message = {}
 
 -- Size: Order Cancellation Message
@@ -1343,12 +1431,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.order_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.order_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.order_cancellation_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.order_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.order_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1357,7 +1445,9 @@ nse_nsefo_recovery_tbt_v6_8.order_cancellation_message.dissect = function(buffer
   end
 end
 
--- Order Modification Message
+-- ***********************************************************************
+-- Order Modification Message: For every order modification request, this message is sent.
+
 nse_nsefo_recovery_tbt_v6_8.order_modification_message = {}
 
 -- Size: Order Modification Message
@@ -1403,12 +1493,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.order_modification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.order_modification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.order_modification_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.order_modification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.order_modification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1417,7 +1507,9 @@ nse_nsefo_recovery_tbt_v6_8.order_modification_message.dissect = function(buffer
   end
 end
 
--- New Order Message
+-- ***********************************************************************
+-- New Order Message: For every new order request, this message is sent.
+
 nse_nsefo_recovery_tbt_v6_8.new_order_message = {}
 
 -- Size: New Order Message
@@ -1463,12 +1555,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.new_order_message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1477,7 +1569,9 @@ nse_nsefo_recovery_tbt_v6_8.new_order_message.dissect = function(buffer, offset,
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nse_nsefo_recovery_tbt_v6_8.payload = {}
 
 -- Dispatch: Payload
@@ -1505,7 +1599,9 @@ nse_nsefo_recovery_tbt_v6_8.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- Message
+-- ***********************************************************************
+-- Message: STREAM_DATA. First field is always Message Type and must be read/interpreted first.
+
 nse_nsefo_recovery_tbt_v6_8.message = {}
 
 -- Size: Message
@@ -1553,12 +1649,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.message, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1567,7 +1663,9 @@ nse_nsefo_recovery_tbt_v6_8.message.dissect = function(buffer, offset, packet, p
   end
 end
 
--- Stream Header
+-- ***********************************************************************
+-- Stream Header: STREAM_HEADER
+
 nse_nsefo_recovery_tbt_v6_8.stream_header = {}
 
 -- Size: Stream Header
@@ -1601,12 +1699,12 @@ end
 nse_nsefo_recovery_tbt_v6_8.stream_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.stream_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.stream_header, buffer(offset, 0))
     local index = nse_nsefo_recovery_tbt_v6_8.stream_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_recovery_tbt_v6_8.stream_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1615,7 +1713,10 @@ nse_nsefo_recovery_tbt_v6_8.stream_header.dissect = function(buffer, offset, pac
   end
 end
 
--- Stream Packet
+-- ***********************************************************************
+-- Stream Packet: Mtbt Tcp Packet. One STREAM_DATA message per packet, same framing as the multicast
+-- feed.
+
 nse_nsefo_recovery_tbt_v6_8.stream_packet = {}
 
 -- Display: Stream Packet
@@ -1645,16 +1746,16 @@ nse_nsefo_recovery_tbt_v6_8.stream_packet.dissect = function(buffer, offset, pac
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_8.fields.stream_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8.fields.stream_packet, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsefo_recovery_tbt_v6_8.stream_packet.fields, bounded, offset, packet, parent, size_of_stream_packet)
     if not decoded then
       undecoded(failure, parent, omi_nse_nsefo_recovery_tbt_v6_8.experts.undecoded, "Stream Packet does not decode within its "..size_of_stream_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nse_nsefo_recovery_tbt_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Stream Packet reads "..(failure - offset).." of its "..size_of_stream_packet.." bytes")
     end
-    parent:set_len(size_of_stream_packet)
+    tree.set_len(parent, size_of_stream_packet)
     local display = nse_nsefo_recovery_tbt_v6_8.stream_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1691,7 +1792,9 @@ local stream_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Mtbt Tcp Recovery root. The stream carries Stream-Header framed packets back to back.
+
 nse_nsefo_recovery_tbt_v6_8.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1840,14 +1943,14 @@ function omi_nse_nsefo_recovery_tbt_v6_8.dissector(buffer, packet, parent)
 
     -- Dissect each message the segment carries
     while offset < length do
-      local protocol = parent:add(omi_nse_nsefo_recovery_tbt_v6_8, buffer(offset), omi_nse_nsefo_recovery_tbt_v6_8.description, "("..(length - offset).." Bytes)")
+      local protocol = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8, buffer(offset), omi_nse_nsefo_recovery_tbt_v6_8.description, "("..(length - offset).." Bytes)")
       local consumed = nse_nsefo_recovery_tbt_v6_8.client_packet.dissect(buffer(offset):tvb(), packet, protocol)
 
       if consumed == nil or consumed <= 0 then
         return offset
       end
 
-      protocol:set_len(consumed)
+      tree.set_len(protocol, consumed)
       offset = offset + consumed
     end
 
@@ -1855,7 +1958,7 @@ function omi_nse_nsefo_recovery_tbt_v6_8.dissector(buffer, packet, parent)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsefo_recovery_tbt_v6_8, buffer(), omi_nse_nsefo_recovery_tbt_v6_8.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nse_nsefo_recovery_tbt_v6_8, buffer(), omi_nse_nsefo_recovery_tbt_v6_8.description, "("..buffer:len().." Bytes)")
   return nse_nsefo_recovery_tbt_v6_8.packet.dissect(buffer, packet, protocol)
 end
 

@@ -121,10 +121,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Okx OkxDigital Private Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Acc Fill Sz Mantissa
+
 okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa = {}
 
 -- Size: Acc Fill Sz Mantissa
@@ -150,12 +166,14 @@ okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.dissect = function(buffer, 
   local value = okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.acc_fill_sz_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.acc_fill_sz_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Amend Result
+
 okx_okxdigital_private_sbe_v1_0.amend_result = {}
 
 -- Size: Amend Result
@@ -192,12 +210,14 @@ okx_okxdigital_private_sbe_v1_0.amend_result.dissect = function(buffer, offset, 
   local value = okx_okxdigital_private_sbe_v1_0.amend_result.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.amend_result.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.amend_result, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.amend_result, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Amend Source
+
 okx_okxdigital_private_sbe_v1_0.amend_source = {}
 
 -- Size: Amend Source
@@ -234,12 +254,15 @@ okx_okxdigital_private_sbe_v1_0.amend_source.dissect = function(buffer, offset, 
   local value = okx_okxdigital_private_sbe_v1_0.amend_source.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.amend_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.amend_source, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.amend_source, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the message root block, excluding this header and any repeating groups or
+-- variable-length fields
+
 okx_okxdigital_private_sbe_v1_0.block_length = {}
 
 -- Size: Block Length
@@ -260,12 +283,14 @@ okx_okxdigital_private_sbe_v1_0.block_length.dissect = function(buffer, offset, 
   local value = okx_okxdigital_private_sbe_v1_0.block_length.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- C Time
+
 okx_okxdigital_private_sbe_v1_0.c_time = {}
 
 -- Size: C Time
@@ -286,12 +311,14 @@ okx_okxdigital_private_sbe_v1_0.c_time.dissect = function(buffer, offset, packet
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Source
+
 okx_okxdigital_private_sbe_v1_0.cancel_source = {}
 
 -- Size: Cancel Source
@@ -406,12 +433,14 @@ okx_okxdigital_private_sbe_v1_0.cancel_source.dissect = function(buffer, offset,
   local value = okx_okxdigital_private_sbe_v1_0.cancel_source.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.cancel_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.cancel_source, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.cancel_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Category
+
 okx_okxdigital_private_sbe_v1_0.category = {}
 
 -- Size: Category
@@ -463,12 +492,14 @@ okx_okxdigital_private_sbe_v1_0.category.dissect = function(buffer, offset, pack
   local value = okx_okxdigital_private_sbe_v1_0.category.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.category, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.category, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cl Ord Id
+
 okx_okxdigital_private_sbe_v1_0.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -494,12 +525,14 @@ okx_okxdigital_private_sbe_v1_0.cl_ord_id.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_private_sbe_v1_0.cl_ord_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Count
+
 okx_okxdigital_private_sbe_v1_0.count = {}
 
 -- Size: Count
@@ -520,12 +553,14 @@ okx_okxdigital_private_sbe_v1_0.count.dissect = function(buffer, offset, packet,
   local value = okx_okxdigital_private_sbe_v1_0.count.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.count, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Type
+
 okx_okxdigital_private_sbe_v1_0.exec_type = {}
 
 -- Size: Exec Type
@@ -551,12 +586,14 @@ okx_okxdigital_private_sbe_v1_0.exec_type.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_private_sbe_v1_0.exec_type.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.exec_type, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type Optional
+-- ***********************************************************************
+-- Exec Type Optional: execType
+
 okx_okxdigital_private_sbe_v1_0.exec_type_optional = {}
 
 -- Size: Exec Type Optional
@@ -587,12 +624,14 @@ okx_okxdigital_private_sbe_v1_0.exec_type_optional.dissect = function(buffer, of
   local value = okx_okxdigital_private_sbe_v1_0.exec_type_optional.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.exec_type_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.exec_type_optional, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.exec_type_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fee Exponent
+
 okx_okxdigital_private_sbe_v1_0.fee_exponent = {}
 
 -- Size: Fee Exponent
@@ -613,12 +652,14 @@ okx_okxdigital_private_sbe_v1_0.fee_exponent.dissect = function(buffer, offset, 
   local value = okx_okxdigital_private_sbe_v1_0.fee_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fee_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fee_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fee_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fee Mantissa
+
 okx_okxdigital_private_sbe_v1_0.fee_mantissa = {}
 
 -- Size: Fee Mantissa
@@ -644,12 +685,14 @@ okx_okxdigital_private_sbe_v1_0.fee_mantissa.dissect = function(buffer, offset, 
   local value = okx_okxdigital_private_sbe_v1_0.fee_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fee_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fee_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fee_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Fee Mantissa
+
 okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa = {}
 
 -- Size: Fill Fee Mantissa
@@ -675,12 +718,14 @@ okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.dissect = function(buffer, off
   local value = okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_fee_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fill_fee_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Px Exponent
+
 okx_okxdigital_private_sbe_v1_0.fill_px_exponent = {}
 
 -- Size: Fill Px Exponent
@@ -701,12 +746,14 @@ okx_okxdigital_private_sbe_v1_0.fill_px_exponent.dissect = function(buffer, offs
   local value = okx_okxdigital_private_sbe_v1_0.fill_px_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_px_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Px Mantissa
+
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa = {}
 
 -- Size: Fill Px Mantissa
@@ -727,12 +774,14 @@ okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.dissect = function(buffer, offs
   local value = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Px Mantissa Optional
+-- ***********************************************************************
+-- Fill Px Mantissa Optional: fillPxMantissa
+
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional = {}
 
 -- Size: Fill Px Mantissa Optional
@@ -758,12 +807,14 @@ okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.dissect = function(buf
   local value = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_mantissa_optional, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_mantissa_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Sz Exponent
+
 okx_okxdigital_private_sbe_v1_0.fill_sz_exponent = {}
 
 -- Size: Fill Sz Exponent
@@ -784,12 +835,14 @@ okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.dissect = function(buffer, offs
   local value = okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Sz Mantissa
+
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa = {}
 
 -- Size: Fill Sz Mantissa
@@ -810,12 +863,14 @@ okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.dissect = function(buffer, offs
   local value = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Sz Mantissa Optional
+-- ***********************************************************************
+-- Fill Sz Mantissa Optional: fillSzMantissa
+
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional = {}
 
 -- Size: Fill Sz Mantissa Optional
@@ -841,12 +896,14 @@ okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.dissect = function(buf
   local value = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_mantissa_optional, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_mantissa_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Time
+
 okx_okxdigital_private_sbe_v1_0.fill_time = {}
 
 -- Size: Fill Time
@@ -867,19 +924,21 @@ okx_okxdigital_private_sbe_v1_0.fill_time.dissect = function(buffer, offset, pac
 
   if value == Int64(0x00000000, 0x80000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Fill Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Inst Id Code
+
 okx_okxdigital_private_sbe_v1_0.inst_id_code = {}
 
 -- Size: Inst Id Code
@@ -900,12 +959,14 @@ okx_okxdigital_private_sbe_v1_0.inst_id_code.dissect = function(buffer, offset, 
   local value = okx_okxdigital_private_sbe_v1_0.inst_id_code.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.inst_id_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.inst_id_code, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.inst_id_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Id
+
 okx_okxdigital_private_sbe_v1_0.ord_id = {}
 
 -- Size: Ord Id
@@ -926,12 +987,14 @@ okx_okxdigital_private_sbe_v1_0.ord_id.dissect = function(buffer, offset, packet
   local value = okx_okxdigital_private_sbe_v1_0.ord_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.ord_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Px Exponent
+
 okx_okxdigital_private_sbe_v1_0.px_exponent = {}
 
 -- Size: Px Exponent
@@ -952,12 +1015,14 @@ okx_okxdigital_private_sbe_v1_0.px_exponent.dissect = function(buffer, offset, p
   local value = okx_okxdigital_private_sbe_v1_0.px_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.px_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.px_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.px_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Px Mantissa
+
 okx_okxdigital_private_sbe_v1_0.px_mantissa = {}
 
 -- Size: Px Mantissa
@@ -983,12 +1048,14 @@ okx_okxdigital_private_sbe_v1_0.px_mantissa.dissect = function(buffer, offset, p
   local value = okx_okxdigital_private_sbe_v1_0.px_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.px_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.px_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.px_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Req Id
+
 okx_okxdigital_private_sbe_v1_0.req_id = {}
 
 -- Size: Req Id
@@ -1014,12 +1081,14 @@ okx_okxdigital_private_sbe_v1_0.req_id.dissect = function(buffer, offset, packet
   local value = okx_okxdigital_private_sbe_v1_0.req_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.req_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.req_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Bypass Result
+
 okx_okxdigital_private_sbe_v1_0.risk_bypass_result = {}
 
 -- Size: Risk Bypass Result
@@ -1077,12 +1146,14 @@ okx_okxdigital_private_sbe_v1_0.risk_bypass_result.dissect = function(buffer, of
   local value = okx_okxdigital_private_sbe_v1_0.risk_bypass_result.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.risk_bypass_result.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.risk_bypass_result, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.risk_bypass_result, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema the message belongs to
+
 okx_okxdigital_private_sbe_v1_0.schema_id = {}
 
 -- Size: Schema Id
@@ -1107,12 +1178,14 @@ okx_okxdigital_private_sbe_v1_0.schema_id.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_private_sbe_v1_0.schema_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.schema_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 okx_okxdigital_private_sbe_v1_0.side = {}
 
 -- Size: Side
@@ -1138,12 +1211,14 @@ okx_okxdigital_private_sbe_v1_0.side.dissect = function(buffer, offset, packet, 
   local value = okx_okxdigital_private_sbe_v1_0.side.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.side, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- State
+
 okx_okxdigital_private_sbe_v1_0.state = {}
 
 -- Size: State
@@ -1172,12 +1247,14 @@ okx_okxdigital_private_sbe_v1_0.state.dissect = function(buffer, offset, packet,
   local value = okx_okxdigital_private_sbe_v1_0.state.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.state, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sz Exponent
+
 okx_okxdigital_private_sbe_v1_0.sz_exponent = {}
 
 -- Size: Sz Exponent
@@ -1198,12 +1275,14 @@ okx_okxdigital_private_sbe_v1_0.sz_exponent.dissect = function(buffer, offset, p
   local value = okx_okxdigital_private_sbe_v1_0.sz_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.sz_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.sz_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.sz_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sz Mantissa
+
 okx_okxdigital_private_sbe_v1_0.sz_mantissa = {}
 
 -- Size: Sz Mantissa
@@ -1229,12 +1308,14 @@ okx_okxdigital_private_sbe_v1_0.sz_mantissa.dissect = function(buffer, offset, p
   local value = okx_okxdigital_private_sbe_v1_0.sz_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.sz_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.sz_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.sz_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tag
+
 okx_okxdigital_private_sbe_v1_0.tag = {}
 
 -- Size: Tag
@@ -1260,12 +1341,14 @@ okx_okxdigital_private_sbe_v1_0.tag.dissect = function(buffer, offset, packet, p
   local value = okx_okxdigital_private_sbe_v1_0.tag.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.tag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.tag, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.tag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Td Mode
+
 okx_okxdigital_private_sbe_v1_0.td_mode = {}
 
 -- Size: Td Mode
@@ -1293,12 +1376,14 @@ okx_okxdigital_private_sbe_v1_0.td_mode.dissect = function(buffer, offset, packe
   local value = okx_okxdigital_private_sbe_v1_0.td_mode.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.td_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.td_mode, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.td_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template id of the message
+
 okx_okxdigital_private_sbe_v1_0.template_id = {}
 
 -- Size: Template Id
@@ -1324,12 +1409,14 @@ okx_okxdigital_private_sbe_v1_0.template_id.dissect = function(buffer, offset, p
   local value = okx_okxdigital_private_sbe_v1_0.template_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Id
+
 okx_okxdigital_private_sbe_v1_0.trade_id = {}
 
 -- Size: Trade Id
@@ -1350,12 +1437,14 @@ okx_okxdigital_private_sbe_v1_0.trade_id.dissect = function(buffer, offset, pack
   local value = okx_okxdigital_private_sbe_v1_0.trade_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.trade_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id Optional
+-- ***********************************************************************
+-- Trade Id Optional: tradeId
+
 okx_okxdigital_private_sbe_v1_0.trade_id_optional = {}
 
 -- Size: Trade Id Optional
@@ -1381,12 +1470,14 @@ okx_okxdigital_private_sbe_v1_0.trade_id_optional.dissect = function(buffer, off
   local value = okx_okxdigital_private_sbe_v1_0.trade_id_optional.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.trade_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.trade_id_optional, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.trade_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ts
+
 okx_okxdigital_private_sbe_v1_0.ts = {}
 
 -- Size: Ts
@@ -1407,12 +1498,14 @@ okx_okxdigital_private_sbe_v1_0.ts.dissect = function(buffer, offset, packet, pa
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- U Time
+
 okx_okxdigital_private_sbe_v1_0.u_time = {}
 
 -- Size: U Time
@@ -1433,12 +1526,14 @@ okx_okxdigital_private_sbe_v1_0.u_time.dissect = function(buffer, offset, packet
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 okx_okxdigital_private_sbe_v1_0.version = {}
 
 -- Size: Version
@@ -1463,7 +1558,7 @@ okx_okxdigital_private_sbe_v1_0.version.dissect = function(buffer, offset, packe
   local value = okx_okxdigital_private_sbe_v1_0.version.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.version, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1473,7 +1568,9 @@ end
 -- Dissect Okx OkxDigital Private Sbe 1.0
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Fills Channel Event Message
+
 okx_okxdigital_private_sbe_v1_0.fills_channel_event_message = {}
 
 -- Size: Fills Channel Event Message
@@ -1543,12 +1640,12 @@ end
 okx_okxdigital_private_sbe_v1_0.fills_channel_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fills_channel_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.fills_channel_event_message, buffer(offset, 0))
     local index = okx_okxdigital_private_sbe_v1_0.fills_channel_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_private_sbe_v1_0.fills_channel_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1557,7 +1654,9 @@ okx_okxdigital_private_sbe_v1_0.fills_channel_event_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Orders Channel Event Message
+
 okx_okxdigital_private_sbe_v1_0.orders_channel_event_message = {}
 
 -- Size: Orders Channel Event Message
@@ -1691,12 +1790,12 @@ end
 okx_okxdigital_private_sbe_v1_0.orders_channel_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.orders_channel_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.orders_channel_event_message, buffer(offset, 0))
     local index = okx_okxdigital_private_sbe_v1_0.orders_channel_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_private_sbe_v1_0.orders_channel_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1705,7 +1804,9 @@ okx_okxdigital_private_sbe_v1_0.orders_channel_event_message.dissect = function(
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 okx_okxdigital_private_sbe_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -1724,7 +1825,10 @@ okx_okxdigital_private_sbe_v1_0.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Okx Sbe message header — block length, template id, schema id and version of the
+-- message root
+
 okx_okxdigital_private_sbe_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -1762,12 +1866,12 @@ end
 okx_okxdigital_private_sbe_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.message_header, buffer(offset, 0))
     local index = okx_okxdigital_private_sbe_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_private_sbe_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1776,7 +1880,9 @@ okx_okxdigital_private_sbe_v1_0.message_header.dissect = function(buffer, offset
   end
 end
 
--- Sbe Message
+-- ***********************************************************************
+-- Sbe Message: Okx Sbe message
+
 okx_okxdigital_private_sbe_v1_0.sbe_message = {}
 
 -- Calculate size of: Sbe Message
@@ -1818,12 +1924,12 @@ end
 okx_okxdigital_private_sbe_v1_0.sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0.fields.sbe_message, buffer(offset, 0))
     local index = okx_okxdigital_private_sbe_v1_0.sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_private_sbe_v1_0.sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1832,7 +1938,9 @@ okx_okxdigital_private_sbe_v1_0.sbe_message.dissect = function(buffer, offset, p
   end
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Okx WebSocket binary frame payload: one Sbe message
+
 okx_okxdigital_private_sbe_v1_0.frame = {}
 
 -- Verify required size of WebSocket packet
@@ -1865,7 +1973,7 @@ function omi_okx_okxdigital_private_sbe_v1_0.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_okx_okxdigital_private_sbe_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_okx_okxdigital_private_sbe_v1_0, buffer(), omi_okx_okxdigital_private_sbe_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_okx_okxdigital_private_sbe_v1_0, buffer(), omi_okx_okxdigital_private_sbe_v1_0.description, "("..buffer:len().." Bytes)")
   return okx_okxdigital_private_sbe_v1_0.frame.dissect(buffer, packet, protocol)
 end
 

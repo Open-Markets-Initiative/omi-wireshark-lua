@@ -211,6 +211,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -304,7 +318,9 @@ end
 -- Finra Trace Btds144A Dfi 2.1 Fields
 -----------------------------------------------------------------------
 
--- Action
+-- ***********************************************************************
+-- Action: Describes what event is happening on the specific security
+
 finra_trace_btds144a_dfi_v2_1.action = {}
 
 -- Size: Action
@@ -330,12 +346,14 @@ finra_trace_btds144a_dfi_v2_1.action.dissect = function(buffer, offset, packet, 
   local value = finra_trace_btds144a_dfi_v2_1.action.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.action, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.action, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Administrative Message Type
+
 finra_trace_btds144a_dfi_v2_1.administrative_message_type = {}
 
 -- Size: Administrative Message Type
@@ -369,12 +387,15 @@ finra_trace_btds144a_dfi_v2_1.administrative_message_type.dissect = function(buf
   local value = finra_trace_btds144a_dfi_v2_1.administrative_message_type.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.administrative_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.administrative_message_type, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.administrative_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Advances All Securities
+-- ***********************************************************************
+-- Advances All Securities: The total number of issues where the closing price for the day is higher
+-- than the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.advances_all_securities = {}
 
 -- Size: Advances All Securities
@@ -394,25 +415,28 @@ finra_trace_btds144a_dfi_v2_1.advances_all_securities.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_all_securities, range, value, "Advances All Securities: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_all_securities, range, value, "Advances All Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_all_securities, range, value, "Advances All Securities: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_all_securities, range, value, "Advances All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Advances All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.advances_all_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_all_securities, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_all_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Advances Convertibles
+-- ***********************************************************************
+-- Advances Convertibles: The total number of issues where the closing price for the day is higher
+-- than the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.advances_convertibles = {}
 
 -- Size: Advances Convertibles
@@ -432,25 +456,28 @@ finra_trace_btds144a_dfi_v2_1.advances_convertibles.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_convertibles, range, value, "Advances Convertibles: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_convertibles, range, value, "Advances Convertibles: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_convertibles, range, value, "Advances Convertibles: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_convertibles, range, value, "Advances Convertibles: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Advances Convertibles is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.advances_convertibles.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_convertibles, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_convertibles, range, value, display)
 
   return offset + length, value
 end
 
--- Advances High Yield
+-- ***********************************************************************
+-- Advances High Yield: The total number of issues where the closing price for the day is higher
+-- than the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.advances_high_yield = {}
 
 -- Size: Advances High Yield
@@ -470,25 +497,28 @@ finra_trace_btds144a_dfi_v2_1.advances_high_yield.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_high_yield, range, value, "Advances High Yield: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_high_yield, range, value, "Advances High Yield: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_high_yield, range, value, "Advances High Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_high_yield, range, value, "Advances High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Advances High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.advances_high_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_high_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_high_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Advances Investment Grade
+-- ***********************************************************************
+-- Advances Investment Grade: The total number of issues where the closing price for the day is
+-- higher than the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.advances_investment_grade = {}
 
 -- Size: Advances Investment Grade
@@ -508,25 +538,28 @@ finra_trace_btds144a_dfi_v2_1.advances_investment_grade.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_investment_grade, range, value, "Advances Investment Grade: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_investment_grade, range, value, "Advances Investment Grade: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_investment_grade, range, value, "Advances Investment Grade: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_investment_grade, range, value, "Advances Investment Grade: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Advances Investment Grade is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.advances_investment_grade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.advances_investment_grade, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.advances_investment_grade, range, value, display)
 
   return offset + length, value
 end
 
--- As Of Indicator
+-- ***********************************************************************
+-- As Of Indicator: Populated if the transaction being reported is an As/Of trade, Reversal, Cancel
+-- or Correction from a prior business day
+
 finra_trace_btds144a_dfi_v2_1.as_of_indicator = {}
 
 -- Size: As Of Indicator
@@ -557,12 +590,14 @@ finra_trace_btds144a_dfi_v2_1.as_of_indicator.dissect = function(buffer, offset,
   local value = finra_trace_btds144a_dfi_v2_1.as_of_indicator.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.as_of_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.as_of_indicator, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.as_of_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Ats Indicator
+-- ***********************************************************************
+-- Ats Indicator: Populated if the transaction being reported is an Ats execution
+
 finra_trace_btds144a_dfi_v2_1.ats_indicator = {}
 
 -- Size: Ats Indicator
@@ -590,12 +625,14 @@ finra_trace_btds144a_dfi_v2_1.ats_indicator.dissect = function(buffer, offset, p
   local value = finra_trace_btds144a_dfi_v2_1.ats_indicator.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.ats_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.ats_indicator, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.ats_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Bsym
+-- ***********************************************************************
+-- Bsym: The Bloomberg identifier for the specific corporate bond
+
 finra_trace_btds144a_dfi_v2_1.bsym = {}
 
 -- Size: Bsym
@@ -613,12 +650,14 @@ finra_trace_btds144a_dfi_v2_1.bsym.dissect = function(buffer, offset, packet, pa
   local value = trim_right_spaces(range:string())
   local display = finra_trace_btds144a_dfi_v2_1.bsym.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.bsym, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.bsym, range, value, display)
 
   return offset + length, value
 end
 
--- Change Indicator
+-- ***********************************************************************
+-- Change Indicator: Describes the price change(s) that the transaction caused for the issue traded
+
 finra_trace_btds144a_dfi_v2_1.change_indicator = {}
 
 -- Size: Change Indicator
@@ -649,25 +688,27 @@ finra_trace_btds144a_dfi_v2_1.change_indicator.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Change Indicator is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.change_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.change_indicator, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.change_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Close Yield Direction
+-- ***********************************************************************
+-- Close Yield Direction: Indicates the yield direction for the Daily Close Yield field
+
 finra_trace_btds144a_dfi_v2_1.close_yield_direction = {}
 
 -- Size: Close Yield Direction
@@ -695,12 +736,15 @@ finra_trace_btds144a_dfi_v2_1.close_yield_direction.dissect = function(buffer, o
   local value = finra_trace_btds144a_dfi_v2_1.close_yield_direction.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.close_yield_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.close_yield_direction, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.close_yield_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Party Type
+-- ***********************************************************************
+-- Contra Party Type: Identifies the type of contra party which the reported trade was executed
+-- against
+
 finra_trace_btds144a_dfi_v2_1.contra_party_type = {}
 
 -- Size: Contra Party Type
@@ -728,12 +772,14 @@ finra_trace_btds144a_dfi_v2_1.contra_party_type.dissect = function(buffer, offse
   local value = finra_trace_btds144a_dfi_v2_1.contra_party_type.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.contra_party_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.contra_party_type, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.contra_party_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Control Message Type
+
 finra_trace_btds144a_dfi_v2_1.control_message_type = {}
 
 -- Size: Control Message Type
@@ -763,12 +809,14 @@ finra_trace_btds144a_dfi_v2_1.control_message_type.dissect = function(buffer, of
   local value = finra_trace_btds144a_dfi_v2_1.control_message_type.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.control_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.control_message_type, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.control_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages to follow this header
+
 finra_trace_btds144a_dfi_v2_1.count = {}
 
 -- Size: Count
@@ -789,12 +837,14 @@ finra_trace_btds144a_dfi_v2_1.count.dissect = function(buffer, offset, packet, p
   local value = finra_trace_btds144a_dfi_v2_1.count.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.count, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Cusip
+-- ***********************************************************************
+-- Cusip: The universal identifier for the specific bond as assigned by the Cusip Service Bureau
+
 finra_trace_btds144a_dfi_v2_1.cusip = {}
 
 -- Size: Cusip
@@ -812,12 +862,14 @@ finra_trace_btds144a_dfi_v2_1.cusip.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = finra_trace_btds144a_dfi_v2_1.cusip.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.cusip, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.cusip, range, value, display)
 
   return offset + length, value
 end
 
--- Daily Close Price
+-- ***********************************************************************
+-- Daily Close Price: The closing price reported for the specific bond for the day
+
 finra_trace_btds144a_dfi_v2_1.daily_close_price = {}
 
 -- Size: Daily Close Price
@@ -850,19 +902,21 @@ finra_trace_btds144a_dfi_v2_1.daily_close_price.dissect = function(buffer, offse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_close_price, range, value, "Daily Close Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_close_price, range, value, "Daily Close Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Daily Close Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.daily_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_close_price, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Daily Close Yield
+-- ***********************************************************************
+-- Daily Close Yield: The closing yield associated with the Daily Close Price
+
 finra_trace_btds144a_dfi_v2_1.daily_close_yield = {}
 
 -- Size: Daily Close Yield
@@ -895,19 +949,21 @@ finra_trace_btds144a_dfi_v2_1.daily_close_yield.dissect = function(buffer, offse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_close_yield, range, value, "Daily Close Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_close_yield, range, value, "Daily Close Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Daily Close Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.daily_close_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_close_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_close_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Daily High Price
+-- ***********************************************************************
+-- Daily High Price: The high price reported for the specific bond for the day
+
 finra_trace_btds144a_dfi_v2_1.daily_high_price = {}
 
 -- Size: Daily High Price
@@ -940,19 +996,21 @@ finra_trace_btds144a_dfi_v2_1.daily_high_price.dissect = function(buffer, offset
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_high_price, range, value, "Daily High Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_high_price, range, value, "Daily High Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Daily High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.daily_high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_high_price, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Daily High Yield
+-- ***********************************************************************
+-- Daily High Yield: The high yield associated with the Daily High Price
+
 finra_trace_btds144a_dfi_v2_1.daily_high_yield = {}
 
 -- Size: Daily High Yield
@@ -985,19 +1043,21 @@ finra_trace_btds144a_dfi_v2_1.daily_high_yield.dissect = function(buffer, offset
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_high_yield, range, value, "Daily High Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_high_yield, range, value, "Daily High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Daily High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.daily_high_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_high_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_high_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Daily Low Price
+-- ***********************************************************************
+-- Daily Low Price: The low price reported for the specific bond for the day
+
 finra_trace_btds144a_dfi_v2_1.daily_low_price = {}
 
 -- Size: Daily Low Price
@@ -1030,19 +1090,21 @@ finra_trace_btds144a_dfi_v2_1.daily_low_price.dissect = function(buffer, offset,
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_low_price, range, value, "Daily Low Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_low_price, range, value, "Daily Low Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Daily Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.daily_low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_low_price, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Daily Low Yield
+-- ***********************************************************************
+-- Daily Low Yield: The low yield associated with the Daily Low Price
+
 finra_trace_btds144a_dfi_v2_1.daily_low_yield = {}
 
 -- Size: Daily Low Yield
@@ -1075,19 +1137,21 @@ finra_trace_btds144a_dfi_v2_1.daily_low_yield.dissect = function(buffer, offset,
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_low_yield, range, value, "Daily Low Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_low_yield, range, value, "Daily Low Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Daily Low Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.daily_low_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_low_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_low_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Day
+-- ***********************************************************************
+-- Day: The day of the month the transaction occurred
+
 finra_trace_btds144a_dfi_v2_1.day = {}
 
 -- Size: Day
@@ -1107,25 +1171,28 @@ finra_trace_btds144a_dfi_v2_1.day.dissect = function(buffer, offset, packet, par
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.day, range, value, "Day: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.day, range, value, "Day: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.day, range, value, "Day: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.day, range, value, "Day: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.day, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.day, range, value, display)
 
   return offset + length, value
 end
 
--- Declines All Securities
+-- ***********************************************************************
+-- Declines All Securities: The total number of issues where the closing price for the day is lower
+-- than the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.declines_all_securities = {}
 
 -- Size: Declines All Securities
@@ -1145,25 +1212,28 @@ finra_trace_btds144a_dfi_v2_1.declines_all_securities.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_all_securities, range, value, "Declines All Securities: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_all_securities, range, value, "Declines All Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_all_securities, range, value, "Declines All Securities: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_all_securities, range, value, "Declines All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Declines All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.declines_all_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_all_securities, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_all_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Declines Convertibles
+-- ***********************************************************************
+-- Declines Convertibles: The total number of issues where the closing price for the day is lower
+-- than the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.declines_convertibles = {}
 
 -- Size: Declines Convertibles
@@ -1183,25 +1253,28 @@ finra_trace_btds144a_dfi_v2_1.declines_convertibles.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_convertibles, range, value, "Declines Convertibles: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_convertibles, range, value, "Declines Convertibles: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_convertibles, range, value, "Declines Convertibles: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_convertibles, range, value, "Declines Convertibles: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Declines Convertibles is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.declines_convertibles.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_convertibles, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_convertibles, range, value, display)
 
   return offset + length, value
 end
 
--- Declines High Yield
+-- ***********************************************************************
+-- Declines High Yield: The total number of issues where the closing price for the day is lower than
+-- the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.declines_high_yield = {}
 
 -- Size: Declines High Yield
@@ -1221,25 +1294,28 @@ finra_trace_btds144a_dfi_v2_1.declines_high_yield.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_high_yield, range, value, "Declines High Yield: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_high_yield, range, value, "Declines High Yield: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_high_yield, range, value, "Declines High Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_high_yield, range, value, "Declines High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Declines High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.declines_high_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_high_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_high_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Declines Investment Grade
+-- ***********************************************************************
+-- Declines Investment Grade: The total number of issues where the closing price for the day is
+-- lower than the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.declines_investment_grade = {}
 
 -- Size: Declines Investment Grade
@@ -1259,25 +1335,28 @@ finra_trace_btds144a_dfi_v2_1.declines_investment_grade.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_investment_grade, range, value, "Declines Investment Grade: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_investment_grade, range, value, "Declines Investment Grade: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_investment_grade, range, value, "Declines Investment Grade: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_investment_grade, range, value, "Declines Investment Grade: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Declines Investment Grade is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.declines_investment_grade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.declines_investment_grade, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.declines_investment_grade, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week High All Securities
+-- ***********************************************************************
+-- Fifty Two Week High All Securities: The total number of issues where the closing price for the
+-- day is higher than a prior closing price within the past 52 business weeks
+
 finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_all_securities = {}
 
 -- Size: Fifty Two Week High All Securities
@@ -1297,25 +1376,28 @@ finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_all_securities.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_all_securities, range, value, "Fifty Two Week High All Securities: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_all_securities, range, value, "Fifty Two Week High All Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_all_securities, range, value, "Fifty Two Week High All Securities: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_all_securities, range, value, "Fifty Two Week High All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Fifty Two Week High All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_all_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_all_securities, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_all_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week High Convertibles
+-- ***********************************************************************
+-- Fifty Two Week High Convertibles: The total number of issues where the closing price for the day
+-- is higher than a prior closing price within the past 52 business weeks
+
 finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_convertibles = {}
 
 -- Size: Fifty Two Week High Convertibles
@@ -1335,25 +1417,28 @@ finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_convertibles.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_convertibles, range, value, "Fifty Two Week High Convertibles: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_convertibles, range, value, "Fifty Two Week High Convertibles: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_convertibles, range, value, "Fifty Two Week High Convertibles: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_convertibles, range, value, "Fifty Two Week High Convertibles: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Fifty Two Week High Convertibles is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_convertibles.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_convertibles, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_convertibles, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week High High Yield
+-- ***********************************************************************
+-- Fifty Two Week High High Yield: The total number of issues where the closing price for the day is
+-- higher than a prior closing price within the past 52 business weeks
+
 finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_high_yield = {}
 
 -- Size: Fifty Two Week High High Yield
@@ -1373,25 +1458,28 @@ finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_high_yield.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_high_yield, range, value, "Fifty Two Week High High Yield: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_high_yield, range, value, "Fifty Two Week High High Yield: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_high_yield, range, value, "Fifty Two Week High High Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_high_yield, range, value, "Fifty Two Week High High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Fifty Two Week High High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_high_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_high_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_high_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week High Investment Grade
+-- ***********************************************************************
+-- Fifty Two Week High Investment Grade: The total number of issues where the closing price for the
+-- day is higher than a prior closing price within the past 52 business weeks
+
 finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_investment_grade = {}
 
 -- Size: Fifty Two Week High Investment Grade
@@ -1411,25 +1499,28 @@ finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_investment_grade.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_investment_grade, range, value, "Fifty Two Week High Investment Grade: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_investment_grade, range, value, "Fifty Two Week High Investment Grade: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_investment_grade, range, value, "Fifty Two Week High Investment Grade: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_investment_grade, range, value, "Fifty Two Week High Investment Grade: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Fifty Two Week High Investment Grade is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.fifty_two_week_high_investment_grade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_investment_grade, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_high_investment_grade, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Low All Securities
+-- ***********************************************************************
+-- Fifty Two Week Low All Securities: The total number of issues where the closing price for the day
+-- is lower than a prior closing price within the past 52 business weeks
+
 finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_all_securities = {}
 
 -- Size: Fifty Two Week Low All Securities
@@ -1449,25 +1540,28 @@ finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_all_securities.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_all_securities, range, value, "Fifty Two Week Low All Securities: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_all_securities, range, value, "Fifty Two Week Low All Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_all_securities, range, value, "Fifty Two Week Low All Securities: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_all_securities, range, value, "Fifty Two Week Low All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_all_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_all_securities, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_all_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Low Convertibles
+-- ***********************************************************************
+-- Fifty Two Week Low Convertibles: The total number of issues where the closing price for the day
+-- is lower than a prior closing price within the past 52 business weeks
+
 finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_convertibles = {}
 
 -- Size: Fifty Two Week Low Convertibles
@@ -1487,25 +1581,28 @@ finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_convertibles.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_convertibles, range, value, "Fifty Two Week Low Convertibles: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_convertibles, range, value, "Fifty Two Week Low Convertibles: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_convertibles, range, value, "Fifty Two Week Low Convertibles: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_convertibles, range, value, "Fifty Two Week Low Convertibles: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low Convertibles is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_convertibles.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_convertibles, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_convertibles, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Low High Yield
+-- ***********************************************************************
+-- Fifty Two Week Low High Yield: The total number of issues where the closing price for the day is
+-- lower than a prior closing price within the past 52 business weeks
+
 finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_high_yield = {}
 
 -- Size: Fifty Two Week Low High Yield
@@ -1525,25 +1622,28 @@ finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_high_yield.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_high_yield, range, value, "Fifty Two Week Low High Yield: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_high_yield, range, value, "Fifty Two Week Low High Yield: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_high_yield, range, value, "Fifty Two Week Low High Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_high_yield, range, value, "Fifty Two Week Low High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_high_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_high_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_high_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Low Investment Grade
+-- ***********************************************************************
+-- Fifty Two Week Low Investment Grade: The total number of issues where the closing price for the
+-- day is lower than a prior closing price within the past 52 business weeks
+
 finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_investment_grade = {}
 
 -- Size: Fifty Two Week Low Investment Grade
@@ -1563,25 +1663,27 @@ finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_investment_grade.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_investment_grade, range, value, "Fifty Two Week Low Investment Grade: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_investment_grade, range, value, "Fifty Two Week Low Investment Grade: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_investment_grade, range, value, "Fifty Two Week Low Investment Grade: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_investment_grade, range, value, "Fifty Two Week Low Investment Grade: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low Investment Grade is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.fifty_two_week_low_investment_grade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_investment_grade, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.fifty_two_week_low_investment_grade, range, value, display)
 
   return offset + length, value
 end
 
--- Future Use
+-- ***********************************************************************
+-- Future Use: Reserved for future use
+
 finra_trace_btds144a_dfi_v2_1.future_use = {}
 
 -- Size: Future Use
@@ -1599,12 +1701,14 @@ finra_trace_btds144a_dfi_v2_1.future_use.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = finra_trace_btds144a_dfi_v2_1.future_use.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.future_use, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.future_use, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Reason
+-- ***********************************************************************
+-- Halt Reason: Describes the specific reason for a halt being placed on a bond issue
+
 finra_trace_btds144a_dfi_v2_1.halt_reason = {}
 
 -- Size: Halt Reason
@@ -1631,12 +1735,15 @@ finra_trace_btds144a_dfi_v2_1.halt_reason.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = finra_trace_btds144a_dfi_v2_1.halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.halt_reason, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: The current highest price for which the specified bond issue was traded for the
+-- current day
+
 finra_trace_btds144a_dfi_v2_1.high_price = {}
 
 -- Size: High Price
@@ -1669,19 +1776,21 @@ finra_trace_btds144a_dfi_v2_1.high_price.dissect = function(buffer, offset, pack
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.high_price, range, value, "High Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.high_price, range, value, "High Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.high_price, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- High Yield
+-- ***********************************************************************
+-- High Yield: The yield associated with the high price of the day
+
 finra_trace_btds144a_dfi_v2_1.high_yield = {}
 
 -- Size: High Yield
@@ -1714,19 +1823,21 @@ finra_trace_btds144a_dfi_v2_1.high_yield.dissect = function(buffer, offset, pack
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.high_yield, range, value, "High Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.high_yield, range, value, "High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.high_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.high_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.high_yield, range, value, display)
 
   return offset + length, value
 end
 
--- High Yield Direction
+-- ***********************************************************************
+-- High Yield Direction: Indicates the yield direction for the High Price Yield field
+
 finra_trace_btds144a_dfi_v2_1.high_yield_direction = {}
 
 -- Size: High Yield Direction
@@ -1754,12 +1865,14 @@ finra_trace_btds144a_dfi_v2_1.high_yield_direction.dissect = function(buffer, of
   local value = finra_trace_btds144a_dfi_v2_1.high_yield_direction.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.high_yield_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.high_yield_direction, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.high_yield_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Hour
+-- ***********************************************************************
+-- Hour: The hour of the day the transaction occurred in military time
+
 finra_trace_btds144a_dfi_v2_1.hour = {}
 
 -- Size: Hour
@@ -1779,25 +1892,27 @@ finra_trace_btds144a_dfi_v2_1.hour.dissect = function(buffer, offset, packet, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.hour, range, value, "Hour: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.hour, range, value, "Hour: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.hour, range, value, "Hour: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.hour, range, value, "Hour: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Hour is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.hour.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.hour, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.hour, range, value, display)
 
   return offset + length, value
 end
 
--- Issuer
+-- ***********************************************************************
+-- Issuer: The name of the corporation or agency that issued the security
+
 finra_trace_btds144a_dfi_v2_1.issuer = {}
 
 -- Size: Issuer
@@ -1815,12 +1930,14 @@ finra_trace_btds144a_dfi_v2_1.issuer.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = finra_trace_btds144a_dfi_v2_1.issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.issuer, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.issuer, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sale Price
+-- ***********************************************************************
+-- Last Sale Price: The last sale price reported for the specific bond for the day
+
 finra_trace_btds144a_dfi_v2_1.last_sale_price = {}
 
 -- Size: Last Sale Price
@@ -1853,19 +1970,21 @@ finra_trace_btds144a_dfi_v2_1.last_sale_price.dissect = function(buffer, offset,
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_price, range, value, "Last Sale Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_price, range, value, "Last Sale Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Last Sale Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.last_sale_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_price, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sale Yield
+-- ***********************************************************************
+-- Last Sale Yield: The yield associated with the last price of the day
+
 finra_trace_btds144a_dfi_v2_1.last_sale_yield = {}
 
 -- Size: Last Sale Yield
@@ -1898,19 +2017,21 @@ finra_trace_btds144a_dfi_v2_1.last_sale_yield.dissect = function(buffer, offset,
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_yield, range, value, "Last Sale Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_yield, range, value, "Last Sale Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Last Sale Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.last_sale_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sale Yield Direction
+-- ***********************************************************************
+-- Last Sale Yield Direction: Indicates the yield direction for the Last Sale Yield field
+
 finra_trace_btds144a_dfi_v2_1.last_sale_yield_direction = {}
 
 -- Size: Last Sale Yield Direction
@@ -1938,12 +2059,14 @@ finra_trace_btds144a_dfi_v2_1.last_sale_yield_direction.dissect = function(buffe
   local value = finra_trace_btds144a_dfi_v2_1.last_sale_yield_direction.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.last_sale_yield_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_yield_direction, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.last_sale_yield_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of data message not including this field
+
 finra_trace_btds144a_dfi_v2_1.length = {}
 
 -- Size: Length
@@ -1964,12 +2087,14 @@ finra_trace_btds144a_dfi_v2_1.length.dissect = function(buffer, offset, packet, 
   local value = finra_trace_btds144a_dfi_v2_1.length.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.length, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: The current low price for which the specified bond issue was traded for the day
+
 finra_trace_btds144a_dfi_v2_1.low_price = {}
 
 -- Size: Low Price
@@ -2002,19 +2127,21 @@ finra_trace_btds144a_dfi_v2_1.low_price.dissect = function(buffer, offset, packe
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.low_price, range, value, "Low Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.low_price, range, value, "Low Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.low_price, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Low Yield
+-- ***********************************************************************
+-- Low Yield: The yield associated with the low price of the day
+
 finra_trace_btds144a_dfi_v2_1.low_yield = {}
 
 -- Size: Low Yield
@@ -2047,19 +2174,21 @@ finra_trace_btds144a_dfi_v2_1.low_yield.dissect = function(buffer, offset, packe
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.low_yield, range, value, "Low Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.low_yield, range, value, "Low Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Low Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.low_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.low_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.low_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Low Yield Direction
+-- ***********************************************************************
+-- Low Yield Direction: Indicates the yield direction for the Low Price field
+
 finra_trace_btds144a_dfi_v2_1.low_yield_direction = {}
 
 -- Size: Low Yield Direction
@@ -2087,12 +2216,14 @@ finra_trace_btds144a_dfi_v2_1.low_yield_direction.dissect = function(buffer, off
   local value = finra_trace_btds144a_dfi_v2_1.low_yield_direction.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.low_yield_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.low_yield_direction, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.low_yield_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Market Center Originator Id
+-- ***********************************************************************
+-- Market Center Originator Id: Indicates the market center or exchange that originated the message
+
 finra_trace_btds144a_dfi_v2_1.market_center_originator_id = {}
 
 -- Size: Market Center Originator Id
@@ -2117,12 +2248,14 @@ finra_trace_btds144a_dfi_v2_1.market_center_originator_id.dissect = function(buf
   local value = finra_trace_btds144a_dfi_v2_1.market_center_originator_id.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.market_center_originator_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_center_originator_id, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_center_originator_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Category
+
 finra_trace_btds144a_dfi_v2_1.message_category = {}
 
 -- Size: Message Category
@@ -2149,12 +2282,14 @@ finra_trace_btds144a_dfi_v2_1.message_category.dissect = function(buffer, offset
   local value = finra_trace_btds144a_dfi_v2_1.message_category.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.message_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.message_category, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.message_category, range, value, display)
 
   return offset + length, value
 end
 
--- Minute
+-- ***********************************************************************
+-- Minute: The minute of the hour the transaction occurred
+
 finra_trace_btds144a_dfi_v2_1.minute = {}
 
 -- Size: Minute
@@ -2174,25 +2309,27 @@ finra_trace_btds144a_dfi_v2_1.minute.dissect = function(buffer, offset, packet, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.minute, range, value, "Minute: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.minute, range, value, "Minute: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.minute, range, value, "Minute: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.minute, range, value, "Minute: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Minute is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.minute.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.minute, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.minute, range, value, display)
 
   return offset + length, value
 end
 
--- Month
+-- ***********************************************************************
+-- Month: The month the transaction occurred
+
 finra_trace_btds144a_dfi_v2_1.month = {}
 
 -- Size: Month
@@ -2212,25 +2349,28 @@ finra_trace_btds144a_dfi_v2_1.month.dissect = function(buffer, offset, packet, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.month, range, value, "Month: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.month, range, value, "Month: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.month, range, value, "Month: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.month, range, value, "Month: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Month is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.month, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.month, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Identifier
+-- ***********************************************************************
+-- Original Trade Identifier: Indicates the id of the original outbound message for the transaction
+-- being reversed
+
 finra_trace_btds144a_dfi_v2_1.original_trade_identifier = {}
 
 -- Size: Original Trade Identifier
@@ -2250,25 +2390,28 @@ finra_trace_btds144a_dfi_v2_1.original_trade_identifier.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Original Trade Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.original_trade_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.original_trade_identifier, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.original_trade_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The bond price inclusive of any commission, mark-ups, and/or mark-downs reported by the
+-- sell-side firm
+
 finra_trace_btds144a_dfi_v2_1.price = {}
 
 -- Size: Price
@@ -2301,19 +2444,21 @@ finra_trace_btds144a_dfi_v2_1.price.dissect = function(buffer, offset, packet, p
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.price, range, value, "Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.price, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The par value volume of the transaction
+
 finra_trace_btds144a_dfi_v2_1.quantity = {}
 
 -- Size: Quantity
@@ -2331,12 +2476,14 @@ finra_trace_btds144a_dfi_v2_1.quantity.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = finra_trace_btds144a_dfi_v2_1.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.quantity, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Indicator
+-- ***********************************************************************
+-- Quantity Indicator: Indicates if the quantity reported is actual or estimated
+
 finra_trace_btds144a_dfi_v2_1.quantity_indicator = {}
 
 -- Size: Quantity Indicator
@@ -2362,12 +2509,14 @@ finra_trace_btds144a_dfi_v2_1.quantity_indicator.dissect = function(buffer, offs
   local value = finra_trace_btds144a_dfi_v2_1.quantity_indicator.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.quantity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.quantity_indicator, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.quantity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Remuneration
+-- ***********************************************************************
+-- Remuneration: Identifies if the reported trade price includes remuneration
+
 finra_trace_btds144a_dfi_v2_1.remuneration = {}
 
 -- Size: Remuneration
@@ -2401,12 +2550,14 @@ finra_trace_btds144a_dfi_v2_1.remuneration.dissect = function(buffer, offset, pa
   local value = finra_trace_btds144a_dfi_v2_1.remuneration.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.remuneration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.remuneration, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.remuneration, range, value, display)
 
   return offset + length, value
 end
 
--- Report Function
+-- ***********************************************************************
+-- Report Function: Indicates if the transaction being disseminated is being taken out
+
 finra_trace_btds144a_dfi_v2_1.report_function = {}
 
 -- Size: Report Function
@@ -2433,12 +2584,14 @@ finra_trace_btds144a_dfi_v2_1.report_function.dissect = function(buffer, offset,
   local value = finra_trace_btds144a_dfi_v2_1.report_function.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.report_function.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.report_function, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.report_function, range, value, display)
 
   return offset + length, value
 end
 
--- Reporting Party Type
+-- ***********************************************************************
+-- Reporting Party Type: Identifies the type of entity that reported the trade
+
 finra_trace_btds144a_dfi_v2_1.reporting_party_type = {}
 
 -- Size: Reporting Party Type
@@ -2464,12 +2617,15 @@ finra_trace_btds144a_dfi_v2_1.reporting_party_type.dissect = function(buffer, of
   local value = finra_trace_btds144a_dfi_v2_1.reporting_party_type.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.reporting_party_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.reporting_party_type, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.reporting_party_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sale Condition 3
+-- ***********************************************************************
+-- Sale Condition 3: Indicates if there are any special conditions or modifiers applicable to the
+-- trade transaction
+
 finra_trace_btds144a_dfi_v2_1.sale_condition_3 = {}
 
 -- Size: Sale Condition 3
@@ -2503,12 +2659,14 @@ finra_trace_btds144a_dfi_v2_1.sale_condition_3.dissect = function(buffer, offset
   local value = finra_trace_btds144a_dfi_v2_1.sale_condition_3.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.sale_condition_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.sale_condition_3, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.sale_condition_3, range, value, display)
 
   return offset + length, value
 end
 
--- Sale Condition 4
+-- ***********************************************************************
+-- Sale Condition 4: Describes a second sale condition that is applicable to the trade
+
 finra_trace_btds144a_dfi_v2_1.sale_condition_4 = {}
 
 -- Size: Sale Condition 4
@@ -2539,12 +2697,14 @@ finra_trace_btds144a_dfi_v2_1.sale_condition_4.dissect = function(buffer, offset
   local value = finra_trace_btds144a_dfi_v2_1.sale_condition_4.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.sale_condition_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.sale_condition_4, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.sale_condition_4, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: The second of the minute the transaction occurred
+
 finra_trace_btds144a_dfi_v2_1.second = {}
 
 -- Size: Second
@@ -2564,25 +2724,27 @@ finra_trace_btds144a_dfi_v2_1.second.dissect = function(buffer, offset, packet, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.second, range, value, "Second: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.second, range, value, "Second: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.second, range, value, "Second: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.second, range, value, "Second: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Second is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.second, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 finra_trace_btds144a_dfi_v2_1.sequence = {}
 
 -- Size: Sequence
@@ -2603,12 +2765,14 @@ finra_trace_btds144a_dfi_v2_1.sequence.dissect = function(buffer, offset, packet
   local value = finra_trace_btds144a_dfi_v2_1.sequence.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.sequence, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session the payload relates to
+
 finra_trace_btds144a_dfi_v2_1.session = {}
 
 -- Size: Session
@@ -2629,12 +2793,14 @@ finra_trace_btds144a_dfi_v2_1.session.dissect = function(buffer, offset, packet,
   local value = finra_trace_btds144a_dfi_v2_1.session.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.session, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Identifies the side from the reporting party's perspective
+
 finra_trace_btds144a_dfi_v2_1.side = {}
 
 -- Size: Side
@@ -2660,12 +2826,15 @@ finra_trace_btds144a_dfi_v2_1.side.dissect = function(buffer, offset, packet, pa
   local value = finra_trace_btds144a_dfi_v2_1.side.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.side, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Special Price Indicator
+-- ***********************************************************************
+-- Special Price Indicator: Indicates the existence of a special trade condition that impacted the
+-- execution price
+
 finra_trace_btds144a_dfi_v2_1.special_price_indicator = {}
 
 -- Size: Special Price Indicator
@@ -2693,12 +2862,14 @@ finra_trace_btds144a_dfi_v2_1.special_price_indicator.dissect = function(buffer,
   local value = finra_trace_btds144a_dfi_v2_1.special_price_indicator.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.special_price_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.special_price_indicator, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.special_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Product Type
+-- ***********************************************************************
+-- Sub Product Type: Identifies the type of debt security traded
+
 finra_trace_btds144a_dfi_v2_1.sub_product_type = {}
 
 -- Size: Sub Product Type
@@ -2722,12 +2893,14 @@ finra_trace_btds144a_dfi_v2_1.sub_product_type.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = finra_trace_btds144a_dfi_v2_1.sub_product_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.sub_product_type, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.sub_product_type, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: The bond issue symbol as assigned by Finra for Trace trade reporting purposes
+
 finra_trace_btds144a_dfi_v2_1.symbol = {}
 
 -- Size: Symbol
@@ -2745,12 +2918,14 @@ finra_trace_btds144a_dfi_v2_1.symbol.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = finra_trace_btds144a_dfi_v2_1.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.symbol, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Text
+
 finra_trace_btds144a_dfi_v2_1.text = {}
 
 -- Display: Text
@@ -2764,12 +2939,14 @@ finra_trace_btds144a_dfi_v2_1.text.dissect = function(buffer, offset, packet, pa
   local value = range:string()
   local display = finra_trace_btds144a_dfi_v2_1.text.display(value, packet, parent, size)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.text, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.text, range, value, display)
 
   return offset + size, value
 end
 
--- Total Number Of Transactions Affiliate Buy
+-- ***********************************************************************
+-- Total Number Of Transactions Affiliate Buy: The total number of valid trades reported on the day
+
 finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_affiliate_buy = {}
 
 -- Size: Total Number Of Transactions Affiliate Buy
@@ -2789,25 +2966,27 @@ finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_affiliate_buy.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_buy, range, value, "Total Number Of Transactions Affiliate Buy: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_buy, range, value, "Total Number Of Transactions Affiliate Buy: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_buy, range, value, "Total Number Of Transactions Affiliate Buy: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_buy, range, value, "Total Number Of Transactions Affiliate Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Affiliate Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_affiliate_buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_buy, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_buy, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Transactions Affiliate Sell
+-- ***********************************************************************
+-- Total Number Of Transactions Affiliate Sell: The total number of valid trades reported on the day
+
 finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_affiliate_sell = {}
 
 -- Size: Total Number Of Transactions Affiliate Sell
@@ -2827,25 +3006,27 @@ finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_affiliate_sell.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_sell, range, value, "Total Number Of Transactions Affiliate Sell: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_sell, range, value, "Total Number Of Transactions Affiliate Sell: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_sell, range, value, "Total Number Of Transactions Affiliate Sell: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_sell, range, value, "Total Number Of Transactions Affiliate Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Affiliate Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_affiliate_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_sell, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_affiliate_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Transactions All Securities
+-- ***********************************************************************
+-- Total Number Of Transactions All Securities: The total number of valid trades reported on the day
+
 finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_all_securities = {}
 
 -- Size: Total Number Of Transactions All Securities
@@ -2865,25 +3046,27 @@ finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_all_securities.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_all_securities, range, value, "Total Number Of Transactions All Securities: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_all_securities, range, value, "Total Number Of Transactions All Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_all_securities, range, value, "Total Number Of Transactions All Securities: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_all_securities, range, value, "Total Number Of Transactions All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_all_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_all_securities, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_all_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Transactions Customer Buy
+-- ***********************************************************************
+-- Total Number Of Transactions Customer Buy: The total number of valid trades reported on the day
+
 finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_customer_buy = {}
 
 -- Size: Total Number Of Transactions Customer Buy
@@ -2903,25 +3086,27 @@ finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_customer_buy.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_buy, range, value, "Total Number Of Transactions Customer Buy: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_buy, range, value, "Total Number Of Transactions Customer Buy: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_buy, range, value, "Total Number Of Transactions Customer Buy: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_buy, range, value, "Total Number Of Transactions Customer Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Customer Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_customer_buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_buy, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_buy, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Transactions Customer Sell
+-- ***********************************************************************
+-- Total Number Of Transactions Customer Sell: The total number of valid trades reported on the day
+
 finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_customer_sell = {}
 
 -- Size: Total Number Of Transactions Customer Sell
@@ -2941,25 +3126,27 @@ finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_customer_sell.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_sell, range, value, "Total Number Of Transactions Customer Sell: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_sell, range, value, "Total Number Of Transactions Customer Sell: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_sell, range, value, "Total Number Of Transactions Customer Sell: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_sell, range, value, "Total Number Of Transactions Customer Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Customer Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_customer_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_sell, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_customer_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Transactions Inter Dealer
+-- ***********************************************************************
+-- Total Number Of Transactions Inter Dealer: The total number of valid trades reported on the day
+
 finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_inter_dealer = {}
 
 -- Size: Total Number Of Transactions Inter Dealer
@@ -2979,25 +3166,27 @@ finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_inter_dealer.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_inter_dealer, range, value, "Total Number Of Transactions Inter Dealer: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_inter_dealer, range, value, "Total Number Of Transactions Inter Dealer: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_inter_dealer, range, value, "Total Number Of Transactions Inter Dealer: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_inter_dealer, range, value, "Total Number Of Transactions Inter Dealer: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Inter Dealer is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_number_of_transactions_inter_dealer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_inter_dealer, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_number_of_transactions_inter_dealer, range, value, display)
 
   return offset + length, value
 end
 
--- Total Securities Traded Affiliate Buy
+-- ***********************************************************************
+-- Total Securities Traded Affiliate Buy: The total number of issues traded on the day
+
 finra_trace_btds144a_dfi_v2_1.total_securities_traded_affiliate_buy = {}
 
 -- Size: Total Securities Traded Affiliate Buy
@@ -3017,25 +3206,27 @@ finra_trace_btds144a_dfi_v2_1.total_securities_traded_affiliate_buy.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_buy, range, value, "Total Securities Traded Affiliate Buy: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_buy, range, value, "Total Securities Traded Affiliate Buy: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_buy, range, value, "Total Securities Traded Affiliate Buy: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_buy, range, value, "Total Securities Traded Affiliate Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Securities Traded Affiliate Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_securities_traded_affiliate_buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_buy, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_buy, range, value, display)
 
   return offset + length, value
 end
 
--- Total Securities Traded Affiliate Sell
+-- ***********************************************************************
+-- Total Securities Traded Affiliate Sell: The total number of issues traded on the day
+
 finra_trace_btds144a_dfi_v2_1.total_securities_traded_affiliate_sell = {}
 
 -- Size: Total Securities Traded Affiliate Sell
@@ -3055,25 +3246,27 @@ finra_trace_btds144a_dfi_v2_1.total_securities_traded_affiliate_sell.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_sell, range, value, "Total Securities Traded Affiliate Sell: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_sell, range, value, "Total Securities Traded Affiliate Sell: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_sell, range, value, "Total Securities Traded Affiliate Sell: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_sell, range, value, "Total Securities Traded Affiliate Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Securities Traded Affiliate Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_securities_traded_affiliate_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_sell, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_affiliate_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Total Securities Traded All Securities
+-- ***********************************************************************
+-- Total Securities Traded All Securities: The total number of issues traded on the day
+
 finra_trace_btds144a_dfi_v2_1.total_securities_traded_all_securities = {}
 
 -- Size: Total Securities Traded All Securities
@@ -3093,25 +3286,27 @@ finra_trace_btds144a_dfi_v2_1.total_securities_traded_all_securities.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_all_securities, range, value, "Total Securities Traded All Securities: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_all_securities, range, value, "Total Securities Traded All Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_all_securities, range, value, "Total Securities Traded All Securities: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_all_securities, range, value, "Total Securities Traded All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Securities Traded All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_securities_traded_all_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_all_securities, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_all_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Total Securities Traded Convertibles
+-- ***********************************************************************
+-- Total Securities Traded Convertibles: The total number of issues traded on the day
+
 finra_trace_btds144a_dfi_v2_1.total_securities_traded_convertibles = {}
 
 -- Size: Total Securities Traded Convertibles
@@ -3131,25 +3326,27 @@ finra_trace_btds144a_dfi_v2_1.total_securities_traded_convertibles.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_convertibles, range, value, "Total Securities Traded Convertibles: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_convertibles, range, value, "Total Securities Traded Convertibles: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_convertibles, range, value, "Total Securities Traded Convertibles: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_convertibles, range, value, "Total Securities Traded Convertibles: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Securities Traded Convertibles is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_securities_traded_convertibles.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_convertibles, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_convertibles, range, value, display)
 
   return offset + length, value
 end
 
--- Total Securities Traded Customer Buy
+-- ***********************************************************************
+-- Total Securities Traded Customer Buy: The total number of issues traded on the day
+
 finra_trace_btds144a_dfi_v2_1.total_securities_traded_customer_buy = {}
 
 -- Size: Total Securities Traded Customer Buy
@@ -3169,25 +3366,27 @@ finra_trace_btds144a_dfi_v2_1.total_securities_traded_customer_buy.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_buy, range, value, "Total Securities Traded Customer Buy: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_buy, range, value, "Total Securities Traded Customer Buy: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_buy, range, value, "Total Securities Traded Customer Buy: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_buy, range, value, "Total Securities Traded Customer Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Securities Traded Customer Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_securities_traded_customer_buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_buy, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_buy, range, value, display)
 
   return offset + length, value
 end
 
--- Total Securities Traded Customer Sell
+-- ***********************************************************************
+-- Total Securities Traded Customer Sell: The total number of issues traded on the day
+
 finra_trace_btds144a_dfi_v2_1.total_securities_traded_customer_sell = {}
 
 -- Size: Total Securities Traded Customer Sell
@@ -3207,25 +3406,27 @@ finra_trace_btds144a_dfi_v2_1.total_securities_traded_customer_sell.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_sell, range, value, "Total Securities Traded Customer Sell: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_sell, range, value, "Total Securities Traded Customer Sell: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_sell, range, value, "Total Securities Traded Customer Sell: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_sell, range, value, "Total Securities Traded Customer Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Securities Traded Customer Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_securities_traded_customer_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_sell, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Total Securities Traded High Yield
+-- ***********************************************************************
+-- Total Securities Traded High Yield: The total number of issues traded on the day
+
 finra_trace_btds144a_dfi_v2_1.total_securities_traded_high_yield = {}
 
 -- Size: Total Securities Traded High Yield
@@ -3245,25 +3446,27 @@ finra_trace_btds144a_dfi_v2_1.total_securities_traded_high_yield.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_high_yield, range, value, "Total Securities Traded High Yield: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_high_yield, range, value, "Total Securities Traded High Yield: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_high_yield, range, value, "Total Securities Traded High Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_high_yield, range, value, "Total Securities Traded High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Securities Traded High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_securities_traded_high_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_high_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_high_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Total Securities Traded Inter Dealer
+-- ***********************************************************************
+-- Total Securities Traded Inter Dealer: The total number of issues traded on the day
+
 finra_trace_btds144a_dfi_v2_1.total_securities_traded_inter_dealer = {}
 
 -- Size: Total Securities Traded Inter Dealer
@@ -3283,25 +3486,27 @@ finra_trace_btds144a_dfi_v2_1.total_securities_traded_inter_dealer.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_inter_dealer, range, value, "Total Securities Traded Inter Dealer: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_inter_dealer, range, value, "Total Securities Traded Inter Dealer: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_inter_dealer, range, value, "Total Securities Traded Inter Dealer: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_inter_dealer, range, value, "Total Securities Traded Inter Dealer: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Securities Traded Inter Dealer is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_securities_traded_inter_dealer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_inter_dealer, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_inter_dealer, range, value, display)
 
   return offset + length, value
 end
 
--- Total Securities Traded Investment Grade
+-- ***********************************************************************
+-- Total Securities Traded Investment Grade: The total number of issues traded on the day
+
 finra_trace_btds144a_dfi_v2_1.total_securities_traded_investment_grade = {}
 
 -- Size: Total Securities Traded Investment Grade
@@ -3321,25 +3526,27 @@ finra_trace_btds144a_dfi_v2_1.total_securities_traded_investment_grade.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_investment_grade, range, value, "Total Securities Traded Investment Grade: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_investment_grade, range, value, "Total Securities Traded Investment Grade: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_investment_grade, range, value, "Total Securities Traded Investment Grade: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_investment_grade, range, value, "Total Securities Traded Investment Grade: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Securities Traded Investment Grade is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_securities_traded_investment_grade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_investment_grade, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_investment_grade, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Affiliate Buy
+-- ***********************************************************************
+-- Total Volume Affiliate Buy: The current day's total traded par value in millions
+
 finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy = {}
 
 -- Size: Total Volume Affiliate Buy
@@ -3359,25 +3566,27 @@ finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Affiliate Sell
+-- ***********************************************************************
+-- Total Volume Affiliate Sell: The current day's total traded par value in millions
+
 finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell = {}
 
 -- Size: Total Volume Affiliate Sell
@@ -3397,25 +3606,27 @@ finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume All Securities
+-- ***********************************************************************
+-- Total Volume All Securities: The current day's total traded par value in millions
+
 finra_trace_btds144a_dfi_v2_1.total_volume_all_securities = {}
 
 -- Size: Total Volume All Securities
@@ -3435,25 +3646,27 @@ finra_trace_btds144a_dfi_v2_1.total_volume_all_securities.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_volume_all_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Convertibles
+-- ***********************************************************************
+-- Total Volume Convertibles: The current day's total traded par value in millions
+
 finra_trace_btds144a_dfi_v2_1.total_volume_convertibles = {}
 
 -- Size: Total Volume Convertibles
@@ -3473,25 +3686,27 @@ finra_trace_btds144a_dfi_v2_1.total_volume_convertibles.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles, range, value, "Total Volume Convertibles: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles, range, value, "Total Volume Convertibles: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles, range, value, "Total Volume Convertibles: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles, range, value, "Total Volume Convertibles: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Convertibles is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_volume_convertibles.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Customer Buy
+-- ***********************************************************************
+-- Total Volume Customer Buy: The current day's total traded par value in millions
+
 finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy = {}
 
 -- Size: Total Volume Customer Buy
@@ -3511,25 +3726,27 @@ finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Customer Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Customer Sell
+-- ***********************************************************************
+-- Total Volume Customer Sell: The current day's total traded par value in millions
+
 finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell = {}
 
 -- Size: Total Volume Customer Sell
@@ -3549,25 +3766,27 @@ finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Customer Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume High Yield
+-- ***********************************************************************
+-- Total Volume High Yield: The current day's total traded par value in millions
+
 finra_trace_btds144a_dfi_v2_1.total_volume_high_yield = {}
 
 -- Size: Total Volume High Yield
@@ -3587,25 +3806,27 @@ finra_trace_btds144a_dfi_v2_1.total_volume_high_yield.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield, range, value, "Total Volume High Yield: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield, range, value, "Total Volume High Yield: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield, range, value, "Total Volume High Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield, range, value, "Total Volume High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_volume_high_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Inter Dealer
+-- ***********************************************************************
+-- Total Volume Inter Dealer: The current day's total traded par value in millions
+
 finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer = {}
 
 -- Size: Total Volume Inter Dealer
@@ -3625,25 +3846,27 @@ finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Inter Dealer is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Investment Grade
+-- ***********************************************************************
+-- Total Volume Investment Grade: The current day's total traded par value in millions
+
 finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade = {}
 
 -- Size: Total Volume Investment Grade
@@ -3663,25 +3886,27 @@ finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade, range, value, "Total Volume Investment Grade: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade, range, value, "Total Volume Investment Grade: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade, range, value, "Total Volume Investment Grade: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade, range, value, "Total Volume Investment Grade: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Investment Grade is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Identifier
+-- ***********************************************************************
+-- Trade Identifier: An identifier for tracking trades
+
 finra_trace_btds144a_dfi_v2_1.trade_identifier = {}
 
 -- Size: Trade Identifier
@@ -3701,25 +3926,27 @@ finra_trace_btds144a_dfi_v2_1.trade_identifier.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Trade Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.trade_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_identifier, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_identifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Message Type
+
 finra_trace_btds144a_dfi_v2_1.trade_message_type = {}
 
 -- Size: Trade Message Type
@@ -3746,12 +3973,15 @@ finra_trace_btds144a_dfi_v2_1.trade_message_type.dissect = function(buffer, offs
   local value = finra_trace_btds144a_dfi_v2_1.trade_message_type.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.trade_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_message_type, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Unchanged All Securities
+-- ***********************************************************************
+-- Unchanged All Securities: The total number of issues where the closing price for the day remains
+-- the same as the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.unchanged_all_securities = {}
 
 -- Size: Unchanged All Securities
@@ -3771,25 +4001,28 @@ finra_trace_btds144a_dfi_v2_1.unchanged_all_securities.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_all_securities, range, value, "Unchanged All Securities: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_all_securities, range, value, "Unchanged All Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_all_securities, range, value, "Unchanged All Securities: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_all_securities, range, value, "Unchanged All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Unchanged All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.unchanged_all_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_all_securities, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_all_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Unchanged Convertibles
+-- ***********************************************************************
+-- Unchanged Convertibles: The total number of issues where the closing price for the day remains
+-- the same as the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.unchanged_convertibles = {}
 
 -- Size: Unchanged Convertibles
@@ -3809,25 +4042,28 @@ finra_trace_btds144a_dfi_v2_1.unchanged_convertibles.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_convertibles, range, value, "Unchanged Convertibles: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_convertibles, range, value, "Unchanged Convertibles: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_convertibles, range, value, "Unchanged Convertibles: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_convertibles, range, value, "Unchanged Convertibles: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Unchanged Convertibles is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.unchanged_convertibles.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_convertibles, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_convertibles, range, value, display)
 
   return offset + length, value
 end
 
--- Unchanged High Yield
+-- ***********************************************************************
+-- Unchanged High Yield: The total number of issues where the closing price for the day remains the
+-- same as the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.unchanged_high_yield = {}
 
 -- Size: Unchanged High Yield
@@ -3847,25 +4083,28 @@ finra_trace_btds144a_dfi_v2_1.unchanged_high_yield.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_high_yield, range, value, "Unchanged High Yield: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_high_yield, range, value, "Unchanged High Yield: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_high_yield, range, value, "Unchanged High Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_high_yield, range, value, "Unchanged High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Unchanged High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.unchanged_high_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_high_yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_high_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Unchanged Investment Grade
+-- ***********************************************************************
+-- Unchanged Investment Grade: The total number of issues where the closing price for the day
+-- remains the same as the prior closing price
+
 finra_trace_btds144a_dfi_v2_1.unchanged_investment_grade = {}
 
 -- Size: Unchanged Investment Grade
@@ -3885,25 +4124,27 @@ finra_trace_btds144a_dfi_v2_1.unchanged_investment_grade.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_investment_grade, range, value, "Unchanged Investment Grade: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_investment_grade, range, value, "Unchanged Investment Grade: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_investment_grade, range, value, "Unchanged Investment Grade: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_investment_grade, range, value, "Unchanged Investment Grade: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Unchanged Investment Grade is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.unchanged_investment_grade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_investment_grade, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.unchanged_investment_grade, range, value, display)
 
   return offset + length, value
 end
 
--- When Issued Indicator
+-- ***********************************************************************
+-- When Issued Indicator: Indicates if the issue is trading on a when issued basis
+
 finra_trace_btds144a_dfi_v2_1.when_issued_indicator = {}
 
 -- Size: When Issued Indicator
@@ -3931,12 +4172,14 @@ finra_trace_btds144a_dfi_v2_1.when_issued_indicator.dissect = function(buffer, o
   local value = finra_trace_btds144a_dfi_v2_1.when_issued_indicator.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.when_issued_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.when_issued_indicator, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.when_issued_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Year
+-- ***********************************************************************
+-- Year: The year the transaction occurred
+
 finra_trace_btds144a_dfi_v2_1.year = {}
 
 -- Size: Year
@@ -3956,25 +4199,27 @@ finra_trace_btds144a_dfi_v2_1.year.dissect = function(buffer, offset, packet, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.year, range, value, "Year: No Value")
+    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.year, range, value, "Year: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.year, range, value, "Year: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.year, range, value, "Year: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.year, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.year, range, value, display)
 
   return offset + length, value
 end
 
--- Yield
+-- ***********************************************************************
+-- Yield: Indicates the effective rate of return earned on a security
+
 finra_trace_btds144a_dfi_v2_1.yield = {}
 
 -- Size: Yield
@@ -4007,19 +4252,21 @@ finra_trace_btds144a_dfi_v2_1.yield.dissect = function(buffer, offset, packet, p
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.yield, range, value, "Yield: Not Applicable")
+    local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.yield, range, value, "Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_trace_btds144a_dfi_v2_1.yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.yield, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.yield, range, value, display)
 
   return offset + length, value
 end
 
--- Yield Direction
+-- ***********************************************************************
+-- Yield Direction: Indicates the yield direction for the subsequent Yield field
+
 finra_trace_btds144a_dfi_v2_1.yield_direction = {}
 
 -- Size: Yield Direction
@@ -4047,7 +4294,7 @@ finra_trace_btds144a_dfi_v2_1.yield_direction.dissect = function(buffer, offset,
   local value = finra_trace_btds144a_dfi_v2_1.yield_direction.parse(range)
   local display = finra_trace_btds144a_dfi_v2_1.yield_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.yield_direction, range, value, display)
+  tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.yield_direction, range, value, display)
 
   return offset + length, value
 end
@@ -4057,7 +4304,9 @@ end
 -- Dissect Finra Trace Btds144A Dfi 2.1
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Datetime
+
 finra_trace_btds144a_dfi_v2_1.datetime = {}
 
 -- Size: Datetime
@@ -4103,12 +4352,12 @@ end
 finra_trace_btds144a_dfi_v2_1.datetime.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.datetime, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.datetime, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.datetime.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.datetime.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4117,7 +4366,9 @@ finra_trace_btds144a_dfi_v2_1.datetime.dissect = function(buffer, offset, packet
   end
 end
 
+-- ***********************************************************************
 -- Message Header
+
 finra_trace_btds144a_dfi_v2_1.message_header = {}
 
 -- Size: Message Header
@@ -4151,12 +4402,12 @@ end
 finra_trace_btds144a_dfi_v2_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.message_header, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4165,7 +4416,9 @@ finra_trace_btds144a_dfi_v2_1.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- End Of Transmissions Message
+-- ***********************************************************************
+-- End Of Transmissions Message: Signifies that no further transmissions will be sent for the day
+
 finra_trace_btds144a_dfi_v2_1.end_of_transmissions_message = {}
 
 -- Size: End Of Transmissions Message
@@ -4191,12 +4444,12 @@ end
 finra_trace_btds144a_dfi_v2_1.end_of_transmissions_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.end_of_transmissions_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.end_of_transmissions_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.end_of_transmissions_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.end_of_transmissions_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4205,7 +4458,9 @@ finra_trace_btds144a_dfi_v2_1.end_of_transmissions_message.dissect = function(bu
   end
 end
 
--- End Of Trade Reporting Message
+-- ***********************************************************************
+-- End Of Trade Reporting Message: Signifies the end of the trade reporting session
+
 finra_trace_btds144a_dfi_v2_1.end_of_trade_reporting_message = {}
 
 -- Size: End Of Trade Reporting Message
@@ -4231,12 +4486,12 @@ end
 finra_trace_btds144a_dfi_v2_1.end_of_trade_reporting_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.end_of_trade_reporting_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.end_of_trade_reporting_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.end_of_trade_reporting_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.end_of_trade_reporting_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4245,7 +4500,9 @@ finra_trace_btds144a_dfi_v2_1.end_of_trade_reporting_message.dissect = function(
   end
 end
 
--- Market Session Close Message
+-- ***********************************************************************
+-- Market Session Close Message: Signifies the closing of the market session
+
 finra_trace_btds144a_dfi_v2_1.market_session_close_message = {}
 
 -- Size: Market Session Close Message
@@ -4271,12 +4528,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_session_close_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_session_close_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_session_close_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_session_close_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_session_close_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4285,7 +4542,9 @@ finra_trace_btds144a_dfi_v2_1.market_session_close_message.dissect = function(bu
   end
 end
 
--- Market Session Open Message
+-- ***********************************************************************
+-- Market Session Open Message: Signifies the opening of the market session
+
 finra_trace_btds144a_dfi_v2_1.market_session_open_message = {}
 
 -- Size: Market Session Open Message
@@ -4311,12 +4570,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_session_open_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_session_open_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_session_open_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_session_open_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_session_open_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4325,7 +4584,9 @@ finra_trace_btds144a_dfi_v2_1.market_session_open_message.dissect = function(buf
   end
 end
 
--- End Of Day Message
+-- ***********************************************************************
+-- End Of Day Message: Signifies the end of each operational cycle
+
 finra_trace_btds144a_dfi_v2_1.end_of_day_message = {}
 
 -- Size: End Of Day Message
@@ -4351,12 +4612,12 @@ end
 finra_trace_btds144a_dfi_v2_1.end_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.end_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.end_of_day_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.end_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.end_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4365,7 +4626,9 @@ finra_trace_btds144a_dfi_v2_1.end_of_day_message.dissect = function(buffer, offs
   end
 end
 
--- Start Of Day Message
+-- ***********************************************************************
+-- Start Of Day Message: Signifies the beginning of each operational cycle
+
 finra_trace_btds144a_dfi_v2_1.start_of_day_message = {}
 
 -- Size: Start Of Day Message
@@ -4391,12 +4654,12 @@ end
 finra_trace_btds144a_dfi_v2_1.start_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.start_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.start_of_day_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.start_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.start_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4405,7 +4668,9 @@ finra_trace_btds144a_dfi_v2_1.start_of_day_message.dissect = function(buffer, of
   end
 end
 
--- Control Message Payload
+-- ***********************************************************************
+-- Control Message Payload: Branch
+
 finra_trace_btds144a_dfi_v2_1.control_message_payload = {}
 
 -- Dispatch: Control Message Payload
@@ -4428,7 +4693,9 @@ finra_trace_btds144a_dfi_v2_1.control_message_payload.dissect = function(buffer,
   return offset
 end
 
--- Control Message
+-- ***********************************************************************
+-- Control Message: Control Messages Header
+
 finra_trace_btds144a_dfi_v2_1.control_message = {}
 
 -- Calculate size of: Control Message
@@ -4467,12 +4734,12 @@ end
 finra_trace_btds144a_dfi_v2_1.control_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.control_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.control_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.control_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.control_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4481,7 +4748,9 @@ finra_trace_btds144a_dfi_v2_1.control_message.dissect = function(buffer, offset,
   end
 end
 
+-- ***********************************************************************
 -- Market Sentiment Information
+
 finra_trace_btds144a_dfi_v2_1.market_sentiment_information = {}
 
 -- Size: Market Sentiment Information
@@ -4575,12 +4844,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_sentiment_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_information, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_sentiment_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_sentiment_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4589,7 +4858,10 @@ finra_trace_btds144a_dfi_v2_1.market_sentiment_information.dissect = function(bu
   end
 end
 
--- Market Sentiment Equity Linked Notes Message
+-- ***********************************************************************
+-- Market Sentiment Equity Linked Notes Message: End of day market sentiment aggregate data for
+-- equity linked notes
+
 finra_trace_btds144a_dfi_v2_1.market_sentiment_equity_linked_notes_message = {}
 
 -- Size: Market Sentiment Equity Linked Notes Message
@@ -4619,12 +4891,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_sentiment_equity_linked_notes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_equity_linked_notes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_equity_linked_notes_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_sentiment_equity_linked_notes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_sentiment_equity_linked_notes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4633,7 +4905,10 @@ finra_trace_btds144a_dfi_v2_1.market_sentiment_equity_linked_notes_message.disse
   end
 end
 
--- Market Sentiment Church Bonds Message
+-- ***********************************************************************
+-- Market Sentiment Church Bonds Message: End of day market sentiment aggregate data for church
+-- bonds
+
 finra_trace_btds144a_dfi_v2_1.market_sentiment_church_bonds_message = {}
 
 -- Size: Market Sentiment Church Bonds Message
@@ -4663,12 +4938,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_sentiment_church_bonds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_church_bonds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_church_bonds_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_sentiment_church_bonds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_sentiment_church_bonds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4677,7 +4952,10 @@ finra_trace_btds144a_dfi_v2_1.market_sentiment_church_bonds_message.dissect = fu
   end
 end
 
--- Market Sentiment Convertible Bonds Message
+-- ***********************************************************************
+-- Market Sentiment Convertible Bonds Message: End of day market sentiment aggregate data for
+-- convertible bonds
+
 finra_trace_btds144a_dfi_v2_1.market_sentiment_convertible_bonds_message = {}
 
 -- Size: Market Sentiment Convertible Bonds Message
@@ -4707,12 +4985,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_sentiment_convertible_bonds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_convertible_bonds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_convertible_bonds_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_sentiment_convertible_bonds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_sentiment_convertible_bonds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4721,7 +4999,10 @@ finra_trace_btds144a_dfi_v2_1.market_sentiment_convertible_bonds_message.dissect
   end
 end
 
--- Market Sentiment High Yield Message
+-- ***********************************************************************
+-- Market Sentiment High Yield Message: End of day market sentiment aggregate data for high yield
+-- bonds
+
 finra_trace_btds144a_dfi_v2_1.market_sentiment_high_yield_message = {}
 
 -- Size: Market Sentiment High Yield Message
@@ -4751,12 +5032,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_sentiment_high_yield_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_high_yield_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_high_yield_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_sentiment_high_yield_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_sentiment_high_yield_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4765,7 +5046,10 @@ finra_trace_btds144a_dfi_v2_1.market_sentiment_high_yield_message.dissect = func
   end
 end
 
--- Market Sentiment Investment Grade Message
+-- ***********************************************************************
+-- Market Sentiment Investment Grade Message: End of day market sentiment aggregate data for
+-- investment grade bonds
+
 finra_trace_btds144a_dfi_v2_1.market_sentiment_investment_grade_message = {}
 
 -- Size: Market Sentiment Investment Grade Message
@@ -4795,12 +5079,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_sentiment_investment_grade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_investment_grade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_investment_grade_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_sentiment_investment_grade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_sentiment_investment_grade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4809,7 +5093,10 @@ finra_trace_btds144a_dfi_v2_1.market_sentiment_investment_grade_message.dissect 
   end
 end
 
--- Market Sentiment All Securities Message
+-- ***********************************************************************
+-- Market Sentiment All Securities Message: End of day market sentiment aggregate data for all
+-- securities
+
 finra_trace_btds144a_dfi_v2_1.market_sentiment_all_securities_message = {}
 
 -- Size: Market Sentiment All Securities Message
@@ -4839,12 +5126,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_sentiment_all_securities_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_all_securities_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_sentiment_all_securities_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_sentiment_all_securities_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_sentiment_all_securities_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4853,7 +5140,9 @@ finra_trace_btds144a_dfi_v2_1.market_sentiment_all_securities_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Market Breadth Information
+
 finra_trace_btds144a_dfi_v2_1.market_breadth_information = {}
 
 -- Size: Market Breadth Information
@@ -4987,12 +5276,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_breadth_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_breadth_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_breadth_information, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_breadth_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_breadth_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5001,7 +5290,10 @@ finra_trace_btds144a_dfi_v2_1.market_breadth_information.dissect = function(buff
   end
 end
 
--- Market Breadth Message
+-- ***********************************************************************
+-- Market Breadth Message: End of day market breadth aggregate data for Trace eligible publicly
+-- traded securities
+
 finra_trace_btds144a_dfi_v2_1.market_breadth_message = {}
 
 -- Size: Market Breadth Message
@@ -5031,12 +5323,12 @@ end
 finra_trace_btds144a_dfi_v2_1.market_breadth_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.market_breadth_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.market_breadth_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.market_breadth_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.market_breadth_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5045,7 +5337,10 @@ finra_trace_btds144a_dfi_v2_1.market_breadth_message.dissect = function(buffer, 
   end
 end
 
--- General Administrative Message
+-- ***********************************************************************
+-- General Administrative Message: Free-form text message format to relay general administrative
+-- information
+
 finra_trace_btds144a_dfi_v2_1.general_administrative_message = {}
 
 -- Calculate size of: General Administrative Message
@@ -5089,12 +5384,12 @@ end
 finra_trace_btds144a_dfi_v2_1.general_administrative_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.general_administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.general_administrative_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.general_administrative_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.general_administrative_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5103,7 +5398,9 @@ finra_trace_btds144a_dfi_v2_1.general_administrative_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Action Datetime
+
 finra_trace_btds144a_dfi_v2_1.action_datetime = {}
 
 -- Size: Action Datetime
@@ -5149,12 +5446,12 @@ end
 finra_trace_btds144a_dfi_v2_1.action_datetime.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.action_datetime, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.action_datetime, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.action_datetime.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.action_datetime.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5163,7 +5460,9 @@ finra_trace_btds144a_dfi_v2_1.action_datetime.dissect = function(buffer, offset,
   end
 end
 
+-- ***********************************************************************
 -- Label
+
 finra_trace_btds144a_dfi_v2_1.label = {}
 
 -- Size: Label
@@ -5201,12 +5500,12 @@ end
 finra_trace_btds144a_dfi_v2_1.label.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.label, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.label, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.label.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.label.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5215,7 +5514,10 @@ finra_trace_btds144a_dfi_v2_1.label.dissect = function(buffer, offset, packet, p
   end
 end
 
--- Trading Halt Message
+-- ***********************************************************************
+-- Trading Halt Message: Disseminated when a trading halt is instituted or removed for a 144A
+-- security
+
 finra_trace_btds144a_dfi_v2_1.trading_halt_message = {}
 
 -- Size: Trading Halt Message
@@ -5261,12 +5563,12 @@ end
 finra_trace_btds144a_dfi_v2_1.trading_halt_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trading_halt_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trading_halt_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.trading_halt_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.trading_halt_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5275,7 +5577,10 @@ finra_trace_btds144a_dfi_v2_1.trading_halt_message.dissect = function(buffer, of
   end
 end
 
--- Daily Trade Summary Message
+-- ***********************************************************************
+-- Daily Trade Summary Message: Price summary message disseminated for each 144A security that
+-- traded during the day during the normal trading hours
+
 finra_trace_btds144a_dfi_v2_1.daily_trade_summary_message = {}
 
 -- Size: Daily Trade Summary Message
@@ -5345,12 +5650,12 @@ end
 finra_trace_btds144a_dfi_v2_1.daily_trade_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.daily_trade_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.daily_trade_summary_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.daily_trade_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.daily_trade_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5359,7 +5664,9 @@ finra_trace_btds144a_dfi_v2_1.daily_trade_summary_message.dissect = function(buf
   end
 end
 
--- Administrative Message Payload
+-- ***********************************************************************
+-- Administrative Message Payload: Branch
+
 finra_trace_btds144a_dfi_v2_1.administrative_message_payload = {}
 
 -- Dispatch: Administrative Message Payload
@@ -5386,7 +5693,9 @@ finra_trace_btds144a_dfi_v2_1.administrative_message_payload.dissect = function(
   return offset
 end
 
--- Administrative Message
+-- ***********************************************************************
+-- Administrative Message: Administrative Messages Header
+
 finra_trace_btds144a_dfi_v2_1.administrative_message = {}
 
 -- Calculate size of: Administrative Message
@@ -5425,12 +5734,12 @@ end
 finra_trace_btds144a_dfi_v2_1.administrative_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.administrative_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.administrative_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.administrative_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5439,7 +5748,9 @@ finra_trace_btds144a_dfi_v2_1.administrative_message.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Trade Summary Information
+
 finra_trace_btds144a_dfi_v2_1.trade_summary_information = {}
 
 -- Size: Trade Summary Information
@@ -5501,12 +5812,12 @@ end
 finra_trace_btds144a_dfi_v2_1.trade_summary_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_summary_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_summary_information, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.trade_summary_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.trade_summary_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5515,7 +5826,9 @@ finra_trace_btds144a_dfi_v2_1.trade_summary_information.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Settlement Date
+
 finra_trace_btds144a_dfi_v2_1.settlement_date = {}
 
 -- Size: Settlement Date
@@ -5549,12 +5862,12 @@ end
 finra_trace_btds144a_dfi_v2_1.settlement_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.settlement_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.settlement_date, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.settlement_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.settlement_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5563,7 +5876,9 @@ finra_trace_btds144a_dfi_v2_1.settlement_date.dissect = function(buffer, offset,
   end
 end
 
+-- ***********************************************************************
 -- Execution Datetime
+
 finra_trace_btds144a_dfi_v2_1.execution_datetime = {}
 
 -- Size: Execution Datetime
@@ -5609,12 +5924,12 @@ end
 finra_trace_btds144a_dfi_v2_1.execution_datetime.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.execution_datetime, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.execution_datetime, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.execution_datetime.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.execution_datetime.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5623,7 +5938,9 @@ finra_trace_btds144a_dfi_v2_1.execution_datetime.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Correction Trade Information
+
 finra_trace_btds144a_dfi_v2_1.correction_trade_information = {}
 
 -- Size: Correction Trade Information
@@ -5717,12 +6034,12 @@ end
 finra_trace_btds144a_dfi_v2_1.correction_trade_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.correction_trade_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.correction_trade_information, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.correction_trade_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.correction_trade_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5731,7 +6048,9 @@ finra_trace_btds144a_dfi_v2_1.correction_trade_information.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Original Trade Information
+
 finra_trace_btds144a_dfi_v2_1.original_trade_information = {}
 
 -- Size: Original Trade Information
@@ -5825,12 +6144,12 @@ end
 finra_trace_btds144a_dfi_v2_1.original_trade_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.original_trade_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.original_trade_information, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.original_trade_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.original_trade_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5839,7 +6158,9 @@ finra_trace_btds144a_dfi_v2_1.original_trade_information.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Original Dissemination Date
+
 finra_trace_btds144a_dfi_v2_1.original_dissemination_date = {}
 
 -- Size: Original Dissemination Date
@@ -5873,12 +6194,12 @@ end
 finra_trace_btds144a_dfi_v2_1.original_dissemination_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.original_dissemination_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.original_dissemination_date, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.original_dissemination_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.original_dissemination_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5887,7 +6208,10 @@ finra_trace_btds144a_dfi_v2_1.original_dissemination_date.dissect = function(buf
   end
 end
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: Used to transmit trade correction data from a transaction that was
+-- entered either earlier in the day or within the past 19 business days
+
 finra_trace_btds144a_dfi_v2_1.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -5941,12 +6265,12 @@ end
 finra_trace_btds144a_dfi_v2_1.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_correction_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5955,7 +6279,10 @@ finra_trace_btds144a_dfi_v2_1.trade_correction_message.dissect = function(buffer
   end
 end
 
--- Trade Cancel Message
+-- ***********************************************************************
+-- Trade Cancel Message: Used to notify subscribers that a trade report entered during the current
+-- business day, or up to the past 19 business days, has been cancelled
+
 finra_trace_btds144a_dfi_v2_1.trade_cancel_message = {}
 
 -- Size: Trade Cancel Message
@@ -6005,12 +6332,12 @@ end
 finra_trace_btds144a_dfi_v2_1.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_cancel_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6019,7 +6346,9 @@ finra_trace_btds144a_dfi_v2_1.trade_cancel_message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Trade Information
+
 finra_trace_btds144a_dfi_v2_1.trade_information = {}
 
 -- Size: Trade Information
@@ -6113,12 +6442,12 @@ end
 finra_trace_btds144a_dfi_v2_1.trade_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_information, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.trade_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.trade_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6127,7 +6456,10 @@ finra_trace_btds144a_dfi_v2_1.trade_information.dissect = function(buffer, offse
   end
 end
 
--- Trade Report Message
+-- ***********************************************************************
+-- Trade Report Message: Used to transmit corporate bond, church bond and equity-linked note trade
+-- transaction information
+
 finra_trace_btds144a_dfi_v2_1.trade_report_message = {}
 
 -- Size: Trade Report Message
@@ -6169,12 +6501,12 @@ end
 finra_trace_btds144a_dfi_v2_1.trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_report_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6183,7 +6515,9 @@ finra_trace_btds144a_dfi_v2_1.trade_report_message.dissect = function(buffer, of
   end
 end
 
--- Trade Message Payload
+-- ***********************************************************************
+-- Trade Message Payload: Branch
+
 finra_trace_btds144a_dfi_v2_1.trade_message_payload = {}
 
 -- Dispatch: Trade Message Payload
@@ -6203,7 +6537,9 @@ finra_trace_btds144a_dfi_v2_1.trade_message_payload.dissect = function(buffer, o
   return offset
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Trade Messages Header
+
 finra_trace_btds144a_dfi_v2_1.trade_message = {}
 
 -- Calculate size of: Trade Message
@@ -6242,12 +6578,12 @@ end
 finra_trace_btds144a_dfi_v2_1.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.trade_message, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6256,7 +6592,9 @@ finra_trace_btds144a_dfi_v2_1.trade_message.dissect = function(buffer, offset, p
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 finra_trace_btds144a_dfi_v2_1.payload = {}
 
 -- Dispatch: Payload
@@ -6276,7 +6614,9 @@ finra_trace_btds144a_dfi_v2_1.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- Mold Udp64
+-- ***********************************************************************
+-- Mold Udp64: Mold Udp64 Dfi Message Header
+
 finra_trace_btds144a_dfi_v2_1.mold_udp64 = {}
 
 -- Size: Mold Udp64
@@ -6306,12 +6646,12 @@ end
 finra_trace_btds144a_dfi_v2_1.mold_udp64.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.mold_udp64, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.mold_udp64, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.mold_udp64.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.mold_udp64.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6320,7 +6660,9 @@ finra_trace_btds144a_dfi_v2_1.mold_udp64.dissect = function(buffer, offset, pack
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 finra_trace_btds144a_dfi_v2_1.message = {}
 
 -- Display: Message
@@ -6334,8 +6676,8 @@ finra_trace_btds144a_dfi_v2_1.message.fields = function(buffer, offset, packet, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Mold Udp64: Struct of 2 fields
@@ -6359,16 +6701,16 @@ finra_trace_btds144a_dfi_v2_1.message.dissect = function(buffer, offset, packet,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(finra_trace_btds144a_dfi_v2_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_finra_trace_btds144a_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = finra_trace_btds144a_dfi_v2_1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6384,7 +6726,9 @@ finra_trace_btds144a_dfi_v2_1.message.dissect = function(buffer, offset, packet,
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 finra_trace_btds144a_dfi_v2_1.packet_header = {}
 
 -- Size: Packet Header
@@ -6418,12 +6762,12 @@ end
 finra_trace_btds144a_dfi_v2_1.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_trace_btds144a_dfi_v2_1.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.packet_header, buffer(offset, 0))
     local index = finra_trace_btds144a_dfi_v2_1.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_trace_btds144a_dfi_v2_1.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6432,7 +6776,9 @@ finra_trace_btds144a_dfi_v2_1.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Mold Udp64 Dfi Packet
+
 finra_trace_btds144a_dfi_v2_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -6481,7 +6827,7 @@ function omi_finra_trace_btds144a_dfi_v2_1.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_finra_trace_btds144a_dfi_v2_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_finra_trace_btds144a_dfi_v2_1, buffer(), omi_finra_trace_btds144a_dfi_v2_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1, buffer(), omi_finra_trace_btds144a_dfi_v2_1.description, "("..buffer:len().." Bytes)")
   return finra_trace_btds144a_dfi_v2_1.packet.dissect(buffer, packet, protocol)
 end
 

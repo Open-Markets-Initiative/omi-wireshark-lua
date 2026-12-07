@@ -97,6 +97,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -116,7 +130,9 @@ end
 -- Cboe NeoEquities SpinServer Pitch 1.0.13 Fields
 -----------------------------------------------------------------------
 
--- Filler
+-- ***********************************************************************
+-- Filler: (space filled).
+
 cboe_neoequities_spinserver_pitch_v1_0_13.filler = {}
 
 -- Size: Filler
@@ -134,12 +150,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.filler.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.filler, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Count
+-- ***********************************************************************
+-- Instrument Count: Number of Instrument Directory messages which will be contained in this spin.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count = {}
 
 -- Size: Instrument Count
@@ -160,12 +178,15 @@ cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.dissect = function(bu
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.instrument_count, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.instrument_count, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_neoequities_spinserver_pitch_v1_0_13.length = {}
 
 -- Size: Length
@@ -186,12 +207,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.length.dissect = function(buffer, offs
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.length.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_neoequities_spinserver_pitch_v1_0_13.message_count = {}
 
 -- Size: Message Count
@@ -212,12 +235,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_count.dissect = function(buffe
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.message_count.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_neoequities_spinserver_pitch_v1_0_13.message_length = {}
 
 -- Size: Message Length
@@ -238,12 +263,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_length.dissect = function(buff
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.message_length.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_neoequities_spinserver_pitch_v1_0_13.message_type = {}
 
 -- Size: Message Type
@@ -301,12 +328,15 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_type.dissect = function(buffer
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.message_type.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Number of Add Order and Single Side Update messages which will be contained in this
+-- spin.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.order_count = {}
 
 -- Size: Order Count
@@ -327,12 +357,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.order_count.dissect = function(buffer,
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.order_count.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.order_count, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password supplied by Cboe Canada.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.password = {}
 
 -- Size: Password
@@ -350,12 +382,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.password.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Spin is available which is current through this sequence number.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.sequence = {}
 
 -- Size: Sequence
@@ -376,12 +410,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.sequence.dissect = function(buffer, of
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.sequence.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session Sub Id
+-- ***********************************************************************
+-- Session Sub Id: SessionSubId supplied by Cboe Canada.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.session_sub_id = {}
 
 -- Size: Session Sub Id
@@ -399,12 +435,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.session_sub_id.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Accepted or reason for reject.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.status = {}
 
 -- Size: Status
@@ -433,12 +471,15 @@ cboe_neoequities_spinserver_pitch_v1_0_13.status.dissect = function(buffer, offs
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.status.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.status, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Count
+-- ***********************************************************************
+-- Trade Count: Number of Trade, Trade Break, and Trade Correction messages which will be contained
+-- in this spin.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.trade_count = {}
 
 -- Size: Trade Count
@@ -459,12 +500,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.dissect = function(buffer,
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.trade_count, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.trade_count, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_neoequities_spinserver_pitch_v1_0_13.unit = {}
 
 -- Size: Unit
@@ -485,12 +528,14 @@ cboe_neoequities_spinserver_pitch_v1_0_13.unit.dissect = function(buffer, offset
   local value = cboe_neoequities_spinserver_pitch_v1_0_13.unit.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username supplied by Cboe Canada.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.username = {}
 
 -- Size: Username
@@ -508,7 +553,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.username.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -518,7 +563,10 @@ end
 -- Dissect Cboe NeoEquities SpinServer Pitch 1.0.13
 -----------------------------------------------------------------------
 
--- Trade Replay Finished Message
+-- ***********************************************************************
+-- Trade Replay Finished Message: Indicates that all messages for the spin requested have been sent.
+-- A Trade Replay Finished message is only sent if a Trade Replay Request message was not rejected.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_finished_message = {}
 
 -- Display: Trade Replay Finished Message
@@ -535,7 +583,10 @@ cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_finished_message.dissect 
   return offset
 end
 
--- Trade Replay Response Message
+-- ***********************************************************************
+-- Trade Replay Response Message: Indicates whether a spin will be sent in response to a Member's
+-- Trade Replay Request message.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_response_message = {}
 
 -- Size: Trade Replay Response Message
@@ -569,12 +620,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.trade_replay_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.trade_replay_response_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -583,7 +634,11 @@ cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_response_message.dissect 
   end
 end
 
--- Trade Replay Request Message
+-- ***********************************************************************
+-- Trade Replay Request Message: Used by a Member's process to request transmission of this unit's
+-- Trade, Trade Break, and Trade Correction messages. Note Order Executed messages will be converted
+-- to Trade messages.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_request_message = {}
 
 -- Size: Trade Replay Request Message
@@ -609,12 +664,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.trade_replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.trade_replay_request_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -623,7 +678,11 @@ cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_request_message.dissect =
   end
 end
 
--- Instrument Definition Finished Message
+-- ***********************************************************************
+-- Instrument Definition Finished Message: Indicates that all messages for the spin requested have
+-- been sent. An Instrument Definition Finished message is only sent if an Instrument Definition
+-- Request was not rejected.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_finished_message = {}
 
 -- Display: Instrument Definition Finished Message
@@ -640,7 +699,10 @@ cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_finished_message
   return offset
 end
 
--- Instrument Definition Response Message
+-- ***********************************************************************
+-- Instrument Definition Response Message: Indicates whether a spin will be sent in response to a
+-- Member's Instrument Definition Request message.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_response_message = {}
 
 -- Size: Instrument Definition Response Message
@@ -674,12 +736,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.instrument_definition_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.instrument_definition_response_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -688,7 +750,10 @@ cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_response_message
   end
 end
 
--- Instrument Definition Request Message
+-- ***********************************************************************
+-- Instrument Definition Request Message: Used by a Member's process to request transmission of this
+-- unit's Instrument Directory messages.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_request_message = {}
 
 -- Size: Instrument Definition Request Message
@@ -714,12 +779,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.instrument_definition_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.instrument_definition_request_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -728,7 +793,12 @@ cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_request_message.
   end
 end
 
--- Spin Finished Message
+-- ***********************************************************************
+-- Spin Finished Message: Indicates that all messages for the spin requested have been sent. A Spin
+-- Finished message is only sent if a Spin Request was not rejected. Upon receipt of a Spin Finished
+-- message, any buffered multicast messages should be applied to the Member's copy of the book to
+-- make it current.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.spin_finished_message = {}
 
 -- Size: Spin Finished Message
@@ -754,12 +824,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.spin_finished_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.spin_finished_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.spin_finished_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.spin_finished_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.spin_finished_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -768,7 +838,10 @@ cboe_neoequities_spinserver_pitch_v1_0_13.spin_finished_message.dissect = functi
   end
 end
 
--- Spin Response Message
+-- ***********************************************************************
+-- Spin Response Message: Sent in response to a Member's Spin Request message indicating whether a
+-- spin will be sent.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.spin_response_message = {}
 
 -- Size: Spin Response Message
@@ -802,12 +875,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.spin_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.spin_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.spin_response_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.spin_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.spin_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -816,7 +889,10 @@ cboe_neoequities_spinserver_pitch_v1_0_13.spin_response_message.dissect = functi
   end
 end
 
--- Spin Request Message
+-- ***********************************************************************
+-- Spin Request Message: Used by a Member's process to request transmission of a spin of the unit's
+-- order book.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.spin_request_message = {}
 
 -- Size: Spin Request Message
@@ -842,12 +918,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.spin_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.spin_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.spin_request_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.spin_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.spin_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -856,7 +932,10 @@ cboe_neoequities_spinserver_pitch_v1_0_13.spin_request_message.dissect = functio
   end
 end
 
--- Spin Image Available Message
+-- ***********************************************************************
+-- Spin Image Available Message: Sent once per second and indicates through what sequence number a
+-- spin is available.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.spin_image_available_message = {}
 
 -- Size: Spin Image Available Message
@@ -882,12 +961,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.spin_image_available_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.spin_image_available_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.spin_image_available_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.spin_image_available_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.spin_image_available_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -896,7 +975,11 @@ cboe_neoequities_spinserver_pitch_v1_0_13.spin_image_available_message.dissect =
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: Sent by the Spin Server to a Member's process in response to a Login
+-- message. The Status field reflects an accepted login or the reason the session was not accepted.
+-- If login fails, the connection will be dropped after the Login Response message is sent.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.login_response_message = {}
 
 -- Size: Login Response Message
@@ -922,12 +1005,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.login_response_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -936,7 +1019,12 @@ cboe_neoequities_spinserver_pitch_v1_0_13.login_response_message.dissect = funct
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: The first message the Member process sends to the Spin Server after connection to
+-- the Spin Server is established. Failure to login before sending any other message type will
+-- result in the connection being dropped by the Spin Server. The format is identical to the GRP
+-- Login message.
+
 cboe_neoequities_spinserver_pitch_v1_0_13.login_message = {}
 
 -- Size: Login Message
@@ -974,12 +1062,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.login_message, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -988,7 +1076,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.login_message.dissect = function(buffe
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_neoequities_spinserver_pitch_v1_0_13.payload = {}
 
 -- Dissect: Payload
@@ -1045,7 +1135,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.payload.dissect = function(buffer, off
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_neoequities_spinserver_pitch_v1_0_13.message_header = {}
 
 -- Size: Message Header
@@ -1075,12 +1167,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_header, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1089,7 +1181,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_header.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_neoequities_spinserver_pitch_v1_0_13.message = {}
 
 -- Read runtime size of: Message
@@ -1113,8 +1207,8 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message.fields = function(buffer, offs
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1136,11 +1230,11 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message, buffer(offset, 0))
     local current = cboe_neoequities_spinserver_pitch_v1_0_13.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1151,7 +1245,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message.dissect = function(buffer, off
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_neoequities_spinserver_pitch_v1_0_13.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1168,7 +1264,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_neoequities_spinserver_pitch_v1_0_13.messages = {}
 
 -- Dispatch: Messages
@@ -1194,7 +1292,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.messages.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_neoequities_spinserver_pitch_v1_0_13.packet_header = {}
 
 -- Size: Packet Header
@@ -1232,12 +1332,12 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.packet_header, buffer(offset, 0))
     local index = cboe_neoequities_spinserver_pitch_v1_0_13.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_spinserver_pitch_v1_0_13.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1246,7 +1346,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.packet_header.dissect = function(buffe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Tcp Packet
+
 cboe_neoequities_spinserver_pitch_v1_0_13.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1312,9 +1414,9 @@ function omi_cboe_neoequities_spinserver_pitch_v1_0_13.dissector(buffer, packet,
       return length
     end
 
-    local protocol = parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13, buffer(index, size), omi_cboe_neoequities_spinserver_pitch_v1_0_13.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_cboe_neoequities_spinserver_pitch_v1_0_13, buffer(index, size), omi_cboe_neoequities_spinserver_pitch_v1_0_13.description, "("..size.." Bytes)")
     cboe_neoequities_spinserver_pitch_v1_0_13.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

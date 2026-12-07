@@ -192,6 +192,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -240,7 +254,9 @@ end
 -- Lseg Lse24 Level2MbpReplay Gtp 1.0 Fields
 -----------------------------------------------------------------------
 
--- Auction Info
+-- ***********************************************************************
+-- Auction Info: Populated if the Statistic Type is 1.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.auction_info = {}
 
 -- Size: Auction Info
@@ -292,12 +308,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.auction_info.dissect = function(buffer, offs
     display = "Auction Info: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.auction_info, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.auction_info, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: The value in this field is only relevant when Trade Type is 1.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.auction_type = {}
 
 -- Size: Auction Type
@@ -352,12 +370,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.auction_type.dissect = function(buffer, offs
     display = "Auction Type: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.auction_type, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Average Daily Turnover Adt
+-- ***********************************************************************
+-- Average Daily Turnover Adt: Not Applicable to LSE.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.average_daily_turnover_adt = {}
 
 -- Size: Average Daily Turnover Adt
@@ -381,12 +401,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.average_daily_turnover_adt.dissect = functio
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.average_daily_turnover_adt.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.average_daily_turnover_adt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.average_daily_turnover_adt, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.average_daily_turnover_adt, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages to be resent.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.count = {}
 
 -- Size: Count
@@ -407,12 +429,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.count.dissect = function(buffer, offset, pac
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.count.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.count, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency Code as per ISO 4217.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.currency = {}
 
 -- Size: Currency
@@ -440,12 +464,15 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.currency.dissect = function(buffer, offset, 
     display = "Currency: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.currency, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Depth
+-- ***********************************************************************
+-- Depth: Total number of orders disseminated including this one, on this side of the book as
+-- indicated by Side field.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.depth = {}
 
 -- Size: Depth
@@ -466,12 +493,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.depth.dissect = function(buffer, offset, pac
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.depth.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.depth, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.depth, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.dynamic_circuit_breaker_tolerances = {}
 
 -- Size: Dynamic Circuit Breaker Tolerances
@@ -495,12 +524,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.dynamic_circuit_breaker_tolerances.dissect =
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.dynamic_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.dynamic_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Start or end of day event code.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.event_code = {}
 
 -- Size: Event Code
@@ -543,12 +574,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.event_code.dissect = function(buffer, offset
     display = "Event Code: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.event_code, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Size
+-- ***********************************************************************
+-- Executed Size: Total executed quantity.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.executed_size = {}
 
 -- Size: Executed Size
@@ -575,12 +608,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.executed_size.dissect = function(buffer, off
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.executed_size.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.executed_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.executed_size, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.executed_size, range, value, display)
 
   return offset + length, value
 end
 
--- First Message
+-- ***********************************************************************
+-- First Message: Sequence number of the first message in range to be retransmitted.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.first_message = {}
 
 -- Size: First Message
@@ -601,12 +636,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.first_message.dissect = function(buffer, off
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.first_message.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.first_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.first_message, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.first_message, range, value, display)
 
   return offset + length, value
 end
 
--- Fourth Reserved 8
+-- ***********************************************************************
+-- Fourth Reserved 8: Reserved for future use.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.fourth_reserved_8 = {}
 
 -- Size: Fourth Reserved 8
@@ -627,12 +664,16 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.fourth_reserved_8.dissect = function(buffer,
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.fourth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.fourth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.fourth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.fourth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Hidden Execution Indicator
+-- ***********************************************************************
+-- Hidden Execution Indicator: For London Stock Exchange, during continuous trading and CPX session,
+-- 1[2] will be sent for execution of visible[hidden] quantities. For London Stock Exchange Auction
+-- Trades, 0 will be sent indicating 'Not Applicable' (N/A).
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.hidden_execution_indicator = {}
 
 -- Size: Hidden Execution Indicator
@@ -659,12 +700,15 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.hidden_execution_indicator.dissect = functio
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.hidden_execution_indicator.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.hidden_execution_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.hidden_execution_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.hidden_execution_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Quantity
+-- ***********************************************************************
+-- Imbalance Quantity: Quantity that is eligible to be matched at the indicative price but will not
+-- be matched.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.imbalance_quantity = {}
 
 -- Size: Imbalance Quantity
@@ -691,12 +735,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.imbalance_quantity.dissect = function(buffer
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.imbalance_quantity.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.imbalance_quantity, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: GTP Instrument identifier.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.instrument = {}
 
 -- Size: Instrument
@@ -717,12 +763,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.instrument.dissect = function(buffer, offset
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.instrument.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.instrument, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN Code of an instrument.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.isin = {}
 
 -- Size: Isin
@@ -750,12 +798,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.isin.dissect = function(buffer, offset, pack
     display = "Isin: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.isin, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.length = {}
 
 -- Size: Length
@@ -776,12 +826,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.length.dissect = function(buffer, offset, pa
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.length.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.length, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Login Status
+-- ***********************************************************************
+-- Login Status: Status of the login request.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.login_status = {}
 
 -- Size: Login Status
@@ -839,12 +891,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.login_status.dissect = function(buffer, offs
     display = "Login Status: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.login_status, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.market_data_group = {}
 
 -- Size: Market Data Group
@@ -865,12 +919,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.market_data_group.dissect = function(buffer,
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.market_data_group.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -891,12 +947,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.message_count.dissect = function(buffer, off
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.message_count.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -917,12 +975,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.message_length.dissect = function(buffer, of
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.message_length.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -986,12 +1046,16 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.message_type.dissect = function(buffer, offs
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.message_type.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: New time the session will end. The field will contain only spaces if Session Change
+-- Reason is '0' or the Session Change Reason is not present. New End Time will be in terms of the
+-- local time on the server (i.e., not UTC).
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.new_end_time = {}
 
 -- Size: New End Time
@@ -1023,12 +1087,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.new_end_time.dissect = function(buffer, offs
     display = "New End Time: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades
+-- ***********************************************************************
+-- Number Of Trades: Count of all trades for the day.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.number_of_trades = {}
 
 -- Size: Number Of Trades
@@ -1049,12 +1115,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.number_of_trades.dissect = function(buffer, 
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.number_of_trades.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.number_of_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.number_of_trades, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.number_of_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades On Book Only
+-- ***********************************************************************
+-- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.number_of_trades_on_book_only = {}
 
 -- Size: Number Of Trades On Book Only
@@ -1075,12 +1143,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.number_of_trades_on_book_only.dissect = func
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.number_of_trades_on_book_only.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.number_of_trades_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.number_of_trades_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.number_of_trades_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Closing Price Indicator
+-- ***********************************************************************
+-- Opening Closing Price Indicator: Populated if the Statistic Type is 2 or 3.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.opening_closing_price_indicator = {}
 
 -- Size: Opening Closing Price Indicator
@@ -1138,12 +1208,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.opening_closing_price_indicator.dissect = fu
     display = "Opening Closing Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.opening_closing_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.opening_closing_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Type
+-- ***********************************************************************
+-- Order Book Type: Order book the status applies to.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.order_book_type = {}
 
 -- Size: Order Book Type
@@ -1171,12 +1243,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.order_book_type.dissect = function(buffer, o
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.order_book_type.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Partition Id
+-- ***********************************************************************
+-- Partition Id: Trading System's partition in which the instrument is traded.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.partition_id = {}
 
 -- Size: Partition Id
@@ -1212,12 +1286,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.partition_id.dissect = function(buffer, offs
     display = "Partition Id: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.partition_id, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.partition_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.price = {}
 
 -- Size: Price
@@ -1241,12 +1317,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.price.dissect = function(buffer, offset, pac
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.price.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Status
+-- ***********************************************************************
+-- Replay Status: Status of the replay request.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.replay_status = {}
 
 -- Size: Replay Status
@@ -1301,12 +1379,15 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.replay_status.dissect = function(buffer, off
     display = "Replay Status: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.replay_status, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.replay_status, range, value, display)
 
   return offset + length, value
 end
 
--- Request Id
+-- ***********************************************************************
+-- Request Id: The value set in this will be echoed back in the corresponding Replay Response. The
+-- system will not validate uniqueness of the set value.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.request_id = {}
 
 -- Size: Request Id
@@ -1327,12 +1408,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.request_id.dissect = function(buffer, offset
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.request_id.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.request_id, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1353,12 +1436,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_1.dissect = function(buffer, offset
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -1379,12 +1464,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_12.dissect = function(buffer, offse
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -1405,12 +1492,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_4.dissect = function(buffer, offset
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7
+-- ***********************************************************************
+-- Reserved 7: Reserved for future use
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_7 = {}
 
 -- Size: Reserved 7
@@ -1431,12 +1520,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_7.dissect = function(buffer, offset
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_7.parse(range):tohex(false, " ")
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_7, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -1457,12 +1548,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_8.dissect = function(buffer, offset
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -1483,12 +1576,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.second_reserved_8.dissect = function(buffer,
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Exchange
+-- ***********************************************************************
+-- Security Exchange: Not Applicable to LSE
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.security_exchange = {}
 
 -- Size: Security Exchange
@@ -1516,12 +1611,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.security_exchange.dissect = function(buffer,
     display = "Security Exchange: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the instrument is assigned to.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.segment = {}
 
 -- Size: Segment
@@ -1549,12 +1646,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.segment.dissect = function(buffer, offset, p
     display = "Segment: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.segment, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first payload message
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1575,12 +1674,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.sequence_number.dissect = function(buffer, o
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.sequence_number.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Change Reason
+-- ***********************************************************************
+-- Session Change Reason: Reason the trading session changed.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -1611,12 +1712,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.session_change_reason.dissect = function(buf
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.session_change_reason.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the price point.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.side = {}
 
 -- Size: Side
@@ -1659,12 +1762,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.side.dissect = function(buffer, offset, pack
     display = "Side: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.side, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Displayed size of the order.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.size = {}
 
 -- Size: Size
@@ -1691,12 +1796,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.size.dissect = function(buffer, offset, pack
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.size.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.size, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Source Venue
+-- ***********************************************************************
+-- Source Venue: Venue from which market data is received for the instrument.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.source_venue = {}
 
 -- Size: Source Venue
@@ -1722,12 +1829,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.source_venue.dissect = function(buffer, offs
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.source_venue.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.source_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.source_venue, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.source_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Splits
+-- ***********************************************************************
+-- Splits: Number of orders at this price point.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.splits = {}
 
 -- Size: Splits
@@ -1748,12 +1857,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.splits.dissect = function(buffer, offset, pa
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.splits.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.splits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.splits, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.splits, range, value, display)
 
   return offset + length, value
 end
 
--- Static Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.static_circuit_breaker_tolerances = {}
 
 -- Size: Static Circuit Breaker Tolerances
@@ -1777,12 +1888,15 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.static_circuit_breaker_tolerances.dissect = 
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.static_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.static_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Statistic Price
+-- ***********************************************************************
+-- Statistic Price: The value of price type statistics. If the Opening or Closing Price is cleared
+-- manually by the venue, '-1' will be stamped.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_price = {}
 
 -- Size: Statistic Price
@@ -1806,12 +1920,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_price.dissect = function(buffer, o
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_price.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistic_price, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistic_price, range, value, display)
 
   return offset + length, value
 end
 
--- Statistic Size
+-- ***********************************************************************
+-- Statistic Size: The value of size type statistics.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_size = {}
 
 -- Size: Statistic Size
@@ -1838,12 +1954,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_size.dissect = function(buffer, of
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_size.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistic_size, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistic_size, range, value, display)
 
   return offset + length, value
 end
 
--- Statistic Type
+-- ***********************************************************************
+-- Statistic Type: The statistic that is disseminated with this message instance.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_type = {}
 
 -- Size: Statistic Type
@@ -1880,12 +1998,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_type.dissect = function(buffer, of
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_type.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.statistic_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistic_type, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistic_type, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 8
+-- ***********************************************************************
+-- Third Reserved 8: Reserved for future use.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.third_reserved_8 = {}
 
 -- Size: Third Reserved 8
@@ -1906,12 +2026,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.third_reserved_8.dissect = function(buffer, 
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.third_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.third_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.third_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tick Id
+-- ***********************************************************************
+-- Tick Id: The tick structure applicable for the instrument.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.tick_id = {}
 
 -- Size: Tick Id
@@ -1939,12 +2061,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.tick_id.dissect = function(buffer, offset, p
     display = "Tick Id: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.tick_id, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.tick_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time the message was generated.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.timestamp = {}
 
 -- Size: Timestamp
@@ -1965,12 +2089,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.timestamp.dissect = function(buffer, offset,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier of the trade.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.trade_id = {}
 
 -- Size: Trade Id
@@ -1991,12 +2117,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.trade_id.dissect = function(buffer, offset, 
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.trade_id.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_id, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Qualifier
+-- ***********************************************************************
+-- Trade Qualifier: Qualifier of the trade.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.trade_qualifier = {}
 
 -- Size: Trade Qualifier
@@ -2042,12 +2170,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.trade_qualifier.dissect = function(buffer, o
     display = "Trade Qualifier: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_qualifier, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_qualifier, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Type of the trade.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.trade_type = {}
 
 -- Size: Trade Type
@@ -2079,12 +2209,15 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.trade_type.dissect = function(buffer, offset
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.trade_type.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_type, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
+-- at the end of individual order book snapshots during a trading session.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.trading_status = {}
 
 -- Size: Trading Status
@@ -2187,12 +2320,15 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.trading_status.dissect = function(buffer, of
     display = "Trading Status: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trading_status, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: Execution timestamp as reported by the supported market. If a trade is
+-- cancelled or amended, this field will contain the transaction time of the original trade.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.transaction_time = {}
 
 -- Size: Transaction Time
@@ -2213,12 +2349,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.transaction_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: Turnover of all trades for the day.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.turnover = {}
 
 -- Size: Turnover
@@ -2242,12 +2380,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.turnover.dissect = function(buffer, offset, 
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.turnover.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.turnover, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover On Book Only
+-- ***********************************************************************
+-- Turnover On Book Only: Turnover for the day excluding off-book trades.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.turnover_on_book_only = {}
 
 -- Size: Turnover On Book Only
@@ -2271,12 +2411,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.turnover_on_book_only.dissect = function(buf
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.turnover_on_book_only.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.turnover_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.turnover_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.turnover_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: CompID assigned to the client.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.username = {}
 
 -- Size: Username
@@ -2304,12 +2446,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.username.dissect = function(buffer, offset, 
     display = "Username: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.username, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Instrument Id
+-- ***********************************************************************
+-- Venue Instrument Id: Instrument identifier used by the source venue.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.venue_instrument_id = {}
 
 -- Size: Venue Instrument Id
@@ -2337,12 +2481,15 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.venue_instrument_id.dissect = function(buffe
     display = "Venue Instrument Id: No Value"
   end
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.venue_instrument_id, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.venue_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Of Execution
+-- ***********************************************************************
+-- Venue Of Execution: Market Identification Code (MIC) of the venue where the transaction was
+-- executed
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.venue_of_execution = {}
 
 -- Size: Venue Of Execution
@@ -2372,12 +2519,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.venue_of_execution.dissect = function(buffer
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.venue_of_execution.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.venue_of_execution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.venue_of_execution, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.venue_of_execution, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Cumulative volume of all trades for the trading day.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.volume = {}
 
 -- Size: Volume
@@ -2404,12 +2553,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.volume.dissect = function(buffer, offset, pa
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.volume.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.volume, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Volume On Book Only
+-- ***********************************************************************
+-- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.volume_on_book_only = {}
 
 -- Size: Volume On Book Only
@@ -2436,12 +2587,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.volume_on_book_only.dissect = function(buffe
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.volume_on_book_only.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.volume_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.volume_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.volume_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Volume weighted average price for the day for all trades.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.vwap = {}
 
 -- Size: Vwap
@@ -2465,12 +2618,14 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.vwap.dissect = function(buffer, offset, pack
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.vwap.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.vwap, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.vwap, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap On Book Only
+-- ***********************************************************************
+-- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.vwap_on_book_only = {}
 
 -- Size: Vwap On Book Only
@@ -2494,7 +2649,7 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.vwap_on_book_only.dissect = function(buffer,
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.vwap_on_book_only.translate(raw)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.vwap_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.vwap_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.vwap_on_book_only, range, value, display)
 
   return offset + length, value
 end
@@ -2504,7 +2659,9 @@ end
 -- Dissect Lseg Lse24 Level2MbpReplay Gtp 1.0
 -----------------------------------------------------------------------
 
--- Statistics Update Message
+-- ***********************************************************************
+-- Statistics Update Message: Contains a set of statistics that are not updated frequently.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_update_message = {}
 
 -- Size: Statistics Update Message
@@ -2566,12 +2723,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistics_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistics_update_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2580,7 +2737,10 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_update_message.dissect = function
   end
 end
 
--- Statistics Message
+-- ***********************************************************************
+-- Statistics Message: Contains a set of statistics that are updated frequently, usually as a result
+-- of executions.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_message = {}
 
 -- Size: Statistics Message
@@ -2646,12 +2806,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.statistics_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2660,7 +2820,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.statistics_message.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Trade Flags
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.trade_flags = {}
 
 -- Size: Trade Flags
@@ -2689,13 +2851,13 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.trade_flags.bits = function(range, value, packet, parent)
 
   -- Trade Cancellation: 1 Bit
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_cancellation, range, value)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_cancellation, range, value)
 
   -- Trade Correction: 1 Bit
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_correction, range, value)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_correction, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.unused_6, range, value)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.unused_6, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -2704,7 +2866,7 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.trade_flags.dissect = function(buffer, offse
   local range = buffer(offset, size)
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.trade_flags.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_flags, range, display)
 
   if show.structs then
     lseg_lse24_level2mbpreplay_gtp_v1_0.trade_flags.bits(range, value, packet, element)
@@ -2713,7 +2875,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.trade_flags.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Sent to indicate trades executed on supported markets.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.trade_message = {}
 
 -- Size: Trade Message
@@ -2795,12 +2959,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.trade_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2809,7 +2973,10 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.trade_message.dissect = function(buffer, off
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
+-- for the specified instrument.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -2847,12 +3014,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.order_book_clear_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2861,7 +3028,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.order_book_clear_message.dissect = function(
   end
 end
 
--- Add Order Short Mbp Message
+-- ***********************************************************************
+-- Add Order Short Mbp Message: Used to indicate individual price points of an MBP snapshot.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_short_mbp_message = {}
 
 -- Size: Add Order Short Mbp Message
@@ -2903,12 +3072,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_short_mbp_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.add_order_short_mbp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.add_order_short_mbp_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_short_mbp_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_short_mbp_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2917,7 +3086,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_short_mbp_message.dissect = functi
   end
 end
 
--- Add Order Mbp Message
+-- ***********************************************************************
+-- Add Order Mbp Message: Indicates the first price point of a given side of an MBP snapshot.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_mbp_message = {}
 
 -- Size: Add Order Mbp Message
@@ -2983,12 +3154,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_mbp_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.add_order_mbp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.add_order_mbp_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_mbp_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_mbp_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2997,7 +3168,10 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.add_order_mbp_message.dissect = function(buf
   end
 end
 
--- Instrument Status Message
+-- ***********************************************************************
+-- Instrument Status Message: Used to communicate scheduled and unscheduled session changes. When
+-- sent in the recovery channel, used to indicate the current trading status of an instrument.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_status_message = {}
 
 -- Size: Instrument Status Message
@@ -3047,12 +3221,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.instrument_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.instrument_status_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3061,7 +3235,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_status_message.dissect = function
   end
 end
 
--- Allowed Book Types
+-- ***********************************************************************
+-- Allowed Book Types: Defines the order-book types that are allowed for the instrument
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.allowed_book_types = {}
 
 -- Size: Allowed Book Types
@@ -3098,22 +3274,22 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.allowed_book_types.bits = function(range, value, packet, parent)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.unused_1, range, value)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.unused_1, range, value)
 
   -- Indicative Non Executable Quote Book: 1 Bit
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.indicative_non_executable_quote_book, range, value)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.indicative_non_executable_quote_book, range, value)
 
   -- Off Book: 1 Bit
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.off_book, range, value)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.off_book, range, value)
 
   -- Electronic Order Book: 1 Bit
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.electronic_order_book, range, value)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.electronic_order_book, range, value)
 
   -- Private Rfq: 1 Bit
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.private_rfq, range, value)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.private_rfq, range, value)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.unused_3, range, value)
+  tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.unused_3, range, value)
 end
 
 -- Dissect: Allowed Book Types
@@ -3122,7 +3298,7 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.allowed_book_types.dissect = function(buffer
   local range = buffer(offset, size)
   local value = lseg_lse24_level2mbpreplay_gtp_v1_0.allowed_book_types.parse(range)
   local display = lseg_lse24_level2mbpreplay_gtp_v1_0.allowed_book_types.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.allowed_book_types, range, display)
+  local element = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.allowed_book_types, range, display)
 
   if show.structs then
     lseg_lse24_level2mbpreplay_gtp_v1_0.allowed_book_types.bits(range, value, packet, element)
@@ -3131,7 +3307,10 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.allowed_book_types.dissect = function(buffer
   return offset + size, value
 end
 
--- Instrument Directory Message
+-- ***********************************************************************
+-- Instrument Directory Message: Used to disseminate a common and limited set of data for all
+-- configured instrument types, except strategy instruments, on the real-time channels.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_directory_message = {}
 
 -- Size: Instrument Directory Message
@@ -3265,12 +3444,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.instrument_directory_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3279,7 +3458,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.instrument_directory_message.dissect = funct
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent to indicate the start and end of the day.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -3313,12 +3494,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.system_event_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3327,7 +3508,10 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.system_event_message.dissect = function(buff
   end
 end
 
--- Replay And Recovery Complete Message
+-- ***********************************************************************
+-- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
+-- servicing a message replay or a recovery request.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.replay_and_recovery_complete_message = {}
 
 -- Size: Replay And Recovery Complete Message
@@ -3357,12 +3541,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.replay_and_recovery_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.replay_and_recovery_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.replay_and_recovery_complete_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.replay_and_recovery_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.replay_and_recovery_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3371,7 +3555,10 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.replay_and_recovery_complete_message.dissect
   end
 end
 
--- Replay Response Message
+-- ***********************************************************************
+-- Replay Response Message: Used by the server to respond to a retransmission request on the replay
+-- channel.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.replay_response_message = {}
 
 -- Size: Replay Response Message
@@ -3409,12 +3596,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.replay_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.replay_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.replay_response_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.replay_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.replay_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3423,7 +3610,10 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.replay_response_message.dissect = function(b
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: Used by the server to accept or reject a login request to the replay or
+-- recovery channel.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.login_response_message = {}
 
 -- Size: Login Response Message
@@ -3449,12 +3639,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.login_response_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3463,7 +3653,10 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.login_response_message.dissect = function(bu
   end
 end
 
--- Replay Request Message
+-- ***********************************************************************
+-- Replay Request Message: Used by the client to request a retransmission of messages on the replay
+-- channel.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.replay_request_message = {}
 
 -- Size: Replay Request Message
@@ -3497,12 +3690,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.replay_request_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3511,7 +3704,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.replay_request_message.dissect = function(bu
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: Used by the client to log in to the replay or recovery channel.
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.login_request_message = {}
 
 -- Size: Login Request Message
@@ -3537,12 +3732,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.login_request_message, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3551,7 +3746,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.login_request_message.dissect = function(buf
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.payload = {}
 
 -- Dissect: Payload
@@ -3616,7 +3813,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Gtp Tcp Message Header
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -3646,12 +3845,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_header, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3660,7 +3859,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.message_header.dissect = function(buffer, of
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Gtp Tcp Message
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.message = {}
 
 -- Display: Message
@@ -3674,8 +3875,8 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.message.fields = function(buffer, offset, pa
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3699,16 +3900,16 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.message.dissect = function(buffer, offset, p
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_lse24_level2mbpreplay_gtp_v1_0.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3724,7 +3925,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.message.dissect = function(buffer, offset, p
   end
 end
 
--- Unit Header
+-- ***********************************************************************
+-- Unit Header: Gtp Tcp Unit Header
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.unit_header = {}
 
 -- Size: Unit Header
@@ -3762,12 +3965,12 @@ end
 lseg_lse24_level2mbpreplay_gtp_v1_0.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.unit_header, buffer(offset, 0))
     local index = lseg_lse24_level2mbpreplay_gtp_v1_0.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3776,7 +3979,9 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.unit_header.dissect = function(buffer, offse
   end
 end
 
--- Tcp Unit
+-- ***********************************************************************
+-- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.tcp_unit = {}
 
 -- Display: Tcp Unit
@@ -3841,16 +4046,16 @@ lseg_lse24_level2mbpreplay_gtp_v1_0.tcp_unit.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.tcp_unit, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.fields.tcp_unit, buffer(offset, 0))
     local decoded, failure = pcall(lseg_lse24_level2mbpreplay_gtp_v1_0.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_lse24_level2mbpreplay_gtp_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
-    parent:set_len(size_of_tcp_unit)
+    tree.set_len(parent, size_of_tcp_unit)
     local display = lseg_lse24_level2mbpreplay_gtp_v1_0.tcp_unit.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3887,7 +4092,9 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gtp Tcp Packet
+
 lseg_lse24_level2mbpreplay_gtp_v1_0.packet = {}
 
 -- Verify required size of Tcp packet
@@ -3946,7 +4153,7 @@ function omi_lseg_lse24_level2mbpreplay_gtp_v1_0.dissector(buffer, packet, paren
   packet.cols.protocol = omi_lseg_lse24_level2mbpreplay_gtp_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_lse24_level2mbpreplay_gtp_v1_0, buffer(), omi_lseg_lse24_level2mbpreplay_gtp_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_lse24_level2mbpreplay_gtp_v1_0, buffer(), omi_lseg_lse24_level2mbpreplay_gtp_v1_0.description, "("..buffer:len().." Bytes)")
   return lseg_lse24_level2mbpreplay_gtp_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

@@ -187,6 +187,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -282,7 +296,9 @@ end
 -- Lseg Turquoise Mifid2PostTrade Gtp 24.4 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Agency Cross Indicator
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.agency_cross_indicator = {}
 
 -- Size: Agency Cross Indicator
@@ -322,12 +338,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.agency_cross_indicator.dissect = functi
     display = "Agency Cross Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.agency_cross_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.agency_cross_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Algorithmic Indicator
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.algorithmic_indicator = {}
 
 -- Size: Algorithmic Indicator
@@ -370,12 +388,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.algorithmic_indicator.dissect = functio
     display = "Algorithmic Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.algorithmic_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.algorithmic_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Not Applicable to Turquoise
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.auction_type = {}
 
 -- Size: Auction Type
@@ -411,12 +431,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.auction_type.dissect = function(buffer,
     display = "Auction Type: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.auction_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Average Daily Turnover Adt
+-- ***********************************************************************
+-- Average Daily Turnover Adt: Not Applicable to Turquoise.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.average_daily_turnover_adt = {}
 
 -- Size: Average Daily Turnover Adt
@@ -440,12 +462,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.average_daily_turnover_adt.dissect = fu
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.average_daily_turnover_adt.translate(raw)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.average_daily_turnover_adt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.average_daily_turnover_adt, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.average_daily_turnover_adt, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: The unique ID of the BTF Order.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.cross_id = {}
 
 -- Size: Cross Id
@@ -473,12 +497,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.cross_id.dissect = function(buffer, off
     display = "Cross Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.cross_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: The type of the BTF Order.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.cross_type = {}
 
 -- Size: Cross Type
@@ -504,12 +530,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.cross_type.dissect = function(buffer, o
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.cross_type.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.cross_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency Code as per ISO 4217.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.currency = {}
 
 -- Size: Currency
@@ -537,12 +565,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.currency.dissect = function(buffer, off
     display = "Currency: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.currency, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Deferral Enrichment Type
+-- ***********************************************************************
+-- Deferral Enrichment Type: Deferral/ Enrichment Type
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.deferral_enrichment_type = {}
 
 -- Size: Deferral Enrichment Type
@@ -582,12 +612,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.deferral_enrichment_type.dissect = func
     display = "Deferral Enrichment Type: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.deferral_enrichment_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.deferral_enrichment_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Duplicative Indicator
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.duplicative_indicator = {}
 
 -- Size: Duplicative Indicator
@@ -627,12 +659,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.duplicative_indicator.dissect = functio
     display = "Duplicative Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.duplicative_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.duplicative_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.dynamic_circuit_breaker_tolerances = {}
 
 -- Size: Dynamic Circuit Breaker Tolerances
@@ -656,12 +690,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.dynamic_circuit_breaker_tolerances.diss
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.dynamic_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.dynamic_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Code
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.event_code = {}
 
 -- Size: Event Code
@@ -704,12 +740,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.event_code.dissect = function(buffer, o
     display = "Event Code: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.event_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: GTP Instrument identifier.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument = {}
 
 -- Size: Instrument
@@ -730,12 +768,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument.dissect = function(buffer, o
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Identification Code
+-- ***********************************************************************
+-- Instrument Identification Code: Instrument identification number (ISIN code).
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_identification_code = {}
 
 -- Size: Instrument Identification Code
@@ -763,12 +803,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_identification_code.dissect 
     display = "Instrument Identification Code: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument_identification_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument_identification_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Identification Code Type
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_identification_code_type = {}
 
 -- Size: Instrument Identification Code Type
@@ -796,12 +838,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_identification_code_type.dis
     display = "Instrument Identification Code Type: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument_identification_code_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument_identification_code_type, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN Code of an instrument.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.isin = {}
 
 -- Size: Isin
@@ -829,12 +873,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.isin.dissect = function(buffer, offset,
     display = "Isin: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.isin, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.length = {}
 
 -- Size: Length
@@ -855,12 +901,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.length.dissect = function(buffer, offse
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.length.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.length, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Closing Price Flag
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.market_closing_price_flag = {}
 
 -- Size: Market Closing Price Flag
@@ -888,12 +936,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.market_closing_price_flag.dissect = fun
     display = "Market Closing Price Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.market_closing_price_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.market_closing_price_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.market_data_group = {}
 
 -- Size: Market Data Group
@@ -914,12 +964,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.market_data_group.dissect = function(bu
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.market_data_group.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Mechanism
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.market_mechanism = {}
 
 -- Size: Market Mechanism
@@ -965,12 +1017,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.market_mechanism.dissect = function(buf
     display = "Market Mechanism: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.market_mechanism, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.market_mechanism, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.message_count = {}
 
 -- Size: Message Count
@@ -991,12 +1045,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.message_count.dissect = function(buffer
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.message_count.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_count, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.message_length = {}
 
 -- Size: Message Length
@@ -1017,12 +1073,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.message_length.dissect = function(buffe
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.message_length.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.message_type = {}
 
 -- Size: Message Type
@@ -1059,12 +1117,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.message_type.dissect = function(buffer,
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.message_type.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mi Fid Price
+-- ***********************************************************************
+-- Mi Fid Price: MiFID compliant Price field populated using executed price.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_price = {}
 
 -- Size: Mi Fid Price
@@ -1091,25 +1151,27 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_price.dissect = function(buffer,
   -- Holds no value when its first byte is a space
   if range:range(0, 1):uint() == 32 then
     value = 0
-    parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_price, range, value, "Mi Fid Price: No Value")
+    tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_price, range, value, "Mi Fid Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_price, range, value, "Mi Fid Price: Not Applicable")
+    local item = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_price, range, value, "Mi Fid Price: Not Applicable")
     item:add_proto_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.experts.not_a_number, "Mi Fid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mi Fid Quantity
+-- ***********************************************************************
+-- Mi Fid Quantity: Number of units of the financial instrument. {DECIMAL-18/17}
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_quantity = {}
 
 -- Size: Mi Fid Quantity
@@ -1136,25 +1198,27 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_quantity.dissect = function(buff
   -- Holds no value when its first byte is a space
   if range:range(0, 1):uint() == 32 then
     value = 0
-    parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_quantity, range, value, "Mi Fid Quantity: No Value")
+    tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_quantity, range, value, "Mi Fid Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_quantity, range, value, "Mi Fid Quantity: Not Applicable")
+    local item = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_quantity, range, value, "Mi Fid Quantity: Not Applicable")
     item:add_proto_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.experts.not_a_number, "Mi Fid Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_quantity, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Modification Indicator
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.modification_indicator = {}
 
 -- Size: Modification Indicator
@@ -1200,12 +1264,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.modification_indicator.dissect = functi
     display = "Modification Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.modification_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.modification_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Negotiation Indicator
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.negotiation_indicator = {}
 
 -- Size: Negotiation Indicator
@@ -1248,12 +1314,16 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.negotiation_indicator.dissect = functio
     display = "Negotiation Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.negotiation_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.negotiation_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: New time the session will end. The field will contain only spaces if Session Change
+-- Reason is "0" or the Session Change Reason is not present. New End Time will be in terms of the
+-- local time on the server (i.e., not UTC).
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.new_end_time = {}
 
 -- Size: New End Time
@@ -1285,12 +1355,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.new_end_time.dissect = function(buffer,
     display = "New End Time: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Amount
+-- ***********************************************************************
+-- Notional Amount: Notional value relevant to the security.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.notional_amount = {}
 
 -- Size: Notional Amount
@@ -1317,25 +1389,27 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.notional_amount.dissect = function(buff
   -- Holds no value when its first byte is a space
   if range:range(0, 1):uint() == 32 then
     value = 0
-    parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.notional_amount, range, value, "Notional Amount: No Value")
+    tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.notional_amount, range, value, "Notional Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
+    local item = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
     item:add_proto_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.notional_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.notional_amount, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.notional_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Currency
+-- ***********************************************************************
+-- Notional Currency: Major currency in which the notional amount is denominated.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.notional_currency = {}
 
 -- Size: Notional Currency
@@ -1363,12 +1437,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.notional_currency.dissect = function(bu
     display = "Notional Currency: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.notional_currency, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.notional_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Nt Pre Trade Waiver Flag
+-- ***********************************************************************
+-- Nt Pre Trade Waiver Flag: NT Pre-Trade Waiver Flag
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.nt_pre_trade_waiver_flag = {}
 
 -- Size: Nt Pre Trade Waiver Flag
@@ -1396,12 +1472,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.nt_pre_trade_waiver_flag.dissect = func
     display = "Nt Pre Trade Waiver Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.nt_pre_trade_waiver_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.nt_pre_trade_waiver_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Off Book Automated Indicator
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.off_book_automated_indicator = {}
 
 -- Size: Off Book Automated Indicator
@@ -1441,12 +1519,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.off_book_automated_indicator.dissect = 
     display = "Off Book Automated Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.off_book_automated_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.off_book_automated_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Book Type
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.order_book_type = {}
 
 -- Size: Order Book Type
@@ -1471,12 +1551,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.order_book_type.dissect = function(buff
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.order_book_type.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Post Trade Deferral Reason
+-- ***********************************************************************
+-- Post Trade Deferral Reason: Post-Trade Deferral Reason
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.post_trade_deferral_reason = {}
 
 -- Size: Post Trade Deferral Reason
@@ -1516,12 +1598,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.post_trade_deferral_reason.dissect = fu
     display = "Post Trade Deferral Reason: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.post_trade_deferral_reason, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.post_trade_deferral_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Price Band Tolerances
+-- ***********************************************************************
+-- Price Band Tolerances: Price Band Tolerance (%) of the instrument.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.price_band_tolerances = {}
 
 -- Size: Price Band Tolerances
@@ -1545,12 +1629,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.price_band_tolerances.dissect = functio
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.price_band_tolerances.translate(raw)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.price_band_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.price_band_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.price_band_tolerances, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Formation Indicator
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.price_formation_indicator = {}
 
 -- Size: Price Formation Indicator
@@ -1590,12 +1676,15 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.price_formation_indicator.dissect = fun
     display = "Price Formation Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.price_formation_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.price_formation_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Price Major Currency
+-- ***********************************************************************
+-- Price Major Currency: Major currency in which the price is expressed (applicable if the price is
+-- expressed as monetary value).
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.price_major_currency = {}
 
 -- Size: Price Major Currency
@@ -1623,12 +1712,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.price_major_currency.dissect = function
     display = "Price Major Currency: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.price_major_currency, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.price_major_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Notation
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.price_notation = {}
 
 -- Size: Price Notation
@@ -1656,12 +1747,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.price_notation.dissect = function(buffe
     display = "Price Notation: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.price_notation, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.price_notation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pt Algo Trade
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.pt_algo_trade = {}
 
 -- Size: Pt Algo Trade
@@ -1689,12 +1782,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.pt_algo_trade.dissect = function(buffer
     display = "Pt Algo Trade: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.pt_algo_trade, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.pt_algo_trade, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pt Amendment Flag
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.pt_amendment_flag = {}
 
 -- Size: Pt Amendment Flag
@@ -1722,12 +1817,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.pt_amendment_flag.dissect = function(bu
     display = "Pt Amendment Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.pt_amendment_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.pt_amendment_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pt Cancellation Flag
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.pt_cancellation_flag = {}
 
 -- Size: Pt Cancellation Flag
@@ -1755,12 +1852,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.pt_cancellation_flag.dissect = function
     display = "Pt Cancellation Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.pt_cancellation_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.pt_cancellation_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pt Ref Price Waiver Flag
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.pt_ref_price_waiver_flag = {}
 
 -- Size: Pt Ref Price Waiver Flag
@@ -1788,12 +1887,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.pt_ref_price_waiver_flag.dissect = func
     display = "Pt Ref Price Waiver Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.pt_ref_price_waiver_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.pt_ref_price_waiver_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Publication Date And Time
+-- ***********************************************************************
+-- Publication Date And Time: Date and time when the transaction was published.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.publication_date_and_time = {}
 
 -- Size: Publication Date And Time
@@ -1821,12 +1922,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.publication_date_and_time.dissect = fun
     display = "Publication Date And Time: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.publication_date_and_time, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.publication_date_and_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Price Indicator
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.reference_price_indicator = {}
 
 -- Size: Reference Price Indicator
@@ -1872,12 +1975,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.reference_price_indicator.dissect = fun
     display = "Reference Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reference_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reference_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1898,12 +2003,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_1.dissect = function(buffer, o
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 11
+-- ***********************************************************************
+-- Reserved 11: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_11 = {}
 
 -- Size: Reserved 11
@@ -1924,12 +2031,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_11.dissect = function(buffer, 
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_11.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_11.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_11, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_11, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -1950,12 +2059,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_12.dissect = function(buffer, 
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 20
+-- ***********************************************************************
+-- Reserved 20: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_20 = {}
 
 -- Size: Reserved 20
@@ -1976,12 +2087,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_20.dissect = function(buffer, 
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_20.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_20.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_20, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_20, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -2002,12 +2115,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_3.dissect = function(buffer, o
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_3.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2028,12 +2143,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_4.dissect = function(buffer, o
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2054,12 +2171,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_8.dissect = function(buffer, o
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -2080,12 +2199,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_1.dissect = function(bu
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 4
+-- ***********************************************************************
+-- Second Reserved 4: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_4 = {}
 
 -- Size: Second Reserved 4
@@ -2106,12 +2227,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_4.dissect = function(bu
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.second_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.second_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -2132,12 +2255,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_8.dissect = function(bu
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the instrument is assigned to.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.segment = {}
 
 -- Size: Segment
@@ -2165,12 +2290,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.segment.dissect = function(buffer, offs
     display = "Segment: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.segment, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first payload message
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2191,12 +2318,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.sequence_number.dissect = function(buff
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.sequence_number.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Change Reason
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -2227,12 +2356,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.session_change_reason.dissect = functio
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.session_change_reason.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Source Venue
+-- ***********************************************************************
+-- Source Venue: Venue from which market data is received for the instrument
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.source_venue = {}
 
 -- Size: Source Venue
@@ -2262,12 +2393,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.source_venue.dissect = function(buffer,
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.source_venue.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.source_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.source_venue, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.source_venue, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Special Dividend Indicator
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.special_dividend_indicator = {}
 
 -- Size: Special Dividend Indicator
@@ -2307,12 +2440,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.special_dividend_indicator.dissect = fu
     display = "Special Dividend Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.special_dividend_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.special_dividend_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Static Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.static_circuit_breaker_tolerances = {}
 
 -- Size: Static Circuit Breaker Tolerances
@@ -2336,12 +2471,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.static_circuit_breaker_tolerances.disse
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.static_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.static_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 4
+-- ***********************************************************************
+-- Third Reserved 4: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.third_reserved_4 = {}
 
 -- Size: Third Reserved 4
@@ -2362,12 +2499,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.third_reserved_4.dissect = function(buf
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.third_reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.third_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.third_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.third_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Third Reserved 8
+-- ***********************************************************************
+-- Third Reserved 8: Reserved for future use.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.third_reserved_8 = {}
 
 -- Size: Third Reserved 8
@@ -2388,12 +2527,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.third_reserved_8.dissect = function(buf
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.third_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.third_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.third_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tick Id
+-- ***********************************************************************
+-- Tick Id: The tick structure applicable for the instrument.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.tick_id = {}
 
 -- Size: Tick Id
@@ -2421,12 +2562,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.tick_id.dissect = function(buffer, offs
     display = "Tick Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.tick_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.tick_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time the message was generated.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.timestamp = {}
 
 -- Size: Timestamp
@@ -2447,12 +2590,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.timestamp.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Qualifier
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.trade_qualifier = {}
 
 -- Size: Trade Qualifier
@@ -2495,12 +2640,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.trade_qualifier.dissect = function(buff
     display = "Trade Qualifier: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trade_qualifier, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trade_qualifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Type
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.trade_type = {}
 
 -- Size: Trade Type
@@ -2527,12 +2674,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.trade_type.dissect = function(buffer, o
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.trade_type.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trade_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Date And Time
+-- ***********************************************************************
+-- Trading Date And Time: Date and time when the transaction was executed/agreed upon.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.trading_date_and_time = {}
 
 -- Size: Trading Date And Time
@@ -2560,12 +2709,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.trading_date_and_time.dissect = functio
     display = "Trading Date And Time: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trading_date_and_time, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trading_date_and_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Mode
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.trading_mode = {}
 
 -- Size: Trading Mode
@@ -2614,12 +2765,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.trading_mode.dissect = function(buffer,
     display = "Trading Mode: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trading_mode, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trading_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Status
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.trading_status = {}
 
 -- Size: Trading Status
@@ -2683,12 +2836,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.trading_status.dissect = function(buffe
     display = "Trading Status: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trading_status, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction Category
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.transaction_category = {}
 
 -- Size: Transaction Category
@@ -2731,12 +2886,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.transaction_category.dissect = function
     display = "Transaction Category: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.transaction_category, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.transaction_category, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Identification Code
+-- ***********************************************************************
+-- Transaction Identification Code: A unique trade identifier. The value will be right aligned.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.transaction_identification_code = {}
 
 -- Size: Transaction Identification Code
@@ -2764,12 +2921,15 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.transaction_identification_code.dissect
     display = "Transaction Identification Code: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.transaction_identification_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.transaction_identification_code, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Instrument Id
+-- ***********************************************************************
+-- Venue Instrument Id: MTF symbol used by the source venue. It will contain the suffixes as
+-- specified in the table below:
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.venue_instrument_id = {}
 
 -- Size: Venue Instrument Id
@@ -2797,12 +2957,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.venue_instrument_id.dissect = function(
     display = "Venue Instrument Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.venue_instrument_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.venue_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Of Execution
+-- ***********************************************************************
+-- Venue Of Execution: Identification of the venue where the transaction was executed.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.venue_of_execution = {}
 
 -- Size: Venue Of Execution
@@ -2830,7 +2992,7 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.venue_of_execution.dissect = function(b
     display = "Venue Of Execution: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.venue_of_execution, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.venue_of_execution, range, value, display)
 
   return offset + length, value
 end
@@ -2840,7 +3002,9 @@ end
 -- Dissect Lseg Turquoise Mifid2PostTrade Gtp 24.4
 -----------------------------------------------------------------------
 
--- Mi Fid Ii Trade Cross Message
+-- ***********************************************************************
+-- Mi Fid Ii Trade Cross Message: Sent to indicate a MiFID compliant cross trade
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_ii_trade_cross_message = {}
 
 -- Size: Mi Fid Ii Trade Cross Message
@@ -3050,12 +3214,12 @@ end
 lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_ii_trade_cross_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_ii_trade_cross_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mi_fid_ii_trade_cross_message, buffer(offset, 0))
     local index = lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_ii_trade_cross_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_ii_trade_cross_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3064,7 +3228,10 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.mi_fid_ii_trade_cross_message.dissect =
   end
 end
 
--- Mifid Ii Trade Message
+-- ***********************************************************************
+-- Mifid Ii Trade Message: Sent to represent different types of MiFID compliant trades published by
+-- markets
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.mifid_ii_trade_message = {}
 
 -- Size: Mifid Ii Trade Message
@@ -3274,12 +3441,12 @@ end
 lseg_turquoise_mifid2posttrade_gtp_v24_4.mifid_ii_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mifid_ii_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.mifid_ii_trade_message, buffer(offset, 0))
     local index = lseg_turquoise_mifid2posttrade_gtp_v24_4.mifid_ii_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.mifid_ii_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3288,7 +3455,9 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.mifid_ii_trade_message.dissect = functi
   end
 end
 
--- Instrument Status Message
+-- ***********************************************************************
+-- Instrument Status Message: Used to communicate scheduled and unscheduled session changes
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_status_message = {}
 
 -- Size: Instrument Status Message
@@ -3338,12 +3507,12 @@ end
 lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument_status_message, buffer(offset, 0))
     local index = lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3352,7 +3521,9 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_status_message.dissect = fun
   end
 end
 
--- Allowed Book Types
+-- ***********************************************************************
+-- Allowed Book Types: Allowed Book Types Flags
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.allowed_book_types = {}
 
 -- Size: Allowed Book Types
@@ -3377,13 +3548,13 @@ end
 lseg_turquoise_mifid2posttrade_gtp_v24_4.allowed_book_types.bits = function(range, value, packet, parent)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.unused_3, range, value)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.unused_3, range, value)
 
   -- Electronic Order Book: 1 Bit
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.electronic_order_book, range, value)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.electronic_order_book, range, value)
 
   -- Unused 4: 4 Bit
-  parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.unused_4, range, value)
+  tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.unused_4, range, value)
 end
 
 -- Dissect: Allowed Book Types
@@ -3392,7 +3563,7 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.allowed_book_types.dissect = function(b
   local range = buffer(offset, size)
   local value = lseg_turquoise_mifid2posttrade_gtp_v24_4.allowed_book_types.parse(range)
   local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.allowed_book_types.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.allowed_book_types, range, display)
+  local element = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.allowed_book_types, range, display)
 
   if show.structs then
     lseg_turquoise_mifid2posttrade_gtp_v24_4.allowed_book_types.bits(range, value, packet, element)
@@ -3401,7 +3572,10 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.allowed_book_types.dissect = function(b
   return offset + size, value
 end
 
--- Instrument Directory Message
+-- ***********************************************************************
+-- Instrument Directory Message: Used to disseminate a common and limited set of data for all
+-- configured instrument types, except strategy instruments, on the real-time channels
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_directory_message = {}
 
 -- Size: Instrument Directory Message
@@ -3539,12 +3713,12 @@ end
 lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.instrument_directory_message, buffer(offset, 0))
     local index = lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3553,7 +3727,9 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.instrument_directory_message.dissect = 
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent to indicate the start and end of the day.
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.system_event_message = {}
 
 -- Size: System Event Message
@@ -3587,12 +3763,12 @@ end
 lseg_turquoise_mifid2posttrade_gtp_v24_4.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.system_event_message, buffer(offset, 0))
     local index = lseg_turquoise_mifid2posttrade_gtp_v24_4.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3601,7 +3777,9 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.system_event_message.dissect = function
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.payload = {}
 
 -- Dissect: Payload
@@ -3630,7 +3808,9 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.payload.dissect = function(buffer, offs
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Gtp Udp Message Header
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.message_header = {}
 
 -- Size: Message Header
@@ -3660,12 +3840,12 @@ end
 lseg_turquoise_mifid2posttrade_gtp_v24_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_header, buffer(offset, 0))
     local index = lseg_turquoise_mifid2posttrade_gtp_v24_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3674,7 +3854,9 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.message_header.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.message = {}
 
 -- Display: Message
@@ -3688,14 +3870,14 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.message.fields = function(buffer, offse
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and lseg_turquoise_mifid2posttrade_gtp_v24_4.packet_sequence ~= nil then
-    local sequence = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_sequence_number, UInt64.new(lseg_turquoise_mifid2posttrade_gtp_v24_4.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message_sequence_number, UInt64.new(lseg_turquoise_mifid2posttrade_gtp_v24_4.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3719,16 +3901,16 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.message.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_turquoise_mifid2posttrade_gtp_v24_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3744,7 +3926,9 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.message.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Unit Header
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.unit_header = {}
 
 -- Size: Unit Header
@@ -3785,12 +3969,12 @@ end
 lseg_turquoise_mifid2posttrade_gtp_v24_4.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.fields.unit_header, buffer(offset, 0))
     local index = lseg_turquoise_mifid2posttrade_gtp_v24_4.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_mifid2posttrade_gtp_v24_4.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3799,7 +3983,9 @@ lseg_turquoise_mifid2posttrade_gtp_v24_4.unit_header.dissect = function(buffer, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gtp Udp Packet
+
 lseg_turquoise_mifid2posttrade_gtp_v24_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -3870,7 +4056,7 @@ function omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.dissector(buffer, packet, 
   packet.cols.protocol = omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v24_4, buffer(), omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_turquoise_mifid2posttrade_gtp_v24_4, buffer(), omi_lseg_turquoise_mifid2posttrade_gtp_v24_4.description, "("..buffer:len().." Bytes)")
   return lseg_turquoise_mifid2posttrade_gtp_v24_4.packet.dissect(buffer, packet, protocol)
 end
 

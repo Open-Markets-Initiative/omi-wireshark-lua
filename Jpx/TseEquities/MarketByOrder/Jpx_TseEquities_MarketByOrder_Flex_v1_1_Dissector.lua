@@ -156,6 +156,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -213,7 +227,9 @@ end
 -- Jpx TseEquities MarketByOrder Flex 1.1 Fields
 -----------------------------------------------------------------------
 
--- Adopted Pricing Method
+-- ***********************************************************************
+-- Adopted Pricing Method: Indicates the pricing method in place when the execution occurred
+
 jpx_tseequities_marketbyorder_flex_v1_1.adopted_pricing_method = {}
 
 -- Size: Adopted Pricing Method
@@ -239,12 +255,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.adopted_pricing_method.dissect = functio
   local value = jpx_tseequities_marketbyorder_flex_v1_1.adopted_pricing_method.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.adopted_pricing_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.adopted_pricing_method, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.adopted_pricing_method, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid
+-- ***********************************************************************
+-- Best Bid: Best bid at the time the execution processing finishes; set to 0 at market close
+
 jpx_tseequities_marketbyorder_flex_v1_1.best_bid = {}
 
 -- Size: Best Bid
@@ -281,12 +299,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.best_bid.dissect = function(buffer, offs
   local value = jpx_tseequities_marketbyorder_flex_v1_1.best_bid.translate(raw)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.best_bid.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.best_bid, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.best_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Best Offer
+-- ***********************************************************************
+-- Best Offer: Best offer at the time the execution processing finishes; set to 0 at market close
+
 jpx_tseequities_marketbyorder_flex_v1_1.best_offer = {}
 
 -- Size: Best Offer
@@ -323,12 +343,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.best_offer.dissect = function(buffer, of
   local value = jpx_tseequities_marketbyorder_flex_v1_1.best_offer.translate(raw)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.best_offer.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.best_offer, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.best_offer, range, value, display)
 
   return offset + length, value
 end
 
--- Book Center Price
+-- ***********************************************************************
+-- Book Center Price: Set to the book center price while the Itayose method is in place or while a
+-- quote is displayed
+
 jpx_tseequities_marketbyorder_flex_v1_1.book_center_price = {}
 
 -- Size: Book Center Price
@@ -355,12 +378,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.book_center_price.dissect = function(buf
   local value = jpx_tseequities_marketbyorder_flex_v1_1.book_center_price.translate(raw)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.book_center_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.book_center_price, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.book_center_price, range, value, display)
 
   return offset + length, value
 end
 
--- Communication Start End Flag
+-- ***********************************************************************
+-- Communication Start End Flag: Indicates the start or end of communication
+
 jpx_tseequities_marketbyorder_flex_v1_1.communication_start_end_flag = {}
 
 -- Size: Communication Start End Flag
@@ -387,12 +412,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.communication_start_end_flag.dissect = f
   local value = jpx_tseequities_marketbyorder_flex_v1_1.communication_start_end_flag.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.communication_start_end_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.communication_start_end_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.communication_start_end_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Variable length payload of FLEX tags including their packet headers
+
 jpx_tseequities_marketbyorder_flex_v1_1.data = {}
 
 -- Display: Data
@@ -406,12 +433,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.data.dissect = function(buffer, offset, 
   local value = range:bytes():tohex(false, " ")
   local display = jpx_tseequities_marketbyorder_flex_v1_1.data.display(value, packet, parent, size)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.data, range, range:raw(), display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.data, range, range:raw(), display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Execution Price
+
 jpx_tseequities_marketbyorder_flex_v1_1.execution_price = {}
 
 -- Size: Execution Price
@@ -438,12 +467,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.execution_price.dissect = function(buffe
   local value = jpx_tseequities_marketbyorder_flex_v1_1.execution_price.translate(raw)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.execution_price, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Code
+-- ***********************************************************************
+-- Issue Code: Securities Identification Code left aligned with trailing spaces
+
 jpx_tseequities_marketbyorder_flex_v1_1.issue_code = {}
 
 -- Size: Issue Code
@@ -471,12 +502,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.issue_code.dissect = function(buffer, of
     display = "Issue Code: No Value"
   end
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.issue_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.issue_code, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Last price at the time the execution was processed
+
 jpx_tseequities_marketbyorder_flex_v1_1.last_price = {}
 
 -- Size: Last Price
@@ -503,12 +536,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.last_price.dissect = function(buffer, of
   local value = jpx_tseequities_marketbyorder_flex_v1_1.last_price.translate(raw)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.last_price, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Status
+-- ***********************************************************************
+-- Market Status: Indicates market status
+
 jpx_tseequities_marketbyorder_flex_v1_1.market_status = {}
 
 -- Size: Market Status
@@ -539,12 +574,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.market_status.dissect = function(buffer,
   local value = jpx_tseequities_marketbyorder_flex_v1_1.market_status.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.market_status, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Identifier assigned per issue on an execution basis, unique and sequential each
+-- business day
+
 jpx_tseequities_marketbyorder_flex_v1_1.match_id = {}
 
 -- Size: Match Id
@@ -565,12 +603,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.match_id.dissect = function(buffer, offs
   local value = jpx_tseequities_marketbyorder_flex_v1_1.match_id.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.match_id, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of tags in the packet
+
 jpx_tseequities_marketbyorder_flex_v1_1.message_count = {}
 
 -- Size: Message Count
@@ -591,12 +631,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.message_count.dissect = function(buffer,
   local value = jpx_tseequities_marketbyorder_flex_v1_1.message_count.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_count, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: First byte of the tag identifying the message type used as dispatch key
+
 jpx_tseequities_marketbyorder_flex_v1_1.message_type = {}
 
 -- Size: Message Type
@@ -629,12 +671,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.message_type.dissect = function(buffer, 
   local value = jpx_tseequities_marketbyorder_flex_v1_1.message_type.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_type, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Modification Flag
+-- ***********************************************************************
+-- Modification Flag: When the A tag is generated by a modification order, indicates whether there
+-- is a change of time priority
+
 jpx_tseequities_marketbyorder_flex_v1_1.modification_flag = {}
 
 -- Size: Modification Flag
@@ -660,12 +705,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.modification_flag.dissect = function(buf
   local value = jpx_tseequities_marketbyorder_flex_v1_1.modification_flag.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.modification_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.modification_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.modification_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Multicast Group Number
+-- ***********************************************************************
+-- Multicast Group Number: Multicast Group Number for the request target
+
 jpx_tseequities_marketbyorder_flex_v1_1.multicast_group_number = {}
 
 -- Size: Multicast Group Number
@@ -686,12 +733,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.multicast_group_number.dissect = functio
   local value = jpx_tseequities_marketbyorder_flex_v1_1.multicast_group_number.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.multicast_group_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.multicast_group_number, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.multicast_group_number, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: For retransmission set to 0; for snapshot indicates the next multicast
+-- transmission sequence number that should be received after capturing the snapshot
+
 jpx_tseequities_marketbyorder_flex_v1_1.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -712,12 +762,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.next_sequence_number.dissect = function(
   local value = jpx_tseequities_marketbyorder_flex_v1_1.next_sequence_number.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of System Reboots
+-- ***********************************************************************
+-- Number Of System Reboots: For retransmission set to the number of times the system has been
+-- rebooted; for snapshot set to 0
+
 jpx_tseequities_marketbyorder_flex_v1_1.number_of_system_reboots = {}
 
 -- Size: Number Of System Reboots
@@ -738,12 +791,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.number_of_system_reboots.dissect = funct
   local value = jpx_tseequities_marketbyorder_flex_v1_1.number_of_system_reboots.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.number_of_system_reboots.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.number_of_system_reboots, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.number_of_system_reboots, range, value, display)
 
   return offset + length, value
 end
 
--- Order Condition
+-- ***********************************************************************
+-- Order Condition: Indicates the order condition
+
 jpx_tseequities_marketbyorder_flex_v1_1.order_condition = {}
 
 -- Size: Order Condition
@@ -771,12 +826,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.order_condition.dissect = function(buffe
   local value = jpx_tseequities_marketbyorder_flex_v1_1.order_condition.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.order_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_condition, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Identifier assigned per issue on an order basis, unique and sequential each business
+-- day
+
 jpx_tseequities_marketbyorder_flex_v1_1.order_id = {}
 
 -- Size: Order Id
@@ -797,12 +855,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.order_id.dissect = function(buffer, offs
   local value = jpx_tseequities_marketbyorder_flex_v1_1.order_id.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_id, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of remaining bytes after this field
+
 jpx_tseequities_marketbyorder_flex_v1_1.packet_length = {}
 
 -- Size: Packet Length
@@ -823,12 +883,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.packet_length.dissect = function(buffer,
   local value = jpx_tseequities_marketbyorder_flex_v1_1.packet_length.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.packet_length, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Number
+-- ***********************************************************************
+-- Packet Number: Packet number within a multi packet split set always 0 in arrowhead4 0
+
 jpx_tseequities_marketbyorder_flex_v1_1.packet_number = {}
 
 -- Size: Packet Number
@@ -849,12 +911,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.packet_number.dissect = function(buffer,
   local value = jpx_tseequities_marketbyorder_flex_v1_1.packet_number.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.packet_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.packet_number, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.packet_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: First byte of the Tcp packet identifying the packet type used as dispatch key
+
 jpx_tseequities_marketbyorder_flex_v1_1.packet_type = {}
 
 -- Size: Packet Type
@@ -884,12 +948,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.packet_type.dissect = function(buffer, o
   local value = jpx_tseequities_marketbyorder_flex_v1_1.packet_type.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.packet_type, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price registered on the order book; for market orders set to the maximum 64-bit value
+
 jpx_tseequities_marketbyorder_flex_v1_1.price = {}
 
 -- Size: Price
@@ -926,12 +992,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.price.dissect = function(buffer, offset,
   local value = jpx_tseequities_marketbyorder_flex_v1_1.price.translate(raw)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Pricing Method
+-- ***********************************************************************
+-- Pricing Method: Indicates method of pricing or status of quote display after the tag is delivered
+
 jpx_tseequities_marketbyorder_flex_v1_1.pricing_method = {}
 
 -- Size: Pricing Method
@@ -962,12 +1030,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.pricing_method.dissect = function(buffer
   local value = jpx_tseequities_marketbyorder_flex_v1_1.pricing_method.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.pricing_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.pricing_method, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.pricing_method, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Order quantity registered on the order book in number of shares
+
 jpx_tseequities_marketbyorder_flex_v1_1.quantity = {}
 
 -- Size: Quantity
@@ -988,12 +1058,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.quantity.dissect = function(buffer, offs
   local value = jpx_tseequities_marketbyorder_flex_v1_1.quantity.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.quantity, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Message Count
+-- ***********************************************************************
+-- Requested Message Count: For retransmission set to the number of messages from the first sequence
+-- number; for snapshot set to 0
+
 jpx_tseequities_marketbyorder_flex_v1_1.requested_message_count = {}
 
 -- Size: Requested Message Count
@@ -1014,12 +1087,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.requested_message_count.dissect = functi
   local value = jpx_tseequities_marketbyorder_flex_v1_1.requested_message_count.parse(range):tohex(false, " ")
   local display = jpx_tseequities_marketbyorder_flex_v1_1.requested_message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.requested_message_count, range, range:raw(), display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.requested_message_count, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reset Start End Flag
+-- ***********************************************************************
+-- Reset Start End Flag: When TSE needs to reset all distributed data, this indicates the start or
+-- end of the process
+
 jpx_tseequities_marketbyorder_flex_v1_1.reset_start_end_flag = {}
 
 -- Size: Reset Start End Flag
@@ -1045,12 +1121,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.reset_start_end_flag.dissect = function(
   local value = jpx_tseequities_marketbyorder_flex_v1_1.reset_start_end_flag.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.reset_start_end_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.reset_start_end_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.reset_start_end_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Result Code
+-- ***********************************************************************
+-- Result Code: Set to the result code of the login request
+
 jpx_tseequities_marketbyorder_flex_v1_1.result_code = {}
 
 -- Size: Result Code
@@ -1081,12 +1159,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.result_code.dissect = function(buffer, o
   local value = jpx_tseequities_marketbyorder_flex_v1_1.result_code.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.result_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.result_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.result_code, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: For retransmission set to the first sequence number for the request; for
+-- snapshot set to 0
+
 jpx_tseequities_marketbyorder_flex_v1_1.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1107,12 +1188,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.sequence_number.dissect = function(buffe
   local value = jpx_tseequities_marketbyorder_flex_v1_1.sequence_number.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Short Selling Status
+-- ***********************************************************************
+-- Short Selling Status: Indicates application of the Short Selling Regulation
+
 jpx_tseequities_marketbyorder_flex_v1_1.short_selling_status = {}
 
 -- Size: Short Selling Status
@@ -1138,12 +1221,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.short_selling_status.dissect = function(
   local value = jpx_tseequities_marketbyorder_flex_v1_1.short_selling_status.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.short_selling_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.short_selling_status, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.short_selling_status, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Indicates buy or sell
+
 jpx_tseequities_marketbyorder_flex_v1_1.side = {}
 
 -- Size: Side
@@ -1169,12 +1254,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.side.dissect = function(buffer, offset, 
   local value = jpx_tseequities_marketbyorder_flex_v1_1.side.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.side, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Status Flag
+-- ***********************************************************************
+-- Status Flag: Indicates trading status
+
 jpx_tseequities_marketbyorder_flex_v1_1.status_flag = {}
 
 -- Size: Status Flag
@@ -1217,12 +1304,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.status_flag.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_marketbyorder_flex_v1_1.status_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.status_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.status_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Tag Length
+-- ***********************************************************************
+-- Tag Length: Length in bytes of the Tag Data including the Message Type byte
+
 jpx_tseequities_marketbyorder_flex_v1_1.tag_length = {}
 
 -- Size: Tag Length
@@ -1243,12 +1332,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.tag_length.dissect = function(buffer, of
   local value = jpx_tseequities_marketbyorder_flex_v1_1.tag_length.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.tag_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.tag_length, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.tag_length, range, value, display)
 
   return offset + length, value
 end
 
--- Test Mode Flag
+-- ***********************************************************************
+-- Test Mode Flag: Indicates production or test
+
 jpx_tseequities_marketbyorder_flex_v1_1.test_mode_flag = {}
 
 -- Size: Test Mode Flag
@@ -1274,12 +1365,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.test_mode_flag.dissect = function(buffer
   local value = jpx_tseequities_marketbyorder_flex_v1_1.test_mode_flag.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.test_mode_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.test_mode_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.test_mode_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Time Microseconds
+-- ***********************************************************************
+-- Time Microseconds: Time to the nearest microsecond
+
 jpx_tseequities_marketbyorder_flex_v1_1.time_microseconds = {}
 
 -- Size: Time Microseconds
@@ -1300,12 +1393,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.time_microseconds.dissect = function(buf
   local value = jpx_tseequities_marketbyorder_flex_v1_1.time_microseconds.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.time_microseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.time_microseconds, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.time_microseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Time Seconds
+-- ***********************************************************************
+-- Time Seconds: Set to UNIX time (seconds since 1970-01-01 00:00:00 UTC)
+
 jpx_tseequities_marketbyorder_flex_v1_1.time_seconds = {}
 
 -- Size: Time Seconds
@@ -1322,8 +1417,8 @@ jpx_tseequities_marketbyorder_flex_v1_1.time_seconds.generated = function(value,
   -- The preference picks the field declared in its time base
   local field = omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.time_seconds
   if jpx_tseequities_marketbyorder_flex_v1_1.timestamp_format == 3 then field = omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.time_seconds_utc end
-  local time_seconds = parent:add(field, range, NSTime.new(value, 0))
-  time_seconds:set_generated()
+  local time_seconds = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(time_seconds)
 end
 
 -- Dissect: Time Seconds
@@ -1338,12 +1433,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.time_seconds.dissect = function(buffer, 
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Total Invalidation
+-- ***********************************************************************
+-- Total Invalidation: Total volume of invalidated orders in number of shares
+
 jpx_tseequities_marketbyorder_flex_v1_1.total_invalidation = {}
 
 -- Size: Total Invalidation
@@ -1364,12 +1461,15 @@ jpx_tseequities_marketbyorder_flex_v1_1.total_invalidation.dissect = function(bu
   local value = jpx_tseequities_marketbyorder_flex_v1_1.total_invalidation.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.total_invalidation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.total_invalidation, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.total_invalidation, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Packets
+-- ***********************************************************************
+-- Total Number Of Packets: Total packet count within a multi packet split set always 0 in
+-- arrowhead4 0
+
 jpx_tseequities_marketbyorder_flex_v1_1.total_number_of_packets = {}
 
 -- Size: Total Number Of Packets
@@ -1390,12 +1490,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.total_number_of_packets.dissect = functi
   local value = jpx_tseequities_marketbyorder_flex_v1_1.total_number_of_packets.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.total_number_of_packets.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.total_number_of_packets, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.total_number_of_packets, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total volume of executed orders in number of shares
+
 jpx_tseequities_marketbyorder_flex_v1_1.total_volume = {}
 
 -- Size: Total Volume
@@ -1416,12 +1518,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.total_volume.dissect = function(buffer, 
   local value = jpx_tseequities_marketbyorder_flex_v1_1.total_volume.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.total_volume, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Triggered Side
+-- ***********************************************************************
+-- Triggered Side: Indicates the side whose order triggered the execution
+
 jpx_tseequities_marketbyorder_flex_v1_1.triggered_side = {}
 
 -- Size: Triggered Side
@@ -1452,12 +1556,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.triggered_side.dissect = function(buffer
   local value = jpx_tseequities_marketbyorder_flex_v1_1.triggered_side.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.triggered_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.triggered_side, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.triggered_side, range, value, display)
 
   return offset + length, value
 end
 
--- Update Number
+-- ***********************************************************************
+-- Update Number: Per issue update number assigned from 1 each business day
+
 jpx_tseequities_marketbyorder_flex_v1_1.update_number = {}
 
 -- Size: Update Number
@@ -1478,12 +1584,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.update_number.dissect = function(buffer,
   local value = jpx_tseequities_marketbyorder_flex_v1_1.update_number.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.update_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.update_number, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.update_number, range, value, display)
 
   return offset + length, value
 end
 
--- User Id
+-- ***********************************************************************
+-- User Id: User ID for login authentication
+
 jpx_tseequities_marketbyorder_flex_v1_1.user_id = {}
 
 -- Size: User Id
@@ -1501,12 +1609,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.user_id.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_marketbyorder_flex_v1_1.user_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.user_id, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.user_id, range, value, display)
 
   return offset + length, value
 end
 
--- Utility Flag
+-- ***********************************************************************
+-- Utility Flag: Indicates whether another packet follows that was generated by the same transaction
+
 jpx_tseequities_marketbyorder_flex_v1_1.utility_flag = {}
 
 -- Size: Utility Flag
@@ -1527,12 +1637,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.utility_flag.dissect = function(buffer, 
   local value = jpx_tseequities_marketbyorder_flex_v1_1.utility_flag.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.utility_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.utility_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.utility_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Executed volume in number of shares
+
 jpx_tseequities_marketbyorder_flex_v1_1.volume = {}
 
 -- Size: Volume
@@ -1553,12 +1665,14 @@ jpx_tseequities_marketbyorder_flex_v1_1.volume.dissect = function(buffer, offset
   local value = jpx_tseequities_marketbyorder_flex_v1_1.volume.parse(range)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.volume, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 jpx_tseequities_marketbyorder_flex_v1_1.timestamp = {}
 
 -- Translate: Timestamp
@@ -1583,12 +1697,12 @@ jpx_tseequities_marketbyorder_flex_v1_1.timestamp.composite = function(buffer, o
   local time_microseconds = range:uint()
   local value = jpx_tseequities_marketbyorder_flex_v1_1.timestamp.translate(time_microseconds, stored_time_seconds)
   local display = jpx_tseequities_marketbyorder_flex_v1_1.timestamp.display(time_microseconds, stored_time_seconds, packet)
-  parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.timestamp, range, value, display)
 
   jpx_tseequities_marketbyorder_flex_v1_1.time_seconds.generated(stored_time_seconds, range, packet, parent)
 
   display = jpx_tseequities_marketbyorder_flex_v1_1.time_microseconds.display(time_microseconds)
-  parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.time_microseconds, range, time_microseconds, display)
+  tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.time_microseconds, range, time_microseconds, display)
 
   return offset + length, value
 end
@@ -1611,7 +1725,10 @@ end
 -- Dissect Jpx TseEquities MarketByOrder Flex 1.1
 -----------------------------------------------------------------------
 
--- End Of Message Message
+-- ***********************************************************************
+-- End Of Message Message: Tcp end of message marker terminating a retransmission or snapshot
+-- session.
+
 jpx_tseequities_marketbyorder_flex_v1_1.end_of_message_message = {}
 
 -- Size: End Of Message Message
@@ -1645,12 +1762,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.end_of_message_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.end_of_message_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.end_of_message_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.end_of_message_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.end_of_message_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1659,7 +1776,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.end_of_message_message.dissect = functio
   end
 end
 
--- Message Response Message
+-- ***********************************************************************
+-- Message Response Message: Tcp message response carrying tag data including their packet headers
+-- in response to a retransmission or snapshot request.
+
 jpx_tseequities_marketbyorder_flex_v1_1.message_response_message = {}
 
 -- Calculate size of: Message Response Message
@@ -1694,12 +1814,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.message_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_response_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.message_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.message_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1708,7 +1828,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.message_response_message.dissect = funct
   end
 end
 
--- Login Result Rejected Message
+-- ***********************************************************************
+-- Login Result Rejected Message: Tcp login response rejecting the request. Same layout as the
+-- accepted response; Result Code carries the reason the request failed.
+
 jpx_tseequities_marketbyorder_flex_v1_1.login_result_rejected_message = {}
 
 -- Size: Login Result Rejected Message
@@ -1738,12 +1861,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.login_result_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.login_result_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.login_result_rejected_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.login_result_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.login_result_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1752,7 +1875,9 @@ jpx_tseequities_marketbyorder_flex_v1_1.login_result_rejected_message.dissect = 
   end
 end
 
--- Login Result Accepted Message
+-- ***********************************************************************
+-- Login Result Accepted Message: Tcp login response accepting the request. Result Code carries A.
+
 jpx_tseequities_marketbyorder_flex_v1_1.login_result_accepted_message = {}
 
 -- Size: Login Result Accepted Message
@@ -1782,12 +1907,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.login_result_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.login_result_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.login_result_accepted_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.login_result_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.login_result_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1796,7 +1921,11 @@ jpx_tseequities_marketbyorder_flex_v1_1.login_result_accepted_message.dissect = 
   end
 end
 
--- Login Request Snapshot Message
+-- ***********************************************************************
+-- Login Request Snapshot Message: Tcp login request selecting snapshot, sent by the user. Same
+-- layout as the retransmission request; Number of System Reboots, Sequence Number and Requested
+-- Message Count are all set to 0.
+
 jpx_tseequities_marketbyorder_flex_v1_1.login_request_snapshot_message = {}
 
 -- Size: Login Request Snapshot Message
@@ -1838,12 +1967,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.login_request_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.login_request_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.login_request_snapshot_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.login_request_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.login_request_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1852,7 +1981,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.login_request_snapshot_message.dissect =
   end
 end
 
--- Login Request Retransmission Message
+-- ***********************************************************************
+-- Login Request Retransmission Message: Tcp login request selecting retransmission, sent by the
+-- user. One of the two Packet Type codes the document gives the 18 byte Login Request.
+
 jpx_tseequities_marketbyorder_flex_v1_1.login_request_retransmission_message = {}
 
 -- Size: Login Request Retransmission Message
@@ -1894,12 +2026,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.login_request_retransmission_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.login_request_retransmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.login_request_retransmission_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.login_request_retransmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.login_request_retransmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1908,7 +2040,9 @@ jpx_tseequities_marketbyorder_flex_v1_1.login_request_retransmission_message.dis
   end
 end
 
--- Tcp Payload
+-- ***********************************************************************
+-- Tcp Payload: Branch
+
 jpx_tseequities_marketbyorder_flex_v1_1.tcp_payload = {}
 
 -- Dispatch: Tcp Payload
@@ -1931,7 +2065,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.tcp_payload.dissect = function(buffer, o
   return offset
 end
 
--- Tcp Packet Header
+-- ***********************************************************************
+-- Tcp Packet Header: Jpx Flex Tcp packet header carrying length prefix and packet type
+-- discriminator
+
 jpx_tseequities_marketbyorder_flex_v1_1.tcp_packet_header = {}
 
 -- Size: Tcp Packet Header
@@ -1961,12 +2098,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.tcp_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.tcp_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.tcp_packet_header, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.tcp_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.tcp_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1975,7 +2112,9 @@ jpx_tseequities_marketbyorder_flex_v1_1.tcp_packet_header.dissect = function(buf
   end
 end
 
--- Tcp Packet
+-- ***********************************************************************
+-- Tcp Packet: Jpx Flex Tcp Packet
+
 jpx_tseequities_marketbyorder_flex_v1_1.tcp_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1999,7 +2138,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.tcp_packet.dissect = function(buffer, pa
   return index
 end
 
--- Communication Control Message
+-- ***********************************************************************
+-- Communication Control Message: Provides information about communication control. Delivered when
+-- communication starts and ends, and in between at minute intervals.
+
 jpx_tseequities_marketbyorder_flex_v1_1.communication_control_message = {}
 
 -- Size: Communication Control Message
@@ -2029,12 +2171,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.communication_control_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.communication_control_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.communication_control_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.communication_control_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.communication_control_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2043,7 +2185,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.communication_control_message.dissect = 
   end
 end
 
--- Reset Message
+-- ***********************************************************************
+-- Reset Message: A tag requesting the resetting (i.e. cancellation) of all distributed information.
+-- When the user receives this tag, the user must clear all valid A tags.
+
 jpx_tseequities_marketbyorder_flex_v1_1.reset_message = {}
 
 -- Size: Reset Message
@@ -2069,12 +2214,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.reset_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2083,7 +2228,11 @@ jpx_tseequities_marketbyorder_flex_v1_1.reset_message.dissect = function(buffer,
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: Provides information about order deletion from the order book. Delivered
+-- when an order is deleted via a cancel order or a modification order or when a registered order
+-- expires.
+
 jpx_tseequities_marketbyorder_flex_v1_1.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2121,12 +2270,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_delete_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2135,7 +2284,11 @@ jpx_tseequities_marketbyorder_flex_v1_1.order_delete_message.dissect = function(
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: Provides information about registered orders in case of
+-- Itayose execution. Delivered when an execution occurs by the Itayose method or while an SQ or STQ
+-- is displayed.
+
 jpx_tseequities_marketbyorder_flex_v1_1.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -2185,12 +2338,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2199,7 +2352,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.order_executed_with_price_message.dissec
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Provides information about registered orders in case of Zaraba execution.
+-- Delivered when an execution occurs in Zaraba.
+
 jpx_tseequities_marketbyorder_flex_v1_1.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2241,12 +2397,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.order_executed_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2255,7 +2411,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.order_executed_message.dissect = functio
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: Provides information about book registration. Delivered when a new order or
+-- modification order is registered.
+
 jpx_tseequities_marketbyorder_flex_v1_1.add_order_message = {}
 
 -- Size: Add Order Message
@@ -2305,12 +2464,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.add_order_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2319,7 +2478,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.add_order_message.dissect = function(buf
   end
 end
 
--- Execution Summary Message
+-- ***********************************************************************
+-- Execution Summary Message: Provides summary information about execution. Delivered when an
+-- execution occurs.
+
 jpx_tseequities_marketbyorder_flex_v1_1.execution_summary_message = {}
 
 -- Size: Execution Summary Message
@@ -2373,12 +2535,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.execution_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.execution_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.execution_summary_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.execution_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.execution_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2387,7 +2549,10 @@ jpx_tseequities_marketbyorder_flex_v1_1.execution_summary_message.dissect = func
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: Provides information about the status of trading on a per-issue basis.
+-- Delivered when there is a change in the tag.
+
 jpx_tseequities_marketbyorder_flex_v1_1.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -2433,12 +2598,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.trading_status_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2447,7 +2612,12 @@ jpx_tseequities_marketbyorder_flex_v1_1.trading_status_message.dissect = functio
   end
 end
 
--- Seconds Timestamp Message
+-- ***********************************************************************
+-- Seconds Timestamp Message: Provides information about the time of processing on the Trading
+-- Server to the nearest second. Always delivered at the time the information is generated, except
+-- for Reset and Communication Control. Only one tag is delivered per process and stored at the top
+-- of the first packet.
+
 jpx_tseequities_marketbyorder_flex_v1_1.seconds_timestamp_message = {}
 
 -- Size: Seconds Timestamp Message
@@ -2480,12 +2650,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.seconds_timestamp_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.seconds_timestamp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.seconds_timestamp_message, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.seconds_timestamp_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.seconds_timestamp_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2494,7 +2664,9 @@ jpx_tseequities_marketbyorder_flex_v1_1.seconds_timestamp_message.dissect = func
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 jpx_tseequities_marketbyorder_flex_v1_1.payload = {}
 
 -- Dispatch: Payload
@@ -2520,7 +2692,9 @@ jpx_tseequities_marketbyorder_flex_v1_1.payload.dissect = function(buffer, offse
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Jpx Flex tag header carrying length prefix and message type discriminator
+
 jpx_tseequities_marketbyorder_flex_v1_1.message_header = {}
 
 -- Size: Message Header
@@ -2550,12 +2724,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_header, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2564,7 +2738,9 @@ jpx_tseequities_marketbyorder_flex_v1_1.message_header.dissect = function(buffer
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Jpx Flex tag wrapper
+
 jpx_tseequities_marketbyorder_flex_v1_1.message = {}
 
 -- Display: Message
@@ -2578,8 +2754,8 @@ jpx_tseequities_marketbyorder_flex_v1_1.message.fields = function(buffer, offset
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2603,16 +2779,16 @@ jpx_tseequities_marketbyorder_flex_v1_1.message.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(jpx_tseequities_marketbyorder_flex_v1_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jpx_tseequities_marketbyorder_flex_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2628,7 +2804,9 @@ jpx_tseequities_marketbyorder_flex_v1_1.message.dissect = function(buffer, offse
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Jpx Flex 26 byte packet header
+
 jpx_tseequities_marketbyorder_flex_v1_1.packet_header = {}
 
 -- Size: Packet Header
@@ -2686,12 +2864,12 @@ end
 jpx_tseequities_marketbyorder_flex_v1_1.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1.fields.packet_header, buffer(offset, 0))
     local index = jpx_tseequities_marketbyorder_flex_v1_1.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_marketbyorder_flex_v1_1.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2700,7 +2878,9 @@ jpx_tseequities_marketbyorder_flex_v1_1.packet_header.dissect = function(buffer,
   end
 end
 
--- Udp Packet
+-- ***********************************************************************
+-- Udp Packet: Jpx Flex Udp Packet
+
 jpx_tseequities_marketbyorder_flex_v1_1.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -2761,7 +2941,7 @@ function omi_jpx_tseequities_marketbyorder_flex_v1_1.dissector(buffer, packet, p
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1, buffer(), omi_jpx_tseequities_marketbyorder_flex_v1_1.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1, buffer(), omi_jpx_tseequities_marketbyorder_flex_v1_1.description, "("..buffer:len().." Bytes)")
     return jpx_tseequities_marketbyorder_flex_v1_1.udp_packet.dissect(buffer, packet, protocol)
   end
 
@@ -2794,9 +2974,9 @@ function omi_jpx_tseequities_marketbyorder_flex_v1_1.dissector(buffer, packet, p
         return length
       end
 
-      local protocol = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_1, buffer(index, size), omi_jpx_tseequities_marketbyorder_flex_v1_1.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_jpx_tseequities_marketbyorder_flex_v1_1, buffer(index, size), omi_jpx_tseequities_marketbyorder_flex_v1_1.description, "("..size.." Bytes)")
       jpx_tseequities_marketbyorder_flex_v1_1.tcp_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 

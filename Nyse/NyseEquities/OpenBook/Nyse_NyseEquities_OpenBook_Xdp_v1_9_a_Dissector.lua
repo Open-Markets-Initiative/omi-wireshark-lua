@@ -138,6 +138,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -195,7 +209,9 @@ end
 -- Nyse NyseEquities OpenBook Xdp 1.9.a Fields
 -----------------------------------------------------------------------
 
--- Auction Time
+-- ***********************************************************************
+-- Auction Time: Projected Auction Time (hhmm)
+
 nyse_nyseequities_openbook_xdp_v1_9_a.auction_time = {}
 
 -- Size: Auction Time
@@ -219,12 +235,15 @@ nyse_nyseequities_openbook_xdp_v1_9_a.auction_time.dissect = function(buffer, of
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.auction_time.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.auction_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.auction_time, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.auction_time, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction type. For the NYSE / NYSE MKT, the opening imbalance will have an "M"
+-- Auction Type.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.auction_type = {}
 
 -- Size: Auction Type
@@ -271,12 +290,16 @@ nyse_nyseequities_openbook_xdp_v1_9_a.auction_type.dissect = function(buffer, of
 
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Only Clearing Price
+-- ***********************************************************************
+-- Closing Only Clearing Price: This field contains the indicative price against closing only order
+-- only. This field is a future enhancement for NYSE Arca and will have a '0' value until such time.
+-- This field is not yet implemented and is left as a future release.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.closing_only_clearing_price = {}
 
 -- Size: Closing Only Clearing Price
@@ -297,12 +320,17 @@ nyse_nyseequities_openbook_xdp_v1_9_a.closing_only_clearing_price.dissect = func
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.closing_only_clearing_price.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.closing_only_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.closing_only_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.closing_only_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Continuous Book Clearing Price
+-- ***********************************************************************
+-- Continuous Book Clearing Price: The Continuous Book Clearing Price is defined as the price
+-- closest to last sale where imbalance is zero. If a Book Clearing Price is not reached, a zero
+-- will be published. This field is a future enhancement for NYSE Arca and will have a '0' value
+-- until such time. This field is not yet implemented and is left as a future release.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.continuous_book_clearing_price = {}
 
 -- Size: Continuous Book Clearing Price
@@ -323,12 +351,15 @@ nyse_nyseequities_openbook_xdp_v1_9_a.continuous_book_clearing_price.dissect = f
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.continuous_book_clearing_price.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.continuous_book_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.continuous_book_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.continuous_book_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
+-- message.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -363,12 +394,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.delivery_flag.dissect = function(buffer, o
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.delivery_flag.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: This field provides market participant's firm ID
+
 nyse_nyseequities_openbook_xdp_v1_9_a.firm_id = {}
 
 -- Size: Firm Id
@@ -386,12 +419,16 @@ nyse_nyseequities_openbook_xdp_v1_9_a.firm_id.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.firm_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: This field indicates the side of the imbalance Buy/sell. This field is a future
+-- enhancement for NYSE Arca and will have a '0' value until such time. This field is not yet
+-- implemented and is left as a future release.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -432,12 +469,16 @@ nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_side.dissect = function(buffer, 
 
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Market Imbalance Qty
+-- ***********************************************************************
+-- Market Imbalance Qty: This field indicates the total market order imbalance at the reference
+-- price. For NYSE Arca, positive or negative Imbalance Quantities denote a Buy or Sell imbalance,
+-- respectively.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.market_imbalance_qty = {}
 
 -- Size: Market Imbalance Qty
@@ -458,12 +499,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.market_imbalance_qty.dissect = function(bu
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.market_imbalance_qty.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.market_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.market_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages in this packet
+
 nyse_nyseequities_openbook_xdp_v1_9_a.message_count = {}
 
 -- Size: Message Count
@@ -484,12 +527,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message_count.dissect = function(buffer, o
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.message_count.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_count, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: The size of this message in bytes
+
 nyse_nyseequities_openbook_xdp_v1_9_a.message_size = {}
 
 -- Size: Message Size
@@ -510,12 +555,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message_size.dissect = function(buffer, of
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.message_size.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_nyseequities_openbook_xdp_v1_9_a.message_type = {}
 
 -- Size: Message Type
@@ -547,12 +594,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message_type.dissect = function(buffer, of
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.message_type.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_nyseequities_openbook_xdp_v1_9_a.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -573,12 +622,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.nanoseconds.dissect = function(buffer, off
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.nanoseconds.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The Order ID identifies a unique order.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.order_id = {}
 
 -- Size: Order Id
@@ -599,12 +650,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.order_id.dissect = function(buffer, offset
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.order_id.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.order_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Idgtc Indicator
+-- ***********************************************************************
+-- Order Idgtc Indicator: This field specifies if Trade Order ID is a GTC order
+
 nyse_nyseequities_openbook_xdp_v1_9_a.order_idgtc_indicator = {}
 
 -- Size: Order Idgtc Indicator
@@ -630,12 +683,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.order_idgtc_indicator.dissect = function(b
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.order_idgtc_indicator.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.order_idgtc_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.order_idgtc_indicator, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.order_idgtc_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Size
+-- ***********************************************************************
+-- Packet Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_nyseequities_openbook_xdp_v1_9_a.packet_size = {}
 
 -- Size: Packet Size
@@ -656,12 +711,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.packet_size.dissect = function(buffer, off
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.packet_size.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.packet_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.packet_size, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.packet_size, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Qty
+-- ***********************************************************************
+-- Paired Qty: This field contains the paired off quantity at the reference price point
+
 nyse_nyseequities_openbook_xdp_v1_9_a.paired_qty = {}
 
 -- Size: Paired Qty
@@ -682,12 +739,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.paired_qty.dissect = function(buffer, offs
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.paired_qty.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.paired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.paired_qty, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.paired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: This field contains the price point. Use the Price scale from the symbol-mapping index.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.price = {}
 
 -- Size: Price
@@ -708,12 +767,17 @@ nyse_nyseequities_openbook_xdp_v1_9_a.price.dissect = function(buffer, offset, p
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.price.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Code
+-- ***********************************************************************
+-- Reason Code: Modify Reason: 5 - Change (lost position in book), 6 - Routed (keep position in
+-- book), 7 - Modify Fill keep position. Reason Code 7 not applicable to NYSE or NYSE MKT. This
+-- field is left as a future enhancement. The default value is currently set as 0, which has no
+-- underlying meaning.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.reason_code = {}
 
 -- Size: Reason Code
@@ -734,12 +798,16 @@ nyse_nyseequities_openbook_xdp_v1_9_a.reason_code.dissect = function(buffer, off
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.reason_code.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.reason_code, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: The Reference Price is the Last Sale if the last sale is at or between the
+-- current best quote. Otherwise the Reference Price is the Bid Price if last sale is lower than Bid
+-- price, or the Offer price if last sale is higher than Offer price.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.reference_price = {}
 
 -- Size: Reference Price
@@ -760,12 +828,15 @@ nyse_nyseequities_openbook_xdp_v1_9_a.reference_price.dissect = function(buffer,
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.reference_price.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.reference_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
+-- 1, 1970 00:00:00 UTC.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.seconds = {}
 
 -- Size: Seconds
@@ -786,12 +857,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.seconds.dissect = function(buffer, offset,
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The message sequence number of the first message in this packet
+
 nyse_nyseequities_openbook_xdp_v1_9_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -812,12 +885,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.sequence_number.dissect = function(buffer,
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.sequence_number.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: This field indicates the side of the order Buy/Sell.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.side = {}
 
 -- Size: Side
@@ -855,12 +930,15 @@ nyse_nyseequities_openbook_xdp_v1_9_a.side.dissect = function(buffer, offset, pa
 
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.side, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: This field specifies the time when the msg was generated in the order book. The
+-- number represents the number of seconds in UTC time (EPOCH)
+
 nyse_nyseequities_openbook_xdp_v1_9_a.source_time = {}
 
 -- Size: Source Time
@@ -877,8 +955,8 @@ nyse_nyseequities_openbook_xdp_v1_9_a.source_time.generated = function(value, ra
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.source_time
   if nyse_nyseequities_openbook_xdp_v1_9_a.timestamp_format == 3 then field = omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.source_time_utc end
-  local source_time = parent:add(field, range, NSTime.new(value, 0))
-  source_time:set_generated()
+  local source_time = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(source_time)
 end
 
 -- Dissect: Source Time
@@ -893,12 +971,15 @@ nyse_nyseequities_openbook_xdp_v1_9_a.source_time.dissect = function(buffer, off
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Source Time Ns
+-- ***********************************************************************
+-- Source Time Ns: This field represents the nanosecond offset from the time reference second in UTC
+-- time (EPOCH)
+
 nyse_nyseequities_openbook_xdp_v1_9_a.source_time_ns = {}
 
 -- Size: Source Time Ns
@@ -919,12 +1000,18 @@ nyse_nyseequities_openbook_xdp_v1_9_a.source_time_ns.dissect = function(buffer, 
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.source_time_ns.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.source_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.source_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.source_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Filing Price
+-- ***********************************************************************
+-- Ssr Filing Price: This field contains the SSR Filing Price, the price at which Sell Short
+-- interest will be filed in the matching in the event a Sell Short Restriction is in effect for the
+-- security. It is based on the National Best Bid at 9:30am and remains static after it has been
+-- determined. This field is a future enhancement for NYSE Arca and will have a '0' value until such
+-- time. This field is not yet implemented and is left as a future release.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.ssr_filing_price = {}
 
 -- Size: Ssr Filing Price
@@ -945,12 +1032,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.ssr_filing_price.dissect = function(buffer
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.ssr_filing_price.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.ssr_filing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.ssr_filing_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.ssr_filing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: This field identifies the numerical representation of the symbol.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.symbol_index = {}
 
 -- Size: Symbol Index
@@ -971,12 +1060,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.symbol_index.dissect = function(buffer, of
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.symbol_index.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: This field contains the symbol sequence number
+
 nyse_nyseequities_openbook_xdp_v1_9_a.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -997,12 +1088,16 @@ nyse_nyseequities_openbook_xdp_v1_9_a.symbol_seq_num.dissect = function(buffer, 
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.symbol_seq_num.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Total Imbalance Qty
+-- ***********************************************************************
+-- Total Imbalance Qty: This field contains the total imbalance quantity at the reference price
+-- point. For NYSE Arca, positive or negative Imbalance Quantities denote a Buy or Sell imbalance,
+-- respectively.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.total_imbalance_qty = {}
 
 -- Size: Total Imbalance Qty
@@ -1023,12 +1118,15 @@ nyse_nyseequities_openbook_xdp_v1_9_a.total_imbalance_qty.dissect = function(buf
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.total_imbalance_qty.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.total_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.total_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: The TradeID identifies a unique transaction in the matching engine and allows clients
+-- to correlate execution reports to the last sale.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.trade_id = {}
 
 -- Size: Trade Id
@@ -1049,12 +1147,15 @@ nyse_nyseequities_openbook_xdp_v1_9_a.trade_id.dissect = function(buffer, offset
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.trade_id.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.trade_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Session
+-- ***********************************************************************
+-- Trade Session: Trading sessions the order is eligible for. For NYSE and NYSE MKT, only 2 is
+-- applicable.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.trade_session = {}
 
 -- Size: Trade Session
@@ -1084,12 +1185,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.trade_session.dissect = function(buffer, o
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.trade_session.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.trade_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.trade_session, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.trade_session, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: This field contains the order quantity in shares.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.volume = {}
 
 -- Size: Volume
@@ -1110,12 +1213,14 @@ nyse_nyseequities_openbook_xdp_v1_9_a.volume.dissect = function(buffer, offset, 
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.volume.parse(range)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.volume, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nyse_nyseequities_openbook_xdp_v1_9_a.timestamp = {}
 
 -- Translate: Timestamp
@@ -1140,12 +1245,12 @@ nyse_nyseequities_openbook_xdp_v1_9_a.timestamp.composite = function(buffer, off
   local source_time_ns = range:le_uint()
   local value = nyse_nyseequities_openbook_xdp_v1_9_a.timestamp.translate(source_time_ns, stored_source_time)
   local display = nyse_nyseequities_openbook_xdp_v1_9_a.timestamp.display(source_time_ns, stored_source_time, packet)
-  parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.timestamp, range, value, display)
 
   nyse_nyseequities_openbook_xdp_v1_9_a.source_time.generated(stored_source_time, range, packet, parent)
 
   display = nyse_nyseequities_openbook_xdp_v1_9_a.source_time_ns.display(source_time_ns)
-  parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.source_time_ns, range, source_time_ns, display)
+  tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.source_time_ns, range, source_time_ns, display)
 
   return offset + length, value
 end
@@ -1168,7 +1273,10 @@ end
 -- Dissect Nyse NyseEquities OpenBook Xdp 1.9.a
 -----------------------------------------------------------------------
 
--- Imbalance Message
+-- ***********************************************************************
+-- Imbalance Message: Imbalance message. Size of the message: 52 bytes (NYSE, NYSE MKT and NYSE
+-- Arca).
+
 nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_message = {}
 
 -- Size: Imbalance Message
@@ -1253,12 +1361,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.imbalance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.imbalance_message, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1267,7 +1375,11 @@ nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_message.dissect = function(buffe
   end
 end
 
--- Attributed Add Order Refresh Message
+-- ***********************************************************************
+-- Attributed Add Order Refresh Message: Sent by NYSE Arca only during a refresh or after a symbol
+-- clear which will result in a book refresh. Size of the message: NYSE 35 bytes, NYSE MKT 35 bytes,
+-- NYSE Arca 40 bytes.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_refresh_message = {}
 
 -- Size: Attributed Add Order Refresh Message
@@ -1340,12 +1452,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.attributed_add_order_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.attributed_add_order_refresh_message, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1354,7 +1466,10 @@ nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_refresh_message.disse
   end
 end
 
--- Add Order Refresh Message
+-- ***********************************************************************
+-- Add Order Refresh Message: Sent only during a refresh or after a symbol clear which will result
+-- in a book refresh. Size of the message: 35 bytes (NYSE, NYSE MKT and NYSE Arca).
+
 nyse_nyseequities_openbook_xdp_v1_9_a.add_order_refresh_message = {}
 
 -- Size: Add Order Refresh Message
@@ -1423,12 +1538,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.add_order_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.add_order_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.add_order_refresh_message, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.add_order_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.add_order_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1437,7 +1552,12 @@ nyse_nyseequities_openbook_xdp_v1_9_a.add_order_refresh_message.dissect = functi
   end
 end
 
--- Execution Message
+-- ***********************************************************************
+-- Execution Message: Order Book Execution message. With reason codes set to zero, a partial fill is
+-- followed by a modify message and a full fill by a delete message for the executed OrderID; with
+-- reason codes in use, only the execution message is sent, with reason code 7 (reduce the order's
+-- volume) or 3 (remove the order). Size of the message: 34 bytes (NYSE, NYSE MKT and NYSE Arca).
+
 nyse_nyseequities_openbook_xdp_v1_9_a.execution_message = {}
 
 -- Size: Execution Message
@@ -1495,12 +1615,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.execution_message, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1509,7 +1629,11 @@ nyse_nyseequities_openbook_xdp_v1_9_a.execution_message.dissect = function(buffe
   end
 end
 
--- Delete Order Message
+-- ***********************************************************************
+-- Delete Order Message: Sent when an order is taken off of the order book: the order is cancelled,
+-- expires, or is routed to an away market. Size of the message: 23 bytes (NYSE, NYSE MKT and NYSE
+-- Arca).
+
 nyse_nyseequities_openbook_xdp_v1_9_a.delete_order_message = {}
 
 -- Size: Delete Order Message
@@ -1559,12 +1683,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.delete_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.delete_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.delete_order_message, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.delete_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.delete_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1573,7 +1697,12 @@ nyse_nyseequities_openbook_xdp_v1_9_a.delete_order_message.dissect = function(bu
   end
 end
 
--- Modify Order Message
+-- ***********************************************************************
+-- Modify Order Message: Sent when an order in the Order Book is modified: the price or the size of
+-- the order changes, or the order is routed to an away market with some shares remaining in the
+-- Order Book. The Order ID refers to the original order sent in the add order message. Size of the
+-- message: 31 bytes (NYSE, NYSE MKT and NYSE Arca).
+
 nyse_nyseequities_openbook_xdp_v1_9_a.modify_order_message = {}
 
 -- Size: Modify Order Message
@@ -1631,12 +1760,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.modify_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.modify_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.modify_order_message, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.modify_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.modify_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1645,7 +1774,10 @@ nyse_nyseequities_openbook_xdp_v1_9_a.modify_order_message.dissect = function(bu
   end
 end
 
--- Attributed Add Order Message
+-- ***********************************************************************
+-- Attributed Add Order Message: Order Book Attribution Add Order message. Size of the message: NYSE
+-- 31 bytes, NYSE MKT 31 bytes, NYSE Arca 36 bytes.
+
 nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_message = {}
 
 -- Size: Attributed Add Order Message
@@ -1707,12 +1839,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.attributed_add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.attributed_add_order_message, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1721,7 +1853,10 @@ nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_message.dissect = fun
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: Order Book Add Order message. Size of the message: 31 bytes (NYSE, NYSE MKT
+-- and NYSE Arca).
+
 nyse_nyseequities_openbook_xdp_v1_9_a.add_order_message = {}
 
 -- Size: Add Order Message
@@ -1779,12 +1914,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.add_order_message, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1793,7 +1928,9 @@ nyse_nyseequities_openbook_xdp_v1_9_a.add_order_message.dissect = function(buffe
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_nyseequities_openbook_xdp_v1_9_a.payload = {}
 
 -- Dispatch: Payload
@@ -1818,7 +1955,9 @@ nyse_nyseequities_openbook_xdp_v1_9_a.payload.dissect = function(buffer, offset,
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 nyse_nyseequities_openbook_xdp_v1_9_a.message_header = {}
 
 -- Size: Message Header
@@ -1848,12 +1987,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_header, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1862,7 +2001,9 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message_header.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 nyse_nyseequities_openbook_xdp_v1_9_a.message = {}
 
 -- Display: Message
@@ -1876,8 +2017,8 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message.fields = function(buffer, offset, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1901,16 +2042,16 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message.dissect = function(buffer, offset,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_nyseequities_openbook_xdp_v1_9_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_nyseequities_openbook_xdp_v1_9_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1926,7 +2067,9 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message.dissect = function(buffer, offset,
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was published to the multicast channel
+
 nyse_nyseequities_openbook_xdp_v1_9_a.send_time = {}
 
 -- Size: Send Time
@@ -1977,7 +2120,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.send_time.dissect = function(buffer, offse
     -- The preference picks the field declared in its time base
     local field = omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.send_time_utc
     if nyse_nyseequities_openbook_xdp_v1_9_a.timestamp_format == 2 then field = omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -1987,7 +2130,9 @@ nyse_nyseequities_openbook_xdp_v1_9_a.send_time.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 nyse_nyseequities_openbook_xdp_v1_9_a.packet_header = {}
 
 -- Size: Packet Header
@@ -2029,12 +2174,12 @@ end
 nyse_nyseequities_openbook_xdp_v1_9_a.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a.fields.packet_header, buffer(offset, 0))
     local index = nyse_nyseequities_openbook_xdp_v1_9_a.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_openbook_xdp_v1_9_a.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2043,7 +2188,9 @@ nyse_nyseequities_openbook_xdp_v1_9_a.packet_header.dissect = function(buffer, o
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Xdp Udp Packet
+
 nyse_nyseequities_openbook_xdp_v1_9_a.packet = {}
 
 -- Verify required size of Udp packet
@@ -2129,7 +2276,7 @@ function omi_nyse_nyseequities_openbook_xdp_v1_9_a.dissector(buffer, packet, par
   packet.cols.protocol = omi_nyse_nyseequities_openbook_xdp_v1_9_a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_nyseequities_openbook_xdp_v1_9_a, buffer(), omi_nyse_nyseequities_openbook_xdp_v1_9_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_nyseequities_openbook_xdp_v1_9_a, buffer(), omi_nyse_nyseequities_openbook_xdp_v1_9_a.description, "("..buffer:len().." Bytes)")
   return nyse_nyseequities_openbook_xdp_v1_9_a.packet.dissect(buffer, packet, protocol)
 end
 

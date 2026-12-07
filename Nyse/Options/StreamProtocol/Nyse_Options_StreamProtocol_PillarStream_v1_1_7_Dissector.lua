@@ -131,6 +131,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -150,7 +164,9 @@ end
 -- Nyse Options StreamProtocol PillarStream 1.1.7 Fields
 -----------------------------------------------------------------------
 
--- Access
+-- ***********************************************************************
+-- Access: Available access on the stream
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.access = {}
 
 -- Size: Access
@@ -171,12 +187,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.access.dissect = function(buffer
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.access.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.access.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.access, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.access, range, value, display)
 
   return offset + length, value
 end
 
--- Client Sequenced Message
+-- ***********************************************************************
+-- Client Sequenced Message: Raw sequenced message bytes sent by the member firm
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.client_sequenced_message = {}
 
 -- Display: Client Sequenced Message
@@ -190,12 +208,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.client_sequenced_message.dissect
   local value = range:bytes():tohex(false, " ")
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.client_sequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.client_sequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.client_sequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- End Seq
+-- ***********************************************************************
+-- End Seq: End sequence (ignored for write request)
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.end_seq = {}
 
 -- Size: End Seq
@@ -216,12 +236,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.end_seq.dissect = function(buffe
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.end_seq.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.end_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.end_seq, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.end_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: Market to login
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.mic = {}
 
 -- Size: Mic
@@ -239,12 +261,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.mic.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.mic, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Mode
+-- ***********************************************************************
+-- Mode: Mode requested
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.mode = {}
 
 -- Size: Mode
@@ -265,12 +289,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.mode.dissect = function(buffer, 
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.mode.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.mode, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.mode, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Total message length, including this header
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.msg_length = {}
 
 -- Size: Msg Length
@@ -291,12 +317,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.msg_length.dissect = function(bu
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.msg_length.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.msg_length, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Pillar stream message type
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.msg_type = {}
 
 -- Size: Msg Type
@@ -345,12 +373,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.msg_type.dissect = function(buff
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.msg_type.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.msg_type, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Seq
+-- ***********************************************************************
+-- Next Seq: Next sequence number
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.next_seq = {}
 
 -- Size: Next Seq
@@ -371,12 +401,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.next_seq.dissect = function(buff
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.next_seq.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.next_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.next_seq, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.next_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: User password in plain text
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.password = {}
 
 -- Size: Password
@@ -410,12 +442,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.password.dissect = function(buff
 
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.password, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: 4 bytes reserved for future use
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -436,12 +470,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.reserved_4.dissect = function(bu
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seq
+-- ***********************************************************************
+-- Seq: Sequence number, starting from 1
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.seq = {}
 
 -- Size: Seq
@@ -462,12 +498,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.seq.dissect = function(buffer, o
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.seq.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Msg Length
+-- ***********************************************************************
+-- Seq Msg Length: Length of sequenced data message including this field
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_length = {}
 
 -- Size: Seq Msg Length
@@ -488,12 +526,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_length.dissect = functio
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_length.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq_msg_length, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq_msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Msg Type
+-- ***********************************************************************
+-- Seq Msg Type: Code identifying this message type
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_type = {}
 
 -- Size: Seq Msg Type
@@ -514,12 +554,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_type.dissect = function(
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_type.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq_msg_type, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Sequenced Message
+-- ***********************************************************************
+-- Server Sequenced Message: Raw sequenced message bytes sent by the exchange
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.server_sequenced_message = {}
 
 -- Display: Server Sequenced Message
@@ -533,12 +575,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.server_sequenced_message.dissect
   local value = range:bytes():tohex(false, " ")
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.server_sequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.server_sequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.server_sequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Sess
+-- ***********************************************************************
+-- Sess: 32 bit session id (env_id[31:24], sess_num[23:0])
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.sess = {}
 
 -- Size: Sess
@@ -559,12 +603,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.sess.dissect = function(buffer, 
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.sess.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.sess.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.sess, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.sess, range, value, display)
 
   return offset + length, value
 end
 
--- Start Seq
+-- ***********************************************************************
+-- Start Seq: Start sequence number
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.start_seq = {}
 
 -- Size: Start Seq
@@ -585,12 +631,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.start_seq.dissect = function(buf
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.start_seq.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.start_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.start_seq, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.start_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Pillar Status Code
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.status = {}
 
 -- Size: Status
@@ -630,12 +678,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.status.dissect = function(buffer
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.status.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.status, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Message timestamp
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.timestamp = {}
 
 -- Size: Timestamp
@@ -656,12 +706,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.timestamp.dissect = function(buf
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Pillar Username
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.username = {}
 
 -- Size: Username
@@ -679,12 +731,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.username.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.username, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Value
+-- ***********************************************************************
+-- Value: Stream identifier value (stream_type[31:24], user_id[23:8], sub_id[7:0])
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.value = {}
 
 -- Size: Value
@@ -705,12 +759,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.value.dissect = function(buffer,
   local value = nyse_options_streamprotocol_pillarstream_v1_1_7.value.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.value, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.value, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Protocol version, should be 1.1
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.version = {}
 
 -- Size: Version
@@ -744,7 +800,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.version.dissect = function(buffe
 
   local display = nyse_options_streamprotocol_pillarstream_v1_1_7.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.version, range, value, display)
+  tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -754,7 +810,9 @@ end
 -- Dissect Nyse Options StreamProtocol PillarStream 1.1.7
 -----------------------------------------------------------------------
 
--- Seq Msg Header
+-- ***********************************************************************
+-- Seq Msg Header: Pillar Stream Sequenced Message Header
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_header = {}
 
 -- Size: Seq Msg Header
@@ -784,12 +842,12 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq_msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq_msg_header, buffer(offset, 0))
     local index = nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -798,7 +856,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_header.dissect = functio
   end
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Pillar Stream Protocol Stream Identifier
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.stream_id = {}
 
 -- Size: Stream Id
@@ -828,12 +888,12 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_7.stream_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.stream_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.stream_id, buffer(offset, 0))
     local index = nyse_options_streamprotocol_pillarstream_v1_1_7.stream_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.stream_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -842,7 +902,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.stream_id.dissect = function(buf
   end
 end
 
--- Seq Msg Id
+-- ***********************************************************************
+-- Seq Msg Id: Pillar Stream Sequenced Message Identifier
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_id = {}
 
 -- Size: Seq Msg Id
@@ -872,12 +934,12 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq_msg_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.seq_msg_id, buffer(offset, 0))
     local index = nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -886,7 +948,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.seq_msg_id.dissect = function(bu
   end
 end
 
--- Msg Header
+-- ***********************************************************************
+-- Msg Header: Pillar Stream Message Header
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.msg_header = {}
 
 -- Size: Msg Header
@@ -916,12 +980,12 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_7.msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.msg_header, buffer(offset, 0))
     local index = nyse_options_streamprotocol_pillarstream_v1_1_7.msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -930,7 +994,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.msg_header.dissect = function(bu
   end
 end
 
--- Server Seq Msg
+-- ***********************************************************************
+-- Server Seq Msg: Used to transmit a stream message
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.server_seq_msg = {}
 
 -- Read runtime size of: Server Seq Msg
@@ -990,11 +1056,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.server_seq_msg.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.server_seq_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.server_seq_msg, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.server_seq_msg.fields(buffer, offset, packet, parent, size_of_server_seq_msg)
-    parent:set_len(size_of_server_seq_msg)
+    tree.set_len(parent, size_of_server_seq_msg)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.server_seq_msg.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1005,7 +1071,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.server_seq_msg.dissect = functio
   end
 end
 
--- Close Response
+-- ***********************************************************************
+-- Close Response: Response to Close Message
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.close_response = {}
 
 -- Read runtime size of: Close Response
@@ -1046,11 +1114,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.close_response.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.close_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.close_response, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.close_response.fields(buffer, offset, packet, parent, size_of_close_response)
-    parent:set_len(size_of_close_response)
+    tree.set_len(parent, size_of_close_response)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.close_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1061,7 +1129,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.close_response.dissect = functio
   end
 end
 
--- Open Response
+-- ***********************************************************************
+-- Open Response: Response to Open
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.open_response = {}
 
 -- Read runtime size of: Open Response
@@ -1105,11 +1175,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.open_response.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.open_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.open_response, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.open_response.fields(buffer, offset, packet, parent, size_of_open_response)
-    parent:set_len(size_of_open_response)
+    tree.set_len(parent, size_of_open_response)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.open_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1120,7 +1190,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.open_response.dissect = function
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Heartbeat must be sent once a second
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.heartbeat = {}
 
 -- Read runtime size of: Heartbeat
@@ -1155,11 +1227,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.heartbeat.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.heartbeat, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.heartbeat, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.heartbeat.fields(buffer, offset, packet, parent, size_of_heartbeat)
-    parent:set_len(size_of_heartbeat)
+    tree.set_len(parent, size_of_heartbeat)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.heartbeat.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1170,7 +1242,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.heartbeat.dissect = function(buf
   end
 end
 
--- Stream Avail
+-- ***********************************************************************
+-- Stream Avail: The message contains stream ID and sequence of next message on stream
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.stream_avail = {}
 
 -- Read runtime size of: Stream Avail
@@ -1214,11 +1288,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.stream_avail.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.stream_avail, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.stream_avail, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.stream_avail.fields(buffer, offset, packet, parent, size_of_stream_avail)
-    parent:set_len(size_of_stream_avail)
+    tree.set_len(parent, size_of_stream_avail)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.stream_avail.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1229,7 +1303,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.stream_avail.dissect = function(
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: Pillar Stream Login Response Message Branch
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.login_response = {}
 
 -- Read runtime size of: Login Response
@@ -1270,11 +1346,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.login_response.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.login_response, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.login_response.fields(buffer, offset, packet, parent, size_of_login_response)
-    parent:set_len(size_of_login_response)
+    tree.set_len(parent, size_of_login_response)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.login_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1285,7 +1361,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.login_response.dissect = functio
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Branch
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.server_message = {}
 
 -- Dissect: Server Message
@@ -1319,7 +1397,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.server_message.dissect = functio
   return offset
 end
 
--- Server Pillar Message
+-- ***********************************************************************
+-- Server Pillar Message: Pillar Stream message sent by Pillar
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.server_pillar_message = {}
 
 -- Verify required size of Tcp packet
@@ -1337,7 +1417,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.server_pillar_message.dissect = 
   return index
 end
 
--- Client Seq Msg
+-- ***********************************************************************
+-- Client Seq Msg: Used to transmit a stream message
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.client_seq_msg = {}
 
 -- Read runtime size of: Client Seq Msg
@@ -1397,11 +1479,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.client_seq_msg.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.client_seq_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.client_seq_msg, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.client_seq_msg.fields(buffer, offset, packet, parent, size_of_client_seq_msg)
-    parent:set_len(size_of_client_seq_msg)
+    tree.set_len(parent, size_of_client_seq_msg)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.client_seq_msg.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1412,7 +1494,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.client_seq_msg.dissect = functio
   end
 end
 
--- Close
+-- ***********************************************************************
+-- Close: Request close stream
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.close = {}
 
 -- Read runtime size of: Close
@@ -1450,11 +1534,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.close.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.close, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.close, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.close.fields(buffer, offset, packet, parent, size_of_close)
-    parent:set_len(size_of_close)
+    tree.set_len(parent, size_of_close)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.close.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1465,7 +1549,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.close.dissect = function(buffer,
   end
 end
 
--- Open
+-- ***********************************************************************
+-- Open: Request open a stream for reading or writing
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.open = {}
 
 -- Read runtime size of: Open
@@ -1515,11 +1601,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.open.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.open, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.open, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.open.fields(buffer, offset, packet, parent, size_of_open)
-    parent:set_len(size_of_open)
+    tree.set_len(parent, size_of_open)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.open.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1530,7 +1616,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.open.dissect = function(buffer, 
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: Client must send Login before any other message
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.login_message = {}
 
 -- Read runtime size of: Login Message
@@ -1577,11 +1665,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.login_message.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.login_message, buffer(offset, 0))
     local current = nyse_options_streamprotocol_pillarstream_v1_1_7.login_message.fields(buffer, offset, packet, parent, size_of_login_message)
-    parent:set_len(size_of_login_message)
+    tree.set_len(parent, size_of_login_message)
     local display = nyse_options_streamprotocol_pillarstream_v1_1_7.login_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1592,7 +1680,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.login_message.dissect = function
   end
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Branch
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.client_message = {}
 
 -- Dissect: Client Message
@@ -1622,7 +1712,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_7.client_message.dissect = functio
   return offset
 end
 
--- Client Pillar Message
+-- ***********************************************************************
+-- Client Pillar Message: Pillar Stream message sent by the member firm
+
 nyse_options_streamprotocol_pillarstream_v1_1_7.client_pillar_message = {}
 
 -- Verify required size of Tcp packet
@@ -1768,9 +1860,9 @@ function omi_nyse_options_streamprotocol_pillarstream_v1_1_7.dissector(buffer, p
         return length
       end
 
-      local protocol = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7, buffer(index, size), omi_nyse_options_streamprotocol_pillarstream_v1_1_7.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7, buffer(index, size), omi_nyse_options_streamprotocol_pillarstream_v1_1_7.description, "("..size.." Bytes)")
       nyse_options_streamprotocol_pillarstream_v1_1_7.client_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -1805,9 +1897,9 @@ function omi_nyse_options_streamprotocol_pillarstream_v1_1_7.dissector(buffer, p
       return length
     end
 
-    local protocol = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7, buffer(index, size), omi_nyse_options_streamprotocol_pillarstream_v1_1_7.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_nyse_options_streamprotocol_pillarstream_v1_1_7, buffer(index, size), omi_nyse_options_streamprotocol_pillarstream_v1_1_7.description, "("..size.." Bytes)")
     nyse_options_streamprotocol_pillarstream_v1_1_7.server_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

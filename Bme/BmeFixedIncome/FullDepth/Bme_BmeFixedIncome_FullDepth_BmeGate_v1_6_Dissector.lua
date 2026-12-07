@@ -287,6 +287,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -303,7 +317,9 @@ end
 -- Bme BmeFixedIncome FullDepth BmeGate 1.6 Fields
 -----------------------------------------------------------------------
 
--- Accrued Interest Amt
+-- ***********************************************************************
+-- Accrued Interest Amt: Accrued Interest amount
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_amt = {}
 
 -- Size: Accrued Interest Amt
@@ -330,12 +346,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_amt.dissect = functio
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_amt.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_amt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.accrued_interest_amt, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.accrued_interest_amt, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Accrued Interest Calculation Procedure
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_calculation_procedure = {}
 
 -- Size: Accrued Interest Calculation Procedure
@@ -360,12 +378,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_calculation_procedure
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_calculation_procedure.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_calculation_procedure.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.accrued_interest_calculation_procedure, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.accrued_interest_calculation_procedure, range, value, display)
 
   return offset + length, value
 end
 
--- Accrued Interest Rate P 8
+-- ***********************************************************************
+-- Accrued Interest Rate P 8: Interest rate of coupon
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_rate_p_8 = {}
 
 -- Size: Accrued Interest Rate P 8
@@ -392,12 +412,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_rate_p_8.dissect = fu
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_rate_p_8.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_rate_p_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.accrued_interest_rate_p_8, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.accrued_interest_rate_p_8, range, value, display)
 
   return offset + length, value
 end
 
--- Accrued Interest Rate R 8
+-- ***********************************************************************
+-- Accrued Interest Rate R 8: Accrued Interest Rate
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_rate_r_8 = {}
 
 -- Size: Accrued Interest Rate R 8
@@ -424,12 +446,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_rate_r_8.dissect = fu
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_rate_r_8.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.accrued_interest_rate_r_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.accrued_interest_rate_r_8, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.accrued_interest_rate_r_8, range, value, display)
 
   return offset + length, value
 end
 
--- Admission Requested By Issuer
+-- ***********************************************************************
+-- Admission Requested By Issuer: Security request for admission to trading by the issuer
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.admission_requested_by_issuer = {}
 
 -- Size: Admission Requested By Issuer
@@ -460,12 +484,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.admission_requested_by_issuer.dissect 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.admission_requested_by_issuer.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.admission_requested_by_issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.admission_requested_by_issuer, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.admission_requested_by_issuer, range, value, display)
 
   return offset + length, value
 end
 
--- Algo Flag
+-- ***********************************************************************
+-- Algo Flag: Algorithmic flag indicator
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.algo_flag = {}
 
 -- Size: Algo Flag
@@ -496,12 +522,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.algo_flag.dissect = function(buffer, o
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.algo_flag.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.algo_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.algo_flag, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.algo_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Alive Volume
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.alive_volume = {}
 
 -- Size: Alive Volume
@@ -528,12 +556,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.alive_volume.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.alive_volume.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.alive_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alive_volume, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alive_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Alt Bid Px 1
+-- ***********************************************************************
+-- Alt Bid Px 1: Alternate buy price 1
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_bid_px_1 = {}
 
 -- Size: Alt Bid Px 1
@@ -560,12 +590,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_bid_px_1.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_bid_px_1.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_bid_px_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_bid_px_1, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_bid_px_1, range, value, display)
 
   return offset + length, value
 end
 
--- Alt Last Px
+-- ***********************************************************************
+-- Alt Last Px: Trade yield or percent of par
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_last_px = {}
 
 -- Size: Alt Last Px
@@ -592,12 +624,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_last_px.dissect = function(buffer,
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_last_px.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_last_px, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Alt Price
+-- ***********************************************************************
+-- Alt Price: Yield or percent of par
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_price = {}
 
 -- Size: Alt Price
@@ -624,12 +658,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_price.dissect = function(buffer, o
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_price.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_price, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_price, range, value, display)
 
   return offset + length, value
 end
 
--- Alt Price 2
+-- ***********************************************************************
+-- Alt Price 2: Yield or percent of par
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_price_2 = {}
 
 -- Size: Alt Price 2
@@ -656,12 +692,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_price_2.dissect = function(buffer,
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_price_2.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_price_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Alt Sell Px 1
+-- ***********************************************************************
+-- Alt Sell Px 1: Alternate sell price 1
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_sell_px_1 = {}
 
 -- Size: Alt Sell Px 1
@@ -688,12 +726,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_sell_px_1.dissect = function(buffe
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_sell_px_1.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.alt_sell_px_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_sell_px_1, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.alt_sell_px_1, range, value, display)
 
   return offset + length, value
 end
 
--- Amended Trade Date
+-- ***********************************************************************
+-- Amended Trade Date: Date of the amended/cancelled trade
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.amended_trade_date = {}
 
 -- Size: Amended Trade Date
@@ -714,12 +754,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.amended_trade_date.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.amended_trade_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.amended_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.amended_trade_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.amended_trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Amended Trade Type
+-- ***********************************************************************
+-- Amended Trade Type: Trade type of the amended/cancelled trade
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.amended_trade_type = {}
 
 -- Size: Amended Trade Type
@@ -755,12 +797,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.amended_trade_type.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.amended_trade_type.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.amended_trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.amended_trade_type, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.amended_trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Orders 1
+-- ***********************************************************************
+-- Ask Orders 1: Sell number of orders
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_1 = {}
 
 -- Size: Ask Orders 1
@@ -781,12 +825,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_1.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_1.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_1, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_1, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Orders 2
+-- ***********************************************************************
+-- Ask Orders 2: Sell number of orders level 2
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_2 = {}
 
 -- Size: Ask Orders 2
@@ -807,12 +853,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_2.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_2.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_2, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Orders 3
+-- ***********************************************************************
+-- Ask Orders 3: Sell number of orders level 3
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_3 = {}
 
 -- Size: Ask Orders 3
@@ -833,12 +881,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_3.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_3.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_3, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_3, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Orders 4
+-- ***********************************************************************
+-- Ask Orders 4: Sell number of orders level 4
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_4 = {}
 
 -- Size: Ask Orders 4
@@ -859,12 +909,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_4.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_4.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_4, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_4, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Orders 5
+-- ***********************************************************************
+-- Ask Orders 5: Sell number of orders level 5
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_5 = {}
 
 -- Size: Ask Orders 5
@@ -885,12 +937,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_5.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_5.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_orders_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_5, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_orders_5, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Px 1
+-- ***********************************************************************
+-- Ask Px 1: Sell price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_1 = {}
 
 -- Size: Ask Px 1
@@ -927,12 +981,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_1.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_1.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_1.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_1, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_1, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Px 2
+-- ***********************************************************************
+-- Ask Px 2: Sell price level 2
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_2 = {}
 
 -- Size: Ask Px 2
@@ -969,12 +1025,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_2.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_2.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_2.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_2, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Px 3
+-- ***********************************************************************
+-- Ask Px 3: Sell price level 3
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_3 = {}
 
 -- Size: Ask Px 3
@@ -1011,12 +1069,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_3.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_3.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_3.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_3, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_3, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Px 4
+-- ***********************************************************************
+-- Ask Px 4: Sell price level 4
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_4 = {}
 
 -- Size: Ask Px 4
@@ -1053,12 +1113,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_4.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_4.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_4.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_4, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_4, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Px 5
+-- ***********************************************************************
+-- Ask Px 5: Sell price level 5
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_5 = {}
 
 -- Size: Ask Px 5
@@ -1095,12 +1157,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_5.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_5.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_px_5.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_5, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_px_5, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size 1
+-- ***********************************************************************
+-- Ask Size 1: Sell volume
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_1 = {}
 
 -- Size: Ask Size 1
@@ -1121,12 +1185,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_1.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_1.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_1, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_1, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size 2
+-- ***********************************************************************
+-- Ask Size 2: Sell volume level 2
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_2 = {}
 
 -- Size: Ask Size 2
@@ -1147,12 +1213,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_2.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_2.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size 3
+-- ***********************************************************************
+-- Ask Size 3: Sell volume level 3
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_3 = {}
 
 -- Size: Ask Size 3
@@ -1173,12 +1241,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_3.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_3.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_3, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_3, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size 4
+-- ***********************************************************************
+-- Ask Size 4: Sell volume level 4
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_4 = {}
 
 -- Size: Ask Size 4
@@ -1199,12 +1269,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_4.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_4.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_4, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size 5
+-- ***********************************************************************
+-- Ask Size 5: Sell volume level 5
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_5 = {}
 
 -- Size: Ask Size 5
@@ -1225,12 +1297,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_5.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_5.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ask_size_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_5, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ask_size_5, range, value, display)
 
   return offset + length, value
 end
 
--- Benc Rfpt Flag
+-- ***********************************************************************
+-- Benc Rfpt Flag: Benchmark or Reference Price Indicator MMT
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.benc_rfpt_flag = {}
 
 -- Size: Benc Rfpt Flag
@@ -1258,12 +1332,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.benc_rfpt_flag.dissect = function(buff
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.benc_rfpt_flag.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.benc_rfpt_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benc_rfpt_flag, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benc_rfpt_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Benchmark
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark = {}
 
 -- Size: Benchmark
@@ -1294,12 +1370,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark.dissect = function(buffer, o
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benchmark, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benchmark, range, value, display)
 
   return offset + length, value
 end
 
--- Benchmark Curve Points Units
+-- ***********************************************************************
+-- Benchmark Curve Points Units: Benchmark Curve Point for Index term
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_curve_points_units = {}
 
 -- Size: Benchmark Curve Points Units
@@ -1335,12 +1413,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_curve_points_units.dissect =
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_curve_points_units.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benchmark_curve_points_units, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benchmark_curve_points_units, range, value, display)
 
   return offset + length, value
 end
 
--- Benchmark Curve Points Value
+-- ***********************************************************************
+-- Benchmark Curve Points Value: Benchmark Curve Point for Index term
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_curve_points_value = {}
 
 -- Size: Benchmark Curve Points Value
@@ -1361,12 +1441,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_curve_points_value.dissect =
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_curve_points_value.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_curve_points_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benchmark_curve_points_value, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benchmark_curve_points_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Benchmark Security Id
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_security_id = {}
 
 -- Size: Benchmark Security Id
@@ -1400,12 +1482,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_security_id.dissect = functi
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.benchmark_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benchmark_security_id, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.benchmark_security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Orders 1
+-- ***********************************************************************
+-- Bid Orders 1: Buy number of orders
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_1 = {}
 
 -- Size: Bid Orders 1
@@ -1426,12 +1510,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_1.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_1.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_1, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_1, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Orders 2
+-- ***********************************************************************
+-- Bid Orders 2: Buy number of orders level 2
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_2 = {}
 
 -- Size: Bid Orders 2
@@ -1452,12 +1538,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_2.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_2.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Orders 3
+-- ***********************************************************************
+-- Bid Orders 3: Buy number of orders level 3
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_3 = {}
 
 -- Size: Bid Orders 3
@@ -1478,12 +1566,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_3.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_3.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_3, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_3, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Orders 4
+-- ***********************************************************************
+-- Bid Orders 4: Buy number of orders level 4
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_4 = {}
 
 -- Size: Bid Orders 4
@@ -1504,12 +1594,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_4.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_4.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_4, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_4, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Orders 5
+-- ***********************************************************************
+-- Bid Orders 5: Buy number of orders level 5
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_5 = {}
 
 -- Size: Bid Orders 5
@@ -1530,12 +1622,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_5.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_5.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_orders_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_5, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_orders_5, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px 1
+-- ***********************************************************************
+-- Bid Px 1: Buy price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_1 = {}
 
 -- Size: Bid Px 1
@@ -1572,12 +1666,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_1.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_1.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_1.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_1, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_1, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px 2
+-- ***********************************************************************
+-- Bid Px 2: Buy price level 2
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_2 = {}
 
 -- Size: Bid Px 2
@@ -1614,12 +1710,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_2.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_2.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_2.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px 3
+-- ***********************************************************************
+-- Bid Px 3: Buy price level 3
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_3 = {}
 
 -- Size: Bid Px 3
@@ -1656,12 +1754,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_3.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_3.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_3.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_3, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_3, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px 4
+-- ***********************************************************************
+-- Bid Px 4: Buy price level 4
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_4 = {}
 
 -- Size: Bid Px 4
@@ -1698,12 +1798,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_4.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_4.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_4.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_4, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_4, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px 5
+-- ***********************************************************************
+-- Bid Px 5: Buy price level 5
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_5 = {}
 
 -- Size: Bid Px 5
@@ -1740,12 +1842,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_5.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_5.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_px_5.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_5, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_px_5, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 1
+-- ***********************************************************************
+-- Bid Size 1: Buy volume
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_1 = {}
 
 -- Size: Bid Size 1
@@ -1766,12 +1870,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_1.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_1.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_1, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_1, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 2
+-- ***********************************************************************
+-- Bid Size 2: Buy volume level 2
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_2 = {}
 
 -- Size: Bid Size 2
@@ -1792,12 +1898,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_2.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_2.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 3
+-- ***********************************************************************
+-- Bid Size 3: Buy volume level 3
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_3 = {}
 
 -- Size: Bid Size 3
@@ -1818,12 +1926,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_3.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_3.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_3, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_3, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 4
+-- ***********************************************************************
+-- Bid Size 4: Buy volume level 4
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_4 = {}
 
 -- Size: Bid Size 4
@@ -1844,12 +1954,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_4.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_4.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_4, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 5
+-- ***********************************************************************
+-- Bid Size 5: Buy volume level 5
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_5 = {}
 
 -- Size: Bid Size 5
@@ -1870,12 +1982,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_5.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_5.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bid_size_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_5, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bid_size_5, range, value, display)
 
   return offset + length, value
 end
 
--- Block Static Range
+-- ***********************************************************************
+-- Block Static Range: Static range for parametrised blocks
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.block_static_range = {}
 
 -- Size: Block Static Range
@@ -1902,12 +2016,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.block_static_range.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.block_static_range.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.block_static_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.block_static_range, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.block_static_range, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bond Seniority
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.bond_seniority = {}
 
 -- Size: Bond Seniority
@@ -1943,12 +2059,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.bond_seniority.dissect = function(buff
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.bond_seniority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bond_seniority, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.bond_seniority, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Rf Qs Number
+-- ***********************************************************************
+-- Buy Rf Qs Number: Number of buying RFQs
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.buy_rf_qs_number = {}
 
 -- Size: Buy Rf Qs Number
@@ -1969,12 +2087,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.buy_rf_qs_number.dissect = function(bu
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.buy_rf_qs_number.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.buy_rf_qs_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.buy_rf_qs_number, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.buy_rf_qs_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Calculation Method
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.calculation_method = {}
 
 -- Size: Calculation Method
@@ -2004,12 +2124,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.calculation_method.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.calculation_method.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.calculation_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.calculation_method, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.calculation_method, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cfi Code
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.cfi_code = {}
 
 -- Size: Cfi Code
@@ -2043,12 +2165,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.cfi_code.dissect = function(buffer, of
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.cfi_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.cfi_code, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.cfi_code, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Multiplier
+-- ***********************************************************************
+-- Contract Multiplier: Conversion factor between price units and monetary units
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -2075,12 +2199,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.contract_multiplier.dissect = function
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.contract_multiplier.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Coupon Payment Date
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_payment_date = {}
 
 -- Size: Coupon Payment Date
@@ -2101,12 +2227,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_payment_date.dissect = function
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_payment_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_payment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_payment_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_payment_date, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon Periodicity
+-- ***********************************************************************
+-- Coupon Periodicity: Coupon Periodicity in Number of Months
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_periodicity = {}
 
 -- Size: Coupon Periodicity
@@ -2127,12 +2255,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_periodicity.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_periodicity.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_periodicity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_periodicity, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_periodicity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Coupon Quotation
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_quotation = {}
 
 -- Size: Coupon Quotation
@@ -2163,12 +2293,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_quotation.dissect = function(bu
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_quotation.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_quotation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_quotation, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_quotation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Coupon Rate
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_rate = {}
 
 -- Size: Coupon Rate
@@ -2195,12 +2327,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_rate.dissect = function(buffer,
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_rate.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_rate, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_rate, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Coupon Type
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_type = {}
 
 -- Size: Coupon Type
@@ -2236,12 +2370,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_type.dissect = function(buffer,
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.coupon_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_type, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.coupon_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency code
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.currency = {}
 
 -- Size: Currency
@@ -2275,12 +2411,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.currency.dissect = function(buffer, of
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.currency, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Data Code
+-- ***********************************************************************
+-- Data Code: Data field code
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.data_code = {}
 
 -- Size: Data Code
@@ -2327,12 +2465,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.data_code.dissect = function(buffer, o
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.data_code.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.data_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.data_code, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.data_code, range, value, display)
 
   return offset + length, value
 end
 
--- Data Count
+-- ***********************************************************************
+-- Data Count: Number of data values
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.data_count = {}
 
 -- Size: Data Count
@@ -2353,12 +2493,17 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.data_count.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.data_count.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.data_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.data_count, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.data_count, range, value, display)
 
   return offset + length, value
 end
 
--- Data Value
+-- ***********************************************************************
+-- Data Value: Data field value. Its type follows DataCode: P (price, 6 implicit decimals) for D, d,
+-- G, H, h, M, Q, Z, z, j, k and n; V (volume, 6 implicit decimals) for J, V, v and W; A (amount, 4
+-- implicit decimals) for E and e; R (rate, 4 implicit decimals) for l, m and R; U (unsigned
+-- integer) for f (0 if not end of session) and N
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.data_value = {}
 
 -- Size: Data Value
@@ -2379,12 +2524,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.data_value.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.data_value.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.data_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.data_value, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.data_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Date Last Coupon Was Paid
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.date_last_coupon_was_paid = {}
 
 -- Size: Date Last Coupon Was Paid
@@ -2405,12 +2552,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.date_last_coupon_was_paid.dissect = fu
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.date_last_coupon_was_paid.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.date_last_coupon_was_paid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.date_last_coupon_was_paid, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.date_last_coupon_was_paid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Deferral Waiver
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.deferral_waiver = {}
 
 -- Size: Deferral Waiver
@@ -2456,12 +2605,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.deferral_waiver.dissect = function(buf
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.deferral_waiver.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.deferral_waiver.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.deferral_waiver, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.deferral_waiver, range, value, display)
 
   return offset + length, value
 end
 
--- Designation
+-- ***********************************************************************
+-- Designation: Trade situation
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.designation = {}
 
 -- Size: Designation
@@ -2494,12 +2645,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.designation.dissect = function(buffer,
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.designation.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.designation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.designation, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.designation, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: Visible pending volume
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.display_qty = {}
 
 -- Size: Display Qty
@@ -2520,12 +2673,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.display_qty.dissect = function(buffer,
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.display_qty.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.display_qty, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty 2
+-- ***********************************************************************
+-- Display Qty 2: Visible pending volume
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.display_qty_2 = {}
 
 -- Size: Display Qty 2
@@ -2546,12 +2701,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.display_qty_2.dissect = function(buffe
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.display_qty_2.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.display_qty_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.display_qty_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.display_qty_2, range, value, display)
 
   return offset + length, value
 end
 
--- End Cash
+-- ***********************************************************************
+-- End Cash: Amount to be settled at the end of the Repo Trade
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.end_cash = {}
 
 -- Size: End Cash
@@ -2578,12 +2735,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.end_cash.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.end_cash.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.end_cash.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.end_cash, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.end_cash, range, value, display)
 
   return offset + length, value
 end
 
--- Entry Date
+-- ***********************************************************************
+-- Entry Date: System order entry date (when System Order Number was assigned)
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.entry_date = {}
 
 -- Size: Entry Date
@@ -2604,12 +2763,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.entry_date.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.entry_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.entry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.entry_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.entry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Entry Date 2
+-- ***********************************************************************
+-- Entry Date 2: System order entry date (when System Order Number was assigned)
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.entry_date_2 = {}
 
 -- Size: Entry Date 2
@@ -2630,12 +2791,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.entry_date_2.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.entry_date_2.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.entry_date_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.entry_date_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.entry_date_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Environment Code
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.environment_code = {}
 
 -- Size: Environment Code
@@ -2669,12 +2832,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.environment_code.dissect = function(bu
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.environment_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.environment_code, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.environment_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Ref Id
+-- ***********************************************************************
+-- Exec Ref Id: System Trade Number of the amended/cancelled trade
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.exec_ref_id = {}
 
 -- Size: Exec Ref Id
@@ -2695,12 +2860,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.exec_ref_id.dissect = function(buffer,
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.exec_ref_id.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.exec_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.exec_ref_id, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.exec_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Sequence Number
+-- ***********************************************************************
+-- Expected Sequence Number: Requested sequence number
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.expected_sequence_number = {}
 
 -- Size: Expected Sequence Number
@@ -2721,12 +2888,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.expected_sequence_number.dissect = fun
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.expected_sequence_number.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.expected_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.expected_sequence_number, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.expected_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Facial
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.facial = {}
 
 -- Size: Facial
@@ -2753,12 +2922,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.facial.dissect = function(buffer, offs
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.facial.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.facial.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.facial, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.facial, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- First Trading Date
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.first_trading_date = {}
 
 -- Size: First Trading Date
@@ -2779,12 +2950,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.first_trading_date.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.first_trading_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.first_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.first_trading_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.first_trading_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fisn
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.fisn = {}
 
 -- Size: Fisn
@@ -2818,12 +2991,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.fisn.dissect = function(buffer, offset
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.fisn.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.fisn, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.fisn, range, value, display)
 
   return offset + length, value
 end
 
--- Gross Trade Amt
+-- ***********************************************************************
+-- Gross Trade Amt: Premium / Trade amount
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.gross_trade_amt = {}
 
 -- Size: Gross Trade Amt
@@ -2850,12 +3025,15 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.gross_trade_amt.dissect = function(buf
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.gross_trade_amt.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.gross_trade_amt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.gross_trade_amt, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.gross_trade_amt, range, value, display)
 
   return offset + length, value
 end
 
--- Heart Bt Int
+-- ***********************************************************************
+-- Heart Bt Int: Interval at which messages are sent to verify the connection (Heartbeat message)
+-- expressed in seconds
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.heart_bt_int = {}
 
 -- Size: Heart Bt Int
@@ -2876,12 +3054,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.heart_bt_int.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.heart_bt_int.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.heart_bt_int.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.heart_bt_int, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.heart_bt_int, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Limit Price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.high_limit_price = {}
 
 -- Size: High Limit Price
@@ -2908,12 +3088,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.high_limit_price.dissect = function(bu
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.high_limit_price.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.high_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.high_limit_price, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.high_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Interest Accrual Date
+-- ***********************************************************************
+-- Interest Accrual Date: Start date for the coupon yield
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.interest_accrual_date = {}
 
 -- Size: Interest Accrual Date
@@ -2934,12 +3116,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.interest_accrual_date.dissect = functi
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.interest_accrual_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.interest_accrual_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.interest_accrual_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.interest_accrual_date, range, value, display)
 
   return offset + length, value
 end
 
--- Ioi Price
+-- ***********************************************************************
+-- Ioi Price: Requested indicative price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_price = {}
 
 -- Size: Ioi Price
@@ -2966,12 +3150,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_price.dissect = function(buffer, o
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_price.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ioi_price, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ioi_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ioi Qty
+-- ***********************************************************************
+-- Ioi Qty: Requested indicative volume
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_qty = {}
 
 -- Size: Ioi Qty
@@ -2992,12 +3178,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_qty.dissect = function(buffer, off
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_qty.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ioi_qty, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ioi_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Ioi Trans Type
+-- ***********************************************************************
+-- Ioi Trans Type: Message type
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_trans_type = {}
 
 -- Size: Ioi Trans Type
@@ -3024,12 +3212,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_trans_type.dissect = function(buff
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_trans_type.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ioi_trans_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ioi_trans_type, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ioi_trans_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ioiid
+-- ***********************************************************************
+-- Ioiid: RFQ identifier
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.ioiid = {}
 
 -- Size: Ioiid
@@ -3050,12 +3240,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.ioiid.dissect = function(buffer, offse
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.ioiid.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.ioiid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ioiid, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.ioiid, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Date
+-- ***********************************************************************
+-- Issue Date: Date security issued
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.issue_date = {}
 
 -- Size: Issue Date
@@ -3076,12 +3268,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.issue_date.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.issue_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.issue_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.issue_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.issue_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issuer
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.issuer = {}
 
 -- Size: Issuer
@@ -3115,12 +3309,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.issuer.dissect = function(buffer, offs
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.issuer, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.issuer, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issuer Lei
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.issuer_lei = {}
 
 -- Size: Issuer Lei
@@ -3154,12 +3350,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.issuer_lei.dissect = function(buffer, 
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.issuer_lei.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.issuer_lei, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.issuer_lei, range, value, display)
 
   return offset + length, value
 end
 
--- Last Change Flag
+-- ***********************************************************************
+-- Last Change Flag: Indicates if this trade changes the instrument Last price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.last_change_flag = {}
 
 -- Size: Last Change Flag
@@ -3190,12 +3388,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.last_change_flag.dissect = function(bu
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.last_change_flag.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.last_change_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.last_change_flag, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.last_change_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Trade price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.last_px = {}
 
 -- Size: Last Px
@@ -3222,12 +3422,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.last_px.dissect = function(buffer, off
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.last_px.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.last_px, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Current trade volume
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.last_qty = {}
 
 -- Size: Last Qty
@@ -3248,12 +3450,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.last_qty.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.last_qty.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.last_qty, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Li Spost
+-- ***********************************************************************
+-- Li Spost: LIS posttransparency threshold
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.li_spost = {}
 
 -- Size: Li Spost
@@ -3280,12 +3484,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.li_spost.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.li_spost.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.li_spost.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.li_spost, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.li_spost, range, value, display)
 
   return offset + length, value
 end
 
--- Li Spre
+-- ***********************************************************************
+-- Li Spre: LIS pretransparency threshold
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.li_spre = {}
 
 -- Size: Li Spre
@@ -3312,12 +3518,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.li_spre.dissect = function(buffer, off
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.li_spre.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.li_spre.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.li_spre, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.li_spre, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquid Instrument
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.liquid_instrument = {}
 
 -- Size: Liquid Instrument
@@ -3348,12 +3556,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.liquid_instrument.dissect = function(b
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.liquid_instrument.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.liquid_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.liquid_instrument, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.liquid_instrument, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Logout Reason
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.logout_reason = {}
 
 -- Size: Logout Reason
@@ -3385,12 +3595,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.logout_reason.dissect = function(buffe
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.logout_reason.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Limit Price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.low_limit_price = {}
 
 -- Size: Low Limit Price
@@ -3417,12 +3629,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.low_limit_price.dissect = function(buf
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.low_limit_price.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.low_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.low_limit_price, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.low_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Operating MIC Code
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.market_id = {}
 
 -- Size: Market Id
@@ -3456,12 +3670,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.market_id.dissect = function(buffer, o
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.market_id, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Mechanism
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.market_mechanism = {}
 
 -- Size: Market Mechanism
@@ -3488,12 +3704,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.market_mechanism.dissect = function(bu
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.market_mechanism.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.market_mechanism.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.market_mechanism, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.market_mechanism, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Id
+-- ***********************************************************************
+-- Market Segment Id: Segment MIC Code
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -3532,12 +3750,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.market_segment_id.dissect = function(b
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity
+-- ***********************************************************************
+-- Maturity: Maturity Price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.maturity = {}
 
 -- Size: Maturity
@@ -3564,12 +3784,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.maturity.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.maturity.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.maturity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.maturity, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.maturity, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Expiration date
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.maturity_date = {}
 
 -- Size: Maturity Date
@@ -3590,12 +3812,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.maturity_date.dissect = function(buffe
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.maturity_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Length of message, including this field
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.message_size = {}
 
 -- Size: Message Size
@@ -3616,12 +3840,16 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.message_size.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.message_size.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.message_size, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Message type. Section 3.3 assigns the message code of the equivalent Fix protocol
+-- message where there is one, so Logon is 0x41, and gives the rest a hexadecimal value below 0x20
+-- or at or above 0x80
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.message_type = {}
 
 -- Size: Message Type
@@ -3709,12 +3937,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.message_type.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.message_type.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.message_type, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mid Buy Price
+-- ***********************************************************************
+-- Mid Buy Price: Mid price of buying RFQs
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_buy_price = {}
 
 -- Size: Mid Buy Price
@@ -3741,12 +3971,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_buy_price.dissect = function(buffe
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_buy_price.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_buy_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.mid_buy_price, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.mid_buy_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mid Buy Volume
+-- ***********************************************************************
+-- Mid Buy Volume: Mid volume of buying RFQs
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_buy_volume = {}
 
 -- Size: Mid Buy Volume
@@ -3767,12 +3999,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_buy_volume.dissect = function(buff
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_buy_volume.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_buy_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.mid_buy_volume, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.mid_buy_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Mid Sell Price
+-- ***********************************************************************
+-- Mid Sell Price: Mid price of selling RFQs
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_sell_price = {}
 
 -- Size: Mid Sell Price
@@ -3799,12 +4033,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_sell_price.dissect = function(buff
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_sell_price.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_sell_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.mid_sell_price, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.mid_sell_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mid Sell Volume
+-- ***********************************************************************
+-- Mid Sell Volume: Mid volume of selling RFQs
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_sell_volume = {}
 
 -- Size: Mid Sell Volume
@@ -3825,12 +4061,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_sell_volume.dissect = function(buf
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_sell_volume.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.mid_sell_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.mid_sell_volume, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.mid_sell_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Min Price Increment
+-- ***********************************************************************
+-- Min Price Increment: Minimum Price Increment
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.min_price_increment = {}
 
 -- Size: Min Price Increment
@@ -3857,12 +4095,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.min_price_increment.dissect = function
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.min_price_increment.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.min_price_increment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.min_price_increment, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.min_price_increment, range, value, display)
 
   return offset + length, value
 end
 
--- Min Trade Vol
+-- ***********************************************************************
+-- Min Trade Vol: Minimum Tradeable Volume
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.min_trade_vol = {}
 
 -- Size: Min Trade Vol
@@ -3883,12 +4123,15 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.min_trade_vol.dissect = function(buffe
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.min_trade_vol.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.min_trade_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.min_trade_vol, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.min_trade_vol, range, value, display)
 
   return offset + length, value
 end
 
--- Modality Mask B 4
+-- ***********************************************************************
+-- Modality Mask B 4: Modality mask ∑ 2^(ModalityCode - 100) ModalityCode valid values are the
+-- TradingSessionID values listed in Table 25 - TradingSessionID in “BMEGate Codification Tables”
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.modality_mask_b_4 = {}
 
 -- Size: Modality Mask B 4
@@ -3909,12 +4152,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.modality_mask_b_4.dissect = function(b
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.modality_mask_b_4.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.modality_mask_b_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.modality_mask_b_4, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.modality_mask_b_4, range, value, display)
 
   return offset + length, value
 end
 
--- Network Status Value
+-- ***********************************************************************
+-- Network Status Value: Connection status
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.network_status_value = {}
 
 -- Size: Network Status Value
@@ -3942,12 +4187,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.network_status_value.dissect = functio
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.network_status_value.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.network_status_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.network_status_value, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.network_status_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- News Text
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.news_text = {}
 
 -- Size: News Text
@@ -3981,12 +4228,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.news_text.dissect = function(buffer, o
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.news_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.news_text, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.news_text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Next Redemption Date
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.next_redemption_date = {}
 
 -- Size: Next Redemption Date
@@ -4007,12 +4256,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.next_redemption_date.dissect = functio
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.next_redemption_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.next_redemption_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.next_redemption_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.next_redemption_date, range, value, display)
 
   return offset + length, value
 end
 
--- Non Availability Reason
+-- ***********************************************************************
+-- Non Availability Reason: Reason security halted
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.non_availability_reason = {}
 
 -- Size: Non Availability Reason
@@ -4041,12 +4292,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.non_availability_reason.dissect = func
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.non_availability_reason.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.non_availability_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.non_availability_reason, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.non_availability_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Decimals
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.number_of_decimals = {}
 
 -- Size: Number Of Decimals
@@ -4067,12 +4320,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.number_of_decimals.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.number_of_decimals.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.number_of_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.number_of_decimals, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.number_of_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number Of Decimals
+-- ***********************************************************************
+-- Order Number Of Decimals: Number of Decimals in Order Entry
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.order_number_of_decimals = {}
 
 -- Size: Order Number Of Decimals
@@ -4093,12 +4348,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.order_number_of_decimals.dissect = fun
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_number_of_decimals.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_number_of_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_number_of_decimals, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_number_of_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Order Static Range
+-- ***********************************************************************
+-- Order Static Range: Percentage of static range
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.order_static_range = {}
 
 -- Size: Order Static Range
@@ -4125,12 +4382,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.order_static_range.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_static_range.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_static_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_static_range, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_static_range, range, value, display)
 
   return offset + length, value
 end
 
--- Post Deferral Publication Type
+-- ***********************************************************************
+-- Post Deferral Publication Type: Post-deferral publication type
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.post_deferral_publication_type = {}
 
 -- Size: Post Deferral Publication Type
@@ -4155,12 +4414,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.post_deferral_publication_type.dissect
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.post_deferral_publication_type.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.post_deferral_publication_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.post_deferral_publication_type, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.post_deferral_publication_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Trade Transparency Waiver
+-- ***********************************************************************
+-- Pre Trade Transparency Waiver: Pre-trade transparency waiver
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver = {}
 
 -- Size: Pre Trade Transparency Waiver
@@ -4185,12 +4446,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.dissect 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.pre_trade_transparency_waiver, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.pre_trade_transparency_waiver, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.price = {}
 
 -- Size: Price
@@ -4217,12 +4480,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.price.dissect = function(buffer, offse
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.price.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.price, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price 2
+-- ***********************************************************************
+-- Price 2: Limit price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.price_2 = {}
 
 -- Size: Price 2
@@ -4249,12 +4514,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.price_2.dissect = function(buffer, off
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.price_2.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.price_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.price_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Type
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.price_type = {}
 
 -- Size: Price Type
@@ -4280,12 +4547,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.price_type.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.price_type.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.price_type, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Priority
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.priority = {}
 
 -- Size: Priority
@@ -4306,12 +4575,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.priority.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.priority.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.priority, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.priority, range, value, display)
 
   return offset + length, value
 end
 
--- Priority 2
+-- ***********************************************************************
+-- Priority 2: Priority
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.priority_2 = {}
 
 -- Size: Priority 2
@@ -4332,12 +4603,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.priority_2.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.priority_2.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.priority_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.priority_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.priority_2, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Version
+-- ***********************************************************************
+-- Protocol Version: Identification of the binary protocol version
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.protocol_version = {}
 
 -- Size: Protocol Version
@@ -4375,12 +4648,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.protocol_version.dissect = function(bu
     display = "Protocol Version: No Value"
   end
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.protocol_version, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.protocol_version, range, value, display)
 
   return offset + length, value
 end
 
--- Publish Date And Time
+-- ***********************************************************************
+-- Publish Date And Time: Publication Date and Time in nanoseconds since 1-jan-1970 UTC
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.publish_date_and_time = {}
 
 -- Size: Publish Date And Time
@@ -4401,12 +4676,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.publish_date_and_time.dissect = functi
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Price
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.reference_price = {}
 
 -- Size: Reference Price
@@ -4433,12 +4710,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.reference_price.dissect = function(buf
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.reference_price.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.reference_price, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Rfqid
+-- ***********************************************************************
+-- Rfqid: RFQ identifier
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.rfqid = {}
 
 -- Size: Rfqid
@@ -4459,12 +4738,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.rfqid.dissect = function(buffer, offse
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.rfqid.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.rfqid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.rfqid, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.rfqid, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot
+-- ***********************************************************************
+-- Round Lot: Lot Size
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.round_lot = {}
 
 -- Size: Round Lot
@@ -4485,12 +4766,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.round_lot.dissect = function(buffer, o
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.round_lot.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.round_lot, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Order Id
+-- ***********************************************************************
+-- Secondary Order Id: System Order Number
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.secondary_order_id = {}
 
 -- Size: Secondary Order Id
@@ -4511,12 +4794,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.secondary_order_id.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.secondary_order_id.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.secondary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.secondary_order_id, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.secondary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Order Id 2
+-- ***********************************************************************
+-- Secondary Order Id 2: System Order Number
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.secondary_order_id_2 = {}
 
 -- Size: Secondary Order Id 2
@@ -4537,12 +4822,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.secondary_order_id_2.dissect = functio
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.secondary_order_id_2.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.secondary_order_id_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.secondary_order_id_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.secondary_order_id_2, range, value, display)
 
   return offset + length, value
 end
 
--- Security Code
+-- ***********************************************************************
+-- Security Code: Instrument (or Book) code
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_code = {}
 
 -- Size: Security Code
@@ -4568,12 +4855,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_code.dissect = function(buffe
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_code.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_code, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Description
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_description = {}
 
 -- Size: Security Description
@@ -4607,12 +4896,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_description.dissect = functio
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_description.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_description, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_description, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Group
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_group = {}
 
 -- Size: Security Group
@@ -4653,12 +4944,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_group.dissect = function(buff
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_group, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Name
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_name = {}
 
 -- Size: Security Name
@@ -4692,12 +4985,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_name.dissect = function(buffe
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_name, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Status
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_status = {}
 
 -- Size: Security Status
@@ -4723,12 +5018,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_status.dissect = function(buf
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_status.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_status, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Trading Status
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_trading_status = {}
 
 -- Size: Security Trading Status
@@ -4760,12 +5057,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_trading_status.dissect = func
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_trading_status.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_trading_status, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Type
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_type = {}
 
 -- Size: Security Type
@@ -4806,12 +5105,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_type.dissect = function(buffe
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_type, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Rf Qs Number
+-- ***********************************************************************
+-- Sell Rf Qs Number: Number of selling RFQs
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.sell_rf_qs_number = {}
 
 -- Size: Sell Rf Qs Number
@@ -4832,12 +5133,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.sell_rf_qs_number.dissect = function(b
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.sell_rf_qs_number.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.sell_rf_qs_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sell_rf_qs_number, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sell_rf_qs_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Message sequence number
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.sequence_number = {}
 
 -- Size: Sequence Number
@@ -4858,12 +5161,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.sequence_number.dissect = function(buf
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.sequence_number.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number To
+-- ***********************************************************************
+-- Sequence Number To: Actual sequence number corresponding to the Snapshot
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.sequence_number_to = {}
 
 -- Size: Sequence Number To
@@ -4884,12 +5189,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.sequence_number_to.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.sequence_number_to.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.sequence_number_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sequence_number_to, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sequence_number_to, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Date
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.session_date = {}
 
 -- Size: Session Date
@@ -4910,12 +5217,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.session_date.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.session_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.session_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.session_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Date
+-- ***********************************************************************
+-- Settl Date: Settlement date
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.settl_date = {}
 
 -- Size: Settl Date
@@ -4936,12 +5245,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.settl_date.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.settl_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.settl_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.settl_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.settl_date, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Date 2
+-- ***********************************************************************
+-- Settl Date 2: Settlement date of the second leg
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.settl_date_2 = {}
 
 -- Size: Settl Date 2
@@ -4962,12 +5273,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.settl_date_2.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.settl_date_2.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.settl_date_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.settl_date_2, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.settl_date_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement System
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.settlement_system = {}
 
 -- Size: Settlement System
@@ -4994,12 +5307,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.settlement_system.dissect = function(b
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.settlement_system.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.settlement_system.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.settlement_system, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.settlement_system, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.side = {}
 
 -- Size: Side
@@ -5038,12 +5353,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.side.dissect = function(buffer, offset
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.side, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Spread To Index
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.spread_to_index = {}
 
 -- Size: Spread To Index
@@ -5070,12 +5387,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.spread_to_index.dissect = function(buf
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.spread_to_index.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.spread_to_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.spread_to_index, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.spread_to_index, range, value, display)
 
   return offset + length, value
 end
 
--- Sst Ipost
+-- ***********************************************************************
+-- Sst Ipost: SSTI posttransparency threshold
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.sst_ipost = {}
 
 -- Size: Sst Ipost
@@ -5102,12 +5421,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.sst_ipost.dissect = function(buffer, o
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.sst_ipost.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.sst_ipost.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sst_ipost, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sst_ipost, range, value, display)
 
   return offset + length, value
 end
 
--- Sst Ipre
+-- ***********************************************************************
+-- Sst Ipre: SSTI pretransparency threshold
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.sst_ipre = {}
 
 -- Size: Sst Ipre
@@ -5134,12 +5455,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.sst_ipre.dissect = function(buffer, of
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.sst_ipre.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.sst_ipre.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sst_ipre, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.sst_ipre, range, value, display)
 
   return offset + length, value
 end
 
--- Start Date
+-- ***********************************************************************
+-- Start Date: Value date
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.start_date = {}
 
 -- Size: Start Date
@@ -5160,12 +5483,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.start_date.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.start_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.start_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.start_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Static Range Type
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.static_range_type = {}
 
 -- Size: Static Range Type
@@ -5191,12 +5516,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.static_range_type.dissect = function(b
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.static_range_type.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.static_range_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.static_range_type, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.static_range_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strippable
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.strippable = {}
 
 -- Size: Strippable
@@ -5227,12 +5554,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.strippable.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.strippable.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.strippable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.strippable, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.strippable, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.symbol = {}
 
 -- Size: Symbol
@@ -5266,12 +5595,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.symbol.dissect = function(buffer, offs
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.symbol, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Isin
+-- ***********************************************************************
+-- Symbol Isin: Instrument ISIN
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.symbol_isin = {}
 
 -- Size: Symbol Isin
@@ -5305,12 +5636,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.symbol_isin.dissect = function(buffer,
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.symbol_isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.symbol_isin, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.symbol_isin, range, value, display)
 
   return offset + length, value
 end
 
--- Test Production Ind
+-- ***********************************************************************
+-- Test Production Ind: T: Test P: Production
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.test_production_ind = {}
 
 -- Size: Test Production Ind
@@ -5336,12 +5669,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.test_production_ind.dissect = function
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.test_production_ind.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.test_production_ind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.test_production_ind, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.test_production_ind, range, value, display)
 
   return offset + length, value
 end
 
--- Trad Ses Status
+-- ***********************************************************************
+-- Trad Ses Status: Trading session status
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trad_ses_status = {}
 
 -- Size: Trad Ses Status
@@ -5371,12 +5706,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trad_ses_status.dissect = function(buf
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.trad_ses_status.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trad_ses_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trad_ses_status, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trad_ses_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Trade date and time
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_date = {}
 
 -- Size: Trade Date
@@ -5397,12 +5734,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_date.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Price Condition
+-- ***********************************************************************
+-- Trade Price Condition: MMT 3.8
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_price_condition = {}
 
 -- Size: Trade Price Condition
@@ -5433,12 +5772,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_price_condition.dissect = functi
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_price_condition.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_price_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_price_condition, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_price_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Session Date
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_session_date = {}
 
 -- Size: Trade Session Date
@@ -5459,12 +5800,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_session_date.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_session_date.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_session_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_session_date, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_session_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Type
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_type = {}
 
 -- Size: Trade Type
@@ -5500,12 +5843,15 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_type.dissect = function(buffer, 
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_type.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_type, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Obligation
+-- ***********************************************************************
+-- Trading Obligation: Trading obligation. Indicates whether the security has to be traded in a
+-- regulated exchange
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_obligation = {}
 
 -- Size: Trading Obligation
@@ -5536,12 +5882,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_obligation.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_obligation.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_obligation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_obligation, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_obligation, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Scope B 1
+-- ***********************************************************************
+-- Trading Scope B 1: Trading Scope
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_scope_b_1 = {}
 
 -- Size: Trading Scope B 1
@@ -5562,12 +5910,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_scope_b_1.dissect = function(b
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_scope_b_1.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_scope_b_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_scope_b_1, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_scope_b_1, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: Trading mode
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -5595,12 +5945,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_id.dissect = function(
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_id.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Sub Id
+-- ***********************************************************************
+-- Trading Session Sub Id: Session phase
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -5630,12 +5982,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_sub_id.dissect = funct
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_sub_id.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction Category
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.transaction_category = {}
 
 -- Size: Transaction Category
@@ -5663,12 +6017,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.transaction_category.dissect = functio
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.transaction_category.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.transaction_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.transaction_category, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.transaction_category, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Date And Time
+-- ***********************************************************************
+-- Transaction Date And Time: Transaction Date and Time in nanoseconds since 1-jan-1970 UTC
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.transaction_date_and_time = {}
 
 -- Size: Transaction Date And Time
@@ -5689,12 +6045,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.transaction_date_and_time.dissect = fu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trd Match Id
+-- ***********************************************************************
+-- Trd Match Id: System Trade Number
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trd_match_id = {}
 
 -- Size: Trd Match Id
@@ -5715,12 +6073,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trd_match_id.dissect = function(buffer
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.trd_match_id.parse(range)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trd_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trd_match_id, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trd_match_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Redemption
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.type_of_redemption = {}
 
 -- Size: Type Of Redemption
@@ -5757,12 +6117,14 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.type_of_redemption.dissect = function(
 
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.type_of_redemption.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.type_of_redemption, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.type_of_redemption, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Volume Issued
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.volume_issued = {}
 
 -- Size: Volume Issued
@@ -5789,7 +6151,7 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.volume_issued.dissect = function(buffe
   local value = bme_bmefixedincome_fulldepth_bmegate_v1_6.volume_issued.translate(raw)
   local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.volume_issued.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.volume_issued, range, value, display)
+  tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.volume_issued, range, value, display)
 
   return offset + length, value
 end
@@ -5799,7 +6161,11 @@ end
 -- Dissect Bme BmeFixedIncome FullDepth BmeGate 1.6
 -----------------------------------------------------------------------
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Used by the UDP Servers to communicate Top-of-book price information during
+-- auctions. When there is an indicative match price, the fields BidPx1 and AskPx1 will have the
+-- same value
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -5865,12 +6231,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.top_of_book_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5879,7 +6245,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.top_of_book_message.dissect = function
   end
 end
 
--- Rfq Market Pre Transparency Information Message
+-- ***********************************************************************
+-- Rfq Market Pre Transparency Information Message: Used by the server to communicate price
+-- information about RFQs. The contents of the RFQID field match those of the field IOIID in the
+-- corresponding Indication of Interest message
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.rfq_market_pre_transparency_information_message = {}
 
 -- Size: Rfq Market Pre Transparency Information Message
@@ -6065,12 +6435,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.rfq_market_pre_transparency_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.rfq_market_pre_transparency_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.rfq_market_pre_transparency_information_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.rfq_market_pre_transparency_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.rfq_market_pre_transparency_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6079,7 +6449,10 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.rfq_market_pre_transparency_informatio
   end
 end
 
--- Indication Of Interest Message
+-- ***********************************************************************
+-- Indication Of Interest Message: Used by the Server to notify an indication of interest on a
+-- specific instrument. This functionality is available in Fixed Income and Derivatives
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.indication_of_interest_message = {}
 
 -- Size: Indication Of Interest Message
@@ -6137,12 +6510,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.indication_of_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.indication_of_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.indication_of_interest_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.indication_of_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.indication_of_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6151,7 +6524,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.indication_of_interest_message.dissect
   end
 end
 
--- Trade Market Post Transparency Information Full Depth Message
+-- ***********************************************************************
+-- Trade Market Post Transparency Information Full Depth Message: Used by the server to communicate
+-- trade information related to trades resulting from order matching. The message also contains the
+-- situation in which the relevant orders will remain in the books
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_information_full_depth_message = {}
 
 -- Size: Trade Market Post Transparency Information Full Depth Message
@@ -6293,12 +6670,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_information_full_depth_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_market_post_transparency_information_full_depth_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_market_post_transparency_information_full_depth_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_information_full_depth_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_information_full_depth_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6307,7 +6684,12 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_informa
   end
 end
 
--- Trade Trade Amendment Or Cancellation Message
+-- ***********************************************************************
+-- Trade Trade Amendment Or Cancellation Message: Sent by the server to inform about a trade
+-- produced due to any reason other than order matching, also to inform about trades produced due to
+-- order matching in a Dark pool. In this message, all fields with the suffix 2 refer to the sell
+-- order, and the ones without the suffix refer either to both legs or the buy order
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_trade_amendment_or_cancellation_message = {}
 
 -- Size: Trade Trade Amendment Or Cancellation Message
@@ -6457,12 +6839,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_trade_amendment_or_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_trade_amendment_or_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_trade_amendment_or_cancellation_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_trade_amendment_or_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_trade_amendment_or_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6471,7 +6853,12 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_trade_amendment_or_cancellation_
   end
 end
 
--- Trade Market Post Transparency Information Top Of Book Message
+-- ***********************************************************************
+-- Trade Market Post Transparency Information Top Of Book Message: Used by the server to communicate
+-- trade information related to trades resulting from order matching in channels C/D and E/F. It is
+-- also used in channels A/B when the trade is the result of order matching at the end of an auction
+-- period (where only top-of-book information is shown)
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_information_top_of_book_message = {}
 
 -- Size: Trade Market Post Transparency Information Top Of Book Message
@@ -6565,12 +6952,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_information_top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_market_post_transparency_information_top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trade_market_post_transparency_information_top_of_book_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_information_top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_information_top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6579,7 +6966,12 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trade_market_post_transparency_informa
   end
 end
 
--- Quote Cancellation Market Member Message
+-- ***********************************************************************
+-- Quote Cancellation Market Member Message: Used by the Server to communicate information about
+-- quote cancellation. The same message is used in Full-Depth data feeds (for quote cancellations of
+-- any user), in the Order Entry Server (for cancellations of user quotes) and in the Market & Order
+-- Server (for quote cancellations of any user)
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_cancellation_market_member_message = {}
 
 -- Size: Quote Cancellation Market Member Message
@@ -6621,12 +7013,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_cancellation_market_member_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.quote_cancellation_market_member_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.quote_cancellation_market_member_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_cancellation_market_member_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_cancellation_market_member_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6635,7 +7027,12 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_cancellation_market_member_messa
   end
 end
 
--- Order Cancellation Market Member Message
+-- ***********************************************************************
+-- Order Cancellation Market Member Message: Used by the Server to communicate information order
+-- cancellation. The same message is used in Full-Depth data feeds (for order cancellations of any
+-- user), in the Order Entry Server (for cancellations of user orders) and in the Market & Order
+-- Server (for order cancellations of any user)
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.order_cancellation_market_member_message = {}
 
 -- Size: Order Cancellation Market Member Message
@@ -6677,12 +7074,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.order_cancellation_market_member_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_cancellation_market_member_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_cancellation_market_member_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_cancellation_market_member_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_cancellation_market_member_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6691,7 +7088,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.order_cancellation_market_member_messa
   end
 end
 
--- Quote Market Pre Transparency Information Message
+-- ***********************************************************************
+-- Quote Market Pre Transparency Information Message: Used by the Server to communicate information
+-- about active quotes. In a session, a Quote is univoquely identified by its two orders:
+-- SecurityCode and SecondaryOrderID (buy order) and SecondaryOrderID2 (sell order)
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_market_pre_transparency_information_message = {}
 
 -- Size: Quote Market Pre Transparency Information Message
@@ -6765,12 +7166,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_market_pre_transparency_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.quote_market_pre_transparency_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.quote_market_pre_transparency_information_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_market_pre_transparency_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_market_pre_transparency_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6779,7 +7180,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.quote_market_pre_transparency_informat
   end
 end
 
--- Order Market Pre Transparency Information Message
+-- ***********************************************************************
+-- Order Market Pre Transparency Information Message: Used by the Server to communicate information
+-- about all active visible orders. During a session, any order is uniquely identified by the
+-- SecondaryOrderID
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.order_market_pre_transparency_information_message = {}
 
 -- Size: Order Market Pre Transparency Information Message
@@ -6841,12 +7246,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.order_market_pre_transparency_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_market_pre_transparency_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_market_pre_transparency_information_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_market_pre_transparency_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_market_pre_transparency_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6855,7 +7260,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.order_market_pre_transparency_informat
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Message sent by the UDP full-depth server whenever the information
+-- about order prices must be reset. In particular, it is sent by the server when the trading mode
+-- changes from auction to open market and vice versa
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -6889,12 +7298,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.order_book_clear_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6903,7 +7312,9 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.order_book_clear_message.dissect = fun
   end
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: Message sent by the server to inform on the status of one security
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_status_message = {}
 
 -- Size: Security Status Message
@@ -6969,12 +7380,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_status_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6983,7 +7394,10 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_status_message.dissect = func
   end
 end
 
--- Security List Update Report Message
+-- ***********************************************************************
+-- Security List Update Report Message: Message sent by the server for reporting updates, during the
+-- session, to the security definition
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_update_report_message = {}
 
 -- Size: Security List Update Report Message
@@ -7245,12 +7659,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_update_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_list_update_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_list_update_report_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_update_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_update_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7259,7 +7673,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_update_report_message.di
   end
 end
 
--- Security List Message
+-- ***********************************************************************
+-- Security List Message: Message sent by the server to provide the definition of one security. It
+-- shares the same layout as the Security List Update Report message, but with a different Message
+-- Type
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_message = {}
 
 -- Size: Security List Message
@@ -7521,12 +7939,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_list_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_list_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7535,7 +7953,10 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_message.dissect = functi
   end
 end
 
--- Statistics Repeating Group
+-- ***********************************************************************
+-- Statistics Repeating Group: Repeating group of the Statistics message, one entry per data value,
+-- DataCount entries
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_repeating_group = {}
 
 -- Size: Statistics Repeating Group
@@ -7554,8 +7975,8 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_repeating_group.fields = fu
 
   -- Implicit Statistics Repeating Group Index
   if statistics_repeating_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.statistics_repeating_group_index, statistics_repeating_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.statistics_repeating_group_index, statistics_repeating_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Data Code: C
@@ -7571,12 +7992,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_repeating_group.dissect = function(buffer, offset, packet, parent, statistics_repeating_group_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.statistics_repeating_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.statistics_repeating_group, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_repeating_group.fields(buffer, offset, packet, parent, statistics_repeating_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_repeating_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7585,7 +8006,10 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_repeating_group.dissect = f
   end
 end
 
--- Statistics Message
+-- ***********************************************************************
+-- Statistics Message: Message sent by the server to inform about closing prices and other
+-- statistics
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_message = {}
 
 -- Calculate size of: Statistics Message
@@ -7640,12 +8064,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.statistics_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7654,7 +8078,10 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.statistics_message.dissect = function(
   end
 end
 
--- Security List Cancellation Report Message
+-- ***********************************************************************
+-- Security List Cancellation Report Message: Message sent by the server for cancelling previously
+-- defined securities
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_cancellation_report_message = {}
 
 -- Size: Security List Cancellation Report Message
@@ -7700,12 +8127,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_cancellation_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_list_cancellation_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.security_list_cancellation_report_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_cancellation_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_cancellation_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7714,7 +8141,9 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.security_list_cancellation_report_mess
   end
 end
 
--- News Message
+-- ***********************************************************************
+-- News Message: Used by the Server to communicate a Market Surveillance or system-wide text message
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.news_message = {}
 
 -- Size: News Message
@@ -7744,12 +8173,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.news_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.news_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.news_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.news_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.news_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7758,7 +8187,10 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.news_message.dissect = function(buffer
   end
 end
 
--- Trading Session Status Message
+-- ***********************************************************************
+-- Trading Session Status Message: Sent by the server to inform about the session status in each
+-- Trading Mode
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_status_message = {}
 
 -- Size: Trading Session Status Message
@@ -7800,12 +8232,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_session_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.trading_session_status_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7814,7 +8246,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.trading_session_status_message.dissect
   end
 end
 
--- Network Status Message
+-- ***********************************************************************
+-- Network Status Message: Message sent by the server with information about the connectivity
+-- between the Server and the central systems. In the Network Status message, the SequenceNumber of
+-- the previously received message will be repeated
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.network_status_message = {}
 
 -- Size: Network Status Message
@@ -7844,12 +8280,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.network_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.network_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.network_status_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.network_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.network_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7858,7 +8294,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.network_status_message.dissect = funct
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: The Heartbeat message is used by the Server to indicate that the communication
+-- is active. In the Heartbeat message, the SequenceNumber of the previously received message will
+-- be repeated
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -7884,12 +8324,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.heartbeat_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7898,7 +8338,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.heartbeat_message.dissect = function(b
   end
 end
 
--- Logout Response Message
+-- ***********************************************************************
+-- Logout Response Message: The Logout message is used by the Server to notify the end of a session,
+-- whether it is solicited or unsolicited. It may also be the answer to a failed logon attempt (see
+-- Logon message)
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.logout_response_message = {}
 
 -- Size: Logout Response Message
@@ -7928,12 +8372,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.logout_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.logout_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.logout_response_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.logout_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.logout_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7942,7 +8386,10 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.logout_response_message.dissect = func
   end
 end
 
--- Logon Response Message
+-- ***********************************************************************
+-- Logon Response Message: The Logon Response message is used by the Server to accept a new session.
+-- In this message the sequence number will always be 0
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.logon_response_message = {}
 
 -- Size: Logon Response Message
@@ -7996,12 +8443,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.logon_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.logon_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.logon_response_message, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.logon_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.logon_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8010,7 +8457,9 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.logon_response_message.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.payload = {}
 
 -- Dissect: Payload
@@ -8107,7 +8556,13 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.payload.dissect = function(buffer, off
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: What every message carries, in either direction: its length and its type. Section
+-- 2.1 gives a published message a third field, the sequence number that lets a listener continue an
+-- interrupted session without gaps and without repeated messages, and the message tables state it
+-- as the message's own first field - which is where it is declared, since a client's Logon, Replay
+-- Request and Logout do not carry one
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.message_header = {}
 
 -- Size: Message Header
@@ -8137,12 +8592,12 @@ end
 bme_bmefixedincome_fulldepth_bmegate_v1_6.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.message_header, buffer(offset, 0))
     local index = bme_bmefixedincome_fulldepth_bmegate_v1_6.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8151,7 +8606,9 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.message_header.dissect = function(buff
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Bme BmeGate Message
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.message = {}
 
 -- Display: Message
@@ -8184,16 +8641,16 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(bme_bmefixedincome_fulldepth_bmegate_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = bme_bmefixedincome_fulldepth_bmegate_v1_6.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8209,7 +8666,11 @@ bme_bmefixedincome_fulldepth_bmegate_v1_6.message.dissect = function(buffer, off
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: A Bme binary feed carries no packet header of its own: section 2.1 states that every feed
+-- is a series of sequenced messages, each stating its own length, so a datagram holds whole
+-- messages to its end
+
 bme_bmefixedincome_fulldepth_bmegate_v1_6.packet = {}
 
 -- Verify required size of Udp packet
@@ -8272,7 +8733,7 @@ function omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.dissector(buffer, packet,
   packet.cols.protocol = omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bme_bmefixedincome_fulldepth_bmegate_v1_6, buffer(), omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bme_bmefixedincome_fulldepth_bmegate_v1_6, buffer(), omi_bme_bmefixedincome_fulldepth_bmegate_v1_6.description, "("..buffer:len().." Bytes)")
   return bme_bmefixedincome_fulldepth_bmegate_v1_6.packet.dissect(buffer, packet, protocol)
 end
 

@@ -139,6 +139,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -158,7 +172,10 @@ end
 -- Cboe TitaniumConsolidated OneOptions Pitch 1.0.10 Fields
 -----------------------------------------------------------------------
 
--- Cboe Cumulative Executed Volume Long
+-- ***********************************************************************
+-- Cboe Cumulative Executed Volume Long: Cumulative number of shares traded today across all
+-- applicable Cboe books.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_cumulative_executed_volume_long = {}
 
 -- Size: Cboe Cumulative Executed Volume Long
@@ -179,12 +196,15 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_cumulative_executed_volu
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_cumulative_executed_volume_long.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_cumulative_executed_volume_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.cboe_cumulative_executed_volume_long, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.cboe_cumulative_executed_volume_long, range, value, display)
 
   return offset + length, value
 end
 
--- Cboe Cumulative Executed Volume Short
+-- ***********************************************************************
+-- Cboe Cumulative Executed Volume Short: Cumulative number of shares traded today across all
+-- applicable Cboe books.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_cumulative_executed_volume_short = {}
 
 -- Size: Cboe Cumulative Executed Volume Short
@@ -205,12 +225,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_cumulative_executed_volu
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_cumulative_executed_volume_short.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_cumulative_executed_volume_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.cboe_cumulative_executed_volume_short, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.cboe_cumulative_executed_volume_short, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Ask Price Long
+-- ***********************************************************************
+-- Consolidated Best Ask Price Long: Titanium Options best ask price.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_price_long = {}
 
 -- Size: Consolidated Best Ask Price Long
@@ -237,12 +259,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_price_l
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_price_long.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_ask_price_long, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Ask Price Short
+-- ***********************************************************************
+-- Consolidated Best Ask Price Short: Titanium Options best ask price.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_price_short = {}
 
 -- Size: Consolidated Best Ask Price Short
@@ -269,12 +293,15 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_price_s
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_price_short.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_ask_price_short, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Ask Quantity Long
+-- ***********************************************************************
+-- Consolidated Best Ask Quantity Long: Titanium Options number of sell-side shares available for
+-- this symbol.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_quantity_long = {}
 
 -- Size: Consolidated Best Ask Quantity Long
@@ -295,12 +322,15 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_quantit
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_quantity_long.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_ask_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_ask_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Ask Quantity Short
+-- ***********************************************************************
+-- Consolidated Best Ask Quantity Short: Titanium Options number of sell-side shares available for
+-- this symbol.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_quantity_short = {}
 
 -- Size: Consolidated Best Ask Quantity Short
@@ -321,12 +351,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_quantit
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_quantity_short.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_ask_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_ask_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_ask_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Bid Price Long
+-- ***********************************************************************
+-- Consolidated Best Bid Price Long: Titanium Options best bid price.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_price_long = {}
 
 -- Size: Consolidated Best Bid Price Long
@@ -353,12 +385,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_price_l
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_price_long.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_bid_price_long, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Bid Price Short
+-- ***********************************************************************
+-- Consolidated Best Bid Price Short: Titanium Options best bid price.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_price_short = {}
 
 -- Size: Consolidated Best Bid Price Short
@@ -385,12 +419,15 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_price_s
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_price_short.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_bid_price_short, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Bid Quantity Long
+-- ***********************************************************************
+-- Consolidated Best Bid Quantity Long: Titanium Options number of buy-side shares available for
+-- this symbol.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_quantity_long = {}
 
 -- Size: Consolidated Best Bid Quantity Long
@@ -411,12 +448,15 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_quantit
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_quantity_long.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_bid_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_bid_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Bid Quantity Short
+-- ***********************************************************************
+-- Consolidated Best Bid Quantity Short: Titanium Options number of buy-side shares available for
+-- this symbol.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_quantity_short = {}
 
 -- Size: Consolidated Best Bid Quantity Short
@@ -437,12 +477,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_quantit
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_quantity_short.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_bid_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_bid_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_bid_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Quote Price
+-- ***********************************************************************
+-- Consolidated Best Quote Price: Titanium Options best price.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_quote_price = {}
 
 -- Size: Consolidated Best Quote Price
@@ -469,12 +511,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_quote_price
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_quote_price.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_best_quote_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_quote_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_best_quote_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Quote Quantity
+-- ***********************************************************************
+-- Consolidated Quote Quantity: Titanium Options number of shares available for this symbol.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_quote_quantity = {}
 
 -- Size: Consolidated Quote Quantity
@@ -495,12 +539,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_quote_quantity.d
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_quote_quantity.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.consolidated_quote_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_quote_quantity, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.consolidated_quote_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Status
+-- ***********************************************************************
+-- Halt Status: Trading halt status indicator.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.halt_status = {}
 
 -- Size: Halt Status
@@ -528,12 +574,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.halt_status.dissect = functio
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.halt_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.halt_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.halt_status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.halt_status, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Last trade price.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_price = {}
 
 -- Size: Last Price
@@ -560,12 +608,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_price.dissect = function
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_price.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.last_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Quantity
+-- ***********************************************************************
+-- Last Quantity: Last trade quantity.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_quantity = {}
 
 -- Size: Last Quantity
@@ -586,12 +636,16 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_quantity.dissect = funct
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_quantity.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.last_quantity, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.last_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Last Update Timestamp
+-- ***********************************************************************
+-- Last Update Timestamp: Timestamp of the last matching engine message that updated the quote
+-- information for this symbol in the Cboe One Options server's cache. Encoded as the number of
+-- nanoseconds since midnight.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_update_timestamp = {}
 
 -- Size: Last Update Timestamp
@@ -643,12 +697,15 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_update_timestamp.dissect
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_update_timestamp.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.last_update_timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.last_update_timestamp, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.last_update_timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.length = {}
 
 -- Size: Length
@@ -669,12 +726,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.length.dissect = function(buf
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.length.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Market Center
+-- ***********************************************************************
+-- Market Center: Market Center identifier.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_center = {}
 
 -- Size: Market Center
@@ -702,12 +761,15 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_center.dissect = funct
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_center.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_center.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.market_center, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.market_center, range, value, display)
 
   return offset + length, value
 end
 
--- Market Center Execution Id
+-- ***********************************************************************
+-- Market Center Execution Id: Market center specific execution identifier of this Execution.
+-- Execution ID is also referenced in the Trade Break message.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_center_execution_id = {}
 
 -- Size: Market Center Execution Id
@@ -728,12 +790,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_center_execution_id.di
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_center_execution_id.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_center_execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.market_center_execution_id, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.market_center_execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Status
+-- ***********************************************************************
+-- Market Status: Market status indicator.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_status = {}
 
 -- Size: Market Status
@@ -760,12 +824,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_status.dissect = funct
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.market_status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_count = {}
 
 -- Size: Message Count
@@ -786,12 +852,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_count.dissect = funct
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_length = {}
 
 -- Size: Message Length
@@ -812,12 +880,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_length.dissect = func
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_length.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_type = {}
 
 -- Size: Message Type
@@ -860,12 +930,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_type.dissect = functi
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_type.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -886,12 +958,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_1.dissect = function
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 5
+-- ***********************************************************************
+-- Reserved 5: Reserved.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_5 = {}
 
 -- Size: Reserved 5
@@ -912,12 +986,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_5.dissect = function
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_5.parse(range):tohex(false, " ")
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.reserved_5, range, range:raw(), display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.reserved_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -938,12 +1014,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_8.dissect = function
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_8.parse(range):tohex(false, " ")
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 9
+-- ***********************************************************************
+-- Reserved 9: Reserved.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_9 = {}
 
 -- Size: Reserved 9
@@ -964,12 +1042,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_9.dissect = function
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_9.parse(range):tohex(false, " ")
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.reserved_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.reserved_9, range, range:raw(), display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.reserved_9, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.sequence = {}
 
 -- Size: Sequence
@@ -990,12 +1070,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.sequence.dissect = function(b
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.sequence.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Side Indicator
+-- ***********************************************************************
+-- Side Indicator: Side indicator.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.side_indicator = {}
 
 -- Size: Side Indicator
@@ -1021,12 +1103,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.side_indicator.dissect = func
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.side_indicator.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.side_indicator, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol right padded with spaces.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.symbol = {}
 
 -- Size: Symbol
@@ -1044,12 +1128,15 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.symbol.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Timestamp of when the Market Status changed for the specified Market Center. Encoded
+-- as the number of nanoseconds since midnight.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.timestamp = {}
 
 -- Size: Timestamp
@@ -1101,12 +1188,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.timestamp.dissect = function(
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.timestamp.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.timestamp, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: Options trade condition code.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_condition = {}
 
 -- Size: Trade Condition
@@ -1152,12 +1241,15 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_condition.dissect = fun
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_condition.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: The time the trade occurred on the specified Market Center. Encoded as the
+-- number of nanoseconds since midnight.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.transaction_time = {}
 
 -- Size: Transaction Time
@@ -1209,12 +1301,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.transaction_time.dissect = fu
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.transaction_time.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.transaction_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.transaction_time, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.transaction_time, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.unit = {}
 
 -- Size: Unit
@@ -1235,7 +1329,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.unit.dissect = function(buffe
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.unit.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.unit, range, value, display)
 
   return offset + length, value
 end
@@ -1245,7 +1339,10 @@ end
 -- Dissect Cboe TitaniumConsolidated OneOptions Pitch 1.0.10
 -----------------------------------------------------------------------
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status message is used to indicate the current trading status
+-- of an options contract on a Cboe exchange.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -1291,12 +1388,12 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1305,7 +1402,11 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trading_status_message.dissec
   end
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: The Trade Break message is sent whenever an execution on a Cboe exchange is
+-- broken. Trade breaks are rare and only affect applications that rely upon Cboe execution based
+-- data.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -1355,12 +1456,12 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.trade_break_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1369,7 +1470,10 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_break_message.dissect =
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Trade messages are sent when an order is executed in whole or in part on a Cboe
+-- exchange.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_message = {}
 
 -- Size: Trade Message
@@ -1431,12 +1535,12 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.trade_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1445,7 +1549,11 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.trade_message.dissect = funct
   end
 end
 
--- Cboe Market Status Message
+-- ***********************************************************************
+-- Cboe Market Status Message: The Cboe Market Status message is disseminated to reflect a change in
+-- the status of a market. All markets should be assumed to be Normal unless otherwise indicated by
+-- a Cboe Market Status message.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_market_status_message = {}
 
 -- Size: Cboe Market Status Message
@@ -1487,12 +1595,12 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_market_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.cboe_market_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.cboe_market_status_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_market_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_market_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1501,7 +1609,12 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.cboe_market_status_message.di
   end
 end
 
--- Best Quote Update Message
+-- ***********************************************************************
+-- Best Quote Update Message: The Best Quote Update message is used to update one side of the Cboe
+-- consolidated quote information for a symbol. Since the message only updates one side of the
+-- quote, the previous value for the other side of the quote remains in effect. This message does
+-- not affect the executed volume of the symbol.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.best_quote_update_message = {}
 
 -- Size: Best Quote Update Message
@@ -1543,12 +1656,12 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.best_quote_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.best_quote_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.best_quote_update_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.best_quote_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.best_quote_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1557,7 +1670,10 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.best_quote_update_message.dis
   end
 end
 
--- Long Symbol Summary Message
+-- ***********************************************************************
+-- Long Symbol Summary Message: The Long Symbol Summary message delivers the Cboe consolidated best
+-- bid/offer and total executed volume across all applicable Cboe One Options books.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.long_symbol_summary_message = {}
 
 -- Size: Long Symbol Summary Message
@@ -1615,12 +1731,12 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.long_symbol_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.long_symbol_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.long_symbol_summary_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.long_symbol_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.long_symbol_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1629,7 +1745,10 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.long_symbol_summary_message.d
   end
 end
 
--- Short Symbol Summary Message
+-- ***********************************************************************
+-- Short Symbol Summary Message: The Short Symbol Summary message delivers the Cboe consolidated
+-- best bid/offer and total executed volume across all applicable Cboe One Options books.
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.short_symbol_summary_message = {}
 
 -- Size: Short Symbol Summary Message
@@ -1687,12 +1806,12 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.short_symbol_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.short_symbol_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.short_symbol_summary_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.short_symbol_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.short_symbol_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1701,7 +1820,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.short_symbol_summary_message.
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.payload = {}
 
 -- Dissect: Payload
@@ -1738,7 +1859,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.payload.dissect = function(bu
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_header = {}
 
 -- Size: Message Header
@@ -1768,12 +1891,12 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_header, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1782,7 +1905,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message_header.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message = {}
 
 -- Read runtime size of: Message
@@ -1806,14 +1931,14 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message.fields = function(buf
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_sequence_number, UInt64.new(cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message_sequence_number, UInt64.new(cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1835,11 +1960,11 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.message, buffer(offset, 0))
     local current = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1850,7 +1975,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.message.dissect = function(bu
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1867,7 +1994,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.heartbeat.dissect = function(
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.messages = {}
 
 -- Dispatch: Messages
@@ -1893,7 +2022,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.messages.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet_header = {}
 
 -- Size: Packet Header
@@ -1934,12 +2065,12 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.fields.packet_header, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1948,7 +2079,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet_header.dissect = funct
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet = {}
 
 -- Verify required size of Udp packet
@@ -1987,7 +2120,7 @@ function omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.dissector(buffer
   packet.cols.protocol = omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10, buffer(), omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10, buffer(), omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.description, "("..buffer:len().." Bytes)")
   return cboe_titaniumconsolidated_oneoptions_pitch_v1_0_10.packet.dissect(buffer, packet, protocol)
 end
 

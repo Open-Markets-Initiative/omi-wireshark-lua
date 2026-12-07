@@ -300,6 +300,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -392,7 +406,10 @@ end
 -- Nasdaq IseOptions Otto Ouch 2.1.4 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -412,25 +429,27 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.accepted_sequence_number.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.accepted_session = {}
 
 -- Size: Accepted Session
@@ -448,12 +467,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.accepted_session.dissect = function(buffer, o
   local value = trim_left_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Alloc Qty
+-- ***********************************************************************
+-- Alloc Qty: Quantity being allocated to the specified clearing configuration
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.alloc_qty = {}
 
 -- Size: Alloc Qty
@@ -474,12 +495,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.alloc_qty.dissect = function(buffer, offset, 
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.alloc_qty.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.alloc_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.alloc_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.alloc_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Alo Inst
+-- ***********************************************************************
+-- Alo Inst: N=Not ALO, R=Re-price, C=Cancel
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.alo_inst = {}
 
 -- Size: Alo Inst
@@ -506,12 +529,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.alo_inst.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.alo_inst.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.alo_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.alo_inst, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.alo_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Alloc Pct
+-- ***********************************************************************
+-- Auction Alloc Pct: Order Allocation percentage 0 <= n <= 40. 0 for Simple and Complex
+-- Solicitation.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.auction_alloc_pct = {}
 
 -- Size: Auction Alloc Pct
@@ -532,12 +558,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.auction_alloc_pct.dissect = function(buffer, 
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_alloc_pct.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_alloc_pct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_alloc_pct, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_alloc_pct, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Event
+-- ***********************************************************************
+-- Auction Event: U-Auction Update
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.auction_event = {}
 
 -- Size: Auction Event
@@ -564,12 +592,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.auction_event.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_event.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_event, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_event, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: Identifies the Auction being responded. 0 if this order is not an auction response.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.auction_id = {}
 
 -- Size: Auction Id
@@ -590,12 +620,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.auction_id.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: See Auction Type Field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.auction_type = {}
 
 -- Size: Auction Type
@@ -627,12 +659,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.auction_type.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Best Response Price
+-- ***********************************************************************
+-- Best Response Price: Best response price; 0 if not disclosed. Note, BestResponsePrice of 0 is
+-- valid for Exposure auctions if BestResponseSize is not 0
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.best_response_price = {}
 
 -- Size: Best Response Price
@@ -659,12 +694,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.best_response_price.dissect = function(buffer
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.best_response_price.translate(raw)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.best_response_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.best_response_price, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.best_response_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Response Size
+-- ***********************************************************************
+-- Best Response Size: Aggregated quantity at Best response price; 0 if not disclosed
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.best_response_size = {}
 
 -- Size: Best Response Size
@@ -685,12 +722,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.best_response_size.dissect = function(buffer,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.best_response_size.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.best_response_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.best_response_size, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.best_response_size, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reason
+-- ***********************************************************************
+-- Cancel Reason: See Cancel Reason
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -726,12 +765,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.cancel_reason.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.cancel_reason.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: See Order Capacity Field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.capacity = {}
 
 -- Size: Capacity
@@ -786,12 +827,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.capacity.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.capacity.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.capacity, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Cl Ord Id
+-- ***********************************************************************
+-- Cl Ord Id: See Client Order Id
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -809,12 +852,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.cl_ord_id.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cl Request Id
+-- ***********************************************************************
+-- Cl Request Id: Client's identifier of the request. It is echoed back with either Mass Cancel
+-- Response or Reject
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.cl_request_id = {}
 
 -- Size: Cl Request Id
@@ -842,12 +888,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.cl_request_id.dissect = function(buffer, offs
     display = "Cl Request Id: No Value"
   end
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cl_request_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cl_request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Account
+-- ***********************************************************************
+-- Clearing Account: Sub-account/MM Identifier at the registered exchange
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.clearing_account = {}
 
 -- Size: Clearing Account
@@ -865,12 +913,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.clearing_account.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.clearing_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.clearing_account, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.clearing_account, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -899,12 +949,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet_type.dissect = function(buffer,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Only
+-- ***********************************************************************
+-- Closing Only: orders can have open position in the series
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.closing_only = {}
 
 -- Size: Closing Only
@@ -930,12 +982,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.closing_only.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.closing_only.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.closing_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.closing_only, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.closing_only, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Type
+-- ***********************************************************************
+-- Closing Type: N=Normal Hours, L=Late Hours, W=WCO Early Closing at 12:00 Noon
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.closing_type = {}
 
 -- Size: Closing Type
@@ -962,12 +1016,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.closing_type.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.closing_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.closing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.closing_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.closing_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cmta
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.cmta = {}
 
 -- Size: Cmta
@@ -988,12 +1044,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.cmta.dissect = function(buffer, offset, packe
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.cmta.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.cmta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cmta, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Capacity
+-- ***********************************************************************
+-- Contra Capacity: See Order Capacity Field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_capacity = {}
 
 -- Size: Contra Capacity
@@ -1048,12 +1106,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_capacity.dissect = function(buffer, of
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_capacity.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_capacity, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Cl Ord Id
+-- ***********************************************************************
+-- Contra Cl Ord Id: See Client Order Id
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cl_ord_id = {}
 
 -- Size: Contra Cl Ord Id
@@ -1071,12 +1131,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cl_ord_id.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_cl_ord_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Clearing Account
+-- ***********************************************************************
+-- Contra Clearing Account: Sub-account/MM Identifier at the registered
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_clearing_account = {}
 
 -- Size: Contra Clearing Account
@@ -1094,12 +1156,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_clearing_account.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_clearing_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_clearing_account, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_clearing_account, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Cmta
+-- ***********************************************************************
+-- Contra Cmta: CMTA
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cmta = {}
 
 -- Size: Contra Cmta
@@ -1120,12 +1184,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cmta.dissect = function(buffer, offset
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cmta.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cmta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_cmta, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Cust Acct
+-- ***********************************************************************
+-- Contra Cust Acct: Account on the customer system (pass-through)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cust_acct = {}
 
 -- Size: Contra Cust Acct
@@ -1143,12 +1209,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cust_acct.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_cust_acct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_cust_acct, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_cust_acct, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Occ Account
+-- ***********************************************************************
+-- Contra Occ Account: OCC # to use for clearing (give up)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_occ_account = {}
 
 -- Size: Contra Occ Account
@@ -1169,12 +1237,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_occ_account.dissect = function(buffer,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_occ_account.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_occ_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_occ_account, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_occ_account, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Order Id
+-- ***********************************************************************
+-- Contra Order Id: Day-unique Order identifier assigned by exchange
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_order_id = {}
 
 -- Size: Contra Order Id
@@ -1195,12 +1265,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_order_id.dissect = function(buffer, of
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_order_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Order Type
+-- ***********************************************************************
+-- Contra Order Type: L=Limit
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_order_type = {}
 
 -- Size: Contra Order Type
@@ -1226,12 +1298,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_order_type.dissect = function(buffer, 
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_order_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_order_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Position Effect Mask
+-- ***********************************************************************
+-- Contra Position Effect Mask: See Position Effect Mask Field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_position_effect_mask = {}
 
 -- Size: Contra Position Effect Mask
@@ -1252,12 +1326,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_position_effect_mask.dissect = functio
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_position_effect_mask.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_position_effect_mask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_position_effect_mask, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_position_effect_mask, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Price
+-- ***********************************************************************
+-- Contra Price: Limit price. Should be set to 0 if Order Type = M.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_price = {}
 
 -- Size: Contra Price
@@ -1284,12 +1360,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_price.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_price.translate(raw)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_price, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_price, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Quantity
+-- ***********************************************************************
+-- Contra Quantity: Number of contracts
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_quantity = {}
 
 -- Size: Contra Quantity
@@ -1310,12 +1388,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_quantity.dissect = function(buffer, of
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_quantity.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Stock Leg Mpid
+-- ***********************************************************************
+-- Contra Stock Leg Mpid: Give-up for the stock leg
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_stock_leg_mpid = {}
 
 -- Size: Contra Stock Leg Mpid
@@ -1333,12 +1413,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_stock_leg_mpid.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_stock_leg_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_stock_leg_mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_stock_leg_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Stock Leg Short Sale
+-- ***********************************************************************
+-- Contra Stock Leg Short Sale: N=Not Applicable
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contra_stock_leg_short_sale = {}
 
 -- Size: Contra Stock Leg Short Sale
@@ -1365,12 +1447,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contra_stock_leg_short_sale.dissect = functio
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_stock_leg_short_sale.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contra_stock_leg_short_sale.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_stock_leg_short_sale, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contra_stock_leg_short_sale, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Size
+-- ***********************************************************************
+-- Contract Size: Underlying Deliverable size
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.contract_size = {}
 
 -- Size: Contract Size
@@ -1391,12 +1475,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.contract_size.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.contract_size.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contract_size, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: CrossId of the trade being modified
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.cross_id = {}
 
 -- Size: Cross Id
@@ -1417,12 +1503,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.cross_id.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.cross_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cross_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: A=Auction, Q=QCC, C=CCC
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.cross_type = {}
 
 -- Size: Cross Type
@@ -1449,12 +1537,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.cross_type.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.cross_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cust Acct
+-- ***********************************************************************
+-- Cust Acct: Account on the customer system (pass-through)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.cust_acct = {}
 
 -- Size: Cust Acct
@@ -1472,12 +1562,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.cust_acct.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.cust_acct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cust_acct, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cust_acct, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.debug_text = {}
 
 -- Display: Debug Text
@@ -1491,12 +1583,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.debug_text.dissect = function(buffer, offset,
   local value = range:string()
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Disclosure Mask
+-- ***********************************************************************
+-- Disclosure Mask: See Disclosure Mask Field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.disclosure_mask = {}
 
 -- Size: Disclosure Mask
@@ -1517,12 +1611,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.disclosure_mask.dissect = function(buffer, of
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.disclosure_mask.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.disclosure_mask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.disclosure_mask, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.disclosure_mask, range, value, display)
 
   return offset + length, value
 end
 
--- Display High Qty
+-- ***********************************************************************
+-- Display High Qty: If DisplayMethod = Random
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.display_high_qty = {}
 
 -- Size: Display High Qty
@@ -1543,12 +1639,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.display_high_qty.dissect = function(buffer, o
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.display_high_qty.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.display_high_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_high_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_high_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Display Low Qty
+-- ***********************************************************************
+-- Display Low Qty: If DisplayMethod = Random
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.display_low_qty = {}
 
 -- Size: Display Low Qty
@@ -1569,12 +1667,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.display_low_qty.dissect = function(buffer, of
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.display_low_qty.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.display_low_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_low_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_low_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Display Method
+-- ***********************************************************************
+-- Display Method: I=Initial, R=Random, N=None
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.display_method = {}
 
 -- Size: Display Method
@@ -1601,12 +1701,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.display_method.dissect = function(buffer, off
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.display_method.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.display_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_method, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_method, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: Initial Display Quantity
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.display_qty = {}
 
 -- Size: Display Qty
@@ -1627,12 +1729,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.display_qty.dissect = function(buffer, offset
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.display_qty.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Display When
+-- ***********************************************************************
+-- Display When: I=Immediate, E=Exhaust, N=N/A
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.display_when = {}
 
 -- Size: Display When
@@ -1659,12 +1763,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.display_when.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.display_when.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.display_when.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_when, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.display_when, range, value, display)
 
   return offset + length, value
 end
 
--- Effective Time
+-- ***********************************************************************
+-- Effective Time: Agreed upon time for the stopped price. UTC time in milliseconds.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.effective_time = {}
 
 -- Size: Effective Time
@@ -1685,12 +1791,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.effective_time.dissect = function(buffer, off
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: See System Event Codes
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.event_code = {}
 
 -- Size: Event Code
@@ -1722,12 +1830,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.event_code.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.event_code.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Event Source
+-- ***********************************************************************
+-- Event Source: A=Matching Engine, M=Manual Trade Entry, U=Trade Modification (user), C=Trade
+-- Modification (contra-side user), E=Trade Modification (exchange), B=Trade Bust (exchange)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.event_source = {}
 
 -- Size: Event Source
@@ -1757,12 +1868,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.event_source.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.event_source.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.event_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.event_source, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.event_source, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Flag
+-- ***********************************************************************
+-- Exec Flag: 0=None, 1=AON
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.exec_flag = {}
 
 -- Size: Exec Flag
@@ -1788,12 +1901,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.exec_flag.dissect = function(buffer, offset, 
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.exec_flag.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.exec_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.exec_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.exec_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Expir Day
+-- ***********************************************************************
+-- Expir Day: Expiration Day (1-31)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.expir_day = {}
 
 -- Size: Expir Day
@@ -1814,12 +1929,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.expir_day.dissect = function(buffer, offset, 
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.expir_day.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.expir_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.expir_day, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.expir_day, range, value, display)
 
   return offset + length, value
 end
 
--- Expir Mon
+-- ***********************************************************************
+-- Expir Mon: Expiration Month (1-12)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.expir_mon = {}
 
 -- Size: Expir Mon
@@ -1840,12 +1957,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.expir_mon.dissect = function(buffer, offset, 
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.expir_mon.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.expir_mon.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.expir_mon, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.expir_mon, range, value, display)
 
   return offset + length, value
 end
 
--- Expir Year
+-- ***********************************************************************
+-- Expir Year: Expiration Year (less 2000)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.expir_year = {}
 
 -- Size: Expir Year
@@ -1866,12 +1985,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.expir_year.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.expir_year.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.expir_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.expir_year, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.expir_year, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: Firm ID (e.g. ABCD, 123A)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.firm_id = {}
 
 -- Size: Firm Id
@@ -1899,12 +2020,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.firm_id.dissect = function(buffer, offset, pa
     display = "Firm Id: No Value"
   end
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.firm_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Flash Inst
+-- ***********************************************************************
+-- Flash Inst: Auction (DNF) - Only non-customer orders can opt out of Flash Auction This
+-- instruction is ignored for complex orders
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.flash_inst = {}
 
 -- Size: Flash Inst
@@ -1932,12 +2056,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.flash_inst.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.flash_inst.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.flash_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.flash_inst, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.flash_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Instrument ID, as specified by Option Directory notifications
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1958,12 +2084,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_id.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type
+-- ***********************************************************************
+-- Instrument Type: A=All, O=Simple Instrument, C=Standard Combination, S=Stock Combination
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_type = {}
 
 -- Size: Instrument Type
@@ -1991,12 +2119,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_type.dissect = function(buffer, of
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Iso
+-- ***********************************************************************
+-- Iso: N=Not ISO, I=ISO
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.iso = {}
 
 -- Size: Iso
@@ -2022,12 +2152,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.iso.dissect = function(buffer, offset, packet
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.iso.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.iso.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.iso, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.iso, range, value, display)
 
   return offset + length, value
 end
 
--- Kill Action
+-- ***********************************************************************
+-- Kill Action: delete all open orders
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.kill_action = {}
 
 -- Size: Kill Action
@@ -2054,12 +2186,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.kill_action.dissect = function(buffer, offset
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.kill_action.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.kill_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.kill_action, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.kill_action, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Id
+-- ***********************************************************************
+-- Leg Id: 0-based LegId within complex instrument identified by the InstrumentId field. Only
+-- meaningful for OrdExecType C or D.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.leg_id = {}
 
 -- Size: Leg Id
@@ -2080,12 +2215,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.leg_id.dissect = function(buffer, offset, pac
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Instrument Id
+-- ***********************************************************************
+-- Leg Instrument Id: Leg Instrument ID. Only populated for OrdExecType=C. Zero otherwise.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
@@ -2106,12 +2243,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.leg_instrument_id.dissect = function(buffer, 
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_instrument_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_instrument_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: 1 <= n <= 9,999
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -2132,12 +2271,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.leg_ratio.dissect = function(buffer, offset, 
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_ratio.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: B=Buy, S=Sell
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.leg_side = {}
 
 -- Size: Leg Side
@@ -2163,12 +2304,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.leg_side.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_side.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_side, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Type
+-- ***********************************************************************
+-- Leg Type: O=Option, S=Stock
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.leg_type = {}
 
 -- Size: Leg Type
@@ -2194,12 +2337,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.leg_type.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.leg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.leg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Ind
+-- ***********************************************************************
+-- Liquidity Ind: See Liquidity (Maker/Taker) Field Codes
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.liquidity_ind = {}
 
 -- Size: Liquidity Ind
@@ -2275,12 +2420,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.liquidity_ind.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.liquidity_ind.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.liquidity_ind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.liquidity_ind, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.liquidity_ind, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: MatchId of the trade to be modified
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.match_id = {}
 
 -- Size: Match Id
@@ -2301,12 +2448,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.match_id.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.match_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.match_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: 0 or Quantity
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.min_qty = {}
 
 -- Size: Min Qty
@@ -2327,12 +2476,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.min_qty.dissect = function(buffer, offset, pa
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.min_qty.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.min_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: E=Penny Everywhere, S=Scaled, P=Penny Pilot
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.mpv = {}
 
 -- Size: Mpv
@@ -2359,12 +2510,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.mpv.dissect = function(buffer, offset, packet
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.mpv.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.mpv, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Num Canceled
+-- ***********************************************************************
+-- Num Canceled: Number of order canceled
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.num_canceled = {}
 
 -- Size: Num Canceled
@@ -2385,12 +2538,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.num_canceled.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.num_canceled.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.num_canceled.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.num_canceled, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.num_canceled, range, value, display)
 
   return offset + length, value
 end
 
--- Num Legs
+-- ***********************************************************************
+-- Num Legs: Number or legs (2-10)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.num_legs = {}
 
 -- Size: Num Legs
@@ -2411,12 +2566,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.num_legs.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.num_legs.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.num_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.num_legs, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.num_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Num Pending
+-- ***********************************************************************
+-- Num Pending: Number of order where cancelation is pending
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.num_pending = {}
 
 -- Size: Num Pending
@@ -2437,12 +2594,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.num_pending.dissect = function(buffer, offset
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.num_pending.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.num_pending.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.num_pending, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.num_pending, range, value, display)
 
   return offset + length, value
 end
 
--- Num Splits
+-- ***********************************************************************
+-- Num Splits: Number of parties this trade is being split into (1 <= n <= 10)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.num_splits = {}
 
 -- Size: Num Splits
@@ -2463,12 +2622,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.num_splits.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.num_splits.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.num_splits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.num_splits, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.num_splits, range, value, display)
 
   return offset + length, value
 end
 
--- Occ Account
+-- ***********************************************************************
+-- Occ Account: OCC # to use for clearing (give up)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.occ_account = {}
 
 -- Size: Occ Account
@@ -2489,12 +2650,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.occ_account.dissect = function(buffer, offset
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.occ_account.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.occ_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.occ_account, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.occ_account, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close
+-- ***********************************************************************
+-- Open Close: Open = "O" Closed = "C" Carry Forward = Blank Space
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.open_close = {}
 
 -- Size: Open Close
@@ -2525,12 +2688,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.open_close.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.open_close.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.open_close, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: C=Call, P=Put
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.option_type = {}
 
 -- Size: Option Type
@@ -2556,12 +2721,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.option_type.dissect = function(buffer, offset
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.option_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.option_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Exec Type
+-- ***********************************************************************
+-- Ord Exec Type: Type of the execution being reported: instrument (option) instrument order order
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.ord_exec_type = {}
 
 -- Size: Ord Exec Type
@@ -2589,12 +2756,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.ord_exec_type.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.ord_exec_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.ord_exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.ord_exec_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.ord_exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Capacity
+-- ***********************************************************************
+-- Order Capacity: See Order Capacity Field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_capacity = {}
 
 -- Size: Order Capacity
@@ -2649,12 +2818,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.order_capacity.dissect = function(buffer, off
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.order_capacity.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day-unique Order identifier assigned by exchange
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_id = {}
 
 -- Size: Order Id
@@ -2675,12 +2846,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.order_id.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.order_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: L=Limit, M=Market
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_type = {}
 
 -- Size: Order Type
@@ -2707,12 +2880,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.order_type.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.order_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Cl Ord Id
+-- ***********************************************************************
+-- Orig Cl Ord Id: Client Order Identifier of the order to be replaced. If no open order with such
+-- identifier is found, request is rejected.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -2730,12 +2906,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.orig_cl_ord_id.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Order Id
+-- ***********************************************************************
+-- Orig Order Id: Exchange ID of the replaced order
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.orig_order_id = {}
 
 -- Size: Orig Order Id
@@ -2756,12 +2934,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.orig_order_id.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.orig_order_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.orig_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.orig_order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.orig_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.packet_length = {}
 
 -- Size: Packet Length
@@ -2782,12 +2962,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.packet_length.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.packet_length.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.password = {}
 
 -- Size: Password
@@ -2805,12 +2987,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.password.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Pending Msg Type
+-- ***********************************************************************
+-- Pending Msg Type: Type of the message placed in pending state
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.pending_msg_type = {}
 
 -- Size: Pending Msg Type
@@ -2831,12 +3015,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.pending_msg_type.dissect = function(buffer, o
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.pending_msg_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.pending_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.pending_msg_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.pending_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pending Reason
+-- ***********************************************************************
+-- Pending Reason: A=Request In Progress
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.pending_reason = {}
 
 -- Size: Pending Reason
@@ -2861,12 +3047,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.pending_reason.dissect = function(buffer, off
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.pending_reason.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.pending_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.pending_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.pending_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Persist Inst
+-- ***********************************************************************
+-- Persist Inst: N=Do not persist, P=Persist (Reinstate on System Failure)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.persist_inst = {}
 
 -- Size: Persist Inst
@@ -2892,12 +3080,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.persist_inst.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.persist_inst.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.persist_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.persist_inst, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.persist_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Position Effect Mask
+-- ***********************************************************************
+-- Position Effect Mask: See Position Effect Mask Field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.position_effect_mask = {}
 
 -- Size: Position Effect Mask
@@ -2918,12 +3108,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.position_effect_mask.dissect = function(buffe
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.position_effect_mask.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.position_effect_mask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.position_effect_mask, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.position_effect_mask, range, value, display)
 
   return offset + length, value
 end
 
--- Preferred Party
+-- ***********************************************************************
+-- Preferred Party: IFI of the preferred Market Maker. Blank if none.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.preferred_party = {}
 
 -- Size: Preferred Party
@@ -2951,12 +3143,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.preferred_party.dissect = function(buffer, of
     display = "Preferred Party: No Value"
   end
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.preferred_party, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.preferred_party, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price. Should be set to 0 if Order Type = M.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.price = {}
 
 -- Size: Price
@@ -2983,12 +3177,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.price.dissect = function(buffer, offset, pack
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.price.translate(raw)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Protection
+-- ***********************************************************************
+-- Price Protection: L=Local Market, N=National Market
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.price_protection = {}
 
 -- Size: Price Protection
@@ -3014,12 +3210,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.price_protection.dissect = function(buffer, o
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.price_protection.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.price_protection.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.price_protection, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.price_protection, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Capacity
+-- ***********************************************************************
+-- Primary Capacity: See Order Capacity Field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_capacity = {}
 
 -- Size: Primary Capacity
@@ -3074,12 +3272,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_capacity.dissect = function(buffer, o
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_capacity.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_capacity, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Cl Ord Id
+-- ***********************************************************************
+-- Primary Cl Ord Id: See Client Order Id
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cl_ord_id = {}
 
 -- Size: Primary Cl Ord Id
@@ -3097,12 +3297,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cl_ord_id.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_cl_ord_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Clearing Account
+-- ***********************************************************************
+-- Primary Clearing Account: Sub-account/MM Identifier at the registered
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_clearing_account = {}
 
 -- Size: Primary Clearing Account
@@ -3120,12 +3322,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_clearing_account.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_clearing_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_clearing_account, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_clearing_account, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Cmta
+-- ***********************************************************************
+-- Primary Cmta: CMTA
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cmta = {}
 
 -- Size: Primary Cmta
@@ -3146,12 +3350,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cmta.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cmta.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cmta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_cmta, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Cust Acct
+-- ***********************************************************************
+-- Primary Cust Acct: Account on the customer system (pass-through)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cust_acct = {}
 
 -- Size: Primary Cust Acct
@@ -3169,12 +3375,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cust_acct.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_cust_acct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_cust_acct, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_cust_acct, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Occ Account
+-- ***********************************************************************
+-- Primary Occ Account: OCC # to use for clearing (give up)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_occ_account = {}
 
 -- Size: Primary Occ Account
@@ -3195,12 +3403,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_occ_account.dissect = function(buffer
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_occ_account.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_occ_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_occ_account, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_occ_account, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Order Id
+-- ***********************************************************************
+-- Primary Order Id: Day-unique Order identifier assigned by exchange
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_order_id = {}
 
 -- Size: Primary Order Id
@@ -3221,12 +3431,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_order_id.dissect = function(buffer, o
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_order_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Position Effect Mask
+-- ***********************************************************************
+-- Primary Position Effect Mask: See Position Effect Mask Field
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_position_effect_mask = {}
 
 -- Size: Primary Position Effect Mask
@@ -3247,12 +3459,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_position_effect_mask.dissect = functi
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_position_effect_mask.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_position_effect_mask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_position_effect_mask, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_position_effect_mask, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Price
+-- ***********************************************************************
+-- Primary Price: Limit price. Primary Side of a Cross order cannot be
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_price = {}
 
 -- Size: Primary Price
@@ -3279,12 +3493,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_price.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_price.translate(raw)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_price, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_price, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Quantity
+-- ***********************************************************************
+-- Primary Quantity: Number of contracts
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_quantity = {}
 
 -- Size: Primary Quantity
@@ -3305,12 +3521,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_quantity.dissect = function(buffer, o
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_quantity.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Stock Leg Mpid
+-- ***********************************************************************
+-- Primary Stock Leg Mpid: Give-up for the stock leg
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_stock_leg_mpid = {}
 
 -- Size: Primary Stock Leg Mpid
@@ -3328,12 +3546,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_stock_leg_mpid.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_stock_leg_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_stock_leg_mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_stock_leg_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Stock Leg Short Sale
+-- ***********************************************************************
+-- Primary Stock Leg Short Sale: N=Not Applicable
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.primary_stock_leg_short_sale = {}
 
 -- Size: Primary Stock Leg Short Sale
@@ -3360,12 +3580,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.primary_stock_leg_short_sale.dissect = functi
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_stock_leg_short_sale.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.primary_stock_leg_short_sale.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_stock_leg_short_sale, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.primary_stock_leg_short_sale, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Product (Underlying) ID, as specified by Option Directory notifications. Must be
+-- populated if Scope=P and UnderlyingSymbol not populated.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.product_id = {}
 
 -- Size: Product Id
@@ -3386,12 +3609,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.product_id.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.product_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.product_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Product Name
+-- ***********************************************************************
+-- Product Name: Product (Underlying) name; must be provided if ProductID = 0
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.product_name = {}
 
 -- Size: Product Name
@@ -3409,12 +3634,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.product_name.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.product_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.product_name, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.product_name, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of contracts
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.quantity = {}
 
 -- Size: Quantity
@@ -3435,12 +3662,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.quantity.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.quantity.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Short
+-- ***********************************************************************
+-- Quantity Short: Number of contracts
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.quantity_short = {}
 
 -- Size: Quantity Short
@@ -3461,12 +3690,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.quantity_short.dissect = function(buffer, off
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.quantity_short.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.quantity_short, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Match Id
+-- ***********************************************************************
+-- Ref Match Id: For TransType=C indicates MatchId of the original
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.ref_match_id = {}
 
 -- Size: Ref Match Id
@@ -3487,12 +3718,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.ref_match_id.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.ref_match_id.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.ref_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.ref_match_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.ref_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Code
+-- ***********************************************************************
+-- Reject Code: Reason for the reject
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.reject_code = {}
 
 -- Size: Reject Code
@@ -3569,12 +3802,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.reject_code.dissect = function(buffer, offset
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.reject_code.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.reject_code, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Msg Type
+-- ***********************************************************************
+-- Reject Msg Type: Type of the message being rejected
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.reject_msg_type = {}
 
 -- Size: Reject Msg Type
@@ -3595,12 +3830,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.reject_msg_type.dissect = function(buffer, of
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.reject_msg_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.reject_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.reject_msg_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.reject_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -3626,12 +3863,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.reject_reason_code.dissect = function(buffer,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.reject_reason_code.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -3651,25 +3891,28 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.requested_sequence_number.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.requested_session = {}
 
 -- Size: Requested Session
@@ -3687,12 +3930,17 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.requested_session.dissect = function(buffer, 
   local value = trim_left_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Scope
+-- ***********************************************************************
+-- Scope: Scope of the deletion request: specified FirmID/ProductID/InstrumentType (requires
+-- ProductID). InstrumentID must be set to 0. for the specified FirmID/InstrumentID (requires
+-- InstrumentID). ProductID must be set to 0. specified FirmID/InstrumentType. ProductId and
+-- InstrumentId must be set to zero(0).
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.scope = {}
 
 -- Size: Scope
@@ -3719,12 +3967,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.scope.dissect = function(buffer, offset, pack
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.scope.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.scope, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.scope, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Industry assigned security symbol for the option
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.security_symbol = {}
 
 -- Size: Security Symbol
@@ -3742,12 +3992,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.security_symbol.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -3790,12 +4042,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_message_type.dissect = function(buf
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_message_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -3825,12 +4079,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet_type.dissect = function(buffer,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: B=Buy, S=Sell
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.side = {}
 
 -- Size: Side
@@ -3858,12 +4114,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.side.dissect = function(buffer, offset, packe
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.side.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Leg Mpid
+-- ***********************************************************************
+-- Stock Leg Mpid: Give-up for the stock leg
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.stock_leg_mpid = {}
 
 -- Size: Stock Leg Mpid
@@ -3881,12 +4139,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.stock_leg_mpid.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.stock_leg_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.stock_leg_mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.stock_leg_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Leg Short Sale
+-- ***********************************************************************
+-- Stock Leg Short Sale: If this is a multi-leg order for a stock combo where stock leg is on the
+-- Sell side StockLegShortSale may be set to H or E. In all other cases value N should be used.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.stock_leg_short_sale = {}
 
 -- Size: Stock Leg Short Sale
@@ -3913,12 +4174,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.stock_leg_short_sale.dissect = function(buffe
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.stock_leg_short_sale.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.stock_leg_short_sale.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.stock_leg_short_sale, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.stock_leg_short_sale, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Venue
+-- ***********************************************************************
+-- Stock Venue: See Stock Execution Venues
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.stock_venue = {}
 
 -- Size: Stock Venue
@@ -3949,12 +4212,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.stock_venue.dissect = function(buffer, offset
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.stock_venue.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.stock_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.stock_venue, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.stock_venue, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.strike_price = {}
 
 -- Size: Strike Price
@@ -3981,12 +4246,17 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.strike_price.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.strike_price.translate(raw)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Subscription
+-- ***********************************************************************
+-- Subscription: A list of notification types to be included in the current session. This field can
+-- contain 0 or more types and should be padded with spaces on the right: S=Simple Instrument
+-- Directory, s=Complex Instrument Directory, H=Instrument Trading Action, A=Auction Notification,
+-- T=Trade Details (only for the OTTO connection the subscription request was sent).
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.subscription = {}
 
 -- Size: Subscription
@@ -4004,12 +4274,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.subscription.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.subscription, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.subscription, range, value, display)
 
   return offset + length, value
 end
 
--- System Partition
+-- ***********************************************************************
+-- System Partition: For future use
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.system_partition = {}
 
 -- Size: System Partition
@@ -4030,12 +4302,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.system_partition.dissect = function(buffer, o
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.system_partition.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.system_partition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.system_partition, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.system_partition, range, value, display)
 
   return offset + length, value
 end
 
--- Target Firm Id
+-- ***********************************************************************
+-- Target Firm Id: Firm ID being targeted by the Kill Switch Request
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.target_firm_id = {}
 
 -- Size: Target Firm Id
@@ -4053,12 +4327,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.target_firm_id.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.target_firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.target_firm_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.target_firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Tif
+-- ***********************************************************************
+-- Tif: See Time in Force Field (TIF)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.tif = {}
 
 -- Size: Tif
@@ -4085,12 +4361,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.tif.dissect = function(buffer, offset, packet
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.tif.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.tif, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.tif, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since midnight
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.timestamp = {}
 
 -- Size: Timestamp
@@ -4142,12 +4420,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.timestamp.dissect = function(buffer, offset, 
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.timestamp.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Tradable
+-- ***********************************************************************
+-- Tradable: Y=Tradable, N=Not Tradable
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.tradable = {}
 
 -- Size: Tradable
@@ -4173,12 +4453,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.tradable.dissect = function(buffer, offset, p
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.tradable.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.tradable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.tradable, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.tradable, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: assumed to be Trading unless notified as Halted by this message.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.trading_state = {}
 
 -- Size: Trading State
@@ -4204,12 +4486,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.trading_state.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.trading_state.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Trans Type
+-- ***********************************************************************
+-- Trans Type: A=New Trade, B=Trade Busted, C=Modified Trade
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.trans_type = {}
 
 -- Size: Trans Type
@@ -4236,12 +4520,15 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.trans_type.dissect = function(buffer, offset,
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.trans_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.trans_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trans_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trans_type, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Denotes the unique underlying stock symbol for the option symbol. Must be
+-- populated if Scope = P and ProductID not populated.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -4259,12 +4546,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.underlying_symbol.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -4298,12 +4587,14 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_message_type.dissect = function(b
   local value = nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_message_type.parse(range)
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.username = {}
 
 -- Size: Username
@@ -4321,7 +4612,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.username.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_otto_ouch_v2_1_4.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -4331,7 +4622,10 @@ end
 -- Dissect Nasdaq IseOptions Otto Ouch 2.1.4
 -----------------------------------------------------------------------
 
--- End Of Session Packet
+-- ***********************************************************************
+-- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
+-- Carries no payload
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.end_of_session_packet = {}
 
 -- Display: End Of Session Packet
@@ -4348,7 +4642,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.end_of_session_packet.dissect = function(buff
   return offset
 end
 
--- Server Heartbeat Packet
+-- ***********************************************************************
+-- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.server_heartbeat_packet = {}
 
 -- Display: Server Heartbeat Packet
@@ -4365,7 +4662,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.server_heartbeat_packet.dissect = function(bu
   return offset
 end
 
--- Pending Response Message
+-- ***********************************************************************
+-- Pending Response Message: A Pending Response is sent when a request cannot be immediately, fully
+-- processed or validated, and indicates that the final status of the request is not yet known.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.pending_response_message = {}
 
 -- Size: Pending Response Message
@@ -4411,12 +4711,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.pending_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.pending_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.pending_response_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.pending_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.pending_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4425,7 +4725,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.pending_response_message.dissect = function(b
   end
 end
 
--- Reject Message
+-- ***********************************************************************
+-- Reject Message: Reject is sent in response to a Request that is deemed invalid. Reject message
+-- contains error code explaining the reason for rejection
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.reject_message = {}
 
 -- Size: Reject Message
@@ -4463,12 +4766,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.reject_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4477,7 +4780,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.reject_message.dissect = function(buffer, off
   end
 end
 
--- Subscription Response Message
+-- ***********************************************************************
+-- Subscription Response Message: Subscription Response is sent after a valid Subscription Request
+-- has been processed.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_response_message = {}
 
 -- Size: Subscription Response Message
@@ -4511,12 +4817,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.subscription_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.subscription_response_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4525,7 +4831,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_response_message.dissect = funct
   end
 end
 
--- Modify Trade Response Message
+-- ***********************************************************************
+-- Modify Trade Response Message: Modify Trade Response is sent when a valid Modify Trade Request is
+-- accepted.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_response_message = {}
 
 -- Size: Modify Trade Response Message
@@ -4571,12 +4880,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.modify_trade_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.modify_trade_response_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4585,7 +4894,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_response_message.dissect = funct
   end
 end
 
--- Add Complex Instrument Response Message
+-- ***********************************************************************
+-- Add Complex Instrument Response Message: Add Complex Instrument Response is sent out when new or
+-- existing complex strategy requested via Add Complex Instrument Request is successfully created.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_response_message = {}
 
 -- Size: Add Complex Instrument Response Message
@@ -4623,12 +4935,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.add_complex_instrument_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.add_complex_instrument_response_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4637,7 +4949,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_response_message.disse
   end
 end
 
--- Mass Cancel Response Message
+-- ***********************************************************************
+-- Mass Cancel Response Message: Mass Cancel Response is sent out upon completion of processing of a
+-- valid Mass Cancel Request.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_response_message = {}
 
 -- Size: Mass Cancel Response Message
@@ -4679,12 +4994,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.mass_cancel_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.mass_cancel_response_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4693,7 +5008,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_response_message.dissect = functi
   end
 end
 
--- Member Kill Switch Notification Message
+-- ***********************************************************************
+-- Member Kill Switch Notification Message: The Member Kill Switch Notification informs of:
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_notification_message = {}
 
 -- Size: Member Kill Switch Notification Message
@@ -4735,12 +5052,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.member_kill_switch_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.member_kill_switch_notification_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4749,7 +5066,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_notification_message.disse
   end
 end
 
--- Cross Order Accepted Message
+-- ***********************************************************************
+-- Cross Order Accepted Message: This message acknowledges the receipt and acceptance of a valid New
+-- Cross Order.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.cross_order_accepted_message = {}
 
 -- Size: Cross Order Accepted Message
@@ -4919,12 +5239,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.cross_order_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cross_order_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cross_order_accepted_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.cross_order_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.cross_order_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4933,7 +5253,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.cross_order_accepted_message.dissect = functi
   end
 end
 
--- Trade Details Message
+-- ***********************************************************************
+-- Trade Details Message: A Trade Details message contains additional details, specifically clearing
+-- information. This message is sent out with a nominal delay after Order Executed message.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.trade_details_message = {}
 
 -- Size: Trade Details Message
@@ -5067,12 +5390,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.trade_details_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trade_details_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trade_details_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.trade_details_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.trade_details_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5081,7 +5404,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.trade_details_message.dissect = function(buff
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Order Executed Message informs you that all or part of an order has been
+-- executed. This message is used for simple as well as complex instruments.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -5167,12 +5493,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_executed_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5181,7 +5507,11 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.order_executed_message.dissect = function(buf
   end
 end
 
--- Order Canceled Message
+-- ***********************************************************************
+-- Order Canceled Message: An Order Canceled Message informs you that an order has been fully
+-- canceled. This could be acknowledging a Cancel Order Message, or it could be the result of the
+-- order being canceled automatically by the system.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_canceled_message = {}
 
 -- Size: Order Canceled Message
@@ -5223,12 +5553,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_canceled_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.order_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.order_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5237,7 +5567,11 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.order_canceled_message.dissect = function(buf
   end
 end
 
--- Order Replaced Message
+-- ***********************************************************************
+-- Order Replaced Message: This message acknowledges the receipt and acceptance of a valid Replace
+-- Order Message. Like Order Accepted Message, Order Replaced Message always comes before any Order
+-- Executed Messages or Order Canceled Messages for the replacement.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_replaced_message = {}
 
 -- Size: Order Replaced Message
@@ -5335,12 +5669,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_replaced_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5349,7 +5683,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.order_replaced_message.dissect = function(buf
   end
 end
 
--- Order Accepted Short Form Message
+-- ***********************************************************************
+-- Order Accepted Short Form Message: This message is used to acknowledge a valid order submitted
+-- via New Order (Short Form).
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_short_form_message = {}
 
 -- Size: Order Accepted Short Form Message
@@ -5439,12 +5776,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_short_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_accepted_short_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_accepted_short_form_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_short_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_short_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5453,7 +5790,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_short_form_message.dissect = f
   end
 end
 
--- Order Accepted Long Form Message
+-- ***********************************************************************
+-- Order Accepted Long Form Message: This message is used to acknowledge a valid order submitted via
+-- New Order (Long Form).
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_long_form_message = {}
 
 -- Size: Order Accepted Long Form Message
@@ -5603,12 +5943,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_long_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_accepted_long_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.order_accepted_long_form_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_long_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_long_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5617,7 +5957,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.order_accepted_long_form_message.dissect = fu
   end
 end
 
--- Auction Notification Message
+-- ***********************************************************************
+-- Auction Notification Message: Auction Notification message announces that a new Auction has
+-- started in the market for Nasdaq GEMX (GEMX) and Nasdaq MRX (MRX).
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.auction_notification_message = {}
 
 -- Size: Auction Notification Message
@@ -5707,12 +6050,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.auction_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.auction_notification_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.auction_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5721,7 +6064,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.auction_notification_message.dissect = functi
   end
 end
 
--- Instrument Trading Action Message
+-- ***********************************************************************
+-- Instrument Trading Action Message: This message notifies of changes to the trading status of an
+-- instrument.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_trading_action_message = {}
 
 -- Size: Instrument Trading Action Message
@@ -5759,12 +6105,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.instrument_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.instrument_trading_action_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5773,7 +6119,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.instrument_trading_action_message.dissect = f
   end
 end
 
--- Complex Directory Legs
+-- ***********************************************************************
+-- Complex Directory Legs: Leg Definitions (2-10)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.complex_directory_legs = {}
 
 -- Size: Complex Directory Legs
@@ -5795,8 +6143,8 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.complex_directory_legs.fields = function(buff
 
   -- Implicit Complex Directory Legs Index
   if complex_directory_legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_directory_legs_index, complex_directory_legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_directory_legs_index, complex_directory_legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Type: Alpha
@@ -5821,12 +6169,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.complex_directory_legs.dissect = function(buffer, offset, packet, parent, complex_directory_legs_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_directory_legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_directory_legs, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.complex_directory_legs.fields(buffer, offset, packet, parent, complex_directory_legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.complex_directory_legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5835,7 +6183,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.complex_directory_legs.dissect = function(buf
   end
 end
 
--- Complex Instrument Directory Message
+-- ***********************************************************************
+-- Complex Instrument Directory Message: This message is sent whenever new complex strategy is
+-- created on the system.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_directory_message = {}
 
 -- Calculate size of: Complex Instrument Directory Message
@@ -5895,12 +6246,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_instrument_directory_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5909,7 +6260,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_directory_message.dissect 
   end
 end
 
--- Simple Instrument Directory Message
+-- ***********************************************************************
+-- Simple Instrument Directory Message: At the start of each trading day and during intra-day market
+-- state changes, the system disseminates directory messages for all symbols trading on the system.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.simple_instrument_directory_message = {}
 
 -- Size: Simple Instrument Directory Message
@@ -5995,12 +6349,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.simple_instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.simple_instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.simple_instrument_directory_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.simple_instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.simple_instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6009,7 +6363,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.simple_instrument_directory_message.dissect =
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: System Event message informs of a market or a session-level event.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.system_event_message = {}
 
 -- Size: System Event Message
@@ -6039,12 +6395,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6053,7 +6409,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.system_event_message.dissect = function(buffe
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -6089,7 +6448,11 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_message.dissect = function(buffer, 
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -6128,8 +6491,8 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_data_packet.fields = function(buffe
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -6141,8 +6504,8 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_data_packet.fields = function(buffe
         nasdaq_iseoptions_otto_ouch_v2_1_4.stream_occurrence = nasdaq_iseoptions_otto_ouch_v2_1_4.stream_occurrence + 1
         local value = memo[nasdaq_iseoptions_otto_ouch_v2_1_4.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -6164,11 +6527,11 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_data_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6179,7 +6542,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.sequenced_data_packet.dissect = function(buff
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -6205,12 +6571,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6219,7 +6585,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.login_rejected_packet.dissect = function(buff
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -6256,12 +6625,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6270,7 +6639,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.login_accepted_packet.dissect = function(buff
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -6309,12 +6681,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6323,7 +6695,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.debug_packet.dissect = function(buffer, offse
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -6346,7 +6720,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.server_payload.dissect = function(buffer, off
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -6376,12 +6752,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6390,7 +6766,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet_header.dissect = function(buffe
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -6423,16 +6801,16 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.server_soup_bin_tcp_packet.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_iseoptions_otto_ouch_v2_1_4.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6469,7 +6847,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -6521,7 +6901,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet.dissect = function(buffer, pack
   return index
 end
 
--- Logout Request Packet
+-- ***********************************************************************
+-- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.logout_request_packet = {}
 
 -- Display: Logout Request Packet
@@ -6538,7 +6921,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.logout_request_packet.dissect = function(buff
   return offset
 end
 
--- Client Heartbeat Packet
+-- ***********************************************************************
+-- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.client_heartbeat_packet = {}
 
 -- Display: Client Heartbeat Packet
@@ -6555,7 +6941,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.client_heartbeat_packet.dissect = function(bu
   return offset
 end
 
--- Subscription Request Message
+-- ***********************************************************************
+-- Subscription Request Message: OTTO protocol specifies a number of notification message types that
+-- can be sent to the client optionally.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_request_message = {}
 
 -- Size: Subscription Request Message
@@ -6589,12 +6978,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.subscription_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.subscription_request_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6603,7 +6992,11 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.subscription_request_message.dissect = functi
   end
 end
 
--- Member Kill Switch Request Message
+-- ***********************************************************************
+-- Member Kill Switch Request Message: The Member Kill Switch Request is used to block ability to
+-- enter new orders, alter existing orders, delete orders, and create complex instruments on NOM,
+-- ISE, GEMX and MRX.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_request_message = {}
 
 -- Size: Member Kill Switch Request Message
@@ -6641,12 +7034,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.member_kill_switch_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.member_kill_switch_request_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6655,7 +7048,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.member_kill_switch_request_message.dissect = 
   end
 end
 
--- Trade Splits
+-- ***********************************************************************
+-- Trade Splits: Trade Splits [1..10]
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.trade_splits = {}
 
 -- Size: Trade Splits
@@ -6680,8 +7075,8 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.trade_splits.fields = function(buffer, offset
 
   -- Implicit Trade Splits Index
   if trade_splits_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trade_splits_index, trade_splits_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trade_splits_index, trade_splits_index)
+    tree.set_generated(iteration)
   end
 
   -- Alloc Qty: Integer
@@ -6715,12 +7110,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.trade_splits.dissect = function(buffer, offset, packet, parent, trade_splits_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trade_splits, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.trade_splits, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.trade_splits.fields(buffer, offset, packet, parent, trade_splits_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.trade_splits.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6729,7 +7124,11 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.trade_splits.dissect = function(buffer, offse
   end
 end
 
--- Modify Trade Message
+-- ***********************************************************************
+-- Modify Trade Message: The Modify Trade request is used to change clearing information on an
+-- existing trade as well as split a trade into multiple components with different clearing
+-- assignments.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_message = {}
 
 -- Calculate size of: Modify Trade Message
@@ -6804,12 +7203,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.modify_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.modify_trade_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6818,7 +7217,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.modify_trade_message.dissect = function(buffe
   end
 end
 
--- Complex Instrument Legs
+-- ***********************************************************************
+-- Complex Instrument Legs: Leg Definitions (2-10)
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_legs = {}
 
 -- Size: Complex Instrument Legs
@@ -6839,8 +7240,8 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_legs.fields = function(buf
 
   -- Implicit Complex Instrument Legs Index
   if complex_instrument_legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_instrument_legs_index, complex_instrument_legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_instrument_legs_index, complex_instrument_legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Type: Alpha
@@ -6862,12 +7263,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_legs.dissect = function(buffer, offset, packet, parent, complex_instrument_legs_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_instrument_legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.complex_instrument_legs, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_legs.fields(buffer, offset, packet, parent, complex_instrument_legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6876,7 +7277,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.complex_instrument_legs.dissect = function(bu
   end
 end
 
--- Add Complex Instrument Message
+-- ***********************************************************************
+-- Add Complex Instrument Message: This is a variable length message where length is controlled by
+-- the number of legs in the instrument.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_message = {}
 
 -- Calculate size of: Add Complex Instrument Message
@@ -6936,12 +7340,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.add_complex_instrument_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.add_complex_instrument_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6950,7 +7354,11 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.add_complex_instrument_message.dissect = func
   end
 end
 
--- New Cross Order Message
+-- ***********************************************************************
+-- New Cross Order Message: Cross Order message allows specifying two opposite sides to trade
+-- against each other. The primary side of the order is exposed in an auction if CrossType is set to
+-- A (Auction).
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.new_cross_order_message = {}
 
 -- Size: New Cross Order Message
@@ -7104,12 +7512,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.new_cross_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.new_cross_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.new_cross_order_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.new_cross_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.new_cross_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7118,7 +7526,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.new_cross_order_message.dissect = function(bu
   end
 end
 
--- Mass Cancel Message
+-- ***********************************************************************
+-- Mass Cancel Message: This message is used to mass-delete multiple open orders based on the
+-- specified Scope.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_message = {}
 
 -- Size: Mass Cancel Message
@@ -7168,12 +7579,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.mass_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.mass_cancel_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7182,7 +7593,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.mass_cancel_message.dissect = function(buffer
   end
 end
 
--- Cancel Order Message
+-- ***********************************************************************
+-- Cancel Order Message: The order to be deleted is identified by the ClOrdId field. If the order
+-- cannot be deleted, or cannot be found, the request is rejected.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.cancel_order_message = {}
 
 -- Size: Cancel Order Message
@@ -7212,12 +7626,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.cancel_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cancel_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.cancel_order_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.cancel_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.cancel_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7226,7 +7640,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.cancel_order_message.dissect = function(buffe
   end
 end
 
--- Replace Order Message
+-- ***********************************************************************
+-- Replace Order Message: Replace Order message is used to modify an existing order for both simple
+-- and complex instruments.
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.replace_order_message = {}
 
 -- Size: Replace Order Message
@@ -7276,12 +7693,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.replace_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.replace_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.replace_order_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.replace_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.replace_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7290,7 +7707,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.replace_order_message.dissect = function(buff
   end
 end
 
--- New Order Short Form Message
+-- ***********************************************************************
+-- New Order Short Form Message: Short format of the New Order request is a compact message (less
+-- than 50 bytes) with limited flexibility:
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_short_form_message = {}
 
 -- Size: New Order Short Form Message
@@ -7372,12 +7792,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_short_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.new_order_short_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.new_order_short_form_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_short_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_short_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7386,7 +7806,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_short_form_message.dissect = functi
   end
 end
 
--- New Order Long Form Message
+-- ***********************************************************************
+-- New Order Long Form Message: Long form of the New Order request provides full flexibility of
+-- configuring order attributes:
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_long_form_message = {}
 
 -- Size: New Order Long Form Message
@@ -7532,12 +7955,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_long_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.new_order_long_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.new_order_long_form_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_long_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_long_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7546,7 +7969,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.new_order_long_form_message.dissect = functio
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -7573,7 +7999,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_message.dissect = function(buffer
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -7611,11 +8040,11 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_data_packet.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7626,7 +8055,10 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.unsequenced_data_packet.dissect = function(bu
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -7664,12 +8096,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7678,7 +8110,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.login_request_packet.dissect = function(buffe
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -7700,7 +8134,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.client_payload.dissect = function(buffer, off
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -7730,12 +8166,12 @@ end
 nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7744,7 +8180,9 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet_header.dissect = function(buffe
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -7777,16 +8215,16 @@ nasdaq_iseoptions_otto_ouch_v2_1_4.client_soup_bin_tcp_packet.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_iseoptions_otto_ouch_v2_1_4.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_iseoptions_otto_ouch_v2_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_iseoptions_otto_ouch_v2_1_4.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7823,7 +8261,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -7971,12 +8411,12 @@ function omi_nasdaq_iseoptions_otto_ouch_v2_1_4.dissector(buffer, packet, parent
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4, buffer(), omi_nasdaq_iseoptions_otto_ouch_v2_1_4.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4, buffer(), omi_nasdaq_iseoptions_otto_ouch_v2_1_4.description, "("..buffer:len().." Bytes)")
     return nasdaq_iseoptions_otto_ouch_v2_1_4.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_iseoptions_otto_ouch_v2_1_4, buffer(), omi_nasdaq_iseoptions_otto_ouch_v2_1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_iseoptions_otto_ouch_v2_1_4, buffer(), omi_nasdaq_iseoptions_otto_ouch_v2_1_4.description, "("..buffer:len().." Bytes)")
   return nasdaq_iseoptions_otto_ouch_v2_1_4.server_packet.dissect(buffer, packet, protocol)
 end
 

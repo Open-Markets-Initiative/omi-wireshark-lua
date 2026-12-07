@@ -155,6 +155,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -212,7 +226,9 @@ end
 -- Lseg Millennium Level2Recovery Mitch 11.9 Fields
 -----------------------------------------------------------------------
 
--- Attribution
+-- ***********************************************************************
+-- Attribution: Identity of firm that submitted the order.
+
 lseg_millennium_level2recovery_mitch_v11_9.attribution = {}
 
 -- Size: Attribution
@@ -230,12 +246,14 @@ lseg_millennium_level2recovery_mitch_v11_9.attribution.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = lseg_millennium_level2recovery_mitch_v11_9.attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.attribution, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.attribution, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book Type
+
 lseg_millennium_level2recovery_mitch_v11_9.book_type = {}
 
 -- Size: Book Type
@@ -262,12 +280,15 @@ lseg_millennium_level2recovery_mitch_v11_9.book_type.dissect = function(buffer, 
   local value = lseg_millennium_level2recovery_mitch_v11_9.book_type.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.book_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Instrument the request relates to. The field should contain only zeros if it does
+-- not relate to an instrument.
+
 lseg_millennium_level2recovery_mitch_v11_9.instrument_id = {}
 
 -- Size: Instrument Id
@@ -288,12 +309,14 @@ lseg_millennium_level2recovery_mitch_v11_9.instrument_id.dissect = function(buff
   local value = lseg_millennium_level2recovery_mitch_v11_9.instrument_id.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 lseg_millennium_level2recovery_mitch_v11_9.length = {}
 
 -- Size: Length
@@ -314,12 +337,14 @@ lseg_millennium_level2recovery_mitch_v11_9.length.dissect = function(buffer, off
   local value = lseg_millennium_level2recovery_mitch_v11_9.length.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.length, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Login Status
+-- ***********************************************************************
+-- Login Status: Status of the login request.
+
 lseg_millennium_level2recovery_mitch_v11_9.login_status = {}
 
 -- Size: Login Status
@@ -349,12 +374,14 @@ lseg_millennium_level2recovery_mitch_v11_9.login_status.dissect = function(buffe
   local value = lseg_millennium_level2recovery_mitch_v11_9.login_status.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_status, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 lseg_millennium_level2recovery_mitch_v11_9.market_data_group = {}
 
 -- Size: Market Data Group
@@ -375,12 +402,14 @@ lseg_millennium_level2recovery_mitch_v11_9.market_data_group.dissect = function(
   local value = lseg_millennium_level2recovery_mitch_v11_9.market_data_group.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 lseg_millennium_level2recovery_mitch_v11_9.message_count = {}
 
 -- Size: Message Count
@@ -401,12 +430,14 @@ lseg_millennium_level2recovery_mitch_v11_9.message_count.dissect = function(buff
   local value = lseg_millennium_level2recovery_mitch_v11_9.message_count.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_count, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 lseg_millennium_level2recovery_mitch_v11_9.message_length = {}
 
 -- Size: Message Length
@@ -427,12 +458,14 @@ lseg_millennium_level2recovery_mitch_v11_9.message_length.dissect = function(buf
   local value = lseg_millennium_level2recovery_mitch_v11_9.message_length.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 lseg_millennium_level2recovery_mitch_v11_9.message_type = {}
 
 -- Size: Message Type
@@ -484,12 +517,14 @@ lseg_millennium_level2recovery_mitch_v11_9.message_type.dissect = function(buffe
   local value = lseg_millennium_level2recovery_mitch_v11_9.message_type.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanosecond
+-- ***********************************************************************
+-- Nanosecond: Nanoseconds since last Time message, accurate to the nearest microsecond.
+
 lseg_millennium_level2recovery_mitch_v11_9.nanosecond = {}
 
 -- Size: Nanosecond
@@ -510,12 +545,15 @@ lseg_millennium_level2recovery_mitch_v11_9.nanosecond.dissect = function(buffer,
   local value = lseg_millennium_level2recovery_mitch_v11_9.nanosecond.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.nanosecond.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.nanosecond, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.nanosecond, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: New time the session will end. Will only be stamped if the session change was not
+-- in the original schedule e.g. AESP auction call or unscheduled session.
+
 lseg_millennium_level2recovery_mitch_v11_9.new_end_time = {}
 
 -- Size: New End Time
@@ -536,12 +574,14 @@ lseg_millennium_level2recovery_mitch_v11_9.new_end_time.dissect = function(buffe
   local value = lseg_millennium_level2recovery_mitch_v11_9.new_end_time.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.new_end_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: This field will always be populated with 0.
+
 lseg_millennium_level2recovery_mitch_v11_9.order_count = {}
 
 -- Size: Order Count
@@ -562,12 +602,14 @@ lseg_millennium_level2recovery_mitch_v11_9.order_count.dissect = function(buffer
   local value = lseg_millennium_level2recovery_mitch_v11_9.order_count.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.order_count, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier of the order.
+
 lseg_millennium_level2recovery_mitch_v11_9.order_id = {}
 
 -- Size: Order Id
@@ -588,12 +630,14 @@ lseg_millennium_level2recovery_mitch_v11_9.order_id.dissect = function(buffer, o
   local value = lseg_millennium_level2recovery_mitch_v11_9.order_id.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.order_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password assigned to the CompID.
+
 lseg_millennium_level2recovery_mitch_v11_9.password = {}
 
 -- Size: Password
@@ -611,12 +655,14 @@ lseg_millennium_level2recovery_mitch_v11_9.password.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = lseg_millennium_level2recovery_mitch_v11_9.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.password, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order.
+
 lseg_millennium_level2recovery_mitch_v11_9.price = {}
 
 -- Size: Price
@@ -643,12 +689,14 @@ lseg_millennium_level2recovery_mitch_v11_9.price.dissect = function(buffer, offs
   local value = lseg_millennium_level2recovery_mitch_v11_9.price.translate(raw)
   local display = lseg_millennium_level2recovery_mitch_v11_9.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.price, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Displayed quantity of the order.
+
 lseg_millennium_level2recovery_mitch_v11_9.quantity = {}
 
 -- Size: Quantity
@@ -669,12 +717,14 @@ lseg_millennium_level2recovery_mitch_v11_9.quantity.dissect = function(buffer, o
   local value = lseg_millennium_level2recovery_mitch_v11_9.quantity.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.quantity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason for the manual session change or the trading halt.
+
 lseg_millennium_level2recovery_mitch_v11_9.reason = {}
 
 -- Size: Reason
@@ -692,12 +742,14 @@ lseg_millennium_level2recovery_mitch_v11_9.reason.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = lseg_millennium_level2recovery_mitch_v11_9.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reason, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved field
+
 lseg_millennium_level2recovery_mitch_v11_9.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -718,12 +770,14 @@ lseg_millennium_level2recovery_mitch_v11_9.reserved_10.dissect = function(buffer
   local value = lseg_millennium_level2recovery_mitch_v11_9.reserved_10.parse(range):tohex(false, " ")
   local display = lseg_millennium_level2recovery_mitch_v11_9.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved A
+-- ***********************************************************************
+-- Reserved A: Reserved field
+
 lseg_millennium_level2recovery_mitch_v11_9.reserved_a = {}
 
 -- Size: Reserved A
@@ -744,12 +798,14 @@ lseg_millennium_level2recovery_mitch_v11_9.reserved_a.dissect = function(buffer,
   local value = lseg_millennium_level2recovery_mitch_v11_9.reserved_a.parse(range):tohex(false, " ")
   local display = lseg_millennium_level2recovery_mitch_v11_9.reserved_a.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reserved_a, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reserved_a, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved B
+-- ***********************************************************************
+-- Reserved B: Reserved field
+
 lseg_millennium_level2recovery_mitch_v11_9.reserved_b = {}
 
 -- Size: Reserved B
@@ -770,12 +826,15 @@ lseg_millennium_level2recovery_mitch_v11_9.reserved_b.dissect = function(buffer,
   local value = lseg_millennium_level2recovery_mitch_v11_9.reserved_b.parse(range):tohex(false, " ")
   local display = lseg_millennium_level2recovery_mitch_v11_9.reserved_b.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reserved_b, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reserved_b, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number of seconds since midnight. Midnight will be in terms of the local time for the
+-- server (i.e. not UTC).
+
 lseg_millennium_level2recovery_mitch_v11_9.seconds = {}
 
 -- Size: Seconds
@@ -790,8 +849,8 @@ lseg_millennium_level2recovery_mitch_v11_9.seconds.current = nil
 -- Generated: Seconds
 lseg_millennium_level2recovery_mitch_v11_9.seconds.generated = function(value, range, packet, parent)
   local display = lseg_millennium_level2recovery_mitch_v11_9.seconds.display(value)
-  local seconds = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.seconds, range, value, display)
-  seconds:set_generated()
+  local seconds = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.seconds, range, value, display)
+  tree.set_generated(seconds)
 end
 
 -- Display: Seconds
@@ -806,12 +865,15 @@ lseg_millennium_level2recovery_mitch_v11_9.seconds.dissect = function(buffer, of
   local value = lseg_millennium_level2recovery_mitch_v11_9.seconds.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.seconds, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the request relates to. The field should contain only spaces if the Instrument
+-- ID field is populated.
+
 lseg_millennium_level2recovery_mitch_v11_9.segment = {}
 
 -- Size: Segment
@@ -839,12 +901,15 @@ lseg_millennium_level2recovery_mitch_v11_9.segment.dissect = function(buffer, of
     display = "Segment: No Value"
   end
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.segment, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number from which client can build the order book, only required for
+-- instrument level requests.
+
 lseg_millennium_level2recovery_mitch_v11_9.sequence_number = {}
 
 -- Size: Sequence Number
@@ -865,12 +930,14 @@ lseg_millennium_level2recovery_mitch_v11_9.sequence_number.dissect = function(bu
   local value = lseg_millennium_level2recovery_mitch_v11_9.sequence_number.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Change Reason
+
 lseg_millennium_level2recovery_mitch_v11_9.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -900,12 +967,14 @@ lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.dissect = funct
   local value = lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 lseg_millennium_level2recovery_mitch_v11_9.side = {}
 
 -- Size: Side
@@ -931,12 +1000,14 @@ lseg_millennium_level2recovery_mitch_v11_9.side.dissect = function(buffer, offse
   local value = lseg_millennium_level2recovery_mitch_v11_9.side.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.side, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Snapshot Status
+-- ***********************************************************************
+-- Snapshot Status: Status of the snapshot request.
+
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_status = {}
 
 -- Size: Snapshot Status
@@ -968,12 +1039,14 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.dissect = function(bu
   local value = lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_status, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Status
+
 lseg_millennium_level2recovery_mitch_v11_9.trading_status = {}
 
 -- Size: Trading Status
@@ -1055,12 +1128,14 @@ lseg_millennium_level2recovery_mitch_v11_9.trading_status.dissect = function(buf
   local value = lseg_millennium_level2recovery_mitch_v11_9.trading_status.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.trading_status, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: CompID assigned to the client.
+
 lseg_millennium_level2recovery_mitch_v11_9.username = {}
 
 -- Size: Username
@@ -1078,12 +1153,14 @@ lseg_millennium_level2recovery_mitch_v11_9.username.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = lseg_millennium_level2recovery_mitch_v11_9.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.username, range, value, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 lseg_millennium_level2recovery_mitch_v11_9.timestamp = {}
 
 -- Translate: Timestamp
@@ -1127,12 +1204,12 @@ lseg_millennium_level2recovery_mitch_v11_9.timestamp.composite = function(buffer
   local nanosecond = range:le_uint()
   local value = lseg_millennium_level2recovery_mitch_v11_9.timestamp.translate(nanosecond, stored_seconds)
   local display = lseg_millennium_level2recovery_mitch_v11_9.timestamp.display(nanosecond, stored_seconds, packet)
-  parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.timestamp, range, value, display)
 
   lseg_millennium_level2recovery_mitch_v11_9.seconds.generated(stored_seconds, range, packet, parent)
 
   display = lseg_millennium_level2recovery_mitch_v11_9.nanosecond.display(nanosecond)
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.nanosecond, range, nanosecond, display)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.nanosecond, range, nanosecond, display)
 
   return offset + length, value
 end
@@ -1155,7 +1232,9 @@ end
 -- Dissect Lseg Millennium Level2Recovery Mitch 11.9
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Add Attributed Order Flags
+
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags = {}
 
 -- Size: Add Attributed Order Flags
@@ -1184,16 +1263,16 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.bits = function(range, value, packet, parent)
 
   -- Unused 4: 4 Bit Unsigned Fixed Width Integer
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_4, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_4, range, value)
 
   -- Named Market Order: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.named_market_order, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.named_market_order, range, value)
 
   -- Firm Quote: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.firm_quote, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.firm_quote, range, value)
 
   -- Unused 2: 2 Bit Unsigned Fixed Width Integer
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_2, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_2, range, value)
 end
 
 -- Dissect: Add Attributed Order Flags
@@ -1202,7 +1281,7 @@ lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.dissect = 
   local range = buffer(offset, size)
   local value = lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_attributed_order_flags, range, display)
+  local element = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_attributed_order_flags, range, display)
 
   if show.structs then
     lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.bits(range, value, packet, element)
@@ -1211,7 +1290,9 @@ lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.dissect = 
   return offset + size, value
 end
 
--- Add Attributed Order Message
+-- ***********************************************************************
+-- Add Attributed Order Message: Indicates that a named order is added to the order book.
+
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_message = {}
 
 -- Size: Add Attributed Order Message
@@ -1281,12 +1362,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_attributed_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_attributed_order_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1295,7 +1376,9 @@ lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Add Order Flags
+
 lseg_millennium_level2recovery_mitch_v11_9.add_order_flags = {}
 
 -- Size: Add Order Flags
@@ -1332,19 +1415,19 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.bits = function(range, value, packet, parent)
 
   -- Unused 4: 4 Bit Unsigned Fixed Width Integer
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_4, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_4, range, value)
 
   -- Market Order: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.market_order, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.market_order, range, value)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_1, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_1, range, value)
 
   -- Private Rfq: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.private_rfq, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.private_rfq, range, value)
 
   -- Second Unused 1: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.second_unused_1, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.second_unused_1, range, value)
 end
 
 -- Dissect: Add Order Flags
@@ -1353,7 +1436,7 @@ lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.dissect = function(bu
   local range = buffer(offset, size)
   local value = lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_order_flags, range, display)
+  local element = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_order_flags, range, display)
 
   if show.structs then
     lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.bits(range, value, packet, element)
@@ -1362,7 +1445,10 @@ lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.dissect = function(bu
   return offset + size, value
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: Sent to indicate that an anonymous limit or market order is added to the order
+-- book.
+
 lseg_millennium_level2recovery_mitch_v11_9.add_order_message = {}
 
 -- Size: Add Order Message
@@ -1436,12 +1522,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_order_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1450,7 +1536,9 @@ lseg_millennium_level2recovery_mitch_v11_9.add_order_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Symbol Status Flags
+
 lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags = {}
 
 -- Size: Symbol Status Flags
@@ -1475,13 +1563,13 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.bits = function(range, value, packet, parent)
 
   -- Unused 5: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_5, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_5, range, value)
 
   -- Firm Quote: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.firm_quote, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.firm_quote, range, value)
 
   -- Unused 2: 2 Bit Unsigned Fixed Width Integer
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_2, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_2, range, value)
 end
 
 -- Dissect: Symbol Status Flags
@@ -1490,7 +1578,7 @@ lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.dissect = functio
   local range = buffer(offset, size)
   local value = lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.symbol_status_flags, range, display)
+  local element = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.symbol_status_flags, range, display)
 
   if show.structs then
     lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.bits(range, value, packet, element)
@@ -1499,7 +1587,10 @@ lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.dissect = functio
   return offset + size, value
 end
 
--- Symbol Status Message
+-- ***********************************************************************
+-- Symbol Status Message: Indicates the trading session (pre-opening, regular trading, etc.) that
+-- currently applies to an instrument.
+
 lseg_millennium_level2recovery_mitch_v11_9.symbol_status_message = {}
 
 -- Size: Symbol Status Message
@@ -1569,12 +1660,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.symbol_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.symbol_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.symbol_status_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.symbol_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.symbol_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1583,7 +1674,10 @@ lseg_millennium_level2recovery_mitch_v11_9.symbol_status_message.dissect = funct
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: Sent by the server for every second for which at least one application message is
+-- generated.
+
 lseg_millennium_level2recovery_mitch_v11_9.time_message = {}
 
 -- Size: Time Message
@@ -1616,12 +1710,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.time_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1630,7 +1724,9 @@ lseg_millennium_level2recovery_mitch_v11_9.time_message.dissect = function(buffe
   end
 end
 
--- Logout Request Message
+-- ***********************************************************************
+-- Logout Request Message: Used by the client to log out of the recovery channel.
+
 lseg_millennium_level2recovery_mitch_v11_9.logout_request_message = {}
 
 -- Display: Logout Request Message
@@ -1647,7 +1743,9 @@ lseg_millennium_level2recovery_mitch_v11_9.logout_request_message.dissect = func
   return offset
 end
 
+-- ***********************************************************************
 -- Snapshot Complete Flags
+
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags = {}
 
 -- Size: Snapshot Complete Flags
@@ -1680,16 +1778,16 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.bits = function(range, value, packet, parent)
 
   -- Unused 5: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_5, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_5, range, value)
 
   -- Firm Quote: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.firm_quote, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.firm_quote, range, value)
 
   -- Rfq Quote: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.rfq_quote, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.rfq_quote, range, value)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_1, range, value)
+  tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_1, range, value)
 end
 
 -- Dissect: Snapshot Complete Flags
@@ -1698,7 +1796,7 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.dissect = fun
   local range = buffer(offset, size)
   local value = lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_complete_flags, range, display)
+  local element = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_complete_flags, range, display)
 
   if show.structs then
     lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.bits(range, value, packet, element)
@@ -1707,7 +1805,10 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.dissect = fun
   return offset + size, value
 end
 
--- Snapshot Complete Message
+-- ***********************************************************************
+-- Snapshot Complete Message: Sent once the details of all active orders of an order book, or of
+-- every instrument in a segment, are disseminated.
+
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_message = {}
 
 -- Size: Snapshot Complete Message
@@ -1745,12 +1846,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_complete_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1759,7 +1860,9 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_message.dissect = f
   end
 end
 
--- Snapshot Response Message
+-- ***********************************************************************
+-- Snapshot Response Message: Used by the server to accept or reject a snapshot request.
+
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_response_message = {}
 
 -- Size: Snapshot Response Message
@@ -1793,12 +1896,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_response_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.snapshot_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.snapshot_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1807,7 +1910,10 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_response_message.dissect = f
   end
 end
 
--- Snapshot Request Message
+-- ***********************************************************************
+-- Snapshot Request Message: Used by the client to request a snapshot of the order book for a
+-- segment or an instrument.
+
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_request_message = {}
 
 -- Size: Snapshot Request Message
@@ -1841,12 +1947,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_request_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.snapshot_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.snapshot_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1855,7 +1961,9 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_request_message.dissect = fu
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: Used by the server to accept or reject a login request.
+
 lseg_millennium_level2recovery_mitch_v11_9.login_response_message = {}
 
 -- Size: Login Response Message
@@ -1881,12 +1989,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_response_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1895,7 +2003,9 @@ lseg_millennium_level2recovery_mitch_v11_9.login_response_message.dissect = func
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: Used by the client to log in to the recovery channel.
+
 lseg_millennium_level2recovery_mitch_v11_9.login_request_message = {}
 
 -- Size: Login Request Message
@@ -1925,12 +2035,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_request_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1939,7 +2049,9 @@ lseg_millennium_level2recovery_mitch_v11_9.login_request_message.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_millennium_level2recovery_mitch_v11_9.payload = {}
 
 -- Dissect: Payload
@@ -1988,7 +2100,9 @@ lseg_millennium_level2recovery_mitch_v11_9.payload.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mitch Tcp Message Header
+
 lseg_millennium_level2recovery_mitch_v11_9.message_header = {}
 
 -- Size: Message Header
@@ -2018,12 +2132,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_header, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2032,7 +2146,9 @@ lseg_millennium_level2recovery_mitch_v11_9.message_header.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 lseg_millennium_level2recovery_mitch_v11_9.message = {}
 
 -- Display: Message
@@ -2046,8 +2162,8 @@ lseg_millennium_level2recovery_mitch_v11_9.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2071,16 +2187,16 @@ lseg_millennium_level2recovery_mitch_v11_9.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_millennium_level2recovery_mitch_v11_9.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_lseg_millennium_level2recovery_mitch_v11_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_millennium_level2recovery_mitch_v11_9.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_millennium_level2recovery_mitch_v11_9.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2096,7 +2212,9 @@ lseg_millennium_level2recovery_mitch_v11_9.message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Unit Header
+
 lseg_millennium_level2recovery_mitch_v11_9.unit_header = {}
 
 -- Size: Unit Header
@@ -2134,12 +2252,12 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unit_header, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_level2recovery_mitch_v11_9.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2148,7 +2266,9 @@ lseg_millennium_level2recovery_mitch_v11_9.unit_header.dissect = function(buffer
   end
 end
 
--- Tcp Unit
+-- ***********************************************************************
+-- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
+
 lseg_millennium_level2recovery_mitch_v11_9.tcp_unit = {}
 
 -- Display: Tcp Unit
@@ -2213,16 +2333,16 @@ lseg_millennium_level2recovery_mitch_v11_9.tcp_unit.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.tcp_unit, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.tcp_unit, buffer(offset, 0))
     local decoded, failure = pcall(lseg_millennium_level2recovery_mitch_v11_9.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, omi_lseg_millennium_level2recovery_mitch_v11_9.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_millennium_level2recovery_mitch_v11_9.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
-    parent:set_len(size_of_tcp_unit)
+    tree.set_len(parent, size_of_tcp_unit)
     local display = lseg_millennium_level2recovery_mitch_v11_9.tcp_unit.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2259,7 +2379,9 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Mitch Tcp Packet
+
 lseg_millennium_level2recovery_mitch_v11_9.packet = {}
 
 -- Verify required size of Tcp packet
@@ -2329,7 +2451,7 @@ function omi_lseg_millennium_level2recovery_mitch_v11_9.dissector(buffer, packet
   packet.cols.protocol = omi_lseg_millennium_level2recovery_mitch_v11_9.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9, buffer(), omi_lseg_millennium_level2recovery_mitch_v11_9.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9, buffer(), omi_lseg_millennium_level2recovery_mitch_v11_9.description, "("..buffer:len().." Bytes)")
   return lseg_millennium_level2recovery_mitch_v11_9.packet.dissect(buffer, packet, protocol)
 end
 

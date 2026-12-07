@@ -148,6 +148,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -175,7 +189,10 @@ end
 -- Hkex Szse ChinaConnect Omd 1.4 Fields
 -----------------------------------------------------------------------
 
--- Aggregate Ask Quantity
+-- ***********************************************************************
+-- Aggregate Ask Quantity: Aggregated number of shares on the ask side. Provides Virtual Auction
+-- Volume during Call Auction period.
+
 hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity = {}
 
 -- Size: Aggregate Ask Quantity
@@ -196,12 +213,15 @@ hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.dissect = function(buffer
   local value = hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.aggregate_ask_quantity, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.aggregate_ask_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Aggregate Bid Quantity
+-- ***********************************************************************
+-- Aggregate Bid Quantity: Aggregated number of shares on the bid side. Provides Virtual Auction
+-- Volume during Call Auction period.
+
 hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity = {}
 
 -- Size: Aggregate Bid Quantity
@@ -222,12 +242,15 @@ hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.dissect = function(buffer
   local value = hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.aggregate_bid_quantity, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.aggregate_bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: The ask price. Provides Virtual Auction Price during Call Auction period. 3 implied
+-- decimal places. 0 means N/A.
+
 hkex_szse_chinaconnect_omd_v1_4.ask_price = {}
 
 -- Size: Ask Price
@@ -254,12 +277,15 @@ hkex_szse_chinaconnect_omd_v1_4.ask_price.dissect = function(buffer, offset, pac
   local value = hkex_szse_chinaconnect_omd_v1_4.ask_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.ask_price, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The bid price. Provides Virtual Auction Price during Call Auction period. 3 implied
+-- decimal places. 0 means N/A.
+
 hkex_szse_chinaconnect_omd_v1_4.bid_price = {}
 
 -- Size: Bid Price
@@ -286,12 +312,14 @@ hkex_szse_chinaconnect_omd_v1_4.bid_price.dissect = function(buffer, offset, pac
   local value = hkex_szse_chinaconnect_omd_v1_4.bid_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.bid_price, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Code
+-- ***********************************************************************
+-- Currency Code: Base currency code of the market.
+
 hkex_szse_chinaconnect_omd_v1_4.currency_code = {}
 
 -- Size: Currency Code
@@ -309,12 +337,14 @@ hkex_szse_chinaconnect_omd_v1_4.currency_code.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = hkex_szse_chinaconnect_omd_v1_4.currency_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.currency_code, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.currency_code, range, value, display)
 
   return offset + length, value
 end
 
--- Dr Status
+-- ***********************************************************************
+-- Dr Status: Status during site failover.
+
 hkex_szse_chinaconnect_omd_v1_4.dr_status = {}
 
 -- Size: Dr Status
@@ -340,12 +370,14 @@ hkex_szse_chinaconnect_omd_v1_4.dr_status.dissect = function(buffer, offset, pac
   local value = hkex_szse_chinaconnect_omd_v1_4.dr_status.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.dr_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.dr_status, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.dr_status, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Reserved filler byte (OMD does not use payload compression)
+
 hkex_szse_chinaconnect_omd_v1_4.filler = {}
 
 -- Size: Filler
@@ -366,12 +398,14 @@ hkex_szse_chinaconnect_omd_v1_4.filler.dissect = function(buffer, offset, packet
   local value = hkex_szse_chinaconnect_omd_v1_4.filler.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 1
+-- ***********************************************************************
+-- Filler 1: Padding.
+
 hkex_szse_chinaconnect_omd_v1_4.filler_1 = {}
 
 -- Size: Filler 1
@@ -392,12 +426,14 @@ hkex_szse_chinaconnect_omd_v1_4.filler_1.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.filler_1.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_1, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 12
+-- ***********************************************************************
+-- Filler 12: Padding.
+
 hkex_szse_chinaconnect_omd_v1_4.filler_12 = {}
 
 -- Size: Filler 12
@@ -418,12 +454,14 @@ hkex_szse_chinaconnect_omd_v1_4.filler_12.dissect = function(buffer, offset, pac
   local value = hkex_szse_chinaconnect_omd_v1_4.filler_12.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_12, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 2
+-- ***********************************************************************
+-- Filler 2: Padding.
+
 hkex_szse_chinaconnect_omd_v1_4.filler_2 = {}
 
 -- Size: Filler 2
@@ -444,12 +482,14 @@ hkex_szse_chinaconnect_omd_v1_4.filler_2.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.filler_2.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_2, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 3
+-- ***********************************************************************
+-- Filler 3: Padding.
+
 hkex_szse_chinaconnect_omd_v1_4.filler_3 = {}
 
 -- Size: Filler 3
@@ -470,12 +510,14 @@ hkex_szse_chinaconnect_omd_v1_4.filler_3.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.filler_3.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_3, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 6
+-- ***********************************************************************
+-- Filler 6: Padding.
+
 hkex_szse_chinaconnect_omd_v1_4.filler_6 = {}
 
 -- Size: Filler 6
@@ -496,12 +538,14 @@ hkex_szse_chinaconnect_omd_v1_4.filler_6.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.filler_6.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_6, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 60
+-- ***********************************************************************
+-- Filler 60: Padding.
+
 hkex_szse_chinaconnect_omd_v1_4.filler_60 = {}
 
 -- Size: Filler 60
@@ -522,12 +566,14 @@ hkex_szse_chinaconnect_omd_v1_4.filler_60.dissect = function(buffer, offset, pac
   local value = hkex_szse_chinaconnect_omd_v1_4.filler_60.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_60.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_60, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_60, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 7
+-- ***********************************************************************
+-- Filler 7: Padding.
+
 hkex_szse_chinaconnect_omd_v1_4.filler_7 = {}
 
 -- Size: Filler 7
@@ -548,12 +594,14 @@ hkex_szse_chinaconnect_omd_v1_4.filler_7.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.filler_7.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_7, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 8
+-- ***********************************************************************
+-- Filler 8: Padding.
+
 hkex_szse_chinaconnect_omd_v1_4.filler_8 = {}
 
 -- Size: Filler 8
@@ -574,12 +622,14 @@ hkex_szse_chinaconnect_omd_v1_4.filler_8.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.filler_8.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_8, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: Highest trade price currently performed for a security. 3 implied decimal places.
+
 hkex_szse_chinaconnect_omd_v1_4.high_price = {}
 
 -- Size: High Price
@@ -606,12 +656,14 @@ hkex_szse_chinaconnect_omd_v1_4.high_price.dissect = function(buffer, offset, pa
   local value = hkex_szse_chinaconnect_omd_v1_4.high_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.high_price, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type
+-- ***********************************************************************
+-- Instrument Type: Instrument type of the security.
+
 hkex_szse_chinaconnect_omd_v1_4.instrument_type = {}
 
 -- Size: Instrument Type
@@ -634,12 +686,14 @@ hkex_szse_chinaconnect_omd_v1_4.instrument_type.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = hkex_szse_chinaconnect_omd_v1_4.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code
+-- ***********************************************************************
+-- Isin Code: ISIN code of the security.
+
 hkex_szse_chinaconnect_omd_v1_4.isin_code = {}
 
 -- Size: Isin Code
@@ -657,12 +711,15 @@ hkex_szse_chinaconnect_omd_v1_4.isin_code.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = hkex_szse_chinaconnect_omd_v1_4.isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.isin_code, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Last trade price for a security. For MarketCode=ASHR this is updated with Close price
+-- at Market Close. 3 implied decimal places.
+
 hkex_szse_chinaconnect_omd_v1_4.last_price = {}
 
 -- Size: Last Price
@@ -689,12 +746,14 @@ hkex_szse_chinaconnect_omd_v1_4.last_price.dissect = function(buffer, offset, pa
   local value = hkex_szse_chinaconnect_omd_v1_4.last_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.last_price, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: Sequence number with which the refresh is synchronized.
+
 hkex_szse_chinaconnect_omd_v1_4.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -715,12 +774,14 @@ hkex_szse_chinaconnect_omd_v1_4.last_seq_num.dissect = function(buffer, offset, 
   local value = hkex_szse_chinaconnect_omd_v1_4.last_seq_num.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Date
+-- ***********************************************************************
+-- Listing Date: Date of security listing. YYYYMMDD. Value is 19000101 for unknown listing date.
+
 hkex_szse_chinaconnect_omd_v1_4.listing_date = {}
 
 -- Size: Listing Date
@@ -741,12 +802,14 @@ hkex_szse_chinaconnect_omd_v1_4.listing_date.dissect = function(buffer, offset, 
   local value = hkex_szse_chinaconnect_omd_v1_4.listing_date.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.listing_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.listing_date, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.listing_date, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Board lot size for the security.
+
 hkex_szse_chinaconnect_omd_v1_4.lot_size = {}
 
 -- Size: Lot Size
@@ -767,12 +830,14 @@ hkex_szse_chinaconnect_omd_v1_4.lot_size.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.lot_size.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.lot_size, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: Lowest trade price currently performed for a security. 3 implied decimal places.
+
 hkex_szse_chinaconnect_omd_v1_4.low_price = {}
 
 -- Size: Low Price
@@ -799,12 +864,14 @@ hkex_szse_chinaconnect_omd_v1_4.low_price.dissect = function(buffer, offset, pac
   local value = hkex_szse_chinaconnect_omd_v1_4.low_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.low_price, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Code
+-- ***********************************************************************
+-- Market Code: Market code.
+
 hkex_szse_chinaconnect_omd_v1_4.market_code = {}
 
 -- Size: Market Code
@@ -827,12 +894,14 @@ hkex_szse_chinaconnect_omd_v1_4.market_code.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = hkex_szse_chinaconnect_omd_v1_4.market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.market_code, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Name
+-- ***********************************************************************
+-- Market Name: Market Name.
+
 hkex_szse_chinaconnect_omd_v1_4.market_name = {}
 
 -- Size: Market Name
@@ -850,12 +919,14 @@ hkex_szse_chinaconnect_omd_v1_4.market_name.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = hkex_szse_chinaconnect_omd_v1_4.market_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.market_name, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.market_name, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of messages included in the packet
+
 hkex_szse_chinaconnect_omd_v1_4.msg_count = {}
 
 -- Size: Msg Count
@@ -876,12 +947,14 @@ hkex_szse_chinaconnect_omd_v1_4.msg_count.dissect = function(buffer, offset, pac
   local value = hkex_szse_chinaconnect_omd_v1_4.msg_count.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_count, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: Length of the message including this field
+
 hkex_szse_chinaconnect_omd_v1_4.msg_size = {}
 
 -- Size: Msg Size
@@ -902,12 +975,14 @@ hkex_szse_chinaconnect_omd_v1_4.msg_size.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.msg_size.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_size, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Code identifying this message type
+
 hkex_szse_chinaconnect_omd_v1_4.msg_type = {}
 
 -- Size: Msg Type
@@ -939,12 +1014,14 @@ hkex_szse_chinaconnect_omd_v1_4.msg_type.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.msg_type.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_type, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Seq No
+-- ***********************************************************************
+-- New Seq No: New sequence number. Always set to 1.
+
 hkex_szse_chinaconnect_omd_v1_4.new_seq_no = {}
 
 -- Size: New Seq No
@@ -965,12 +1042,14 @@ hkex_szse_chinaconnect_omd_v1_4.new_seq_no.dissect = function(buffer, offset, pa
   local value = hkex_szse_chinaconnect_omd_v1_4.new_seq_no.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Securities
+-- ***********************************************************************
+-- Number Of Securities: Number of securities within the market.
+
 hkex_szse_chinaconnect_omd_v1_4.number_of_securities = {}
 
 -- Size: Number Of Securities
@@ -991,12 +1070,14 @@ hkex_szse_chinaconnect_omd_v1_4.number_of_securities.dissect = function(buffer, 
   local value = hkex_szse_chinaconnect_omd_v1_4.number_of_securities.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.number_of_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.number_of_securities, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.number_of_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: Opening price for a security. 3 implied decimal places.
+
 hkex_szse_chinaconnect_omd_v1_4.opening_price = {}
 
 -- Size: Opening Price
@@ -1023,12 +1104,14 @@ hkex_szse_chinaconnect_omd_v1_4.opening_price.dissect = function(buffer, offset,
   local value = hkex_szse_chinaconnect_omd_v1_4.opening_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.opening_price, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: Size of the packet including this field
+
 hkex_szse_chinaconnect_omd_v1_4.pkt_size = {}
 
 -- Size: Pkt Size
@@ -1049,12 +1132,15 @@ hkex_szse_chinaconnect_omd_v1_4.pkt_size.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.pkt_size.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Closing Price
+-- ***********************************************************************
+-- Previous Closing Price: Previous closing price of the security. 3 implied decimal places. May be
+-- 0 on first day of listing.
+
 hkex_szse_chinaconnect_omd_v1_4.previous_closing_price = {}
 
 -- Size: Previous Closing Price
@@ -1081,12 +1167,15 @@ hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.dissect = function(buffer
   local value = hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.previous_closing_price, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.previous_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Security Code
+-- ***********************************************************************
+-- Security Code: Uniquely identifies a security available for trading. 6 digit security codes with
+-- possible values 1 to 999999.
+
 hkex_szse_chinaconnect_omd_v1_4.security_code = {}
 
 -- Size: Security Code
@@ -1107,12 +1196,14 @@ hkex_szse_chinaconnect_omd_v1_4.security_code.dissect = function(buffer, offset,
   local value = hkex_szse_chinaconnect_omd_v1_4.security_code.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.security_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_code, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_code, range, value, display)
 
   return offset + length, value
 end
 
--- Security Name Gb
+-- ***********************************************************************
+-- Security Name Gb: Security name in Simplified Chinese using Unicode UTF-16LE encoding.
+
 hkex_szse_chinaconnect_omd_v1_4.security_name_gb = {}
 
 -- Size: Security Name Gb
@@ -1133,12 +1224,14 @@ hkex_szse_chinaconnect_omd_v1_4.security_name_gb.dissect = function(buffer, offs
   local value = hkex_szse_chinaconnect_omd_v1_4.security_name_gb.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_szse_chinaconnect_omd_v1_4.security_name_gb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_name_gb, range, range:raw(), display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_name_gb, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Short Name
+-- ***********************************************************************
+-- Security Short Name: Security short name.
+
 hkex_szse_chinaconnect_omd_v1_4.security_short_name = {}
 
 -- Size: Security Short Name
@@ -1156,12 +1249,14 @@ hkex_szse_chinaconnect_omd_v1_4.security_short_name.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = hkex_szse_chinaconnect_omd_v1_4.security_short_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_short_name, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_short_name, range, value, display)
 
   return offset + length, value
 end
 
--- Security Trading Status
+-- ***********************************************************************
+-- Security Trading Status: Identifies the trading status of a security.
+
 hkex_szse_chinaconnect_omd_v1_4.security_trading_status = {}
 
 -- Size: Security Trading Status
@@ -1187,12 +1282,14 @@ hkex_szse_chinaconnect_omd_v1_4.security_trading_status.dissect = function(buffe
   local value = hkex_szse_chinaconnect_omd_v1_4.security_trading_status.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.security_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_trading_status, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Send time of the packet — nanoseconds since Unix epoch UTC (precision to millisecond)
+
 hkex_szse_chinaconnect_omd_v1_4.send_time = {}
 
 -- Size: Send Time
@@ -1213,12 +1310,14 @@ hkex_szse_chinaconnect_omd_v1_4.send_time.dissect = function(buffer, offset, pac
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the first message in the packet
+
 hkex_szse_chinaconnect_omd_v1_4.seq_num = {}
 
 -- Size: Seq Num
@@ -1239,12 +1338,14 @@ hkex_szse_chinaconnect_omd_v1_4.seq_num.dissect = function(buffer, offset, packe
   local value = hkex_szse_chinaconnect_omd_v1_4.seq_num.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.seq_num, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Shares Traded
+-- ***********************************************************************
+-- Shares Traded: Number of shares traded for a security.
+
 hkex_szse_chinaconnect_omd_v1_4.shares_traded = {}
 
 -- Size: Shares Traded
@@ -1265,12 +1366,14 @@ hkex_szse_chinaconnect_omd_v1_4.shares_traded.dissect = function(buffer, offset,
   local value = hkex_szse_chinaconnect_omd_v1_4.shares_traded.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.shares_traded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.shares_traded, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.shares_traded, range, value, display)
 
   return offset + length, value
 end
 
--- Shortsell Flag
+-- ***********************************************************************
+-- Shortsell Flag: Indicator for short-sell authorization.
+
 hkex_szse_chinaconnect_omd_v1_4.shortsell_flag = {}
 
 -- Size: Shortsell Flag
@@ -1296,12 +1399,15 @@ hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.dissect = function(buffer, offset
   local value = hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.shortsell_flag, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.shortsell_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Phase Code
+-- ***********************************************************************
+-- Trading Phase Code: Identifies the trading state of the security. Refer to TradingPhaseCode
+-- information in SSE and SZSE market data of this security for details.
+
 hkex_szse_chinaconnect_omd_v1_4.trading_phase_code = {}
 
 -- Size: Trading Phase Code
@@ -1319,12 +1425,14 @@ hkex_szse_chinaconnect_omd_v1_4.trading_phase_code.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = hkex_szse_chinaconnect_omd_v1_4.trading_phase_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.trading_phase_code, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.trading_phase_code, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: Current turnover. 3 implied decimal places.
+
 hkex_szse_chinaconnect_omd_v1_4.turnover = {}
 
 -- Size: Turnover
@@ -1351,7 +1459,7 @@ hkex_szse_chinaconnect_omd_v1_4.turnover.dissect = function(buffer, offset, pack
   local value = hkex_szse_chinaconnect_omd_v1_4.turnover.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.turnover, range, value, display)
+  tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.turnover, range, value, display)
 
   return offset + length, value
 end
@@ -1361,7 +1469,10 @@ end
 -- Dissect Hkex Szse ChinaConnect Omd 1.4
 -----------------------------------------------------------------------
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: The Top Of Book (TOB) message is generated when the top price level has been
+-- modified. TOB messages for different markets (SSE and SZSE) are sent via different channels.
+
 hkex_szse_chinaconnect_omd_v1_4.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -1411,12 +1522,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.top_of_book_message, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1425,7 +1536,10 @@ hkex_szse_chinaconnect_omd_v1_4.top_of_book_message.dissect = function(buffer, o
   end
 end
 
--- Statistics Message
+-- ***********************************************************************
+-- Statistics Message: The Statistics message provides statistics including turnover. Statistics
+-- messages for different markets (SSE and SZSE) are sent via different channels.
+
 hkex_szse_chinaconnect_omd_v1_4.statistics_message = {}
 
 -- Size: Statistics Message
@@ -1483,12 +1597,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.statistics_message, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1497,7 +1611,11 @@ hkex_szse_chinaconnect_omd_v1_4.statistics_message.dissect = function(buffer, of
   end
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: The Security Status message is generated at the start of the business
+-- day if the security is halted, and whenever a security state or trading phase changes. Security
+-- Status messages for different markets (SSE and SZSE) are sent via different channels.
+
 hkex_szse_chinaconnect_omd_v1_4.security_status_message = {}
 
 -- Size: Security Status Message
@@ -1539,12 +1657,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_status_message, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1553,7 +1671,11 @@ hkex_szse_chinaconnect_omd_v1_4.security_status_message.dissect = function(buffe
   end
 end
 
--- Security Definition Message
+-- ***********************************************************************
+-- Security Definition Message: The Security Definition message contains all the reference data for
+-- a security. Security Definition messages for different markets (SSE and SZSE) are sent via
+-- different channels.
+
 hkex_szse_chinaconnect_omd_v1_4.security_definition_message = {}
 
 -- Size: Security Definition Message
@@ -1659,12 +1781,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.security_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_definition_message, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.security_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.security_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1673,7 +1795,9 @@ hkex_szse_chinaconnect_omd_v1_4.security_definition_message.dissect = function(b
   end
 end
 
--- Refresh Complete Message
+-- ***********************************************************************
+-- Refresh Complete Message: This message is published to mark the end of a refresh.
+
 hkex_szse_chinaconnect_omd_v1_4.refresh_complete_message = {}
 
 -- Size: Refresh Complete Message
@@ -1699,12 +1823,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.refresh_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.refresh_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.refresh_complete_message, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.refresh_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.refresh_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1713,7 +1837,11 @@ hkex_szse_chinaconnect_omd_v1_4.refresh_complete_message.dissect = function(buff
   end
 end
 
--- Market Definition Message
+-- ***********************************************************************
+-- Market Definition Message: The Market Definition message is generated at the start of the
+-- business day for each market (SSE or SZSE). Market Definition messages for different markets are
+-- sent via different channels.
+
 hkex_szse_chinaconnect_omd_v1_4.market_definition_message = {}
 
 -- Size: Market Definition Message
@@ -1751,12 +1879,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.market_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.market_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.market_definition_message, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.market_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.market_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1765,7 +1893,10 @@ hkex_szse_chinaconnect_omd_v1_4.market_definition_message.dissect = function(buf
   end
 end
 
--- Disaster Recovery Signal Message
+-- ***********************************************************************
+-- Disaster Recovery Signal Message: The Disaster Recovery (DR) Signal message is sent on a
+-- dedicated multicast channel whenever site failover is triggered.
+
 hkex_szse_chinaconnect_omd_v1_4.disaster_recovery_signal_message = {}
 
 -- Size: Disaster Recovery Signal Message
@@ -1791,12 +1922,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.disaster_recovery_signal_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.disaster_recovery_signal_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.disaster_recovery_signal_message, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.disaster_recovery_signal_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.disaster_recovery_signal_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1805,7 +1936,12 @@ hkex_szse_chinaconnect_omd_v1_4.disaster_recovery_signal_message.dissect = funct
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: The Sequence Reset message is sent on each multicast channel at start of
+-- day. The client must ignore the sequence number of the Sequence Reset message itself, and set the
+-- next expected sequence number to NewSeqNo. On receipt clients must clear all cached data for all
+-- eligible instruments traded in SSE and SZSE and then subscribe to the refresh channels.
+
 hkex_szse_chinaconnect_omd_v1_4.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -1831,12 +1967,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.sequence_reset_message, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1845,7 +1981,9 @@ hkex_szse_chinaconnect_omd_v1_4.sequence_reset_message.dissect = function(buffer
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 hkex_szse_chinaconnect_omd_v1_4.payload = {}
 
 -- Dispatch: Payload
@@ -1870,7 +2008,9 @@ hkex_szse_chinaconnect_omd_v1_4.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Msg Header
+-- ***********************************************************************
+-- Msg Header: Omd message header
+
 hkex_szse_chinaconnect_omd_v1_4.msg_header = {}
 
 -- Size: Msg Header
@@ -1900,12 +2040,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_header, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1914,7 +2054,9 @@ hkex_szse_chinaconnect_omd_v1_4.msg_header.dissect = function(buffer, offset, pa
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 hkex_szse_chinaconnect_omd_v1_4.message = {}
 
 -- Display: Message
@@ -1928,8 +2070,8 @@ hkex_szse_chinaconnect_omd_v1_4.message.fields = function(buffer, offset, packet
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Msg Header: Struct of 2 fields
@@ -1953,16 +2095,16 @@ hkex_szse_chinaconnect_omd_v1_4.message.dissect = function(buffer, offset, packe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_szse_chinaconnect_omd_v1_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_hkex_szse_chinaconnect_omd_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = hkex_szse_chinaconnect_omd_v1_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1978,7 +2120,9 @@ hkex_szse_chinaconnect_omd_v1_4.message.dissect = function(buffer, offset, packe
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Omd packet header (no payload compression; byte 3 is Filler)
+
 hkex_szse_chinaconnect_omd_v1_4.packet_header = {}
 
 -- Size: Packet Header
@@ -2024,12 +2168,12 @@ end
 hkex_szse_chinaconnect_omd_v1_4.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4.fields.packet_header, buffer(offset, 0))
     local index = hkex_szse_chinaconnect_omd_v1_4.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_szse_chinaconnect_omd_v1_4.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2038,7 +2182,9 @@ hkex_szse_chinaconnect_omd_v1_4.packet_header.dissect = function(buffer, offset,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Omd Udp Packet
+
 hkex_szse_chinaconnect_omd_v1_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -2084,7 +2230,7 @@ function omi_hkex_szse_chinaconnect_omd_v1_4.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_hkex_szse_chinaconnect_omd_v1_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4, buffer(), omi_hkex_szse_chinaconnect_omd_v1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_hkex_szse_chinaconnect_omd_v1_4, buffer(), omi_hkex_szse_chinaconnect_omd_v1_4.description, "("..buffer:len().." Bytes)")
   return hkex_szse_chinaconnect_omd_v1_4.packet.dissect(buffer, packet, protocol)
 end
 

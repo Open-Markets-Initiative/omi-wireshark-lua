@@ -195,6 +195,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -244,7 +258,9 @@ end
 -- Nasdaq NordicDerivatives DepthOfBook Itch 2.22.4 Fields
 -----------------------------------------------------------------------
 
--- Available Ask Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Ask Quantity At Equilibrium Price: Quantity at equilibrium price on the ask side
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price = {}
 
 -- Size: Available Ask Quantity At Equilibrium Price
@@ -265,12 +281,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equi
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Available Bid Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Bid Quantity At Equilibrium Price: Quantity at equilibrium price on the bid side
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price = {}
 
 -- Size: Available Bid Quantity At Equilibrium Price
@@ -291,12 +309,16 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equi
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Block Lot Size
+-- ***********************************************************************
+-- Block Lot Size: Indicates the number of securities that represents an odd lot for the order book
+-- (the document repeats the Odd Lot Size wording for this block lot field). NOTE: A value of 0
+-- indicates that this lot type is undefined for the order book
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size = {}
 
 -- Size: Block Lot Size
@@ -317,12 +339,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.dissect = funct
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.block_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.block_lot_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Equilibrium Price
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price = {}
 
 -- Size: Equilibrium Price
@@ -348,12 +372,16 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.dissect = fu
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.equilibrium_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: The system supports the following event codes on a daily basis: O = Start of
+-- Messages. Outside of time stamp messages, the start of day message is the first message sent in
+-- any trading day. C = End of Messages. This is always the last message sent in any trading day
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code = {}
 
 -- Size: Event Code
@@ -379,12 +407,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.dissect = function(
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exceptional Market
+-- ***********************************************************************
+-- Exceptional Market: Values: Y = Yes, exceptional market is active. N = No, exceptional market is
+-- not active
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market = {}
 
 -- Size: Exceptional Market
@@ -410,12 +441,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.dissect = f
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.exceptional_market, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.exceptional_market, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: The quantity being executed
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -436,12 +469,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.dissect = fu
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Product
+-- ***********************************************************************
+-- Financial Product: Financial product of the order book
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product = {}
 
 -- Size: Financial Product
@@ -482,12 +517,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.dissect = fu
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.financial_product, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code identifying security
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.isin = {}
 
 -- Size: Isin
@@ -505,12 +542,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.isin.dissect = function(buffer
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.isin, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Ratio
+-- ***********************************************************************
+-- Leg 1 Ratio: Leg ratio
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio = {}
 
 -- Size: Leg 1 Ratio
@@ -531,12 +570,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_1_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_1_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Side
+-- ***********************************************************************
+-- Leg 1 Side: Leg side. Values: B = As Defined, C = Opposite
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side = {}
 
 -- Size: Leg 1 Side
@@ -562,12 +603,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.dissect = function(
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_1_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_1_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Symbol
+-- ***********************************************************************
+-- Leg 1 Symbol: Leg Symbol
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_symbol = {}
 
 -- Size: Leg 1 Symbol
@@ -585,12 +628,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_symbol.dissect = functio
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_1_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_1_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Ratio
+-- ***********************************************************************
+-- Leg 2 Ratio: Leg ratio
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio = {}
 
 -- Size: Leg 2 Ratio
@@ -611,12 +656,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_2_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_2_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Side
+-- ***********************************************************************
+-- Leg 2 Side: Leg side. Values: B = As Defined, C = Opposite
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side = {}
 
 -- Size: Leg 2 Side
@@ -642,12 +689,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.dissect = function(
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_2_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_2_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Symbol
+-- ***********************************************************************
+-- Leg 2 Symbol: Leg Symbol
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_symbol = {}
 
 -- Size: Leg 2 Symbol
@@ -665,12 +714,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_symbol.dissect = functio
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_2_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_2_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 3 Ratio
+-- ***********************************************************************
+-- Leg 3 Ratio: Leg ratio
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio = {}
 
 -- Size: Leg 3 Ratio
@@ -691,12 +742,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_3_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_3_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 3 Side
+-- ***********************************************************************
+-- Leg 3 Side: Leg side. Values: B = As Defined, C = Opposite
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side = {}
 
 -- Size: Leg 3 Side
@@ -722,12 +775,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.dissect = function(
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_3_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_3_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 3 Symbol
+-- ***********************************************************************
+-- Leg 3 Symbol: Leg Symbol
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_symbol = {}
 
 -- Size: Leg 3 Symbol
@@ -745,12 +800,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_symbol.dissect = functio
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_3_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_3_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 4 Ratio
+-- ***********************************************************************
+-- Leg 4 Ratio: Leg ratio
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio = {}
 
 -- Size: Leg 4 Ratio
@@ -771,12 +828,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_4_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_4_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 4 Side
+-- ***********************************************************************
+-- Leg 4 Side: Leg side. Values: B = As Defined, C = Opposite
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side = {}
 
 -- Size: Leg 4 Side
@@ -802,12 +861,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.dissect = function(
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_4_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_4_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 4 Symbol
+-- ***********************************************************************
+-- Leg 4 Symbol: Leg Symbol
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_symbol = {}
 
 -- Size: Leg 4 Symbol
@@ -825,12 +886,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_symbol.dissect = functio
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_4_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_4_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Long Name
+-- ***********************************************************************
+-- Long Name: Human-readable long name of security
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.long_name = {}
 
 -- Size: Long Name
@@ -848,12 +911,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.long_name.dissect = function(b
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.long_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.long_name, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.long_name, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Type
+-- ***********************************************************************
+-- Lot Type: Lot Type. Values: 0 = Undefined, 1 = Odd Lot, 2 = Round Lot, 3 = Block Lot, 4 = All or
+-- None Lot
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type = {}
 
 -- Size: Lot Type
@@ -882,12 +948,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.dissect = function(bu
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.lot_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.lot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Assigned by the system to each match executed
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id = {}
 
 -- Size: Match Id
@@ -908,12 +976,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.dissect = function(bu
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.match_id, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.match_id, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count = {}
 
 -- Size: Message Count
@@ -934,12 +1004,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.dissect = functi
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length = {}
 
 -- Size: Message Length
@@ -960,12 +1032,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.dissect = funct
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type = {}
 
 -- Size: Message Type
@@ -1006,12 +1080,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.dissect = functio
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Timestamp - Nanoseconds. Nanoseconds portion of the timestamp
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1032,12 +1108,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Book Position
+-- ***********************************************************************
+-- New Order Book Position: New Rank within order book. See Appendix A, How to Build an Order Book
+-- View
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position = {}
 
 -- Size: New Order Book Position
@@ -1058,12 +1137,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.dissec
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.new_order_book_position, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.new_order_book_position, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nominal Value
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value = {}
 
 -- Size: Nominal Value
@@ -1084,12 +1165,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.dissect = functi
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Decimals In Nominal Value
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value = {}
 
 -- Size: Number Of Decimals In Nominal Value
@@ -1110,12 +1193,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.number_of_decimals_in_nominal_value, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.number_of_decimals_in_nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Price
+-- ***********************************************************************
+-- Number Of Decimals In Price: Number of decimals used in price for this order book. NOTE: A value
+-- of 256 means that the instrument is traded in fractions (each fraction is 1/256)
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price = {}
 
 -- Size: Number Of Decimals In Price
@@ -1136,12 +1222,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.di
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.number_of_decimals_in_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.number_of_decimals_in_price, range, value, display)
 
   return offset + length, value
 end
 
--- Occurred At Cross
+-- ***********************************************************************
+-- Occurred At Cross: Values: Y = Yes, trade occurred at the cross. N = No, trade occurred at
+-- continuous market
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross = {}
 
 -- Size: Occurred At Cross
@@ -1167,12 +1256,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.dissect = fu
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.occurred_at_cross, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.occurred_at_cross, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Size
+-- ***********************************************************************
+-- Odd Lot Size: Indicates the number of securities that represent an odd lot for the order book.
+-- NOTE: A value of 0 indicates that this lot type is undefined for the order book
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size = {}
 
 -- Size: Odd Lot Size
@@ -1193,12 +1285,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.dissect = functio
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.odd_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.odd_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may
+-- be reused for new instruments
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id = {}
 
 -- Size: Order Book Id
@@ -1219,12 +1314,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.dissect = functi
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Position
+-- ***********************************************************************
+-- Order Book Position: Rank within order book. See Appendix A, How to Build an Order Book View
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position = {}
 
 -- Size: Order Book Position
@@ -1245,12 +1342,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.dissect = 
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_position, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_position, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The identifier assigned to the new order. NOTE: The number is only unique per Order
+-- book and side
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id = {}
 
 -- Size: Order Id
@@ -1271,12 +1371,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.dissect = function(bu
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id
+-- ***********************************************************************
+-- Participant Id: Market participant identifier associated with the entered order
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id = {}
 
 -- Size: Participant Id
@@ -1294,12 +1396,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id.dissect = funct
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.participant_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id Counterparty
+-- ***********************************************************************
+-- Participant Id Counterparty: Participant ID, counterparty. NOTE: Will be set to blank (space) for
+-- anonymous markets
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_counterparty = {}
 
 -- Size: Participant Id Counterparty
@@ -1327,12 +1432,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_counterparty.di
     display = "Participant Id Counterparty: No Value"
   end
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.participant_id_counterparty, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.participant_id_counterparty, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id Owner
+-- ***********************************************************************
+-- Participant Id Owner: Participant ID, owner. NOTE: Will be set to blank (space) for anonymous
+-- markets
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_owner = {}
 
 -- Size: Participant Id Owner
@@ -1360,12 +1468,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_owner.dissect =
     display = "Participant Id Owner: No Value"
   end
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.participant_id_owner, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.participant_id_owner, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the new order. See Data Types for field processing notes
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price = {}
 
 -- Size: Price
@@ -1391,12 +1501,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.dissect = function(buffe
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price From
+-- ***********************************************************************
+-- Price From: Start of price range for this entry
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from = {}
 
 -- Size: Price From
@@ -1417,12 +1529,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.dissect = function(
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price_from, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price_from, range, value, display)
 
   return offset + length, value
 end
 
--- Price To
+-- ***********************************************************************
+-- Price To: End of price range for this entry. Zero (0) means infinity
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to = {}
 
 -- Size: Price To
@@ -1443,12 +1557,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.dissect = function(bu
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price_to, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price_to, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if the trade should be included in trade tickers and volume calculations.
+-- Values: N = non-printable, Y = printable
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable = {}
 
 -- Size: Printable
@@ -1474,12 +1591,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.dissect = function(b
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.printable, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The visible quantity of the order. NOTE: Orders with an undisclosed quantity will have
+-- this field set to 0
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity = {}
 
 -- Size: Quantity
@@ -1500,12 +1620,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.dissect = function(bu
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1526,12 +1648,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.dissect = function(
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4 A
+-- ***********************************************************************
+-- Reserved 4 A: Reserved
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a = {}
 
 -- Size: Reserved 4 A
@@ -1552,12 +1676,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.dissect = functio
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_4_a, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_4_a, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4 B
+-- ***********************************************************************
+-- Reserved 4 B: Reserved
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b = {}
 
 -- Size: Reserved 4 B
@@ -1578,12 +1704,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.dissect = functio
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_4_b, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_4_b, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 5
+-- ***********************************************************************
+-- Reserved 5: Reserved
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5 = {}
 
 -- Size: Reserved 5
@@ -1604,12 +1732,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.dissect = function(
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_5, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7
+-- ***********************************************************************
+-- Reserved 7: Reserved
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7 = {}
 
 -- Size: Reserved 7
@@ -1630,12 +1760,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.dissect = function(
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_7, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8 A
+-- ***********************************************************************
+-- Reserved 8 A: Reserved
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a = {}
 
 -- Size: Reserved 8 A
@@ -1656,12 +1788,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.dissect = functio
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_8_a, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_8_a, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8 B
+-- ***********************************************************************
+-- Reserved 8 B: Reserved
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b = {}
 
 -- Size: Reserved 8 B
@@ -1682,12 +1816,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.dissect = functio
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_8_b, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_8_b, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the quantity that represents a round lot for the issue
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1708,12 +1844,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.dissect = funct
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second = {}
 
 -- Size: Second
@@ -1730,8 +1868,8 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.generated = function(va
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.second
   if nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.timestamp_format == 3 then field = omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.second_utc end
-  local second = parent:add(field, range, NSTime.new(value, 0))
-  second:set_generated()
+  local second = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(second)
 end
 
 -- Dissect: Second
@@ -1746,12 +1884,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.dissect = function(buff
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1772,12 +1912,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.dissect = func
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.session = {}
 
 -- Size: Session
@@ -1811,12 +1953,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.session.dissect = function(buf
 
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The type of order. Values: B = buy order, S = sell order
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side = {}
 
 -- Size: Side
@@ -1850,12 +1994,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.dissect = function(buffer
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- State Name
+-- ***********************************************************************
+-- State Name: Name of Order Book State
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.state_name = {}
 
 -- Size: State Name
@@ -1873,12 +2019,15 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.state_name.dissect = function(
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.state_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.state_name, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.state_name, range, value, display)
 
   return offset + length, value
 end
 
--- Stressed Market
+-- ***********************************************************************
+-- Stressed Market: Values: Y = Yes, stressed market is active. N = No, stressed market is not
+-- active
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market = {}
 
 -- Size: Stressed Market
@@ -1904,12 +2053,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.dissect = func
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.stressed_market, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.stressed_market, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security short name
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.symbol = {}
 
 -- Size: Symbol
@@ -1927,12 +2078,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.symbol.dissect = function(buff
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: Tick Size for the given price range
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size = {}
 
 -- Size: Tick Size
@@ -1953,12 +2106,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.dissect = function(b
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.tick_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price = {}
 
 -- Size: Trade Price
@@ -1979,12 +2134,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Currency
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trading_currency = {}
 
 -- Size: Trading Currency
@@ -2002,12 +2159,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trading_currency.dissect = fun
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.timestamp = {}
 
 -- Translate: Timestamp
@@ -2032,12 +2191,12 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.timestamp.composite = function
   local nanoseconds = range:uint()
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.timestamp.translate(nanoseconds, stored_second)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.timestamp, range, value, display)
 
   nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.generated(stored_second, range, packet, parent)
 
   display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.display(nanoseconds)
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2060,7 +2219,9 @@ end
 -- Dissect Nasdaq NordicDerivatives DepthOfBook Itch 2.22.4
 -----------------------------------------------------------------------
 
--- Quote Request Message
+-- ***********************************************************************
+-- Quote Request Message: Used to publish Quote Requests from clients
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quote_request_message = {}
 
 -- Size: Quote Request Message
@@ -2122,12 +2283,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quote_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.quote_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.quote_request_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quote_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quote_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2136,7 +2297,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quote_request_message.dissect 
   end
 end
 
--- Equilibrium Price Update
+-- ***********************************************************************
+-- Equilibrium Price Update: Used when auctions occur. The message provides the changes in
+-- equilibrium price. If any Price field has bit 31 set (the highest bit, MIN_INT) while all other
+-- bits are zero (decimal -2147483648), this means that no price is available
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price_update = {}
 
 -- Size: Equilibrium Price Update
@@ -2210,12 +2375,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price_update.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.equilibrium_price_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.equilibrium_price_update, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2224,7 +2389,10 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price_update.disse
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Provides execution details for normal match events involving non-displayable order
+-- types, and is also used to publish individual cross trades
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_message = {}
 
 -- Size: Trade Message
@@ -2286,12 +2454,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.trade_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2300,7 +2468,12 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_message.dissect = functi
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: Sent whenever an order on the book is being deleted. Order Deletes are also
+-- sent when an order with an undisclosed quantity is fully filled, when orders are suspended due to
+-- connection loss, and for all existing orders prior to an auction where market by order
+-- dissemination is disabled
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2338,12 +2511,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_delete_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2352,7 +2525,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_delete_message.dissect =
   end
 end
 
--- Order Attributes
+-- ***********************************************************************
+-- Order Attributes: Additional order attributes. Applicable types may be defined by the
+-- marketplace. The field is a bit map, multiple values may be set simultaneously; 0 = Not
+-- applicable
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes = {}
 
 -- Size: Order Attributes
@@ -2413,40 +2590,40 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.bits = function(range, value, packet, parent)
 
   -- Force: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.force, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.force, range, value)
 
   -- Short Sell: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.short_sell, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.short_sell, range, value)
 
   -- Market Bid: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.market_bid, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.market_bid, range, value)
 
   -- Price Stabilization: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price_stabilization, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price_stabilization, range, value)
 
   -- Override Crossing: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.override_crossing, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.override_crossing, range, value)
 
   -- Undisclosed: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.undisclosed, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.undisclosed, range, value)
 
   -- Reserved Bits 7 To 10: 4 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_bits_7_to_10, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_bits_7_to_10, range, value)
 
   -- Fill And Kill Immediately: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.fill_and_kill_immediately, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.fill_and_kill_immediately, range, value)
 
   -- Firm Color Disabled: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.firm_color_disabled, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.firm_color_disabled, range, value)
 
   -- Convert To Aggressive: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.convert_to_aggressive, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.convert_to_aggressive, range, value)
 
   -- Bait Implied Order: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.bait_implied_order, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.bait_implied_order, range, value)
 
   -- Reserved Bits 15 To 16: 2 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_bits_15_to_16, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_bits_15_to_16, range, value)
 end
 
 -- Dissect: Order Attributes
@@ -2455,7 +2632,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.dissect = fun
   local range = buffer(offset, size)
   local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_attributes, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_attributes, range, display)
 
   if show.structs then
     nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.bits(range, value, packet, element)
@@ -2464,7 +2641,12 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.dissect = fun
   return offset + size, value
 end
 
--- Order Replace Message
+-- ***********************************************************************
+-- Order Replace Message: Sent whenever an existing order on the book has been modified through an
+-- alter action. The Side, Order book ID and attribution (if any) remain the same as the original
+-- order. NOTE: The Order Replace Message is not used, it remains in the ITCH specification for
+-- future reference
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_replace_message = {}
 
 -- Size: Order Replace Message
@@ -2518,12 +2700,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_replace_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2532,7 +2714,12 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_replace_message.dissect 
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: Sent in the relatively rare event that an order on the book is
+-- executed in whole or in part with a price different than the initial display price. Combination
+-- orders on the book that execute are always represented by this message, with the Printable flag
+-- set to N
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -2598,12 +2785,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2612,7 +2799,10 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_with_price_mess
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Sent whenever an order on the book is executed in whole or in part.
+-- Multiple Order Executed Messages on the same order are cumulative
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2666,12 +2856,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_executed_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2680,7 +2870,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_message.dissect
   end
 end
 
--- Add Order With Mpid Attribution
+-- ***********************************************************************
+-- Add Order With Mpid Attribution: Add Order Message. Indicates that a new order has been accepted
+-- by the Genium INET Trading system and was added to the displayable book. Generated for attributed
+-- orders and quotations
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_with_mpid_attribution = {}
 
 -- Size: Add Order With Mpid Attribution
@@ -2742,12 +2936,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_with_mpid_attribution.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.add_order_with_mpid_attribution, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.add_order_with_mpid_attribution, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_with_mpid_attribution.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_with_mpid_attribution.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2756,7 +2950,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_with_mpid_attributio
   end
 end
 
--- Add Order No Mpid Attribution
+-- ***********************************************************************
+-- Add Order No Mpid Attribution: Add Order Message. Indicates that a new order has been accepted by
+-- the Genium INET Trading system and was added to the displayable book. Generated for unattributed
+-- orders
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_no_mpid_attribution = {}
 
 -- Size: Add Order No Mpid Attribution
@@ -2814,12 +3012,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_no_mpid_attribution.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.add_order_no_mpid_attribution, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.add_order_no_mpid_attribution, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_no_mpid_attribution.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_no_mpid_attribution.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2828,7 +3026,10 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_no_mpid_attribution.
   end
 end
 
--- Exceptional Market Message
+-- ***********************************************************************
+-- Exceptional Market Message: The Exceptional Market Message is sent whenever the Exceptional
+-- Market state has changed
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market_message = {}
 
 -- Size: Exceptional Market Message
@@ -2862,12 +3063,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.exceptional_market_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.exceptional_market_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2876,7 +3077,10 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market_message.dis
   end
 end
 
--- Stressed Market Message
+-- ***********************************************************************
+-- Stressed Market Message: The Stressed Market Message is sent whenever the Stressed Market state
+-- has changed
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market_message = {}
 
 -- Size: Stressed Market Message
@@ -2910,12 +3114,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.stressed_market_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.stressed_market_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2924,7 +3128,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market_message.dissec
   end
 end
 
--- Order Book State Message
+-- ***********************************************************************
+-- Order Book State Message: The Order book state message relays information on state changes
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_state_message = {}
 
 -- Size: Order Book State Message
@@ -2958,12 +3164,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_state_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2972,7 +3178,10 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_state_message.disse
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to signal a market or data feed
+-- handler event
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.system_event_message = {}
 
 -- Size: System Event Message
@@ -3002,12 +3211,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3016,7 +3225,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.system_event_message.dissect =
   end
 end
 
--- Tick Size Table Entry
+-- ***********************************************************************
+-- Tick Size Table Entry: Contains information on a tick size for a price range. Together, all Tick
+-- Size messages with the same order book ID form a complete Tick Size Table. The number of decimals
+-- in prices are given by the Order Book Directory message for this order book
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size_table_entry = {}
 
 -- Size: Tick Size Table Entry
@@ -3058,12 +3271,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size_table_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.tick_size_table_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.tick_size_table_entry, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size_table_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size_table_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3072,7 +3285,12 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size_table_entry.dissect 
   end
 end
 
--- Combination Order Book Directory
+-- ***********************************************************************
+-- Combination Order Book Directory: Specialized directory message used when Combination order books
+-- are traded in the marketplace. It represents both standard combinations defined by the exchange
+-- and tailor-made combinations created by members. Intra-day transmissions may occur when new
+-- combination order books are added, typically for tailor-made combinations
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.combination_order_book_directory = {}
 
 -- Size: Combination Order Book Directory
@@ -3194,12 +3412,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.combination_order_book_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.combination_order_book_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.combination_order_book_directory, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.combination_order_book_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.combination_order_book_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3208,7 +3426,13 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.combination_order_book_directo
   end
 end
 
--- Order Book Directory
+-- ***********************************************************************
+-- Order Book Directory: At the start of each trading day, Order book directory messages are
+-- disseminated for all active securities, including halted securities, in the Genium INET Trading
+-- system. Intra-day transmissions of this message may occur when new order books are added to the
+-- system; updates to existing order books may also be represented by intra-day Order book Directory
+-- messages
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_directory = {}
 
 -- Size: Order Book Directory
@@ -3282,12 +3506,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_directory, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3296,7 +3520,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_directory.dissect =
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: This message is sent every second for which at least one ITCH message is being
+-- generated. The message contains the number of seconds since the start of 1970-01-01 00:00:00 UTC,
+-- also called Unix Time
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.seconds_message = {}
 
 -- Size: Seconds Message
@@ -3329,12 +3557,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.seconds_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3343,7 +3571,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.seconds_message.dissect = func
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.payload = {}
 
 -- Dispatch: Payload
@@ -3377,7 +3607,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.payload.dissect = function(buf
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_header = {}
 
 -- Size: Message Header
@@ -3407,12 +3639,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3421,7 +3653,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_header.dissect = funct
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message = {}
 
 -- Read runtime size of: Message
@@ -3445,14 +3679,14 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message.fields = function(buff
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_sequence_number, UInt64.new(nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_sequence_number, UInt64.new(nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3474,11 +3708,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message, buffer(offset, 0))
     local current = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3489,7 +3723,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message.dissect = function(buf
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.end_of_session = {}
 
 -- Display: End Of Session
@@ -3506,7 +3742,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.end_of_session.dissect = funct
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3523,7 +3761,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.heartbeat.dissect = function(b
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.messages = {}
 
 -- Dispatch: Messages
@@ -3553,7 +3793,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.messages.dissect = function(bu
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_header = {}
 
 -- Size: Packet Header
@@ -3590,12 +3832,12 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3604,7 +3846,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_header.dissect = functi
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -3654,7 +3898,7 @@ function omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.dissector(buffer,
   packet.cols.protocol = omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4, buffer(), omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4, buffer(), omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.description, "("..buffer:len().." Bytes)")
   return nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet.dissect(buffer, packet, protocol)
 end
 

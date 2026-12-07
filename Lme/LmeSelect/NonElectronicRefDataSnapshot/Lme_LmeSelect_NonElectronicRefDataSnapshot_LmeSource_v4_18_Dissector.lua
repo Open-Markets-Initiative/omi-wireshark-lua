@@ -147,6 +147,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -166,7 +180,10 @@ end
 -- Lme LmeSelect NonElectronicRefDataSnapshot LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- Business Days To Expiry
+-- ***********************************************************************
+-- Business Days To Expiry: Numeric indicator of the number of Business Days to Expiry used as a
+-- measure of how far the instrument is down the curve. Null if Contract Type is Option.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.business_days_to_expiry = {}
 
 -- Size: Business Days To Expiry
@@ -192,12 +209,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.business_days_to_expi
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.business_days_to_expiry.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.business_days_to_expiry.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.business_days_to_expiry, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.business_days_to_expiry, range, value, display)
 
   return offset + length, value
 end
 
--- Cfi Code
+-- ***********************************************************************
+-- Cfi Code: The instrument classification according to ISO 10962.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.cfi_code = {}
 
 -- Size: Cfi Code
@@ -225,12 +244,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.cfi_code.dissect = fu
     display = "Cfi Code: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.cfi_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.cfi_code, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Code
+-- ***********************************************************************
+-- Contract Code: Contract to which the instrument belongs.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_code = {}
 
 -- Size: Contract Code
@@ -248,12 +269,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_code.dissect
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.contract_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.contract_code, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Type
+-- ***********************************************************************
+-- Contract Type: Constant contract type.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_type = {}
 
 -- Size: Contract Type
@@ -279,12 +302,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_type.dissect
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_type.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.contract_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.contract_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Expiry date, as YYYYMMDD.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.expiry_date = {}
 
 -- Size: Expiry Date
@@ -313,12 +338,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.expiry_date.dissect =
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.expiry_date.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Filler aligning the sequence number to a four byte boundary
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.filler = {}
 
 -- Size: Filler
@@ -339,12 +366,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.filler.dissect = func
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.filler, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Unique Instrument Identifier.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_id = {}
 
 -- Size: Instrument Id
@@ -370,12 +399,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_id.dissect
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_id.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type
+-- ***********************************************************************
+-- Instrument Type: Instrument Type.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_type = {}
 
 -- Size: Instrument Type
@@ -401,12 +432,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_type.disse
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_type.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN Code. Not applicable if the Instrument belongs to an algorithmic test contract.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.isin = {}
 
 -- Size: Isin
@@ -434,12 +467,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.isin.dissect = functi
     display = "Isin: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.isin, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: Sequence number in the real-time channel with which the refresh is synchronised.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -460,12 +495,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_seq_num.dissect 
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_seq_num.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trading Date
+-- ***********************************************************************
+-- Last Trading Date: Last Trading Date, as YYYYMMDD.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_trading_date = {}
 
 -- Size: Last Trading Date
@@ -489,12 +526,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_trading_date.dis
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_trading_date.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.last_trading_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.last_trading_date, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Buy Sell
+-- ***********************************************************************
+-- Leg Buy Sell: Leg direction.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_buy_sell = {}
 
 -- Size: Leg Buy Sell
@@ -520,12 +559,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_buy_sell.dissect 
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_buy_sell.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_buy_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_buy_sell, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_buy_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Delta Hedge Price
+-- ***********************************************************************
+-- Leg Delta Hedge Price: Underlying price for a futures leg in a delta hedge custom strategy, null
+-- otherwise. Implicit six decimal place format.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_delta_hedge_price = {}
 
 -- Size: Leg Delta Hedge Price
@@ -562,12 +604,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_delta_hedge_price
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_delta_hedge_price.translate(raw)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_delta_hedge_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_delta_hedge_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_delta_hedge_price, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Number
+-- ***********************************************************************
+-- Leg Number: An identifier for each leg in the strategy, starting from one and incrementing by one
+-- for each leg.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_number = {}
 
 -- Size: Leg Number
@@ -588,12 +633,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_number.dissect = 
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_number.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_number, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_number, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Leg ratio of the strategy leg, in implicit three decimal place format. Where the
+-- strategy type code is nine it represents the delta value for each delta hedge leg.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -620,12 +668,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_ratio.dissect = f
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_ratio.translate(raw)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Tradable Instrument Id
+-- ***********************************************************************
+-- Leg Tradable Instrument Id: TradableInstrumentID of the strategy leg.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_tradable_instrument_id = {}
 
 -- Size: Leg Tradable Instrument Id
@@ -646,12 +696,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_tradable_instrume
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_tradable_instrument_id.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_tradable_instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.leg_tradable_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Code
+-- ***********************************************************************
+-- Market Code: Market Code.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.market_code = {}
 
 -- Size: Market Code
@@ -673,12 +725,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.market_code.dissect =
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.market_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Code
+-- ***********************************************************************
+-- Market Segment Code: A string identifier for the individual market segment to which the tradable
+-- instrument belongs.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.market_segment_code = {}
 
 -- Size: Market Segment Code
@@ -696,12 +751,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.market_segment_code.d
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.market_segment_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.market_segment_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.market_segment_code, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of messages included in the packet
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_count = {}
 
 -- Size: Msg Count
@@ -722,12 +779,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_count.dissect = f
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: Message length, including this field
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_size = {}
 
 -- Size: Msg Size
@@ -748,12 +807,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_size.dissect = fu
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of message, selecting the payload that follows the message header
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
@@ -782,12 +843,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_type.dissect = fu
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Name
+-- ***********************************************************************
+-- Name: Instrument name.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.name = {}
 
 -- Size: Name
@@ -805,12 +868,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.name.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.name, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.name, range, value, display)
 
   return offset + length, value
 end
 
--- New Seq No
+-- ***********************************************************************
+-- New Seq No: New sequence number. Always set to 1.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.new_seq_no = {}
 
 -- Size: New Seq No
@@ -831,12 +896,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.new_seq_no.dissect = 
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Option Strike Relative Position
+-- ***********************************************************************
+-- Option Strike Relative Position: ATM Strike is zero, ITM relative positions are positive and OTM
+-- positions are negative. Null if Contract Type is Future or Instrument Type is Strategy.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.option_strike_relative_position = {}
 
 -- Size: Option Strike Relative Position
@@ -862,12 +930,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.option_strike_relativ
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.option_strike_relative_position.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.option_strike_relative_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.option_strike_relative_position, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.option_strike_relative_position, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Call or Put. Space if Contract Type is Future.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.option_type = {}
 
 -- Size: Option Type
@@ -903,12 +973,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.option_type.dissect =
     display = "Option Type: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.option_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order High
+-- ***********************************************************************
+-- Order High: Highest 3M bid price for the current Ring session, in implicit six decimal place
+-- format.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_high = {}
 
 -- Size: Order High
@@ -935,12 +1008,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_high.dissect = 
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_high.translate(raw)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.order_high, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.order_high, range, value, display)
 
   return offset + length, value
 end
 
--- Order Low
+-- ***********************************************************************
+-- Order Low: Lowest 3M ask price for the current Ring session, in implicit six decimal place
+-- format.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_low = {}
 
 -- Size: Order Low
@@ -967,12 +1043,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_low.dissect = f
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_low.translate(raw)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.order_low, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.order_low, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: Size of the packet, including this field
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.pkt_size = {}
 
 -- Size: Pkt Size
@@ -993,12 +1071,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.pkt_size.dissect = fu
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Code
+-- ***********************************************************************
+-- Price Code: The price code that specifies the type of TaS or TaR instrument. Not applicable for
+-- non Trade at Reference tradable instruments.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.price_code = {}
 
 -- Size: Price Code
@@ -1026,12 +1107,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.price_code.dissect = 
     display = "Price Code: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.price_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.price_code, range, value, display)
 
   return offset + length, value
 end
 
--- Product Code
+-- ***********************************************************************
+-- Product Code: Product code. This identifies the metal.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.product_code = {}
 
 -- Size: Product Code
@@ -1049,12 +1132,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.product_code.dissect 
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.product_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.product_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.product_code, range, value, display)
 
   return offset + length, value
 end
 
--- Prompt Date Label
+-- ***********************************************************************
+-- Prompt Date Label: Prompt Date Label. Not applicable for a strategy.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.prompt_date_label = {}
 
 -- Size: Prompt Date Label
@@ -1082,12 +1167,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.prompt_date_label.dis
     display = "Prompt Date Label: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.prompt_date_label, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.prompt_date_label, range, value, display)
 
   return offset + length, value
 end
 
--- Prompt Type
+-- ***********************************************************************
+-- Prompt Type: Identifies whether the prompt is a single or a rolling prompt. Not applicable for a
+-- strategy.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.prompt_type = {}
 
 -- Size: Prompt Type
@@ -1123,12 +1211,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.prompt_type.dissect =
     display = "Prompt Type: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.prompt_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.prompt_type, range, value, display)
 
   return offset + length, value
 end
 
--- Record Count
+-- ***********************************************************************
+-- Record Count: The number of records in this message.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.record_count = {}
 
 -- Size: Record Count
@@ -1149,12 +1239,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.record_count.dissect 
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.record_count.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.record_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.record_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.record_count, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Records
+-- ***********************************************************************
+-- Remaining Records: Number of remaining records to be published. When the value of
+-- RemainingRecords equals RecordCount this is the last message.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.remaining_records = {}
 
 -- Size: Remaining Records
@@ -1175,12 +1268,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.remaining_records.dis
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.remaining_records.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.remaining_records.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.remaining_records, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.remaining_records, range, value, display)
 
   return offset + length, value
 end
 
--- Ring Session
+-- ***********************************************************************
+-- Ring Session: This identifies the ring trading session.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.ring_session = {}
 
 -- Size: Ring Session
@@ -1239,12 +1334,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.ring_session.dissect 
     display = "Ring Session: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.ring_session, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.ring_session, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
+-- to the nearest microsecond
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.send_time = {}
 
 -- Size: Send Time
@@ -1265,12 +1363,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.send_time.dissect = f
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the first message in the packet
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.seq_num = {}
 
 -- Size: Seq Num
@@ -1291,12 +1391,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.seq_num.dissect = fun
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Date
+-- ***********************************************************************
+-- Settlement Date: Settlement Date, as YYYYMMDD. Null for a rolling prompt or strategy.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.settlement_date = {}
 
 -- Size: Settlement Date
@@ -1325,12 +1427,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.settlement_date.disse
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.settlement_date.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.settlement_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Leg Count
+-- ***********************************************************************
+-- Strategy Leg Count: Number of strategy legs.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_leg_count = {}
 
 -- Size: Strategy Leg Count
@@ -1351,12 +1455,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_leg_count.di
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_leg_count.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_leg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.strategy_leg_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.strategy_leg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Type Code
+-- ***********************************************************************
+-- Strategy Type Code: Strategy Type. Null for an outright.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_type_code = {}
 
 -- Size: Strategy Type Code
@@ -1382,12 +1488,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_type_code.di
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_type_code.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.strategy_type_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.strategy_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Option Exercise Price, in implicit six decimal place format. Null for futures.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strike_price = {}
 
 -- Size: Strike Price
@@ -1424,12 +1532,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strike_price.dissect 
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strike_price.translate(raw)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strike_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.strike_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size Id
+-- ***********************************************************************
+-- Tick Size Id: Tick Size ID.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tick_size_id = {}
 
 -- Size: Tick Size Id
@@ -1450,12 +1560,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tick_size_id.dissect 
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tick_size_id.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tick_size_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.tick_size_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.tick_size_id, range, value, display)
 
   return offset + length, value
 end
 
--- Time Of Event
+-- ***********************************************************************
+-- Time Of Event: The time at which the transaction occurred.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.time_of_event = {}
 
 -- Size: Time Of Event
@@ -1476,12 +1588,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.time_of_event.dissect
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Tradable Instrument Id
+-- ***********************************************************************
+-- Tradable Instrument Id: Tradable instrument ID.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_id = {}
 
 -- Size: Tradable Instrument Id
@@ -1502,12 +1616,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_i
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_id.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade At Reference
+-- ***********************************************************************
+-- Trade At Reference: A flag to indicate that the instrument is a TaS or TaR type.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trade_at_reference = {}
 
 -- Size: Trade At Reference
@@ -1533,12 +1649,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trade_at_reference.di
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trade_at_reference.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trade_at_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.trade_at_reference, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.trade_at_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency
+-- ***********************************************************************
+-- Trading Currency: The currency code according to ISO 4217.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_currency = {}
 
 -- Size: Trading Currency
@@ -1556,12 +1674,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_currency.diss
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Venue
+-- ***********************************************************************
+-- Trading Venue: Trading venue.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_venue = {}
 
 -- Size: Trading Venue
@@ -1585,12 +1705,14 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_venue.dissect
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.trading_venue, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.trading_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Instrument Id
+-- ***********************************************************************
+-- Underlying Instrument Id: A reference to the underlying Instrument. Null otherwise.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_instrument_id = {}
 
 -- Size: Underlying Instrument Id
@@ -1616,12 +1738,15 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_instrument
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_instrument_id.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.underlying_instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.underlying_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Tradable Instrument Id
+-- ***********************************************************************
+-- Underlying Tradable Instrument Id: Underlying Tradable Instrument ID. Null when no underlying
+-- Tradable Instrument exists or the Tradable Instrument is a strategy.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_tradable_instrument_id = {}
 
 -- Size: Underlying Tradable Instrument Id
@@ -1647,7 +1772,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_tradable_i
   local value = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_tradable_instrument_id.parse(range)
   local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.underlying_tradable_instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.underlying_tradable_instrument_id, range, value, display)
 
   return offset + length, value
 end
@@ -1657,7 +1782,9 @@ end
 -- Dissect Lme LmeSelect NonElectronicRefDataSnapshot LmeSource 4.18
 -----------------------------------------------------------------------
 
--- Refresh Complete Message
+-- ***********************************************************************
+-- Refresh Complete Message: Published to mark the end of a refresh cycle.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.refresh_complete_message = {}
 
 -- Size: Refresh Complete Message
@@ -1683,12 +1810,12 @@ end
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.refresh_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.refresh_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.refresh_complete_message, buffer(offset, 0))
     local index = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.refresh_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.refresh_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1697,7 +1824,11 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.refresh_complete_mess
   end
 end
 
--- Order Statistics Intraday Message
+-- ***********************************************************************
+-- Order Statistics Intraday Message: Generated at the end of each Ring trading session for
+-- instruments that have traded. Two messages are published, one for each high price and low price.
+-- If no price has been received the field is set to null.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_statistics_intraday_message = {}
 
 -- Size: Order Statistics Intraday Message
@@ -1743,12 +1874,12 @@ end
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_statistics_intraday_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.order_statistics_intraday_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.order_statistics_intraday_message, buffer(offset, 0))
     local index = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_statistics_intraday_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_statistics_intraday_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1757,7 +1888,11 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_statistics_intr
   end
 end
 
--- Definition Legs
+-- ***********************************************************************
+-- Definition Legs: One strategy leg record of a tradable instrument definition, counted by
+-- RecordCount rather than by StrategyLegCount: the specification's length formula gives the repeat
+-- as the value of Record Count, StrategyLegCount being the number of legs the whole strategy has
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.definition_legs = {}
 
 -- Size: Definition Legs
@@ -1779,8 +1914,8 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.definition_legs.field
 
   -- Implicit Definition Legs Index
   if definition_legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.definition_legs_index, definition_legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.definition_legs_index, definition_legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Number: Uint32
@@ -1805,12 +1940,12 @@ end
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.definition_legs.dissect = function(buffer, offset, packet, parent, definition_legs_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.definition_legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.definition_legs, buffer(offset, 0))
     local index = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.definition_legs.fields(buffer, offset, packet, parent, definition_legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.definition_legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1819,7 +1954,12 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.definition_legs.disse
   end
 end
 
--- Tradable Instrument Definition Message
+-- ***********************************************************************
+-- Tradable Instrument Definition Message: Describes an individual outright, strategy or Trade at
+-- Reference tradable instrument on the Ring or Inter Office venue. An option tradable instrument is
+-- published only once on the day of creation and is published at the start of day on the next
+-- business day.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_definition_message = {}
 
 -- Calculate size of: Tradable Instrument Definition Message
@@ -1999,12 +2139,12 @@ end
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.tradable_instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.tradable_instrument_definition_message, buffer(offset, 0))
     local index = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2013,7 +2153,10 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_d
   end
 end
 
--- Instrument Definition Message
+-- ***********************************************************************
+-- Instrument Definition Message: Describes a futures outright prompt date or option call or put
+-- strike.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_definition_message = {}
 
 -- Size: Instrument Definition Message
@@ -2071,12 +2214,12 @@ end
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.instrument_definition_message, buffer(offset, 0))
     local index = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2085,7 +2228,12 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_definition
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
+-- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
+-- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
+-- instruments and subscribe to the refresh channels to receive the current state of the market.
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -2111,12 +2259,12 @@ end
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
     local index = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2125,7 +2273,9 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.sequence_reset_messag
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.payload = {}
 
 -- Dispatch: Payload
@@ -2147,7 +2297,9 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.payload.dissect = fun
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: LMEsource message header, giving the size of the message and its type
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message_header = {}
 
 -- Size: Message Header
@@ -2177,12 +2329,12 @@ end
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.message_header, buffer(offset, 0))
     local index = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2191,7 +2343,10 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message_header.dissec
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: LMEsource application messages carried by this packet; a message is never fragmented
+-- across packets
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message = {}
 
 -- Calculate size of: Message
@@ -2218,8 +2373,8 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message.fields = func
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2238,12 +2393,12 @@ end
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.message, buffer(offset, 0))
     local index = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2252,7 +2407,10 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message.dissect = fun
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
+-- carries, the sequence number of the first of them and the time the packet was sent
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.packet_header = {}
 
 -- Size: Packet Header
@@ -2294,12 +2452,12 @@ end
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
     local index = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2308,7 +2466,9 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.packet_header.dissect
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
+
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.packet = {}
 
 -- Verify required size of Udp packet
@@ -2349,7 +2509,7 @@ function omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.dissecto
   packet.cols.protocol = omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18, buffer(), omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18, buffer(), omi_lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
   return lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.packet.dissect(buffer, packet, protocol)
 end
 

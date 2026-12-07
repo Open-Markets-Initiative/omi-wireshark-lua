@@ -529,6 +529,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -545,7 +559,9 @@ end
 -- Cme Globex iLink3 Sbe 8.9 Fields
 -----------------------------------------------------------------------
 
--- Access Key Id
+-- ***********************************************************************
+-- Access Key Id: Contains the AccessKeyID assigned to this session on this port.
+
 cme_globex_ilink3_sbe_v8_9.access_key_id = {}
 
 -- Size: Access Key Id
@@ -579,12 +595,14 @@ cme_globex_ilink3_sbe_v8_9.access_key_id.dissect = function(buffer, offset, pack
 
   local display = cme_globex_ilink3_sbe_v8_9.access_key_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.access_key_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.access_key_id, range, value, display)
 
   return offset + length, value
 end
 
--- Affected Order Id
+-- ***********************************************************************
+-- Affected Order Id: Order ID of an order cancelled by a mass action request.
+
 cme_globex_ilink3_sbe_v8_9.affected_order_id = {}
 
 -- Size: Affected Order Id
@@ -605,12 +623,14 @@ cme_globex_ilink3_sbe_v8_9.affected_order_id.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.affected_order_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.affected_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.affected_order_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.affected_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Aggressor Indicator
+-- ***********************************************************************
+-- Aggressor Indicator: Indicates if order was incoming or resting for the match event
+
 cme_globex_ilink3_sbe_v8_9.aggressor_indicator = {}
 
 -- Size: Aggressor Indicator
@@ -636,12 +656,15 @@ cme_globex_ilink3_sbe_v8_9.aggressor_indicator.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.aggressor_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.aggressor_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.aggressor_indicator, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.aggressor_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Auto Quote Request
+-- ***********************************************************************
+-- Auto Quote Request: Boolean flag (0/1) to automatically send a quote request message following
+-- the security definition (35=d) message.
+
 cme_globex_ilink3_sbe_v8_9.auto_quote_request = {}
 
 -- Size: Auto Quote Request
@@ -667,12 +690,15 @@ cme_globex_ilink3_sbe_v8_9.auto_quote_request.dissect = function(buffer, offset,
   local value = cme_globex_ilink3_sbe_v8_9.auto_quote_request.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.auto_quote_request.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.auto_quote_request, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.auto_quote_request, range, value, display)
 
   return offset + length, value
 end
 
--- Avg Px Group Id
+-- ***********************************************************************
+-- Avg Px Group Id: Used by submitting firm to group trades being allocated into an average price
+-- group. The trades in average price group will be used to calculate an average price for the group
+
 cme_globex_ilink3_sbe_v8_9.avg_px_group_id = {}
 
 -- Size: Avg Px Group Id
@@ -706,12 +732,14 @@ cme_globex_ilink3_sbe_v8_9.avg_px_group_id.dissect = function(buffer, offset, pa
 
   local display = cme_globex_ilink3_sbe_v8_9.avg_px_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.avg_px_group_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.avg_px_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Avg Px Indicator
+-- ***********************************************************************
+-- Avg Px Indicator: Average pricing indicator
+
 cme_globex_ilink3_sbe_v8_9.avg_px_indicator = {}
 
 -- Size: Avg Px Indicator
@@ -745,12 +773,16 @@ cme_globex_ilink3_sbe_v8_9.avg_px_indicator.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.avg_px_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.avg_px_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.avg_px_indicator, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.avg_px_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Benchmark Price
+-- ***********************************************************************
+-- Benchmark Price: The price assigned to an eFIX matched trade which is determined by an automated
+-- set market mid-price from a third party market data feed. The Fixing Price will be distributed as
+-- soon as practicable after the Fixing Time
+
 cme_globex_ilink3_sbe_v8_9.benchmark_price = {}
 
 -- Size: Benchmark Price
@@ -787,12 +819,16 @@ cme_globex_ilink3_sbe_v8_9.benchmark_price.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.benchmark_price.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.benchmark_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.benchmark_price, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.benchmark_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px
+-- ***********************************************************************
+-- Bid Px: Bid price/rate. This goes together with bid size (tag 134). Note that either BidPx,
+-- OfferPx or both must be specified for a new quote. Resting quote can be cancelled by not
+-- providing either of these four parameters.
+
 cme_globex_ilink3_sbe_v8_9.bid_px = {}
 
 -- Size: Bid Px
@@ -829,12 +865,14 @@ cme_globex_ilink3_sbe_v8_9.bid_px.dissect = function(buffer, offset, packet, par
   local value = cme_globex_ilink3_sbe_v8_9.bid_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.bid_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.bid_px, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.bid_px, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Quantity of bid. This goes together with bid price (tag 132).
+
 cme_globex_ilink3_sbe_v8_9.bid_size = {}
 
 -- Size: Bid Size
@@ -860,12 +898,14 @@ cme_globex_ilink3_sbe_v8_9.bid_size.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.bid_size.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.bid_size, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 cme_globex_ilink3_sbe_v8_9.block_length = {}
 
 -- Size: Block Length
@@ -886,12 +926,15 @@ cme_globex_ilink3_sbe_v8_9.block_length.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.block_length.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.block_length, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Broken Date End
+-- ***********************************************************************
+-- Broken Date End: End date of a financing deal, i.e. the date the seller reimburses the buyer and
+-- takes back control of the collateral.
+
 cme_globex_ilink3_sbe_v8_9.broken_date_end = {}
 
 -- Size: Broken Date End
@@ -917,12 +960,14 @@ cme_globex_ilink3_sbe_v8_9.broken_date_end.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.broken_date_end.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.broken_date_end.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_end, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_end, range, value, display)
 
   return offset + length, value
 end
 
--- Broken Date Guid
+-- ***********************************************************************
+-- Broken Date Guid: External unique REPO Instrument ID. CME assigned values
+
 cme_globex_ilink3_sbe_v8_9.broken_date_guid = {}
 
 -- Size: Broken Date Guid
@@ -948,12 +993,14 @@ cme_globex_ilink3_sbe_v8_9.broken_date_guid.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.broken_date_guid.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.broken_date_guid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_guid, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_guid, range, value, display)
 
   return offset + length, value
 end
 
--- Broken Date Security Id
+-- ***********************************************************************
+-- Broken Date Security Id: REPO Instrument Security ID
+
 cme_globex_ilink3_sbe_v8_9.broken_date_security_id = {}
 
 -- Size: Broken Date Security Id
@@ -979,12 +1026,15 @@ cme_globex_ilink3_sbe_v8_9.broken_date_security_id.dissect = function(buffer, of
   local value = cme_globex_ilink3_sbe_v8_9.broken_date_security_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.broken_date_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_security_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Broken Date Start
+-- ***********************************************************************
+-- Broken Date Start: Start date of a financing deal, i.e. the date the buyer pays the seller cash
+-- and takes control of the collateral
+
 cme_globex_ilink3_sbe_v8_9.broken_date_start = {}
 
 -- Size: Broken Date Start
@@ -1010,12 +1060,15 @@ cme_globex_ilink3_sbe_v8_9.broken_date_start.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.broken_date_start.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.broken_date_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_start, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_start, range, value, display)
 
   return offset + length, value
 end
 
--- Broken Date Term Type
+-- ***********************************************************************
+-- Broken Date Term Type: Defines how user defined tailor made repo contract is to be broken down
+-- into different broken dates
+
 cme_globex_ilink3_sbe_v8_9.broken_date_term_type = {}
 
 -- Size: Broken Date Term Type
@@ -1041,12 +1094,14 @@ cme_globex_ilink3_sbe_v8_9.broken_date_term_type.dissect = function(buffer, offs
   local value = cme_globex_ilink3_sbe_v8_9.broken_date_term_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.broken_date_term_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_term_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_date_term_type, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Reason
+-- ***********************************************************************
+-- Business Reject Reason: Code to identify reason for a Business Message Reject message
+
 cme_globex_ilink3_sbe_v8_9.business_reject_reason = {}
 
 -- Size: Business Reject Reason
@@ -1067,12 +1122,15 @@ cme_globex_ilink3_sbe_v8_9.business_reject_reason.dissect = function(buffer, off
   local value = cme_globex_ilink3_sbe_v8_9.business_reject_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.business_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.business_reject_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.business_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Ref Id
+-- ***********************************************************************
+-- Business Reject Ref Id: The value of the business-level ID field on the message being referenced.
+-- Required unless the corresponding ID field was not specified.
+
 cme_globex_ilink3_sbe_v8_9.business_reject_ref_id = {}
 
 -- Size: Business Reject Ref Id
@@ -1098,12 +1156,15 @@ cme_globex_ilink3_sbe_v8_9.business_reject_ref_id.dissect = function(buffer, off
   local value = cme_globex_ilink3_sbe_v8_9.business_reject_ref_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.business_reject_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.business_reject_ref_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.business_reject_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Text
+-- ***********************************************************************
+-- Cancel Text: Represents the sender comp which initiated the cancellation of orders or quotes for
+-- the original sender comp
+
 cme_globex_ilink3_sbe_v8_9.cancel_text = {}
 
 -- Size: Cancel Text
@@ -1137,12 +1198,14 @@ cme_globex_ilink3_sbe_v8_9.cancel_text.dissect = function(buffer, offset, packet
 
   local display = cme_globex_ilink3_sbe_v8_9.cancel_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cancel_text, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cancel_text, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Symbol
+-- ***********************************************************************
+-- Cancelled Symbol: Instrument Group cancelled for a Quote Cancel acknowledgement.
+
 cme_globex_ilink3_sbe_v8_9.cancelled_symbol = {}
 
 -- Size: Cancelled Symbol
@@ -1176,12 +1239,15 @@ cme_globex_ilink3_sbe_v8_9.cancelled_symbol.dissect = function(buffer, offset, p
 
   local display = cme_globex_ilink3_sbe_v8_9.cancelled_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cancelled_symbol, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cancelled_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Account Type
+-- ***********************************************************************
+-- Clearing Account Type: Designates the account type to be used for the order when submitted to
+-- clearing
+
 cme_globex_ilink3_sbe_v8_9.clearing_account_type = {}
 
 -- Size: Clearing Account Type
@@ -1212,12 +1278,15 @@ cme_globex_ilink3_sbe_v8_9.clearing_account_type.dissect = function(buffer, offs
   local value = cme_globex_ilink3_sbe_v8_9.clearing_account_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.clearing_account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.clearing_account_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.clearing_account_type, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Trade Price Type
+-- ***********************************************************************
+-- Clearing Trade Price Type: Indicates to recipient whether trade is clearing at execution prices
+-- LastPx (tag 31) or alternate clearing price (prior day settlement price)
+
 cme_globex_ilink3_sbe_v8_9.clearing_trade_price_type = {}
 
 -- Size: Clearing Trade Price Type
@@ -1248,12 +1317,18 @@ cme_globex_ilink3_sbe_v8_9.clearing_trade_price_type.dissect = function(buffer, 
   local value = cme_globex_ilink3_sbe_v8_9.clearing_trade_price_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.clearing_trade_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.clearing_trade_price_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.clearing_trade_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- ClOrdId
+-- ***********************************************************************
+-- ClOrdId: Unique identifier for Order as assigned by the buy-side (institution, broker,
+-- intermediary etc.). Uniqueness must be guaranteed within a single trading day. Firms,
+-- particularly those which electronically submit multi-day orders, trade globally or throughout
+-- market close periods, should ensure uniqueness across days, for example by embedding a date
+-- within the ClOrdID field
+
 cme_globex_ilink3_sbe_v8_9.clordid = {}
 
 -- Size: ClOrdId
@@ -1287,12 +1362,15 @@ cme_globex_ilink3_sbe_v8_9.clordid.dissect = function(buffer, offset, packet, pa
 
   local display = cme_globex_ilink3_sbe_v8_9.clordid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.clordid, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.clordid, range, value, display)
 
   return offset + length, value
 end
 
--- Cmta Giveup Cd
+-- ***********************************************************************
+-- Cmta Giveup Cd: Indicates if the order is a give-up or SGX offset. Reject if greater than max
+-- length or not containing valid value.
+
 cme_globex_ilink3_sbe_v8_9.cmta_giveup_cd = {}
 
 -- Size: Cmta Giveup Cd
@@ -1335,12 +1413,14 @@ cme_globex_ilink3_sbe_v8_9.cmta_giveup_cd.dissect = function(buffer, offset, pac
     display = "Cmta Giveup Cd: No Value"
   end
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cmta_giveup_cd, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cmta_giveup_cd, range, value, display)
 
   return offset + length, value
 end
 
--- Credentials Data
+-- ***********************************************************************
+-- Credentials Data: Variable Length Data
+
 cme_globex_ilink3_sbe_v8_9.credentials_data = {}
 
 -- Display: Credentials Data
@@ -1354,12 +1434,14 @@ cme_globex_ilink3_sbe_v8_9.credentials_data.dissect = function(buffer, offset, p
   local value = range:bytes():tohex(false, " ")
   local display = cme_globex_ilink3_sbe_v8_9.credentials_data.display(value, packet, parent, size)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.credentials_data, range, range:raw(), display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.credentials_data, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Credentials Length
+-- ***********************************************************************
+-- Credentials Length: Length Field
+
 cme_globex_ilink3_sbe_v8_9.credentials_length = {}
 
 -- Size: Credentials Length
@@ -1380,12 +1462,14 @@ cme_globex_ilink3_sbe_v8_9.credentials_length.dissect = function(buffer, offset,
   local value = cme_globex_ilink3_sbe_v8_9.credentials_length.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.credentials_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.credentials_length, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.credentials_length, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: Identifier for a cross order. Must be unique during a given trading day
+
 cme_globex_ilink3_sbe_v8_9.cross_id = {}
 
 -- Size: Cross Id
@@ -1406,12 +1490,15 @@ cme_globex_ilink3_sbe_v8_9.cross_id.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.cross_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cross_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id Optional
+-- ***********************************************************************
+-- Cross Id Optional: Identifier for a cross order. Will be present if execution report is in
+-- response to a cross order
+
 cme_globex_ilink3_sbe_v8_9.cross_id_optional = {}
 
 -- Size: Cross Id Optional
@@ -1437,12 +1524,14 @@ cme_globex_ilink3_sbe_v8_9.cross_id_optional.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.cross_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.cross_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cross_id_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cross_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Constant. Type of cross being submitted to a market
+
 cme_globex_ilink3_sbe_v8_9.cross_type = {}
 
 -- Size: Cross Type
@@ -1469,12 +1558,14 @@ cme_globex_ilink3_sbe_v8_9.cross_type.dissect = function(buffer, offset, packet,
   local value = cme_globex_ilink3_sbe_v8_9.cross_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cross_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type Optional
+-- ***********************************************************************
+-- Cross Type Optional: ype of cross being submitted to a market. (if in response to a cross order)
+
 cme_globex_ilink3_sbe_v8_9.cross_type_optional = {}
 
 -- Size: Cross Type Optional
@@ -1500,12 +1591,14 @@ cme_globex_ilink3_sbe_v8_9.cross_type_optional.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.cross_type_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.cross_type_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cross_type_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cross_type_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Cum Qty
+-- ***********************************************************************
+-- Cum Qty: Total quantity filled
+
 cme_globex_ilink3_sbe_v8_9.cum_qty = {}
 
 -- Size: Cum Qty
@@ -1526,12 +1619,14 @@ cme_globex_ilink3_sbe_v8_9.cum_qty.dissect = function(buffer, offset, packet, pa
   local value = cme_globex_ilink3_sbe_v8_9.cum_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Identifies the currency for the price
+
 cme_globex_ilink3_sbe_v8_9.currency = {}
 
 -- Size: Currency
@@ -1565,12 +1660,16 @@ cme_globex_ilink3_sbe_v8_9.currency.dissect = function(buffer, offset, packet, p
 
   local display = cme_globex_ilink3_sbe_v8_9.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.currency, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Cust Order Capacity
+-- ***********************************************************************
+-- Cust Order Capacity: Capacity of customer placing the order. Used by futures exchanges to
+-- indicate the CTICode (customer type indicator) as required by the US CFTC (Commodity Futures
+-- Trading Commission)
+
 cme_globex_ilink3_sbe_v8_9.cust_order_capacity = {}
 
 -- Size: Cust Order Capacity
@@ -1607,12 +1706,15 @@ cme_globex_ilink3_sbe_v8_9.cust_order_capacity.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.cust_order_capacity.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.cust_order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cust_order_capacity, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cust_order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Cust Order Handling Inst
+-- ***********************************************************************
+-- Cust Order Handling Inst: Codes that apply special information that the Broker / Dealer needs to
+-- report, as specified by the customer. Defines source of the order
+
 cme_globex_ilink3_sbe_v8_9.cust_order_handling_inst = {}
 
 -- Size: Cust Order Handling Inst
@@ -1667,12 +1769,14 @@ cme_globex_ilink3_sbe_v8_9.cust_order_handling_inst.dissect = function(buffer, o
     display = "Cust Order Handling Inst: No Value"
   end
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cust_order_handling_inst, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cust_order_handling_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Cxl Linked Sessions
+-- ***********************************************************************
+-- Cxl Linked Sessions: Value is echoed back from inbound customer request
+
 cme_globex_ilink3_sbe_v8_9.cxl_linked_sessions = {}
 
 -- Size: Cxl Linked Sessions
@@ -1703,12 +1807,14 @@ cme_globex_ilink3_sbe_v8_9.cxl_linked_sessions.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.cxl_linked_sessions.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.cxl_linked_sessions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cxl_linked_sessions, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cxl_linked_sessions, range, value, display)
 
   return offset + length, value
 end
 
--- Cxl Quantity
+-- ***********************************************************************
+-- Cxl Quantity: Total quantity cancelled for this order.
+
 cme_globex_ilink3_sbe_v8_9.cxl_quantity = {}
 
 -- Size: Cxl Quantity
@@ -1729,12 +1835,14 @@ cme_globex_ilink3_sbe_v8_9.cxl_quantity.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.cxl_quantity.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.cxl_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cxl_quantity, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cxl_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Cxl Rej Reason
+-- ***********************************************************************
+-- Cxl Rej Reason: Code to identify reason for cancel rejection
+
 cme_globex_ilink3_sbe_v8_9.cxl_rej_reason = {}
 
 -- Size: Cxl Rej Reason
@@ -1755,12 +1863,14 @@ cme_globex_ilink3_sbe_v8_9.cxl_rej_reason.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.cxl_rej_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.cxl_rej_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.cxl_rej_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.cxl_rej_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Day
+-- ***********************************************************************
+-- Day: DD
+
 cme_globex_ilink3_sbe_v8_9.day = {}
 
 -- Size: Day
@@ -1786,12 +1896,14 @@ cme_globex_ilink3_sbe_v8_9.day.dissect = function(buffer, offset, packet, parent
   local value = cme_globex_ilink3_sbe_v8_9.day.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.day, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.day, range, value, display)
 
   return offset + length, value
 end
 
--- Delay Duration
+-- ***********************************************************************
+-- Delay Duration: Not being currently used
+
 cme_globex_ilink3_sbe_v8_9.delay_duration = {}
 
 -- Size: Delay Duration
@@ -1817,12 +1929,18 @@ cme_globex_ilink3_sbe_v8_9.delay_duration.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.delay_duration.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.delay_duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.delay_duration, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.delay_duration, range, value, display)
 
   return offset + length, value
 end
 
--- Delay To Time
+-- ***********************************************************************
+-- Delay To Time: Indicates the amount of time that a message was delayed as a result of being split
+-- (9553=0) or as a result of being out of order due to TCP retransmission (9553=1) or as a result
+-- of being queued behind a split message (9553=2). Represented as number of nanoseconds in unix
+-- epoch format (since Jan 1, 1970). Subtracting this number from FIFO time will represent original
+-- received time of delayed message
+
 cme_globex_ilink3_sbe_v8_9.delay_to_time = {}
 
 -- Size: Delay To Time
@@ -1848,12 +1966,15 @@ cme_globex_ilink3_sbe_v8_9.delay_to_time.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.delay_to_time.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.delay_to_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.delay_to_time, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.delay_to_time, range, value, display)
 
   return offset + length, value
 end
 
--- Discretion Price
+-- ***********************************************************************
+-- Discretion Price: The presence of DiscretionPrice on an order indicates that the trader wishes to
+-- display one price but will accept trades at another price
+
 cme_globex_ilink3_sbe_v8_9.discretion_price = {}
 
 -- Size: Discretion Price
@@ -1890,12 +2011,15 @@ cme_globex_ilink3_sbe_v8_9.discretion_price.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.discretion_price.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.discretion_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.discretion_price, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.discretion_price, range, value, display)
 
   return offset + length, value
 end
 
--- Display Limit Price
+-- ***********************************************************************
+-- Display Limit Price: The price at which opposite side orders are listed on the market. Sent only
+-- in fill messages for reservation price orders
+
 cme_globex_ilink3_sbe_v8_9.display_limit_price = {}
 
 -- Size: Display Limit Price
@@ -1932,12 +2056,15 @@ cme_globex_ilink3_sbe_v8_9.display_limit_price.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.display_limit_price.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.display_limit_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.display_limit_price, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.display_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: The quantity to be displayed . Required for iceberg orders. On orders specifies the
+-- qty to be displayed, on execution reports the currently displayed quantity
+
 cme_globex_ilink3_sbe_v8_9.display_qty = {}
 
 -- Size: Display Qty
@@ -1963,12 +2090,14 @@ cme_globex_ilink3_sbe_v8_9.display_qty.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.display_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.display_qty, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Dk Reason
+-- ***********************************************************************
+-- Dk Reason: Reason for execution rejection
+
 cme_globex_ilink3_sbe_v8_9.dk_reason = {}
 
 -- Size: Dk Reason
@@ -2029,12 +2158,14 @@ cme_globex_ilink3_sbe_v8_9.dk_reason.dissect = function(buffer, offset, packet, 
     display = "Dk Reason: No Value"
   end
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.dk_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.dk_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Encoding Type
+
 cme_globex_ilink3_sbe_v8_9.encoding_type = {}
 
 -- Size: Encoding Type
@@ -2059,12 +2190,15 @@ cme_globex_ilink3_sbe_v8_9.encoding_type.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.encoding_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.encoding_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.encoding_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.encoding_type, range, value, display)
 
   return offset + length, value
 end
 
--- End Date
+-- ***********************************************************************
+-- End Date: End date of a financing deal, i.e. the date the seller reimburses the buyer and takes
+-- back control of the collateral
+
 cme_globex_ilink3_sbe_v8_9.end_date = {}
 
 -- Size: End Date
@@ -2090,12 +2224,15 @@ cme_globex_ilink3_sbe_v8_9.end_date.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.end_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.end_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.end_date, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.end_date, range, value, display)
 
   return offset + length, value
 end
 
--- Environment Indicator
+-- ***********************************************************************
+-- Environment Indicator: Provides customers with the information of the type of environment they
+-- are connecting to
+
 cme_globex_ilink3_sbe_v8_9.environment_indicator = {}
 
 -- Size: Environment Indicator
@@ -2121,12 +2258,14 @@ cme_globex_ilink3_sbe_v8_9.environment_indicator.dissect = function(buffer, offs
   local value = cme_globex_ilink3_sbe_v8_9.environment_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.environment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.environment_indicator, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.environment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Error Codes
+-- ***********************************************************************
+-- Error Codes: Error code for reject reason
+
 cme_globex_ilink3_sbe_v8_9.error_codes = {}
 
 -- Size: Error Codes
@@ -2147,12 +2286,14 @@ cme_globex_ilink3_sbe_v8_9.error_codes.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.error_codes.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.error_codes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.error_codes, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.error_codes, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Quote Req Id
+-- ***********************************************************************
+-- Exchange Quote Req Id: CME Globex generated QuoteID
+
 cme_globex_ilink3_sbe_v8_9.exchange_quote_req_id = {}
 
 -- Size: Exchange Quote Req Id
@@ -2186,12 +2327,14 @@ cme_globex_ilink3_sbe_v8_9.exchange_quote_req_id.dissect = function(buffer, offs
 
   local display = cme_globex_ilink3_sbe_v8_9.exchange_quote_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.exchange_quote_req_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.exchange_quote_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Ack Status
+-- ***********************************************************************
+-- Exec Ack Status: Indicates the status of the execution acknowledgement
+
 cme_globex_ilink3_sbe_v8_9.exec_ack_status = {}
 
 -- Size: Exec Ack Status
@@ -2217,12 +2360,15 @@ cme_globex_ilink3_sbe_v8_9.exec_ack_status.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.exec_ack_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.exec_ack_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.exec_ack_status, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.exec_ack_status, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Id
+-- ***********************************************************************
+-- Exec Id: Unique identifier of execution message as assigned by the exchange and is unique per day
+-- across all instruments and across all good till orders.
+
 cme_globex_ilink3_sbe_v8_9.exec_id = {}
 
 -- Size: Exec Id
@@ -2256,12 +2402,14 @@ cme_globex_ilink3_sbe_v8_9.exec_id.dissect = function(buffer, offset, packet, pa
 
   local display = cme_globex_ilink3_sbe_v8_9.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.exec_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Ref Id
+-- ***********************************************************************
+-- Exec Ref Id: References original Tag 17 ExecID value of the modified or canceled fill.
+
 cme_globex_ilink3_sbe_v8_9.exec_ref_id = {}
 
 -- Size: Exec Ref Id
@@ -2295,12 +2443,14 @@ cme_globex_ilink3_sbe_v8_9.exec_ref_id.dissect = function(buffer, offset, packet
 
   local display = cme_globex_ilink3_sbe_v8_9.exec_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.exec_ref_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.exec_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Restatement Reason
+-- ***********************************************************************
+-- Exec Restatement Reason: Will be present when trade at fixing is assigned fixing price
+
 cme_globex_ilink3_sbe_v8_9.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
@@ -2361,12 +2511,14 @@ cme_globex_ilink3_sbe_v8_9.exec_restatement_reason.dissect = function(buffer, of
   local value = cme_globex_ilink3_sbe_v8_9.exec_restatement_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.exec_restatement_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.exec_restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: Describes the specific ExecutionRpt as trade cancellation or correction
+
 cme_globex_ilink3_sbe_v8_9.exec_type = {}
 
 -- Size: Exec Type
@@ -2404,12 +2556,15 @@ cme_globex_ilink3_sbe_v8_9.exec_type.dissect = function(buffer, offset, packet, 
 
   local display = cme_globex_ilink3_sbe_v8_9.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.exec_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Mode
+-- ***********************************************************************
+-- Execution Mode: Identifies whether the order should be treated as passive (will not match when
+-- entered) or aggressive (could match when entered); default behavior when absent is aggressive
+
 cme_globex_ilink3_sbe_v8_9.execution_mode = {}
 
 -- Size: Execution Mode
@@ -2452,12 +2607,16 @@ cme_globex_ilink3_sbe_v8_9.execution_mode.dissect = function(buffer, offset, pac
     display = "Execution Mode: No Value"
   end
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_mode, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Executor
+-- ***********************************************************************
+-- Executor: Will be populated with a short code for the person or algo identified in FIX tag 5392
+-- which will be mapped to National ID or Algo at reporting time. Applicable for EU fixed income
+-- markets only
+
 cme_globex_ilink3_sbe_v8_9.executor = {}
 
 -- Size: Executor
@@ -2483,12 +2642,16 @@ cme_globex_ilink3_sbe_v8_9.executor.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.executor.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.executor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.executor, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.executor, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Cycle
+-- ***********************************************************************
+-- Expiration Cycle: For tag 827-ExpirationCycle=2, instrument expires as indicated in market data
+-- Security Definition (tag 35-MsgType=d) repeating block: Tag 865-EventType=7 (Last Eligible Trade
+-- Date) Tag 1145-EventTime
+
 cme_globex_ilink3_sbe_v8_9.expiration_cycle = {}
 
 -- Size: Expiration Cycle
@@ -2519,12 +2682,16 @@ cme_globex_ilink3_sbe_v8_9.expiration_cycle.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.expiration_cycle.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.expiration_cycle.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.expiration_cycle, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.expiration_cycle, range, value, display)
 
   return offset + length, value
 end
 
--- Expire Date
+-- ***********************************************************************
+-- Expire Date: Date of order expiration (last day the order can trade), always expressed in terms
+-- of the local market date. Applicable only to GTD orders which expire at the end of the trading
+-- session specified. This has to be a future or current session date and cannot be in the past.
+
 cme_globex_ilink3_sbe_v8_9.expire_date = {}
 
 -- Size: Expire Date
@@ -2550,12 +2717,14 @@ cme_globex_ilink3_sbe_v8_9.expire_date.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.expire_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.expire_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.expire_date, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.expire_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exponent
+
 cme_globex_ilink3_sbe_v8_9.exponent = {}
 
 -- Size: Exponent
@@ -2581,12 +2750,14 @@ cme_globex_ilink3_sbe_v8_9.exponent.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.exponent.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.exponent, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.exponent, range, value, display)
 
   return offset + length, value
 end
 
--- Fault Tolerance Indicator
+-- ***********************************************************************
+-- Fault Tolerance Indicator: Indicates whether the connection is primary or backup
+
 cme_globex_ilink3_sbe_v8_9.fault_tolerance_indicator = {}
 
 -- Size: Fault Tolerance Indicator
@@ -2617,12 +2788,16 @@ cme_globex_ilink3_sbe_v8_9.fault_tolerance_indicator.dissect = function(buffer, 
   local value = cme_globex_ilink3_sbe_v8_9.fault_tolerance_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.fault_tolerance_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.fault_tolerance_indicator, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.fault_tolerance_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Exec Id
+-- ***********************************************************************
+-- Fill Exec Id: Used as an identifier for each fill reason or allocation reported in single
+-- Execution Report. Required if NoFills (1362) is greater than 0. Append FillExecID with ExecID to
+-- derive unique identifier for each fill reason or allocation
+
 cme_globex_ilink3_sbe_v8_9.fill_exec_id = {}
 
 -- Size: Fill Exec Id
@@ -2656,12 +2831,15 @@ cme_globex_ilink3_sbe_v8_9.fill_exec_id.dissect = function(buffer, offset, packe
 
   local display = cme_globex_ilink3_sbe_v8_9.fill_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.fill_exec_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.fill_exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Px
+-- ***********************************************************************
+-- Fill Px: Price of this fill reason or allocation. Required if NoFills (1362) is not 0. Same as
+-- LastPx (31)
+
 cme_globex_ilink3_sbe_v8_9.fill_px = {}
 
 -- Size: Fill Px
@@ -2688,12 +2866,14 @@ cme_globex_ilink3_sbe_v8_9.fill_px.dissect = function(buffer, offset, packet, pa
   local value = cme_globex_ilink3_sbe_v8_9.fill_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.fill_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.fill_px, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.fill_px, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Qty
+-- ***********************************************************************
+-- Fill Qty: Quantity bought or sold for this fill reason
+
 cme_globex_ilink3_sbe_v8_9.fill_qty = {}
 
 -- Size: Fill Qty
@@ -2714,12 +2894,15 @@ cme_globex_ilink3_sbe_v8_9.fill_qty.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.fill_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.fill_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.fill_qty, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.fill_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Yield Type
+-- ***********************************************************************
+-- Fill Yield Type: Enumeration of the Fill Reason field using Integer. This identifies the type of
+-- match algorithm
+
 cme_globex_ilink3_sbe_v8_9.fill_yield_type = {}
 
 -- Size: Fill Yield Type
@@ -2740,12 +2923,14 @@ cme_globex_ilink3_sbe_v8_9.fill_yield_type.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.fill_yield_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.fill_yield_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.fill_yield_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.fill_yield_type, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Instrument Full Name
+-- ***********************************************************************
+-- Financial Instrument Full Name: Long name of the instrument for TM Repo
+
 cme_globex_ilink3_sbe_v8_9.financial_instrument_full_name = {}
 
 -- Size: Financial Instrument Full Name
@@ -2779,12 +2964,14 @@ cme_globex_ilink3_sbe_v8_9.financial_instrument_full_name.dissect = function(buf
 
   local display = cme_globex_ilink3_sbe_v8_9.financial_instrument_full_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.financial_instrument_full_name, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.financial_instrument_full_name, range, value, display)
 
   return offset + length, value
 end
 
--- Firm
+-- ***********************************************************************
+-- Firm: Firm ID
+
 cme_globex_ilink3_sbe_v8_9.firm = {}
 
 -- Size: Firm
@@ -2818,12 +3005,15 @@ cme_globex_ilink3_sbe_v8_9.firm.dissect = function(buffer, offset, packet, paren
 
   local display = cme_globex_ilink3_sbe_v8_9.firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.firm, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.firm, range, value, display)
 
   return offset + length, value
 end
 
--- From Seq No
+-- ***********************************************************************
+-- From Seq No: Sequence number of the first business message requested. This should not be greater
+-- than the latest sequence number from CME
+
 cme_globex_ilink3_sbe_v8_9.from_seq_no = {}
 
 -- Size: From Seq No
@@ -2844,12 +3034,14 @@ cme_globex_ilink3_sbe_v8_9.from_seq_no.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.from_seq_no.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.from_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.from_seq_no, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.from_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Future 30
+-- ***********************************************************************
+-- Future 30: Reserved for future use
+
 cme_globex_ilink3_sbe_v8_9.future_30 = {}
 
 -- Size: Future 30
@@ -2883,12 +3075,14 @@ cme_globex_ilink3_sbe_v8_9.future_30.dissect = function(buffer, offset, packet, 
 
   local display = cme_globex_ilink3_sbe_v8_9.future_30.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.future_30, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.future_30, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Hmac Signature
+
 cme_globex_ilink3_sbe_v8_9.hmac_signature = {}
 
 -- Size: Hmac Signature
@@ -2909,12 +3103,17 @@ cme_globex_ilink3_sbe_v8_9.hmac_signature.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.hmac_signature.parse(range):tohex(false, " ")
   local display = cme_globex_ilink3_sbe_v8_9.hmac_signature.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.hmac_signature, range, range:raw(), display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.hmac_signature, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Host Cross Id
+-- ***********************************************************************
+-- Host Cross Id: Host assigned entity ID that can be used to reference all components of a cross;
+-- sides + strategy + legs. The HostCrossID will also be used to link together components of the
+-- cross order. For example, each individual execution report associated with the order will carry
+-- HostCrossID in order to tie them back together to the original cross order.
+
 cme_globex_ilink3_sbe_v8_9.host_cross_id = {}
 
 -- Size: Host Cross Id
@@ -2940,12 +3139,15 @@ cme_globex_ilink3_sbe_v8_9.host_cross_id.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.host_cross_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.host_cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.host_cross_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.host_cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Idm Short Code
+-- ***********************************************************************
+-- Idm Short Code: Represents the Investment Decision Maker Short Code. Applicable for EU fixed
+-- income markets only
+
 cme_globex_ilink3_sbe_v8_9.idm_short_code = {}
 
 -- Size: Idm Short Code
@@ -2971,12 +3173,15 @@ cme_globex_ilink3_sbe_v8_9.idm_short_code.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.idm_short_code.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.idm_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.idm_short_code, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.idm_short_code, range, value, display)
 
   return offset + length, value
 end
 
--- Keep Alive Interval
+-- ***********************************************************************
+-- Keep Alive Interval: The longest time in milliseconds the customer or CME could remain silent
+-- before sending a keep alive message
+
 cme_globex_ilink3_sbe_v8_9.keep_alive_interval = {}
 
 -- Size: Keep Alive Interval
@@ -2997,12 +3202,16 @@ cme_globex_ilink3_sbe_v8_9.keep_alive_interval.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.keep_alive_interval.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.keep_alive_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.keep_alive_interval, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.keep_alive_interval, range, value, display)
 
   return offset + length, value
 end
 
--- Keep Alive Interval Lapsed
+-- ***********************************************************************
+-- Keep Alive Interval Lapsed: This indicates if the Sequence message being sent by CME is to warn
+-- that one keep alive interval has lapsed without any message received from customer (this can also
+-- be sent from customer to CME)
+
 cme_globex_ilink3_sbe_v8_9.keep_alive_interval_lapsed = {}
 
 -- Size: Keep Alive Interval Lapsed
@@ -3028,12 +3237,15 @@ cme_globex_ilink3_sbe_v8_9.keep_alive_interval_lapsed.dissect = function(buffer,
   local value = cme_globex_ilink3_sbe_v8_9.keep_alive_interval_lapsed.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.keep_alive_interval_lapsed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.keep_alive_interval_lapsed, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.keep_alive_interval_lapsed, range, value, display)
 
   return offset + length, value
 end
 
--- Last Fragment
+-- ***********************************************************************
+-- Last Fragment: Indicates whether the message is the last message in a sequence of messages to
+-- support fragmentation
+
 cme_globex_ilink3_sbe_v8_9.last_fragment = {}
 
 -- Size: Last Fragment
@@ -3059,12 +3271,14 @@ cme_globex_ilink3_sbe_v8_9.last_fragment.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.last_fragment.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.last_fragment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.last_fragment, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.last_fragment, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Price of this (last) fill
+
 cme_globex_ilink3_sbe_v8_9.last_px = {}
 
 -- Size: Last Px
@@ -3091,12 +3305,14 @@ cme_globex_ilink3_sbe_v8_9.last_px.dissect = function(buffer, offset, packet, pa
   local value = cme_globex_ilink3_sbe_v8_9.last_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.last_px, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Quantity of shares bought/sold on this (last) fill
+
 cme_globex_ilink3_sbe_v8_9.last_qty = {}
 
 -- Size: Last Qty
@@ -3117,12 +3333,15 @@ cme_globex_ilink3_sbe_v8_9.last_qty.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.last_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.last_qty, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Last Rpt Requested
+-- ***********************************************************************
+-- Last Rpt Requested: Indicates whether this message is the last report message in response to an
+-- Order Mass Status Request. Required if responding to a Order Mass Status Request.
+
 cme_globex_ilink3_sbe_v8_9.last_rpt_requested = {}
 
 -- Size: Last Rpt Requested
@@ -3153,12 +3372,15 @@ cme_globex_ilink3_sbe_v8_9.last_rpt_requested.dissect = function(buffer, offset,
   local value = cme_globex_ilink3_sbe_v8_9.last_rpt_requested.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.last_rpt_requested.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.last_rpt_requested, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.last_rpt_requested, range, value, display)
 
   return offset + length, value
 end
 
--- Last Uuid
+-- ***********************************************************************
+-- Last Uuid: If RetransmitRequest is for a previous UUID then put that here otherwise put default
+-- null value
+
 cme_globex_ilink3_sbe_v8_9.last_uuid = {}
 
 -- Size: Last Uuid
@@ -3184,12 +3406,15 @@ cme_globex_ilink3_sbe_v8_9.last_uuid.dissect = function(buffer, offset, packet, 
   local value = cme_globex_ilink3_sbe_v8_9.last_uuid.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.last_uuid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.last_uuid, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.last_uuid, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves
+-- ***********************************************************************
+-- Leaves: Quantity open for further execution; LeavesQty = OrderQty (38) - CumQty (14); Only
+-- present for outrights and spreads and not spread legs
+
 cme_globex_ilink3_sbe_v8_9.leaves = {}
 
 -- Size: Leaves
@@ -3210,12 +3435,14 @@ cme_globex_ilink3_sbe_v8_9.leaves.dissect = function(buffer, offset, packet, par
   local value = cme_globex_ilink3_sbe_v8_9.leaves.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.leaves.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leaves, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leaves, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Exec Id
+-- ***********************************************************************
+-- Leg Exec Id: The ExecID (17) value corresponding to a trade leg.
+
 cme_globex_ilink3_sbe_v8_9.leg_exec_id = {}
 
 -- Size: Leg Exec Id
@@ -3236,12 +3463,15 @@ cme_globex_ilink3_sbe_v8_9.leg_exec_id.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.leg_exec_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.leg_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_exec_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Exec Ref Id
+-- ***********************************************************************
+-- Leg Exec Ref Id: The original ExecID(17) value corresponding to trade leg which is being
+-- corrected
+
 cme_globex_ilink3_sbe_v8_9.leg_exec_ref_id = {}
 
 -- Size: Leg Exec Ref Id
@@ -3267,12 +3497,14 @@ cme_globex_ilink3_sbe_v8_9.leg_exec_ref_id.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.leg_exec_ref_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.leg_exec_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_exec_ref_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_exec_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Last Px
+-- ***********************************************************************
+-- Leg Last Px: Execution price assigned to a leg of a multileg instrument
+
 cme_globex_ilink3_sbe_v8_9.leg_last_px = {}
 
 -- Size: Leg Last Px
@@ -3299,12 +3531,14 @@ cme_globex_ilink3_sbe_v8_9.leg_last_px.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.leg_last_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.leg_last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_last_px, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Last Qty
+-- ***********************************************************************
+-- Leg Last Qty: Fill quantity for the leg instrument
+
 cme_globex_ilink3_sbe_v8_9.leg_last_qty = {}
 
 -- Size: Leg Last Qty
@@ -3325,12 +3559,14 @@ cme_globex_ilink3_sbe_v8_9.leg_last_qty.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.leg_last_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.leg_last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_last_qty, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Price
+-- ***********************************************************************
+-- Leg Price: Price of the futures contract as part of UDS Covered
+
 cme_globex_ilink3_sbe_v8_9.leg_price = {}
 
 -- Size: Leg Price
@@ -3367,12 +3603,15 @@ cme_globex_ilink3_sbe_v8_9.leg_price.dissect = function(buffer, offset, packet, 
   local value = cme_globex_ilink3_sbe_v8_9.leg_price.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.leg_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_price, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_price, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: Specifies ratio for the instrument defined in this repeating group. Required for
+-- any UDS options leg. Optional for Covereds leg
+
 cme_globex_ilink3_sbe_v8_9.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -3398,12 +3637,14 @@ cme_globex_ilink3_sbe_v8_9.leg_ratio_qty.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.leg_ratio_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Security Id
+-- ***********************************************************************
+-- Leg Security Id: Multileg instrument's individual security's SecurityID
+
 cme_globex_ilink3_sbe_v8_9.leg_security_id = {}
 
 -- Size: Leg Security Id
@@ -3424,12 +3665,14 @@ cme_globex_ilink3_sbe_v8_9.leg_security_id.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.leg_security_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.leg_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_security_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The side of this individual leg of a multileg security
+
 cme_globex_ilink3_sbe_v8_9.leg_side = {}
 
 -- Size: Leg Side
@@ -3456,12 +3699,14 @@ cme_globex_ilink3_sbe_v8_9.leg_side.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.leg_side.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_side, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Trade Id
+-- ***********************************************************************
+-- Leg Trade Id: The TradeID value corresponding to a trade leg
+
 cme_globex_ilink3_sbe_v8_9.leg_trade_id = {}
 
 -- Size: Leg Trade Id
@@ -3482,12 +3727,14 @@ cme_globex_ilink3_sbe_v8_9.leg_trade_id.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.leg_trade_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.leg_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_trade_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Trade Ref Id
+-- ***********************************************************************
+-- Leg Trade Ref Id: Refers to the original LegTradeID of the leg trade being corrected
+
 cme_globex_ilink3_sbe_v8_9.leg_trade_ref_id = {}
 
 -- Size: Leg Trade Ref Id
@@ -3513,12 +3760,15 @@ cme_globex_ilink3_sbe_v8_9.leg_trade_ref_id.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.leg_trade_ref_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.leg_trade_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_trade_ref_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_trade_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Flag
+-- ***********************************************************************
+-- Liquidity Flag: Field added to capture if an order was submitted for market making obligation or
+-- not. Applicable only for EU BrokerTec and EBS MiFID regulated instruments
+
 cme_globex_ilink3_sbe_v8_9.liquidity_flag = {}
 
 -- Size: Liquidity Flag
@@ -3549,12 +3799,17 @@ cme_globex_ilink3_sbe_v8_9.liquidity_flag.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.liquidity_flag.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.liquidity_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.liquidity_flag, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.liquidity_flag, range, value, display)
 
   return offset + length, value
 end
 
--- List Update Action
+-- ***********************************************************************
+-- List Update Action: Indicates if all of the information sent in this message with a unique new
+-- PartyDetailsListRequestID is a new addition or deletion of existing information associated with
+-- an existing PartyDetailsListRequestID. For PartyDetailsListRequestID=FFFFFFFF this should always
+-- be set to A
+
 cme_globex_ilink3_sbe_v8_9.list_update_action = {}
 
 -- Size: List Update Action
@@ -3592,12 +3847,14 @@ cme_globex_ilink3_sbe_v8_9.list_update_action.dissect = function(buffer, offset,
 
   local display = cme_globex_ilink3_sbe_v8_9.list_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.list_update_action, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.list_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Location
+-- ***********************************************************************
+-- Location: Text describing sender's location (i.e. geopraphic location and/or desk)
+
 cme_globex_ilink3_sbe_v8_9.location = {}
 
 -- Size: Location
@@ -3631,12 +3888,14 @@ cme_globex_ilink3_sbe_v8_9.location.dissect = function(buffer, offset, packet, p
 
   local display = cme_globex_ilink3_sbe_v8_9.location.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.location, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.location, range, value, display)
 
   return offset + length, value
 end
 
--- Location Optional
+-- ***********************************************************************
+-- Location Optional: Text describing sender's location (i.e. geopraphic location and/or desk)
+
 cme_globex_ilink3_sbe_v8_9.location_optional = {}
 
 -- Size: Location Optional
@@ -3670,12 +3929,14 @@ cme_globex_ilink3_sbe_v8_9.location_optional.dissect = function(buffer, offset, 
 
   local display = cme_globex_ilink3_sbe_v8_9.location_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.location_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.location_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Managed Order
+-- ***********************************************************************
+-- Managed Order: Boolean: flags a managed order
+
 cme_globex_ilink3_sbe_v8_9.managed_order = {}
 
 -- Size: Managed Order
@@ -3706,12 +3967,14 @@ cme_globex_ilink3_sbe_v8_9.managed_order.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.managed_order.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.managed_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.managed_order, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.managed_order, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mantissa
+
 cme_globex_ilink3_sbe_v8_9.mantissa = {}
 
 -- Size: Mantissa
@@ -3737,12 +4000,14 @@ cme_globex_ilink3_sbe_v8_9.mantissa.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.mantissa.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mantissa, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Mantissa 32
+-- ***********************************************************************
+-- Mantissa 32: mantissa
+
 cme_globex_ilink3_sbe_v8_9.mantissa_32 = {}
 
 -- Size: Mantissa 32
@@ -3768,12 +4033,15 @@ cme_globex_ilink3_sbe_v8_9.mantissa_32.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.mantissa_32.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mantissa_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mantissa_32, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mantissa_32, range, value, display)
 
   return offset + length, value
 end
 
--- Manual Order Indicator
+-- ***********************************************************************
+-- Manual Order Indicator: Indicates if the order was initially received manually (as opposed to
+-- electronically)
+
 cme_globex_ilink3_sbe_v8_9.manual_order_indicator = {}
 
 -- Size: Manual Order Indicator
@@ -3799,12 +4067,15 @@ cme_globex_ilink3_sbe_v8_9.manual_order_indicator.dissect = function(buffer, off
   local value = cme_globex_ilink3_sbe_v8_9.manual_order_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.manual_order_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.manual_order_indicator, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.manual_order_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Manual Order Indicator Optional
+-- ***********************************************************************
+-- Manual Order Indicator Optional: Indicates if order was sent manually or generated by automated
+-- trading logic
+
 cme_globex_ilink3_sbe_v8_9.manual_order_indicator_optional = {}
 
 -- Size: Manual Order Indicator Optional
@@ -3835,12 +4106,17 @@ cme_globex_ilink3_sbe_v8_9.manual_order_indicator_optional.dissect = function(bu
   local value = cme_globex_ilink3_sbe_v8_9.manual_order_indicator_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.manual_order_indicator_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.manual_order_indicator_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.manual_order_indicator_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Id
+-- ***********************************************************************
+-- Market Segment Id: Specifies the market segment (physical match engine partition) for which
+-- working orders should be cancelled. Conditionally Required if MassActionScope="Market Segment"
+-- (Tag 1374=9). Will be ignored if present for any other criteria specified in MassActionScope
+-- besides Market Segment
+
 cme_globex_ilink3_sbe_v8_9.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -3866,12 +4142,15 @@ cme_globex_ilink3_sbe_v8_9.market_segment_id.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.market_segment_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Action Ord Typ
+-- ***********************************************************************
+-- Mass Action Ord Typ: If provided then only orders of this type will be cancelled. If absent then
+-- all order types will be cancelled
+
 cme_globex_ilink3_sbe_v8_9.mass_action_ord_typ = {}
 
 -- Size: Mass Action Ord Typ
@@ -3914,12 +4193,15 @@ cme_globex_ilink3_sbe_v8_9.mass_action_ord_typ.dissect = function(buffer, offset
     display = "Mass Action Ord Typ: No Value"
   end
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_ord_typ, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_ord_typ, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Action Reject Reason
+-- ***********************************************************************
+-- Mass Action Reject Reason: Reason Order Mass Action Request was rejected. Required if Mass Action
+-- Response=0.
+
 cme_globex_ilink3_sbe_v8_9.mass_action_reject_reason = {}
 
 -- Size: Mass Action Reject Reason
@@ -3945,12 +4227,15 @@ cme_globex_ilink3_sbe_v8_9.mass_action_reject_reason.dissect = function(buffer, 
   local value = cme_globex_ilink3_sbe_v8_9.mass_action_reject_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_action_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_reject_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Action Report Id
+-- ***********************************************************************
+-- Mass Action Report Id: Unique ID of Order Mass Action Report as assigned by CME. If fragmented
+-- then all messages must have the same value.
+
 cme_globex_ilink3_sbe_v8_9.mass_action_report_id = {}
 
 -- Size: Mass Action Report Id
@@ -3971,12 +4256,15 @@ cme_globex_ilink3_sbe_v8_9.mass_action_report_id.dissect = function(buffer, offs
   local value = cme_globex_ilink3_sbe_v8_9.mass_action_report_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_action_report_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_report_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_report_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Action Response
+-- ***********************************************************************
+-- Mass Action Response: Specifies the action taken by CME when it received the Order Mass Action
+-- Request.
+
 cme_globex_ilink3_sbe_v8_9.mass_action_response = {}
 
 -- Size: Mass Action Response
@@ -4002,12 +4290,14 @@ cme_globex_ilink3_sbe_v8_9.mass_action_response.dissect = function(buffer, offse
   local value = cme_globex_ilink3_sbe_v8_9.mass_action_response.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_action_response.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_response, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_response, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Action Scope
+-- ***********************************************************************
+-- Mass Action Scope: Specifies the scope of the action
+
 cme_globex_ilink3_sbe_v8_9.mass_action_scope = {}
 
 -- Size: Mass Action Scope
@@ -4036,12 +4326,16 @@ cme_globex_ilink3_sbe_v8_9.mass_action_scope.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.mass_action_scope.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_action_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_scope, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_action_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Request Type
+-- ***********************************************************************
+-- Mass Cancel Request Type: If present — specifies the scope of the OrderMassActionRequest within
+-- the context of Session and Firm. If absent then all orders belonging to Session and Firm
+-- combination will be cancelled for specified MassActionScope
+
 cme_globex_ilink3_sbe_v8_9.mass_cancel_request_type = {}
 
 -- Size: Mass Cancel Request Type
@@ -4072,12 +4366,15 @@ cme_globex_ilink3_sbe_v8_9.mass_cancel_request_type.dissect = function(buffer, o
   local value = cme_globex_ilink3_sbe_v8_9.mass_cancel_request_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_cancel_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_cancel_request_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_cancel_request_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Tif
+-- ***********************************************************************
+-- Mass Cancel Tif: If provided then only orders with this qualifier will be cancelled. If absent
+-- then all Day and GT orders will be cancelled
+
 cme_globex_ilink3_sbe_v8_9.mass_cancel_tif = {}
 
 -- Size: Mass Cancel Tif
@@ -4111,12 +4408,15 @@ cme_globex_ilink3_sbe_v8_9.mass_cancel_tif.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.mass_cancel_tif.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_cancel_tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_cancel_tif, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_cancel_tif, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Status Req Id
+-- ***********************************************************************
+-- Mass Status Req Id: Unique ID of OrderMassStatusRequest as assigned by the customer and present
+-- in Execution Report as well
+
 cme_globex_ilink3_sbe_v8_9.mass_status_req_id = {}
 
 -- Size: Mass Status Req Id
@@ -4137,12 +4437,15 @@ cme_globex_ilink3_sbe_v8_9.mass_status_req_id.dissect = function(buffer, offset,
   local value = cme_globex_ilink3_sbe_v8_9.mass_status_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_status_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_status_req_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_status_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Status Req Id Optional
+-- ***********************************************************************
+-- Mass Status Req Id Optional: Unique ID of Order Mass Status Request as assigned by the client
+-- system
+
 cme_globex_ilink3_sbe_v8_9.mass_status_req_id_optional = {}
 
 -- Size: Mass Status Req Id Optional
@@ -4168,12 +4471,16 @@ cme_globex_ilink3_sbe_v8_9.mass_status_req_id_optional.dissect = function(buffer
   local value = cme_globex_ilink3_sbe_v8_9.mass_status_req_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_status_req_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_status_req_id_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_status_req_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Status Req Type
+-- ***********************************************************************
+-- Mass Status Req Type: Specifies the scope of the OrderMassStatusRequest within the context of
+-- working orders only. Status will be returned for all orders matching the criteria specified here
+-- for Session and Firm
+
 cme_globex_ilink3_sbe_v8_9.mass_status_req_type = {}
 
 -- Size: Mass Status Req Type
@@ -4201,12 +4508,16 @@ cme_globex_ilink3_sbe_v8_9.mass_status_req_type.dissect = function(buffer, offse
   local value = cme_globex_ilink3_sbe_v8_9.mass_status_req_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_status_req_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_status_req_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_status_req_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Status Tif
+-- ***********************************************************************
+-- Mass Status Tif: Specifies the scope of the OrderMassStatusRequest within the context of
+-- MassStatusRequestType (585) if present. Absence of this field is interpreted as Day, GTC and GTD.
+-- FAK is excluded since scope is limited to working orders only
+
 cme_globex_ilink3_sbe_v8_9.mass_status_tif = {}
 
 -- Size: Mass Status Tif
@@ -4243,12 +4554,14 @@ cme_globex_ilink3_sbe_v8_9.mass_status_tif.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.mass_status_tif.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mass_status_tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_status_tif, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_status_tif, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Date of maturity
+
 cme_globex_ilink3_sbe_v8_9.maturity_date = {}
 
 -- Size: Maturity Date
@@ -4274,12 +4587,15 @@ cme_globex_ilink3_sbe_v8_9.maturity_date.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.maturity_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Max No Of Substitutions
+-- ***********************************************************************
+-- Max No Of Substitutions: Max number of substitutions allowed. The value of 0 indicates that
+-- substitutions are not allowed.
+
 cme_globex_ilink3_sbe_v8_9.max_no_of_substitutions = {}
 
 -- Size: Max No Of Substitutions
@@ -4305,12 +4621,15 @@ cme_globex_ilink3_sbe_v8_9.max_no_of_substitutions.dissect = function(buffer, of
   local value = cme_globex_ilink3_sbe_v8_9.max_no_of_substitutions.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.max_no_of_substitutions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.max_no_of_substitutions, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.max_no_of_substitutions, range, value, display)
 
   return offset + length, value
 end
 
--- Md Trade Entry Id
+-- ***********************************************************************
+-- Md Trade Entry Id: Market Data Trade Entry ID. This identifier is assigned to all trades that
+-- take place for an instrument at a particular price level
+
 cme_globex_ilink3_sbe_v8_9.md_trade_entry_id = {}
 
 -- Size: Md Trade Entry Id
@@ -4331,12 +4650,16 @@ cme_globex_ilink3_sbe_v8_9.md_trade_entry_id.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.md_trade_entry_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.md_trade_entry_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.md_trade_entry_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.md_trade_entry_id, range, value, display)
 
   return offset + length, value
 end
 
--- Memo
+-- ***********************************************************************
+-- Memo: This general purpose text field could be mapped from iLink to Clearing STP for trades. Not
+-- available for use with the short format where PartyDetailsListRequestID not equal to FFFFFFFF.
+-- Available for use only with the long format where PartyDetailsListRequestID=FFFFFFFF
+
 cme_globex_ilink3_sbe_v8_9.memo = {}
 
 -- Size: Memo
@@ -4370,12 +4693,14 @@ cme_globex_ilink3_sbe_v8_9.memo.dissect = function(buffer, offset, packet, paren
 
   local display = cme_globex_ilink3_sbe_v8_9.memo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.memo, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.memo, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Length
+
 cme_globex_ilink3_sbe_v8_9.message_length = {}
 
 -- Size: Message Length
@@ -4396,12 +4721,14 @@ cme_globex_ilink3_sbe_v8_9.message_length.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.message_length.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.message_length, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum quantity of an order to be executed
+
 cme_globex_ilink3_sbe_v8_9.min_qty = {}
 
 -- Size: Min Qty
@@ -4427,12 +4754,16 @@ cme_globex_ilink3_sbe_v8_9.min_qty.dissect = function(buffer, offset, packet, pa
   local value = cme_globex_ilink3_sbe_v8_9.min_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.min_qty, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Mm Protection Reset
+-- ***********************************************************************
+-- Mm Protection Reset: When market maker protection is triggered CME will not accept any new quotes
+-- from the market maker for that product group until it receives a mass quote message with the
+-- MMProtectionReset flag set to true
+
 cme_globex_ilink3_sbe_v8_9.mm_protection_reset = {}
 
 -- Size: Mm Protection Reset
@@ -4458,12 +4789,14 @@ cme_globex_ilink3_sbe_v8_9.mm_protection_reset.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.mm_protection_reset.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.mm_protection_reset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mm_protection_reset, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mm_protection_reset, range, value, display)
 
   return offset + length, value
 end
 
--- Month
+-- ***********************************************************************
+-- Month: MM
+
 cme_globex_ilink3_sbe_v8_9.month = {}
 
 -- Size: Month
@@ -4489,12 +4822,14 @@ cme_globex_ilink3_sbe_v8_9.month.dissect = function(buffer, offset, packet, pare
   local value = cme_globex_ilink3_sbe_v8_9.month.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.month, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.month, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Count of how many messages have not been applied
+
 cme_globex_ilink3_sbe_v8_9.msg_count = {}
 
 -- Size: Msg Count
@@ -4515,12 +4850,14 @@ cme_globex_ilink3_sbe_v8_9.msg_count.dissect = function(buffer, offset, packet, 
   local value = cme_globex_ilink3_sbe_v8_9.msg_count.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.msg_count, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count 16
+-- ***********************************************************************
+-- Msg Count 16: Count of business messages requested
+
 cme_globex_ilink3_sbe_v8_9.msg_count_16 = {}
 
 -- Size: Msg Count 16
@@ -4541,12 +4878,14 @@ cme_globex_ilink3_sbe_v8_9.msg_count_16.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.msg_count_16.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.msg_count_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.msg_count_16, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.msg_count_16, range, value, display)
 
   return offset + length, value
 end
 
--- Next Seq No
+-- ***********************************************************************
+-- Next Seq No: Next expected message sequence number
+
 cme_globex_ilink3_sbe_v8_9.next_seq_no = {}
 
 -- Size: Next Seq No
@@ -4567,12 +4906,15 @@ cme_globex_ilink3_sbe_v8_9.next_seq_no.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.next_seq_no.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.next_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.next_seq_no, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.next_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- No Processed Entries
+-- ***********************************************************************
+-- No Processed Entries: Number of quotes that have been accepted from the corresponding inbound
+-- message
+
 cme_globex_ilink3_sbe_v8_9.no_processed_entries = {}
 
 -- Size: No Processed Entries
@@ -4593,12 +4935,15 @@ cme_globex_ilink3_sbe_v8_9.no_processed_entries.dissect = function(buffer, offse
   local value = cme_globex_ilink3_sbe_v8_9.no_processed_entries.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.no_processed_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.no_processed_entries, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.no_processed_entries, range, value, display)
 
   return offset + length, value
 end
 
--- No Processed Entries 32
+-- ***********************************************************************
+-- No Processed Entries 32: Number of quotes successfully cancelled (if in response to a Quote
+-- Cancel message)
+
 cme_globex_ilink3_sbe_v8_9.no_processed_entries_32 = {}
 
 -- Size: No Processed Entries 32
@@ -4619,12 +4964,14 @@ cme_globex_ilink3_sbe_v8_9.no_processed_entries_32.dissect = function(buffer, of
   local value = cme_globex_ilink3_sbe_v8_9.no_processed_entries_32.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.no_processed_entries_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.no_processed_entries_32, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.no_processed_entries_32, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 cme_globex_ilink3_sbe_v8_9.num_in_group = {}
 
 -- Size: Num In Group
@@ -4645,12 +4992,16 @@ cme_globex_ilink3_sbe_v8_9.num_in_group.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.num_in_group.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Px
+-- ***********************************************************************
+-- Offer Px: Offer price/rate. This goes together with offer size (tag 135). Note that either BidPx,
+-- OfferPx or both must be specified for a new quote. Resting quote can be cancelled by not
+-- providing either of these four parameters.
+
 cme_globex_ilink3_sbe_v8_9.offer_px = {}
 
 -- Size: Offer Px
@@ -4687,12 +5038,14 @@ cme_globex_ilink3_sbe_v8_9.offer_px.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.offer_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.offer_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.offer_px, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.offer_px, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size
+-- ***********************************************************************
+-- Offer Size: Quantity of offer. This goes together with offer price (tag 133).
+
 cme_globex_ilink3_sbe_v8_9.offer_size = {}
 
 -- Size: Offer Size
@@ -4718,12 +5071,16 @@ cme_globex_ilink3_sbe_v8_9.offer_size.dissect = function(buffer, offset, packet,
   local value = cme_globex_ilink3_sbe_v8_9.offer_size.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.offer_size, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Ofm Override
+-- ***********************************************************************
+-- Ofm Override: Flag indicating whether the order quantity stipulated on replace request should be
+-- entered into the market as stated without reduction for any fills that have occurred. Also once
+-- enabled in the order chain it cannot be disabled
+
 cme_globex_ilink3_sbe_v8_9.ofm_override = {}
 
 -- Size: Ofm Override
@@ -4749,12 +5106,14 @@ cme_globex_ilink3_sbe_v8_9.ofm_override.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.ofm_override.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.ofm_override.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ofm_override, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ofm_override, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Rej Reason
+-- ***********************************************************************
+-- Ord Rej Reason: Code to identify reason for order rejection
+
 cme_globex_ilink3_sbe_v8_9.ord_rej_reason = {}
 
 -- Size: Ord Rej Reason
@@ -4775,12 +5134,14 @@ cme_globex_ilink3_sbe_v8_9.ord_rej_reason.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.ord_rej_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.ord_rej_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ord_rej_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ord_rej_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Status
+-- ***********************************************************************
+-- Ord Status: Identifies status of order
+
 cme_globex_ilink3_sbe_v8_9.ord_status = {}
 
 -- Size: Ord Status
@@ -4842,12 +5203,15 @@ cme_globex_ilink3_sbe_v8_9.ord_status.dissect = function(buffer, offset, packet,
 
   local display = cme_globex_ilink3_sbe_v8_9.ord_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Status Req Id
+-- ***********************************************************************
+-- Ord Status Req Id: Used to uniquely identify a specific Order Status Request message. Echoed back
+-- on Execution Report as well
+
 cme_globex_ilink3_sbe_v8_9.ord_status_req_id = {}
 
 -- Size: Ord Status Req Id
@@ -4868,12 +5232,14 @@ cme_globex_ilink3_sbe_v8_9.ord_status_req_id.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.ord_status_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.ord_status_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_req_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Status Req Id Optional
+-- ***********************************************************************
+-- Ord Status Req Id Optional: Used to uniquely identify a specific Order Status Request message
+
 cme_globex_ilink3_sbe_v8_9.ord_status_req_id_optional = {}
 
 -- Size: Ord Status Req Id Optional
@@ -4899,12 +5265,16 @@ cme_globex_ilink3_sbe_v8_9.ord_status_req_id_optional.dissect = function(buffer,
   local value = cme_globex_ilink3_sbe_v8_9.ord_status_req_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.ord_status_req_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_req_id_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_req_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Status Req Type
+-- ***********************************************************************
+-- Ord Status Req Type: If present — specifies the scope of the OrderMassStatusRequest within the
+-- context of MassStatusRequestType (585) and Session and Firm for working orders only. Status will
+-- be returned for all orders matching the criteria specified here for Session and Firm combination
+
 cme_globex_ilink3_sbe_v8_9.ord_status_req_type = {}
 
 -- Size: Ord Status Req Type
@@ -4935,12 +5305,14 @@ cme_globex_ilink3_sbe_v8_9.ord_status_req_type.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.ord_status_req_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.ord_status_req_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_req_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_req_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Status Trd
+-- ***********************************************************************
+-- Ord Status Trd: Identifies status of order as partially filled or completely filled
+
 cme_globex_ilink3_sbe_v8_9.ord_status_trd = {}
 
 -- Size: Ord Status Trd
@@ -4966,12 +5338,14 @@ cme_globex_ilink3_sbe_v8_9.ord_status_trd.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.ord_status_trd.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.ord_status_trd.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_trd, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_trd, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Status Trd Cxl
+-- ***********************************************************************
+-- Ord Status Trd Cxl: Identifies status of order as trade cancellation or correction
+
 cme_globex_ilink3_sbe_v8_9.ord_status_trd_cxl = {}
 
 -- Size: Ord Status Trd Cxl
@@ -5009,12 +5383,14 @@ cme_globex_ilink3_sbe_v8_9.ord_status_trd_cxl.dissect = function(buffer, offset,
 
   local display = cme_globex_ilink3_sbe_v8_9.ord_status_trd_cxl.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_trd_cxl, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ord_status_trd_cxl, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type
+-- ***********************************************************************
+-- Ord Type: Order type
+
 cme_globex_ilink3_sbe_v8_9.ord_type = {}
 
 -- Size: Ord Type
@@ -5061,12 +5437,14 @@ cme_globex_ilink3_sbe_v8_9.ord_type.dissect = function(buffer, offset, packet, p
 
   local display = cme_globex_ilink3_sbe_v8_9.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ord_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type Optional
+-- ***********************************************************************
+-- Ord Type Optional: Order type.
+
 cme_globex_ilink3_sbe_v8_9.ord_type_optional = {}
 
 -- Size: Ord Type Optional
@@ -5115,12 +5493,15 @@ cme_globex_ilink3_sbe_v8_9.ord_type_optional.dissect = function(buffer, offset, 
     display = "Ord Type Optional: No Value"
   end
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ord_type_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ord_type_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Order Event Exec Id
+-- ***********************************************************************
+-- Order Event Exec Id: This is a unique ID which ties together a specific fill between two orders;
+-- It will be unique per instrument per day
+
 cme_globex_ilink3_sbe_v8_9.order_event_exec_id = {}
 
 -- Size: Order Event Exec Id
@@ -5141,12 +5522,14 @@ cme_globex_ilink3_sbe_v8_9.order_event_exec_id.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.order_event_exec_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.order_event_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_exec_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Event Px
+-- ***********************************************************************
+-- Order Event Px: Refers to the fill price; same as LastPx (Tag 31)
+
 cme_globex_ilink3_sbe_v8_9.order_event_px = {}
 
 -- Size: Order Event Px
@@ -5173,12 +5556,14 @@ cme_globex_ilink3_sbe_v8_9.order_event_px.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.order_event_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.order_event_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_px, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_px, range, value, display)
 
   return offset + length, value
 end
 
--- Order Event Qty
+-- ***********************************************************************
+-- Order Event Qty: Refers to the specific fill quantity between this order and the opposite order
+
 cme_globex_ilink3_sbe_v8_9.order_event_qty = {}
 
 -- Size: Order Event Qty
@@ -5199,12 +5584,14 @@ cme_globex_ilink3_sbe_v8_9.order_event_qty.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.order_event_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.order_event_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_qty, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Event Reason
+-- ***********************************************************************
+-- Order Event Reason: Action that caused the event to ocurr. 100=Binary Trade Reporting
+
 cme_globex_ilink3_sbe_v8_9.order_event_reason = {}
 
 -- Size: Order Event Reason
@@ -5225,12 +5612,15 @@ cme_globex_ilink3_sbe_v8_9.order_event_reason.dissect = function(buffer, offset,
   local value = cme_globex_ilink3_sbe_v8_9.order_event_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.order_event_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Order Event Text
+-- ***********************************************************************
+-- Order Event Text: Will not be present for BrokerTec US; Will be populated with the firm ID of the
+-- opposite order for BrokerTec EU bilateral trades
+
 cme_globex_ilink3_sbe_v8_9.order_event_text = {}
 
 -- Size: Order Event Text
@@ -5264,12 +5654,14 @@ cme_globex_ilink3_sbe_v8_9.order_event_text.dissect = function(buffer, offset, p
 
   local display = cme_globex_ilink3_sbe_v8_9.order_event_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_text, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_text, range, value, display)
 
   return offset + length, value
 end
 
--- Order Event Type
+-- ***********************************************************************
+-- Order Event Type: The type of event affecting an order
+
 cme_globex_ilink3_sbe_v8_9.order_event_type = {}
 
 -- Size: Order Event Type
@@ -5300,12 +5692,15 @@ cme_globex_ilink3_sbe_v8_9.order_event_type.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.order_event_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.order_event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_event_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier for order as assigned by the exchange. Uniqueness is guaranteed
+-- within a single trading day across all instruments.
+
 cme_globex_ilink3_sbe_v8_9.order_id = {}
 
 -- Size: Order Id
@@ -5326,12 +5721,15 @@ cme_globex_ilink3_sbe_v8_9.order_id.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.order_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id Optional
+-- ***********************************************************************
+-- Order Id Optional: Unique identifier for order as assigned by the exchange. Uniqueness is
+-- guaranteed within a single trading day across all instruments.
+
 cme_globex_ilink3_sbe_v8_9.order_id_optional = {}
 
 -- Size: Order Id Optional
@@ -5357,12 +5755,14 @@ cme_globex_ilink3_sbe_v8_9.order_id_optional.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.order_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.order_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_id_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Number of shares or contracts ordered
+
 cme_globex_ilink3_sbe_v8_9.order_qty = {}
 
 -- Size: Order Qty
@@ -5383,12 +5783,14 @@ cme_globex_ilink3_sbe_v8_9.order_qty.dissect = function(buffer, offset, packet, 
   local value = cme_globex_ilink3_sbe_v8_9.order_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_qty, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty Optional
+-- ***********************************************************************
+-- Order Qty Optional: RFQ quantity
+
 cme_globex_ilink3_sbe_v8_9.order_qty_optional = {}
 
 -- Size: Order Qty Optional
@@ -5414,12 +5816,15 @@ cme_globex_ilink3_sbe_v8_9.order_qty_optional.dissect = function(buffer, offset,
   local value = cme_globex_ilink3_sbe_v8_9.order_qty_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.order_qty_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_qty_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_qty_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Order Request Id
+-- ***********************************************************************
+-- Order Request Id: Use OrderRequestID to identify a request to enter, modify or delete an order
+-- and echo the value on the ExecutionReport representing the response
+
 cme_globex_ilink3_sbe_v8_9.order_request_id = {}
 
 -- Size: Order Request Id
@@ -5440,12 +5845,15 @@ cme_globex_ilink3_sbe_v8_9.order_request_id.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.order_request_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.order_request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_request_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Order User
+-- ***********************************************************************
+-- Orig Order User: Represents the original sender comp for whom orders or quotes are to be
+-- cancelled
+
 cme_globex_ilink3_sbe_v8_9.orig_order_user = {}
 
 -- Size: Orig Order User
@@ -5479,12 +5887,14 @@ cme_globex_ilink3_sbe_v8_9.orig_order_user.dissect = function(buffer, offset, pa
 
   local display = cme_globex_ilink3_sbe_v8_9.orig_order_user.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.orig_order_user, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.orig_order_user, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Secondary Execution Id
+-- ***********************************************************************
+-- Orig Secondary Execution Id: Unique identifier of the fill which is being corrected
+
 cme_globex_ilink3_sbe_v8_9.orig_secondary_execution_id = {}
 
 -- Size: Orig Secondary Execution Id
@@ -5510,12 +5920,14 @@ cme_globex_ilink3_sbe_v8_9.orig_secondary_execution_id.dissect = function(buffer
   local value = cme_globex_ilink3_sbe_v8_9.orig_secondary_execution_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.orig_secondary_execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.orig_secondary_execution_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.orig_secondary_execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Side Trade Id
+-- ***********************************************************************
+-- Orig Side Trade Id: Refers back to the unique ID assigned to the corrected trade
+
 cme_globex_ilink3_sbe_v8_9.orig_side_trade_id = {}
 
 -- Size: Orig Side Trade Id
@@ -5541,12 +5953,14 @@ cme_globex_ilink3_sbe_v8_9.orig_side_trade_id.dissect = function(buffer, offset,
   local value = cme_globex_ilink3_sbe_v8_9.orig_side_trade_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.orig_side_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.orig_side_trade_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.orig_side_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- OrigClOrdId
+-- ***********************************************************************
+-- OrigClOrdId: Contains the ClOrd of the cancelled order
+
 cme_globex_ilink3_sbe_v8_9.origclordid = {}
 
 -- Size: OrigClOrdId
@@ -5580,12 +5994,15 @@ cme_globex_ilink3_sbe_v8_9.origclordid.dissect = function(buffer, offset, packet
 
   local display = cme_globex_ilink3_sbe_v8_9.origclordid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.origclordid, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.origclordid, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Event Exec Id
+-- ***********************************************************************
+-- Original Order Event Exec Id: Contains the previous OrderEventExecID value (Tag 1797) of the
+-- trade being adjusted or busted
+
 cme_globex_ilink3_sbe_v8_9.original_order_event_exec_id = {}
 
 -- Size: Original Order Event Exec Id
@@ -5611,12 +6028,14 @@ cme_globex_ilink3_sbe_v8_9.original_order_event_exec_id.dissect = function(buffe
   local value = cme_globex_ilink3_sbe_v8_9.original_order_event_exec_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.original_order_event_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.original_order_event_exec_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.original_order_event_exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ownership
+-- ***********************************************************************
+-- Ownership: Specifies the owner of the work up private phase
+
 cme_globex_ilink3_sbe_v8_9.ownership = {}
 
 -- Size: Ownership
@@ -5637,12 +6056,14 @@ cme_globex_ilink3_sbe_v8_9.ownership.dissect = function(buffer, offset, packet, 
   local value = cme_globex_ilink3_sbe_v8_9.ownership.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.ownership.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ownership, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ownership, range, value, display)
 
   return offset + length, value
 end
 
--- Party Detail Definition Status
+-- ***********************************************************************
+-- Party Detail Definition Status: Status of party detail definition for one party
+
 cme_globex_ilink3_sbe_v8_9.party_detail_definition_status = {}
 
 -- Size: Party Detail Definition Status
@@ -5663,12 +6084,14 @@ cme_globex_ilink3_sbe_v8_9.party_detail_definition_status.dissect = function(buf
   local value = cme_globex_ilink3_sbe_v8_9.party_detail_definition_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.party_detail_definition_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_detail_definition_status, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_detail_definition_status, range, value, display)
 
   return offset + length, value
 end
 
--- Party Detail Id
+-- ***********************************************************************
+-- Party Detail Id: The identification of the party. Required when NoPartyDetails, tag 1671 is not 0
+
 cme_globex_ilink3_sbe_v8_9.party_detail_id = {}
 
 -- Size: Party Detail Id
@@ -5702,12 +6125,14 @@ cme_globex_ilink3_sbe_v8_9.party_detail_id.dissect = function(buffer, offset, pa
 
   local display = cme_globex_ilink3_sbe_v8_9.party_detail_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_detail_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_detail_id, range, value, display)
 
   return offset + length, value
 end
 
--- Party Detail Request Status
+-- ***********************************************************************
+-- Party Detail Request Status: Status of party details definition request
+
 cme_globex_ilink3_sbe_v8_9.party_detail_request_status = {}
 
 -- Size: Party Detail Request Status
@@ -5728,12 +6153,14 @@ cme_globex_ilink3_sbe_v8_9.party_detail_request_status.dissect = function(buffer
   local value = cme_globex_ilink3_sbe_v8_9.party_detail_request_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.party_detail_request_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_detail_request_status, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_detail_request_status, range, value, display)
 
   return offset + length, value
 end
 
--- Party Detail Role
+-- ***********************************************************************
+-- Party Detail Role: Identifies the type of PartyDetailID. Required when NoPartyDetails is not 0
+
 cme_globex_ilink3_sbe_v8_9.party_detail_role = {}
 
 -- Size: Party Detail Role
@@ -5762,12 +6189,15 @@ cme_globex_ilink3_sbe_v8_9.party_detail_role.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.party_detail_role.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.party_detail_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_detail_role, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_detail_role, range, value, display)
 
   return offset + length, value
 end
 
--- Party Details List Report Id
+-- ***********************************************************************
+-- Party Details List Report Id: Refers to the unique identifier of the
+-- PartyDetailsListRequest(35=CF) message used to request this PartyDetailsListReport
+
 cme_globex_ilink3_sbe_v8_9.party_details_list_report_id = {}
 
 -- Size: Party Details List Report Id
@@ -5788,12 +6218,15 @@ cme_globex_ilink3_sbe_v8_9.party_details_list_report_id.dissect = function(buffe
   local value = cme_globex_ilink3_sbe_v8_9.party_details_list_report_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.party_details_list_report_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_report_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_report_id, range, value, display)
 
   return offset + length, value
 end
 
--- Party Details List Req Id
+-- ***********************************************************************
+-- Party Details List Req Id: Refers to the ID of the related PartyDetailsDefinitionRequest message
+-- which will logically be tied to this message
+
 cme_globex_ilink3_sbe_v8_9.party_details_list_req_id = {}
 
 -- Size: Party Details List Req Id
@@ -5814,12 +6247,15 @@ cme_globex_ilink3_sbe_v8_9.party_details_list_req_id.dissect = function(buffer, 
   local value = cme_globex_ilink3_sbe_v8_9.party_details_list_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.party_details_list_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_req_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Party Details List Req Id Optional
+-- ***********************************************************************
+-- Party Details List Req Id Optional: Refers to the ID of the related PartyDetailsDefinitionRequest
+-- message which will logically be tied to this message
+
 cme_globex_ilink3_sbe_v8_9.party_details_list_req_id_optional = {}
 
 -- Size: Party Details List Req Id Optional
@@ -5845,12 +6281,15 @@ cme_globex_ilink3_sbe_v8_9.party_details_list_req_id_optional.dissect = function
   local value = cme_globex_ilink3_sbe_v8_9.party_details_list_req_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.party_details_list_req_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_req_id_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_req_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Party Id
+-- ***********************************************************************
+-- Party Id: Required if NoPartyIDs(453) is greater than 0. Identification of the
+-- PartyDetailsListRequestID of PartyDetailsDefinitionRequestAck
+
 cme_globex_ilink3_sbe_v8_9.party_id = {}
 
 -- Size: Party Id
@@ -5871,12 +6310,15 @@ cme_globex_ilink3_sbe_v8_9.party_id.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.party_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.party_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_id, range, value, display)
 
   return offset + length, value
 end
 
--- Party Id Source
+-- ***********************************************************************
+-- Party Id Source: Required if NoPartyIDs(453) is greater than 0. Used to identify classification
+-- source. Constant value
+
 cme_globex_ilink3_sbe_v8_9.party_id_source = {}
 
 -- Size: Party Id Source
@@ -5907,12 +6349,14 @@ cme_globex_ilink3_sbe_v8_9.party_id_source.dissect = function(buffer, offset, pa
 
   local display = cme_globex_ilink3_sbe_v8_9.party_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_id_source, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Party Role
+-- ***********************************************************************
+-- Party Role: Required if NoPartyIDs(453) is greater than 0. Identifies the type of PartyID(448)
+
 cme_globex_ilink3_sbe_v8_9.party_role = {}
 
 -- Size: Party Role
@@ -5933,12 +6377,16 @@ cme_globex_ilink3_sbe_v8_9.party_role.dissect = function(buffer, offset, packet,
   local value = cme_globex_ilink3_sbe_v8_9.party_role.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.party_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_role, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_role, range, value, display)
 
   return offset + length, value
 end
 
--- Poss Retrans Flag
+-- ***********************************************************************
+-- Poss Retrans Flag: Flags message as possible retransmission. This will convey whether a message
+-- is an original transmission or duplicate in response to RetransmissionRequest. This will become
+-- pertinent when original messages get interleaved with Retransmission responses
+
 cme_globex_ilink3_sbe_v8_9.poss_retrans_flag = {}
 
 -- Size: Poss Retrans Flag
@@ -5964,12 +6412,14 @@ cme_globex_ilink3_sbe_v8_9.poss_retrans_flag.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.poss_retrans_flag.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.poss_retrans_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.poss_retrans_flag, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.poss_retrans_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Seq No
+-- ***********************************************************************
+-- Previous Seq No: Refers to the SeqNum sent in the previous message before this one from CME
+
 cme_globex_ilink3_sbe_v8_9.previous_seq_no = {}
 
 -- Size: Previous Seq No
@@ -5990,12 +6440,14 @@ cme_globex_ilink3_sbe_v8_9.previous_seq_no.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.previous_seq_no.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.previous_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.previous_seq_no, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.previous_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Uuid
+-- ***********************************************************************
+-- Previous Uuid: Refers to the UUID sent in the previous message before this one from CME
+
 cme_globex_ilink3_sbe_v8_9.previous_uuid = {}
 
 -- Size: Previous Uuid
@@ -6016,12 +6468,14 @@ cme_globex_ilink3_sbe_v8_9.previous_uuid.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.previous_uuid.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.previous_uuid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.previous_uuid, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.previous_uuid, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price per share or contract
+
 cme_globex_ilink3_sbe_v8_9.price = {}
 
 -- Size: Price
@@ -6048,12 +6502,15 @@ cme_globex_ilink3_sbe_v8_9.price.dissect = function(buffer, offset, packet, pare
   local value = cme_globex_ilink3_sbe_v8_9.price.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.price, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Optional
+-- ***********************************************************************
+-- Price Optional: Price per share or contract. Conditionally required if the order type requires a
+-- price (not market orders).
+
 cme_globex_ilink3_sbe_v8_9.price_optional = {}
 
 -- Size: Price Optional
@@ -6090,12 +6547,16 @@ cme_globex_ilink3_sbe_v8_9.price_optional.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.price_optional.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.price_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.price_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.price_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Indicator
+-- ***********************************************************************
+-- Priority Indicator: This field is being added to report whether incoming new order/cancel replace
+-- entered the book or subsequently rests on the book with either large or standard order size
+-- priority
+
 cme_globex_ilink3_sbe_v8_9.priority_indicator = {}
 
 -- Size: Priority Indicator
@@ -6121,12 +6582,14 @@ cme_globex_ilink3_sbe_v8_9.priority_indicator.dissect = function(buffer, offset,
   local value = cme_globex_ilink3_sbe_v8_9.priority_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.priority_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.priority_indicator, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.priority_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Ack Status
+-- ***********************************************************************
+-- Quote Ack Status: Identifies the status of the quote acknowledgement.
+
 cme_globex_ilink3_sbe_v8_9.quote_ack_status = {}
 
 -- Size: Quote Ack Status
@@ -6152,12 +6615,15 @@ cme_globex_ilink3_sbe_v8_9.quote_ack_status.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.quote_ack_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_ack_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_ack_status, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_ack_status, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Cancel Type
+-- ***********************************************************************
+-- Quote Cancel Type: Identifies the type of Quote Cancel. A working quote can be cancelled by
+-- providing either it's instrument, instrument group or by cancelling all.
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_type = {}
 
 -- Size: Quote Cancel Type
@@ -6185,12 +6651,15 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_type.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.quote_cancel_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_type, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Cxl Status
+-- ***********************************************************************
+-- Quote Cxl Status: Identifies the type of Quote Cancel. A working quote can be cancelled by
+-- providing either it's instrument, quote set, product group, or by cancelling all
+
 cme_globex_ilink3_sbe_v8_9.quote_cxl_status = {}
 
 -- Size: Quote Cxl Status
@@ -6219,12 +6688,15 @@ cme_globex_ilink3_sbe_v8_9.quote_cxl_status.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.quote_cxl_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_cxl_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cxl_status, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cxl_status, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Entry Control
+-- ***********************************************************************
+-- Quote Entry Control: Optional field that allows market makers to block new entries or unblock
+-- previously set block. Value is echoed back from inbound customer request
+
 cme_globex_ilink3_sbe_v8_9.quote_entry_control = {}
 
 -- Size: Quote Entry Control
@@ -6255,12 +6727,16 @@ cme_globex_ilink3_sbe_v8_9.quote_entry_control.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.quote_entry_control.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_entry_control.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_control, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_control, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Entry Id
+-- ***********************************************************************
+-- Quote Entry Id: Unique identifier for a quote. The QuoteEntryID stays with the quote as a static
+-- identifier even if the quote is updated. For fills this value is transposed into client order ID
+-- (tag 11)
+
 cme_globex_ilink3_sbe_v8_9.quote_entry_id = {}
 
 -- Size: Quote Entry Id
@@ -6281,12 +6757,16 @@ cme_globex_ilink3_sbe_v8_9.quote_entry_id.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.quote_entry_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_entry_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Entry Open
+-- ***********************************************************************
+-- Quote Entry Open: A boolean value indicating if new quotes should be rejected for the sender comp
+-- for whom quotes are being cancelled on behalf; also to be used to reset such a block on mass
+-- quotes being sent by the blocked sender comp
+
 cme_globex_ilink3_sbe_v8_9.quote_entry_open = {}
 
 -- Size: Quote Entry Open
@@ -6317,12 +6797,14 @@ cme_globex_ilink3_sbe_v8_9.quote_entry_open.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.quote_entry_open.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_entry_open.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_open, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_open, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Entry Reject Reason
+-- ***********************************************************************
+-- Quote Entry Reject Reason: Reason (error code) quote has been rejected
+
 cme_globex_ilink3_sbe_v8_9.quote_entry_reject_reason = {}
 
 -- Size: Quote Entry Reject Reason
@@ -6343,12 +6825,14 @@ cme_globex_ilink3_sbe_v8_9.quote_entry_reject_reason.dissect = function(buffer, 
   local value = cme_globex_ilink3_sbe_v8_9.quote_entry_reject_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_entry_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_reject_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Entry Reject Reason Optional
+-- ***********************************************************************
+-- Quote Entry Reject Reason Optional: Reason provided for requested quote entries that are rejected
+
 cme_globex_ilink3_sbe_v8_9.quote_entry_reject_reason_optional = {}
 
 -- Size: Quote Entry Reject Reason Optional
@@ -6374,12 +6858,14 @@ cme_globex_ilink3_sbe_v8_9.quote_entry_reject_reason_optional.dissect = function
   local value = cme_globex_ilink3_sbe_v8_9.quote_entry_reject_reason_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_entry_reject_reason_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_reject_reason_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entry_reject_reason_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Error Code
+-- ***********************************************************************
+-- Quote Error Code: Reason (error code) quote set cancel has been rejected.
+
 cme_globex_ilink3_sbe_v8_9.quote_error_code = {}
 
 -- Size: Quote Error Code
@@ -6400,12 +6886,14 @@ cme_globex_ilink3_sbe_v8_9.quote_error_code.dissect = function(buffer, offset, p
   local value = cme_globex_ilink3_sbe_v8_9.quote_error_code.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_error_code, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_error_code, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Id
+-- ***********************************************************************
+-- Quote Id: Unique identifier for mass quote populated by the client system
+
 cme_globex_ilink3_sbe_v8_9.quote_id = {}
 
 -- Size: Quote Id
@@ -6426,12 +6914,16 @@ cme_globex_ilink3_sbe_v8_9.quote_id.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.quote_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Reject Reason
+-- ***********************************************************************
+-- Quote Reject Reason: Contains reason (error code) the corresponding MassQuote message has been
+-- rejected. When this tag is returned, all quotes in the corresponding Mass Quote message are
+-- rejected.
+
 cme_globex_ilink3_sbe_v8_9.quote_reject_reason = {}
 
 -- Size: Quote Reject Reason
@@ -6457,12 +6949,14 @@ cme_globex_ilink3_sbe_v8_9.quote_reject_reason.dissect = function(buffer, offset
   local value = cme_globex_ilink3_sbe_v8_9.quote_reject_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_reject_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Req Id
+-- ***********************************************************************
+-- Quote Req Id: Unique identifier for quote request message
+
 cme_globex_ilink3_sbe_v8_9.quote_req_id = {}
 
 -- Size: Quote Req Id
@@ -6483,12 +6977,14 @@ cme_globex_ilink3_sbe_v8_9.quote_req_id.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.quote_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_req_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Req Id Optional
+-- ***********************************************************************
+-- Quote Req Id Optional: Unique identifier for quote request being responded to
+
 cme_globex_ilink3_sbe_v8_9.quote_req_id_optional = {}
 
 -- Size: Quote Req Id Optional
@@ -6514,12 +7010,14 @@ cme_globex_ilink3_sbe_v8_9.quote_req_id_optional.dissect = function(buffer, offs
   local value = cme_globex_ilink3_sbe_v8_9.quote_req_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_req_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_req_id_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_req_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Set Id
+-- ***********************************************************************
+-- Quote Set Id: Unique id for the Quote Set
+
 cme_globex_ilink3_sbe_v8_9.quote_set_id = {}
 
 -- Size: Quote Set Id
@@ -6540,12 +7038,14 @@ cme_globex_ilink3_sbe_v8_9.quote_set_id.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.quote_set_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_set_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_set_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_set_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Side
+
 cme_globex_ilink3_sbe_v8_9.quote_side = {}
 
 -- Size: Quote Side
@@ -6571,12 +7071,14 @@ cme_globex_ilink3_sbe_v8_9.quote_side.dissect = function(buffer, offset, packet,
   local value = cme_globex_ilink3_sbe_v8_9.quote_side.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_side, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_side, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Type
+-- ***********************************************************************
+-- Quote Type: Type of quote requested
+
 cme_globex_ilink3_sbe_v8_9.quote_type = {}
 
 -- Size: Quote Type
@@ -6604,12 +7106,14 @@ cme_globex_ilink3_sbe_v8_9.quote_type.dissect = function(buffer, offset, packet,
   local value = cme_globex_ilink3_sbe_v8_9.quote_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.quote_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reject reason details
+
 cme_globex_ilink3_sbe_v8_9.reason = {}
 
 -- Size: Reason
@@ -6643,12 +7147,14 @@ cme_globex_ilink3_sbe_v8_9.reason.dissect = function(buffer, offset, packet, par
 
   local display = cme_globex_ilink3_sbe_v8_9.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Msg Type
+-- ***********************************************************************
+-- Ref Msg Type: The MsgType of the FIX message being referenced.
+
 cme_globex_ilink3_sbe_v8_9.ref_msg_type = {}
 
 -- Size: Ref Msg Type
@@ -6682,12 +7188,14 @@ cme_globex_ilink3_sbe_v8_9.ref_msg_type.dissect = function(buffer, offset, packe
 
   local display = cme_globex_ilink3_sbe_v8_9.ref_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ref_msg_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ref_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Seq Num
+-- ***********************************************************************
+-- Ref Seq Num: Tag 9726 - SeqNum of the rejected message
+
 cme_globex_ilink3_sbe_v8_9.ref_seq_num = {}
 
 -- Size: Ref Seq Num
@@ -6713,12 +7221,14 @@ cme_globex_ilink3_sbe_v8_9.ref_seq_num.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.ref_seq_num.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.ref_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ref_seq_num, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ref_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Tag Id
+-- ***********************************************************************
+-- Ref Tag Id: The tag number of the FIX/FIXP field being referenced which is invalid
+
 cme_globex_ilink3_sbe_v8_9.ref_tag_id = {}
 
 -- Size: Ref Tag Id
@@ -6744,12 +7254,14 @@ cme_globex_ilink3_sbe_v8_9.ref_tag_id.dissect = function(buffer, offset, packet,
   local value = cme_globex_ilink3_sbe_v8_9.ref_tag_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.ref_tag_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ref_tag_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ref_tag_id, range, value, display)
 
   return offset + length, value
 end
 
--- Request Result
+-- ***********************************************************************
+-- Request Result: Status of party details list request
+
 cme_globex_ilink3_sbe_v8_9.request_result = {}
 
 -- Size: Request Result
@@ -6777,12 +7289,16 @@ cme_globex_ilink3_sbe_v8_9.request_result.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.request_result.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.request_result.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.request_result, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.request_result, range, value, display)
 
   return offset + length, value
 end
 
--- Request Time
+-- ***********************************************************************
+-- Request Time: Information carried on a response to convey the time (UTC) when the request was
+-- received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX
+-- epoch with microsecond precision
+
 cme_globex_ilink3_sbe_v8_9.request_time = {}
 
 -- Size: Request Time
@@ -6803,12 +7319,15 @@ cme_globex_ilink3_sbe_v8_9.request_time.dissect = function(buffer, offset, packe
   local value = cme_globex_ilink3_sbe_v8_9.request_time.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.request_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.request_time, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.request_time, range, value, display)
 
   return offset + length, value
 end
 
--- Request Timestamp
+-- ***********************************************************************
+-- Request Timestamp: Time of request; recommended to use timestamp as number of nanoseconds since
+-- epoch (Jan 1, 1970)
+
 cme_globex_ilink3_sbe_v8_9.request_timestamp = {}
 
 -- Size: Request Timestamp
@@ -6829,12 +7348,15 @@ cme_globex_ilink3_sbe_v8_9.request_timestamp.dissect = function(buffer, offset, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Requesting Party Id
+-- ***********************************************************************
+-- Requesting Party Id: Party identifier for the requesting party. Required when
+-- NoRequestingPartyIDs(1657) is greater than 0
+
 cme_globex_ilink3_sbe_v8_9.requesting_party_id = {}
 
 -- Size: Requesting Party Id
@@ -6868,12 +7390,15 @@ cme_globex_ilink3_sbe_v8_9.requesting_party_id.dissect = function(buffer, offset
 
   local display = cme_globex_ilink3_sbe_v8_9.requesting_party_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_id, range, value, display)
 
   return offset + length, value
 end
 
--- Requesting Party Id Source
+-- ***********************************************************************
+-- Requesting Party Id Source: Identifies the source of the RequestingPartyID(1658) value. Required
+-- when NoRequestingPartyIDs(1657) is greater than 0. Constant value
+
 cme_globex_ilink3_sbe_v8_9.requesting_party_id_source = {}
 
 -- Size: Requesting Party Id Source
@@ -6904,12 +7429,15 @@ cme_globex_ilink3_sbe_v8_9.requesting_party_id_source.dissect = function(buffer,
 
   local display = cme_globex_ilink3_sbe_v8_9.requesting_party_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_id_source, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Requesting Party Role
+-- ***********************************************************************
+-- Requesting Party Role: Identifies the type or role of the RequestingPartyID(1658) specified.
+-- Constant value
+
 cme_globex_ilink3_sbe_v8_9.requesting_party_role = {}
 
 -- Size: Requesting Party Role
@@ -6940,12 +7468,16 @@ cme_globex_ilink3_sbe_v8_9.requesting_party_role.dissect = function(buffer, offs
 
   local display = cme_globex_ilink3_sbe_v8_9.requesting_party_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_role, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_role, range, value, display)
 
   return offset + length, value
 end
 
--- Reservation Price
+-- ***********************************************************************
+-- Reservation Price: This field specifies the highest (for a buy) or lowest (for a sell) price at
+-- which the order may trade. This price must be better than the limit price and should be multiple
+-- of reservation price tick
+
 cme_globex_ilink3_sbe_v8_9.reservation_price = {}
 
 -- Size: Reservation Price
@@ -6982,12 +7514,14 @@ cme_globex_ilink3_sbe_v8_9.reservation_price.dissect = function(buffer, offset, 
   local value = cme_globex_ilink3_sbe_v8_9.reservation_price.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.reservation_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.reservation_price, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.reservation_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 60
+-- ***********************************************************************
+-- Reserved 60: Reserved for future use
+
 cme_globex_ilink3_sbe_v8_9.reserved_60 = {}
 
 -- Size: Reserved 60
@@ -7021,12 +7555,14 @@ cme_globex_ilink3_sbe_v8_9.reserved_60.dissect = function(buffer, offset, packet
 
   local display = cme_globex_ilink3_sbe_v8_9.reserved_60.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.reserved_60, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.reserved_60, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rfq Side
+
 cme_globex_ilink3_sbe_v8_9.rfq_side = {}
 
 -- Size: Rfq Side
@@ -7060,12 +7596,14 @@ cme_globex_ilink3_sbe_v8_9.rfq_side.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.rfq_side.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.rfq_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.rfq_side, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.rfq_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Schema Id
+
 cme_globex_ilink3_sbe_v8_9.schema_id = {}
 
 -- Size: Schema Id
@@ -7090,12 +7628,15 @@ cme_globex_ilink3_sbe_v8_9.schema_id.dissect = function(buffer, offset, packet, 
   local value = cme_globex_ilink3_sbe_v8_9.schema_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.schema_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sec Exec Id
+-- ***********************************************************************
+-- Sec Exec Id: Unique identifier that allows linking id spread summary fill notice with leg fill
+-- notice and trade cancel messages
+
 cme_globex_ilink3_sbe_v8_9.sec_exec_id = {}
 
 -- Size: Sec Exec Id
@@ -7116,12 +7657,14 @@ cme_globex_ilink3_sbe_v8_9.sec_exec_id.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.sec_exec_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.sec_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.sec_exec_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.sec_exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Secret Key Secure Id Expiration
+-- ***********************************************************************
+-- Secret Key Secure Id Expiration: This indicates in how many days the HMAC secret key will expire
+
 cme_globex_ilink3_sbe_v8_9.secret_key_secure_id_expiration = {}
 
 -- Size: Secret Key Secure Id Expiration
@@ -7147,12 +7690,16 @@ cme_globex_ilink3_sbe_v8_9.secret_key_secure_id_expiration.dissect = function(bu
   local value = cme_globex_ilink3_sbe_v8_9.secret_key_secure_id_expiration.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.secret_key_secure_id_expiration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.secret_key_secure_id_expiration, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.secret_key_secure_id_expiration, range, value, display)
 
   return offset + length, value
 end
 
--- Security Group
+-- ***********************************************************************
+-- Security Group: Specifies the Product Group for which working orders should be cancelled.
+-- Conditionally required if MassActionScope="Product Group" (Tag1374=10). Will be ignored if
+-- present for any other criteria specified in MassActionScope besides Product Group
+
 cme_globex_ilink3_sbe_v8_9.security_group = {}
 
 -- Size: Security Group
@@ -7186,12 +7733,15 @@ cme_globex_ilink3_sbe_v8_9.security_group.dissect = function(buffer, offset, pac
 
   local display = cme_globex_ilink3_sbe_v8_9.security_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_group, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_group, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Security ID as defined by CME. For the security ID list, see the security definition
+-- messages
+
 cme_globex_ilink3_sbe_v8_9.security_id = {}
 
 -- Size: Security Id
@@ -7212,12 +7762,15 @@ cme_globex_ilink3_sbe_v8_9.security_id.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.security_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Optional
+-- ***********************************************************************
+-- Security Id Optional: Conditionally required if MassActionScope="Instrument" (Tag 1374=1). Will
+-- be ignored if present for any other criteria specified in MassActionScope besides Instrument
+
 cme_globex_ilink3_sbe_v8_9.security_id_optional = {}
 
 -- Size: Security Id Optional
@@ -7243,12 +7796,15 @@ cme_globex_ilink3_sbe_v8_9.security_id_optional.dissect = function(buffer, offse
   local value = cme_globex_ilink3_sbe_v8_9.security_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.security_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_id_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Security Req Id
+-- ***********************************************************************
+-- Security Req Id: Unique identifier for a security definition request. It is incumbent on the
+-- market participant to maintain uniqueness
+
 cme_globex_ilink3_sbe_v8_9.security_req_id = {}
 
 -- Size: Security Req Id
@@ -7269,12 +7825,14 @@ cme_globex_ilink3_sbe_v8_9.security_req_id.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.security_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.security_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_req_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Response Id
+-- ***********************************************************************
+-- Security Response Id: Unique ID of a SecurityDefinition message
+
 cme_globex_ilink3_sbe_v8_9.security_response_id = {}
 
 -- Size: Security Response Id
@@ -7295,12 +7853,14 @@ cme_globex_ilink3_sbe_v8_9.security_response_id.dissect = function(buffer, offse
   local value = cme_globex_ilink3_sbe_v8_9.security_response_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.security_response_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_response_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_response_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Response Type
+-- ***********************************************************************
+-- Security Response Type: Type of security definition message response.
+
 cme_globex_ilink3_sbe_v8_9.security_response_type = {}
 
 -- Size: Security Response Type
@@ -7327,12 +7887,14 @@ cme_globex_ilink3_sbe_v8_9.security_response_type.dissect = function(buffer, off
   local value = cme_globex_ilink3_sbe_v8_9.security_response_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.security_response_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_response_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_response_type, range, value, display)
 
   return offset + length, value
 end
 
--- Security Sub Type
+-- ***********************************************************************
+-- Security Sub Type: Identifies specific type of UDS; valid values are COMBO, COVERED and REPO
+
 cme_globex_ilink3_sbe_v8_9.security_sub_type = {}
 
 -- Size: Security Sub Type
@@ -7366,12 +7928,14 @@ cme_globex_ilink3_sbe_v8_9.security_sub_type.dissect = function(buffer, offset, 
 
   local display = cme_globex_ilink3_sbe_v8_9.security_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_sub_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Indicates type of security
+
 cme_globex_ilink3_sbe_v8_9.security_type = {}
 
 -- Size: Security Type
@@ -7405,12 +7969,16 @@ cme_globex_ilink3_sbe_v8_9.security_type.dissect = function(buffer, offset, pack
 
   local display = cme_globex_ilink3_sbe_v8_9.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Self Match Prevention Id
+-- ***********************************************************************
+-- Self Match Prevention Id: Identifies an order or trade that should not be matched to an opposite
+-- order or trade if both buy and sell orders for the same asset contain the same
+-- SelfMatchPreventionID (2362) and submitted by the same firm
+
 cme_globex_ilink3_sbe_v8_9.self_match_prevention_id = {}
 
 -- Size: Self Match Prevention Id
@@ -7436,12 +8004,18 @@ cme_globex_ilink3_sbe_v8_9.self_match_prevention_id.dissect = function(buffer, o
   local value = cme_globex_ilink3_sbe_v8_9.self_match_prevention_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.self_match_prevention_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.self_match_prevention_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.self_match_prevention_id, range, value, display)
 
   return offset + length, value
 end
 
--- Self Match Prevention Instruction
+-- ***********************************************************************
+-- Self Match Prevention Instruction: Used to act upon the outcome when a self-match is detected and
+-- an order is prevented from trading against another order with the same SelfMatchPreventionID (Tag
+-- 2362). 1=Cancel newest signifies that incoming order is cancelled. 2=Cancel Oldest signifies that
+-- the resting order is cancelled. Absence of this field (with Tag 2362) is interpreted as cancel
+-- oldest
+
 cme_globex_ilink3_sbe_v8_9.self_match_prevention_instruction = {}
 
 -- Size: Self Match Prevention Instruction
@@ -7484,12 +8058,18 @@ cme_globex_ilink3_sbe_v8_9.self_match_prevention_instruction.dissect = function(
     display = "Self Match Prevention Instruction: No Value"
   end
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.self_match_prevention_instruction, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.self_match_prevention_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Id
+-- ***********************************************************************
+-- Sender Id: Operator ID. Should be unique per Firm ID. Assigned value used to identify specific
+-- message originator. Represents last individual or team in charge of the system which modifies the
+-- order before submission to the Globex platform, or if not modified from initiator (party
+-- role=118), last individual or team in charge of the system, which submit the order to the Globex
+-- platform
+
 cme_globex_ilink3_sbe_v8_9.sender_id = {}
 
 -- Size: Sender Id
@@ -7523,12 +8103,18 @@ cme_globex_ilink3_sbe_v8_9.sender_id.dissect = function(buffer, offset, packet, 
 
   local display = cme_globex_ilink3_sbe_v8_9.sender_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.sender_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.sender_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Id Optional
+-- ***********************************************************************
+-- Sender Id Optional: Operator ID. Should be unique per Firm ID. Assigned value used to identify
+-- specific message originator. Represents last individual or team in charge of the system which
+-- modifies the order before submission to the Globex platform, or if not modified from initiator
+-- (party role=118), last individual or team in charge of the system, which submit the order to the
+-- Globex platform
+
 cme_globex_ilink3_sbe_v8_9.sender_id_optional = {}
 
 -- Size: Sender Id Optional
@@ -7562,12 +8148,15 @@ cme_globex_ilink3_sbe_v8_9.sender_id_optional.dissect = function(buffer, offset,
 
   local display = cme_globex_ilink3_sbe_v8_9.sender_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.sender_id_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.sender_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time Epoch
+-- ***********************************************************************
+-- Sending Time Epoch: Time when the message is sent. 64-bit integer expressing the number of nano
+-- seconds since midnight January 1, 1970.
+
 cme_globex_ilink3_sbe_v8_9.sending_time_epoch = {}
 
 -- Size: Sending Time Epoch
@@ -7588,12 +8177,14 @@ cme_globex_ilink3_sbe_v8_9.sending_time_epoch.dissect = function(buffer, offset,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number as assigned to message
+
 cme_globex_ilink3_sbe_v8_9.seq_num = {}
 
 -- Size: Seq Num
@@ -7614,12 +8205,14 @@ cme_globex_ilink3_sbe_v8_9.seq_num.dissect = function(buffer, offset, packet, pa
   local value = cme_globex_ilink3_sbe_v8_9.seq_num.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.seq_num, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Session ID
+
 cme_globex_ilink3_sbe_v8_9.session = {}
 
 -- Size: Session
@@ -7653,12 +8246,14 @@ cme_globex_ilink3_sbe_v8_9.session.dissect = function(buffer, offset, packet, pa
 
   local display = cme_globex_ilink3_sbe_v8_9.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.session, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Date
+-- ***********************************************************************
+-- Settl Date: Specific date of trade settlement
+
 cme_globex_ilink3_sbe_v8_9.settl_date = {}
 
 -- Size: Settl Date
@@ -7684,12 +8279,15 @@ cme_globex_ilink3_sbe_v8_9.settl_date.dissect = function(buffer, offset, packet,
   local value = cme_globex_ilink3_sbe_v8_9.settl_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.settl_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.settl_date, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.settl_date, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Type
+-- ***********************************************************************
+-- Short Sale Type: Indicates the type of short sale. Will not be used for Buy orders but Sell
+-- orders should have this tag populated for MiFID
+
 cme_globex_ilink3_sbe_v8_9.short_sale_type = {}
 
 -- Size: Short Sale Type
@@ -7726,12 +8324,14 @@ cme_globex_ilink3_sbe_v8_9.short_sale_type.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.short_sale_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.short_sale_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.short_sale_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.short_sale_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of order
+
 cme_globex_ilink3_sbe_v8_9.side = {}
 
 -- Size: Side
@@ -7758,12 +8358,15 @@ cme_globex_ilink3_sbe_v8_9.side.dissect = function(buffer, offset, packet, paren
   local value = cme_globex_ilink3_sbe_v8_9.side.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.side, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Side Optional
+-- ***********************************************************************
+-- Side Optional: If provided then only orders belonging to one side will be cancelled. If absent
+-- then orders belonging to both sides will be cancelled
+
 cme_globex_ilink3_sbe_v8_9.side_optional = {}
 
 -- Size: Side Optional
@@ -7794,12 +8397,16 @@ cme_globex_ilink3_sbe_v8_9.side_optional.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.side_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.side_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.side_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.side_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Side Time In Force
+-- ***********************************************************************
+-- Side Time In Force: Indicates how long the order as specified in the side stays in effect.
+-- SideTimeInForce allows a two-sided cross order to specify order behavior separately for each
+-- side. Defaults to Day if absent.
+
 cme_globex_ilink3_sbe_v8_9.side_time_in_force = {}
 
 -- Size: Side Time In Force
@@ -7825,12 +8432,14 @@ cme_globex_ilink3_sbe_v8_9.side_time_in_force.dissect = function(buffer, offset,
   local value = cme_globex_ilink3_sbe_v8_9.side_time_in_force.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.side_time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.side_time_in_force, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.side_time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Side Trade Id
+-- ***********************************************************************
+-- Side Trade Id: The unique ID assigned to the trade once it is received or matched by the exchange
+
 cme_globex_ilink3_sbe_v8_9.side_trade_id = {}
 
 -- Size: Side Trade Id
@@ -7851,12 +8460,15 @@ cme_globex_ilink3_sbe_v8_9.side_trade_id.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.side_trade_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.side_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.side_trade_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.side_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Source Repo Id
+-- ***********************************************************************
+-- Source Repo Id: Represents the source repo instrument on which the new tailor made repo should be
+-- modeled on
+
 cme_globex_ilink3_sbe_v8_9.source_repo_id = {}
 
 -- Size: Source Repo Id
@@ -7882,12 +8494,17 @@ cme_globex_ilink3_sbe_v8_9.source_repo_id.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.source_repo_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.source_repo_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.source_repo_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.source_repo_id, range, value, display)
 
   return offset + length, value
 end
 
--- Split Msg
+-- ***********************************************************************
+-- Split Msg: Indicates whether a message was delayed as a result of being split among multiple
+-- packets (0) or if a message was delayed as a result of TCP re-transmission (1) or if a complete
+-- message was delayed due to a previously submitted split or out of order message (2). If absent
+-- then the message was not delayed and was neither split nor received out of order
+
 cme_globex_ilink3_sbe_v8_9.split_msg = {}
 
 -- Size: Split Msg
@@ -7921,12 +8538,15 @@ cme_globex_ilink3_sbe_v8_9.split_msg.dissect = function(buffer, offset, packet, 
   local value = cme_globex_ilink3_sbe_v8_9.split_msg.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.split_msg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.split_msg, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.split_msg, range, value, display)
 
   return offset + length, value
 end
 
--- Start Date
+-- ***********************************************************************
+-- Start Date: Start date of a financing deal, i.e. the date the buyer pays the seller cash and
+-- takes control of the collateral
+
 cme_globex_ilink3_sbe_v8_9.start_date = {}
 
 -- Size: Start Date
@@ -7952,12 +8572,15 @@ cme_globex_ilink3_sbe_v8_9.start_date.dissect = function(buffer, offset, packet,
   local value = cme_globex_ilink3_sbe_v8_9.start_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.start_date, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Stop Px
+-- ***********************************************************************
+-- Stop Px: The stop price of a stop protect or stop limit order. (Conditionally required if OrdType
+-- = 3 or 4).
+
 cme_globex_ilink3_sbe_v8_9.stop_px = {}
 
 -- Size: Stop Px
@@ -7994,12 +8617,14 @@ cme_globex_ilink3_sbe_v8_9.stop_px.dissect = function(buffer, offset, packet, pa
   local value = cme_globex_ilink3_sbe_v8_9.stop_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.stop_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.stop_px, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.stop_px, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Instrument Short Name for TM Repo
+
 cme_globex_ilink3_sbe_v8_9.symbol = {}
 
 -- Size: Symbol
@@ -8033,12 +8658,14 @@ cme_globex_ilink3_sbe_v8_9.symbol.dissect = function(buffer, offset, packet, par
 
   local display = cme_globex_ilink3_sbe_v8_9.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.symbol, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Template Id
+
 cme_globex_ilink3_sbe_v8_9.template_id = {}
 
 -- Size: Template Id
@@ -8118,12 +8745,14 @@ cme_globex_ilink3_sbe_v8_9.template_id.dissect = function(buffer, offset, packet
   local value = cme_globex_ilink3_sbe_v8_9.template_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.template_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Termination Type
+-- ***********************************************************************
+-- Termination Type: Represents the term code
+
 cme_globex_ilink3_sbe_v8_9.termination_type = {}
 
 -- Size: Termination Type
@@ -8157,12 +8786,14 @@ cme_globex_ilink3_sbe_v8_9.termination_type.dissect = function(buffer, offset, p
 
   local display = cme_globex_ilink3_sbe_v8_9.termination_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.termination_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.termination_type, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Reject reason details. Will be used only for descriptive rejects
+
 cme_globex_ilink3_sbe_v8_9.text = {}
 
 -- Size: Text
@@ -8196,12 +8827,14 @@ cme_globex_ilink3_sbe_v8_9.text.dissect = function(buffer, offset, packet, paren
 
   local display = cme_globex_ilink3_sbe_v8_9.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.text, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: Specifies how long the order remains in effect
+
 cme_globex_ilink3_sbe_v8_9.time_in_force = {}
 
 -- Size: Time In Force
@@ -8244,12 +8877,17 @@ cme_globex_ilink3_sbe_v8_9.time_in_force.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.time_in_force.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Tot No Quote Entries
+-- ***********************************************************************
+-- Tot No Quote Entries: Total number of quotes for the quote set across all messages. Should be the
+-- sum of all NoQuoteEntries in each message that has repeating quotes that are part of the same
+-- quote set. Required if NoQuoteEntries is not 0. Since fragmentation is not supported in practice
+-- this will always be equal to the value of NoQuoteEntries
+
 cme_globex_ilink3_sbe_v8_9.tot_no_quote_entries = {}
 
 -- Size: Tot No Quote Entries
@@ -8270,12 +8908,17 @@ cme_globex_ilink3_sbe_v8_9.tot_no_quote_entries.dissect = function(buffer, offse
   local value = cme_globex_ilink3_sbe_v8_9.tot_no_quote_entries.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.tot_no_quote_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.tot_no_quote_entries, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.tot_no_quote_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Tot No Quote Entries Optional
+-- ***********************************************************************
+-- Tot No Quote Entries Optional: Total number of quotes for the quote set across all messages.
+-- Should be the sum of all NoQuoteEntries in each message that has repeating quotes that are part
+-- of the same quote set. Required if NoQuoteEntries is greater than 0. Since fragmentation is not
+-- supported in practice this will always be equal to the value of NoQuoteEntries.
+
 cme_globex_ilink3_sbe_v8_9.tot_no_quote_entries_optional = {}
 
 -- Size: Tot No Quote Entries Optional
@@ -8301,12 +8944,15 @@ cme_globex_ilink3_sbe_v8_9.tot_no_quote_entries_optional.dissect = function(buff
   local value = cme_globex_ilink3_sbe_v8_9.tot_no_quote_entries_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.tot_no_quote_entries_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.tot_no_quote_entries_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.tot_no_quote_entries_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Tot Num Parties
+-- ***********************************************************************
+-- Tot Num Parties: Indicates total number of PartyDetailsListReports being returned in response to
+-- PartyDetailsListRequest
+
 cme_globex_ilink3_sbe_v8_9.tot_num_parties = {}
 
 -- Size: Tot Num Parties
@@ -8327,12 +8973,18 @@ cme_globex_ilink3_sbe_v8_9.tot_num_parties.dissect = function(buffer, offset, pa
   local value = cme_globex_ilink3_sbe_v8_9.tot_num_parties.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.tot_num_parties.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.tot_num_parties, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.tot_num_parties, range, value, display)
 
   return offset + length, value
 end
 
--- Total Affected Orders
+-- ***********************************************************************
+-- Total Affected Orders: Total number of orders affected by the Order Mass Action Request. Will be
+-- returned as zero for rejects or if request is accepted but no orders could be cancelled. If
+-- fragmented then this is the sum of NoAffectedOrders across all messages with the same
+-- MassActionReportID. Otherwise will have same value as NoAffectedOrders when one or more orders is
+-- cancelled.
+
 cme_globex_ilink3_sbe_v8_9.total_affected_orders = {}
 
 -- Size: Total Affected Orders
@@ -8353,12 +9005,16 @@ cme_globex_ilink3_sbe_v8_9.total_affected_orders.dissect = function(buffer, offs
   local value = cme_globex_ilink3_sbe_v8_9.total_affected_orders.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.total_affected_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.total_affected_orders, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.total_affected_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Total Num Securities
+-- ***********************************************************************
+-- Total Num Securities: Indicates total number of leg fills for the spread; Will represent total
+-- number of ExecutionReportTradeSpreadLeg messages sent for the spread and will be set to 0 when
+-- spread leg fills are consolidated with spread fill
+
 cme_globex_ilink3_sbe_v8_9.total_num_securities = {}
 
 -- Size: Total Num Securities
@@ -8379,12 +9035,14 @@ cme_globex_ilink3_sbe_v8_9.total_num_securities.dissect = function(buffer, offse
   local value = cme_globex_ilink3_sbe_v8_9.total_num_securities.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.total_num_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.total_num_securities, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.total_num_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Addendum
+-- ***********************************************************************
+-- Trade Addendum: The type of event affecting an order
+
 cme_globex_ilink3_sbe_v8_9.trade_addendum = {}
 
 -- Size: Trade Addendum
@@ -8412,12 +9070,14 @@ cme_globex_ilink3_sbe_v8_9.trade_addendum.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.trade_addendum.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.trade_addendum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trade_addendum, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trade_addendum, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Indicates date of trading day (expressed in local time at place of trade).
+
 cme_globex_ilink3_sbe_v8_9.trade_date = {}
 
 -- Size: Trade Date
@@ -8443,12 +9103,14 @@ cme_globex_ilink3_sbe_v8_9.trade_date.dissect = function(buffer, offset, packet,
   local value = cme_globex_ilink3_sbe_v8_9.trade_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trade_date, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Link Id
+-- ***********************************************************************
+-- Trade Link Id: Contains the workup ID; unique per instrument per day
+
 cme_globex_ilink3_sbe_v8_9.trade_link_id = {}
 
 -- Size: Trade Link Id
@@ -8474,12 +9136,15 @@ cme_globex_ilink3_sbe_v8_9.trade_link_id.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.trade_link_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.trade_link_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trade_link_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trade_link_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading System Name
+-- ***********************************************************************
+-- Trading System Name: Provides the name of the application system being used to generate FIX
+-- application messages.
+
 cme_globex_ilink3_sbe_v8_9.trading_system_name = {}
 
 -- Size: Trading System Name
@@ -8513,12 +9178,14 @@ cme_globex_ilink3_sbe_v8_9.trading_system_name.dissect = function(buffer, offset
 
   local display = cme_globex_ilink3_sbe_v8_9.trading_system_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trading_system_name, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trading_system_name, range, value, display)
 
   return offset + length, value
 end
 
--- Trading System Vendor
+-- ***********************************************************************
+-- Trading System Vendor: Provides the vendor of the application system
+
 cme_globex_ilink3_sbe_v8_9.trading_system_vendor = {}
 
 -- Size: Trading System Vendor
@@ -8552,12 +9219,15 @@ cme_globex_ilink3_sbe_v8_9.trading_system_vendor.dissect = function(buffer, offs
 
   local display = cme_globex_ilink3_sbe_v8_9.trading_system_vendor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trading_system_vendor, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trading_system_vendor, range, value, display)
 
   return offset + length, value
 end
 
--- Trading System Version
+-- ***********************************************************************
+-- Trading System Version: Provides the version of the application system being used to initiate FIX
+-- application messages.
+
 cme_globex_ilink3_sbe_v8_9.trading_system_version = {}
 
 -- Size: Trading System Version
@@ -8591,12 +9261,17 @@ cme_globex_ilink3_sbe_v8_9.trading_system_version.dissect = function(buffer, off
 
   local display = cme_globex_ilink3_sbe_v8_9.trading_system_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trading_system_version, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trading_system_version, range, value, display)
 
   return offset + length, value
 end
 
--- Trans Bkd Time
+-- ***********************************************************************
+-- Trans Bkd Time: For derivatives a date and time stamp to indicate when this order was booked with
+-- the agent prior to submission to the exchange. Indicates the time at which the order was
+-- finalized between the buyer and seller prior to submission. Expressed as nanoseconds since epoch
+-- time
+
 cme_globex_ilink3_sbe_v8_9.trans_bkd_time = {}
 
 -- Size: Trans Bkd Time
@@ -8617,12 +9292,15 @@ cme_globex_ilink3_sbe_v8_9.trans_bkd_time.dissect = function(buffer, offset, pac
   local value = cme_globex_ilink3_sbe_v8_9.trans_bkd_time.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.trans_bkd_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trans_bkd_time, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trans_bkd_time, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Time the transaction represented by this ExecutionReport (35=8) occurred.
+-- Expressed as nanoseconds since epoch time
+
 cme_globex_ilink3_sbe_v8_9.transact_time = {}
 
 -- Size: Transact Time
@@ -8643,12 +9321,16 @@ cme_globex_ilink3_sbe_v8_9.transact_time.dissect = function(buffer, offset, pack
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trd Reg Publication Reason
+-- ***********************************************************************
+-- Trd Reg Publication Reason: Additional reason for trade publication type specified in
+-- TrdRegPublicationType (2669). Reasons may be specific to regulatory trade publication rules.
+-- 12=Exempted due to European System of Central Banks (ESCB) policy transaction
+
 cme_globex_ilink3_sbe_v8_9.trd_reg_publication_reason = {}
 
 -- Size: Trd Reg Publication Reason
@@ -8669,12 +9351,16 @@ cme_globex_ilink3_sbe_v8_9.trd_reg_publication_reason.dissect = function(buffer,
   local value = cme_globex_ilink3_sbe_v8_9.trd_reg_publication_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.trd_reg_publication_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publication_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publication_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Trd Reg Publication Type
+-- ***********************************************************************
+-- Trd Reg Publication Type: Specifies the type of regulatory trade publication. Additional reasons
+-- for the publication type will be specified in TrdRegPublicationReason (2670). 2=Exempt from
+-- Publication. There are allowable exemptions for the post-trade publication of trade transactions
+
 cme_globex_ilink3_sbe_v8_9.trd_reg_publication_type = {}
 
 -- Size: Trd Reg Publication Type
@@ -8695,12 +9381,14 @@ cme_globex_ilink3_sbe_v8_9.trd_reg_publication_type.dissect = function(buffer, o
   local value = cme_globex_ilink3_sbe_v8_9.trd_reg_publication_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.trd_reg_publication_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publication_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publication_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trd Type
+-- ***********************************************************************
+-- Trd Type: Represents a trade at fixing price
+
 cme_globex_ilink3_sbe_v8_9.trd_type = {}
 
 -- Size: Trd Type
@@ -8726,12 +9414,16 @@ cme_globex_ilink3_sbe_v8_9.trd_type.dissect = function(buffer, offset, packet, p
   local value = cme_globex_ilink3_sbe_v8_9.trd_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.trd_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trd_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trd_type, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Px
+-- ***********************************************************************
+-- Underlying Px: Underlying price associated with a derivative instrument. Price for the future
+-- used in calculating the conversion of vol. to premium for the option. Only applicable for vol
+-- quoted option trades.
+
 cme_globex_ilink3_sbe_v8_9.underlying_px = {}
 
 -- Size: Underlying Px
@@ -8768,12 +9460,15 @@ cme_globex_ilink3_sbe_v8_9.underlying_px.dissect = function(buffer, offset, pack
   local value = cme_globex_ilink3_sbe_v8_9.underlying_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_9.underlying_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.underlying_px, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.underlying_px, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Security Id
+-- ***********************************************************************
+-- Underlying Security Id: Underlying Security ID. This value will be the same as that contained in
+-- Security Definition Tag 48-SecurityID of the underlying instrument
+
 cme_globex_ilink3_sbe_v8_9.underlying_security_id = {}
 
 -- Size: Underlying Security Id
@@ -8799,12 +9494,15 @@ cme_globex_ilink3_sbe_v8_9.underlying_security_id.dissect = function(buffer, off
   local value = cme_globex_ilink3_sbe_v8_9.underlying_security_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.underlying_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.underlying_security_id, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.underlying_security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unsolicited Cancel Type
+-- ***********************************************************************
+-- Unsolicited Cancel Type: Type of quote cancel generated by CME -- returned only for unsolicited
+-- quote cancels
+
 cme_globex_ilink3_sbe_v8_9.unsolicited_cancel_type = {}
 
 -- Size: Unsolicited Cancel Type
@@ -8835,12 +9533,14 @@ cme_globex_ilink3_sbe_v8_9.unsolicited_cancel_type.dissect = function(buffer, of
 
   local display = cme_globex_ilink3_sbe_v8_9.unsolicited_cancel_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.unsolicited_cancel_type, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.unsolicited_cancel_type, range, value, display)
 
   return offset + length, value
 end
 
--- Unused 30
+-- ***********************************************************************
+-- Unused 30: Reserved for future use
+
 cme_globex_ilink3_sbe_v8_9.unused_30 = {}
 
 -- Size: Unused 30
@@ -8874,12 +9574,15 @@ cme_globex_ilink3_sbe_v8_9.unused_30.dissect = function(buffer, offset, packet, 
 
   local display = cme_globex_ilink3_sbe_v8_9.unused_30.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.unused_30, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.unused_30, range, value, display)
 
   return offset + length, value
 end
 
--- Uuid
+-- ***********************************************************************
+-- Uuid: Session Identifier defined as type long (uInt64); recommended to use timestamp as number of
+-- microseconds since epoch (Jan 1, 1970)
+
 cme_globex_ilink3_sbe_v8_9.uuid = {}
 
 -- Size: Uuid
@@ -8900,12 +9603,14 @@ cme_globex_ilink3_sbe_v8_9.uuid.dissect = function(buffer, offset, packet, paren
   local value = cme_globex_ilink3_sbe_v8_9.uuid.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.uuid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.uuid, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.uuid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Version
+
 cme_globex_ilink3_sbe_v8_9.version = {}
 
 -- Size: Version
@@ -8930,12 +9635,14 @@ cme_globex_ilink3_sbe_v8_9.version.dissect = function(buffer, offset, packet, pa
   local value = cme_globex_ilink3_sbe_v8_9.version.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.version, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.version, range, value, display)
 
   return offset + length, value
 end
 
--- Week
+-- ***********************************************************************
+-- Week: WW
+
 cme_globex_ilink3_sbe_v8_9.week = {}
 
 -- Size: Week
@@ -8961,12 +9668,14 @@ cme_globex_ilink3_sbe_v8_9.week.dissect = function(buffer, offset, packet, paren
   local value = cme_globex_ilink3_sbe_v8_9.week.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.week.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.week, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.week, range, value, display)
 
   return offset + length, value
 end
 
--- Year
+-- ***********************************************************************
+-- Year: YYYY
+
 cme_globex_ilink3_sbe_v8_9.year = {}
 
 -- Size: Year
@@ -8992,7 +9701,7 @@ cme_globex_ilink3_sbe_v8_9.year.dissect = function(buffer, offset, packet, paren
   local value = cme_globex_ilink3_sbe_v8_9.year.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.year, range, value, display)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.year, range, value, display)
 
   return offset + length, value
 end
@@ -9002,7 +9711,10 @@ end
 -- Dissect Cme Globex iLink3 Sbe 8.9
 -----------------------------------------------------------------------
 
--- Mass Quote Response Entries Group
+-- ***********************************************************************
+-- Mass Quote Response Entries Group: The number of quote entries. Acknowledged or modified quotes
+-- contain order id value
+
 cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_group = {}
 
 -- Size: Mass Quote Response Entries Group
@@ -9025,8 +9737,8 @@ cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_group.fields = function(b
 
   -- Implicit Mass Quote Response Entries Group Index
   if mass_quote_response_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_response_entries_group_index, mass_quote_response_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_response_entries_group_index, mass_quote_response_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Id Optional: uInt64NULL
@@ -9054,12 +9766,12 @@ end
 cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_group.dissect = function(buffer, offset, packet, parent, mass_quote_response_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_response_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_response_entries_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_group.fields(buffer, offset, packet, parent, mass_quote_response_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9068,7 +9780,9 @@ cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_group.dissect = function(
   end
 end
 
--- Group Size
+-- ***********************************************************************
+-- Group Size: Repeating group dimensions
+
 cme_globex_ilink3_sbe_v8_9.group_size = {}
 
 -- Size: Group Size
@@ -9098,12 +9812,12 @@ end
 cme_globex_ilink3_sbe_v8_9.group_size.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.group_size, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.group_size, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.group_size.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.group_size.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9112,7 +9826,9 @@ cme_globex_ilink3_sbe_v8_9.group_size.dissect = function(buffer, offset, packet,
   end
 end
 
--- Mass Quote Response Entries Groups
+-- ***********************************************************************
+-- Mass Quote Response Entries Groups: NoQuoteEntries Block
+
 cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_groups = {}
 
 -- Calculate size of: Mass Quote Response Entries Groups
@@ -9155,12 +9871,12 @@ end
 cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_response_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_response_entries_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9169,7 +9885,9 @@ cme_globex_ilink3_sbe_v8_9.mass_quote_response_entries_groups.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Response
+
 cme_globex_ilink3_sbe_v8_9.mass_quote_response = {}
 
 -- Calculate size of: Mass Quote Response
@@ -9315,12 +10033,12 @@ end
 cme_globex_ilink3_sbe_v8_9.mass_quote_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_response, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.mass_quote_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.mass_quote_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9329,7 +10047,10 @@ cme_globex_ilink3_sbe_v8_9.mass_quote_response.dissect = function(buffer, offset
   end
 end
 
--- Quote Cancel Ack Sets Group
+-- ***********************************************************************
+-- Quote Cancel Ack Sets Group: The number of sets of quotes in the message. Will be populated only
+-- for enumerated rejects for Cancel By Quote Set
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_group = {}
 
 -- Size: Quote Cancel Ack Sets Group
@@ -9348,8 +10069,8 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_group.fields = function(buffer,
 
   -- Implicit Quote Cancel Ack Sets Group Index
   if quote_cancel_ack_sets_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_sets_group_index, quote_cancel_ack_sets_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_sets_group_index, quote_cancel_ack_sets_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Set Id: uInt16
@@ -9365,12 +10086,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_group.dissect = function(buffer, offset, packet, parent, quote_cancel_ack_sets_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_sets_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_sets_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_group.fields(buffer, offset, packet, parent, quote_cancel_ack_sets_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9379,7 +10100,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_group.dissect = function(buffer
   end
 end
 
--- Quote Cancel Ack Sets Groups
+-- ***********************************************************************
+-- Quote Cancel Ack Sets Groups: NoQuoteSets Block
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_groups = {}
 
 -- Calculate size of: Quote Cancel Ack Sets Groups
@@ -9422,12 +10145,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_sets_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_sets_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9436,7 +10159,10 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_sets_groups.dissect = function(buffe
   end
 end
 
--- Quote Cancel Ack Entries Group
+-- ***********************************************************************
+-- Quote Cancel Ack Entries Group: The number of quote entries for a quote set. Will be populated
+-- only for enumerated rejects for Cancel By Instrument
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_group = {}
 
 -- Size: Quote Cancel Ack Entries Group
@@ -9456,8 +10182,8 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_group.fields = function(buff
 
   -- Implicit Quote Cancel Ack Entries Group Index
   if quote_cancel_ack_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_entries_group_index, quote_cancel_ack_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_entries_group_index, quote_cancel_ack_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Entry Id: uInt32
@@ -9476,12 +10202,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_group.dissect = function(buffer, offset, packet, parent, quote_cancel_ack_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_entries_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_group.fields(buffer, offset, packet, parent, quote_cancel_ack_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9490,7 +10216,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_group.dissect = function(buf
   end
 end
 
--- Quote Cancel Ack Entries Groups
+-- ***********************************************************************
+-- Quote Cancel Ack Entries Groups: NoQuoteEntries Block
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_groups = {}
 
 -- Calculate size of: Quote Cancel Ack Entries Groups
@@ -9533,12 +10261,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack_entries_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9547,7 +10275,11 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_ack_entries_groups.dissect = function(bu
   end
 end
 
--- Quote Cancel Ack
+-- ***********************************************************************
+-- Quote Cancel Ack: Quote Cancel Acknowledgment message is used in response to a Quote Cancel
+-- message to either accept it or reject it. This message can also be unsolicited in a scenario
+-- where CME Globex initiates the cancellation.
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack = {}
 
 -- Calculate size of: Quote Cancel Ack
@@ -9718,12 +10450,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_ack.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_ack, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_ack.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9732,7 +10464,11 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_ack.dissect = function(buffer, offset, p
   end
 end
 
--- Affected Orders Group
+-- ***********************************************************************
+-- Affected Orders Group: Total number of order identifiers affected by the OrderMass Action
+-- Request. Only used if orders could actually be cancelled otherwise will be set to zero. Must be
+-- followed by OrigCIOrdID
+
 cme_globex_ilink3_sbe_v8_9.affected_orders_group = {}
 
 -- Size: Affected Orders Group
@@ -9752,8 +10488,8 @@ cme_globex_ilink3_sbe_v8_9.affected_orders_group.fields = function(buffer, offse
 
   -- Implicit Affected Orders Group Index
   if affected_orders_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.affected_orders_group_index, affected_orders_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.affected_orders_group_index, affected_orders_group_index)
+    tree.set_generated(iteration)
   end
 
   -- OrigClOrdId: String20Req
@@ -9772,12 +10508,12 @@ end
 cme_globex_ilink3_sbe_v8_9.affected_orders_group.dissect = function(buffer, offset, packet, parent, affected_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.affected_orders_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.affected_orders_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.affected_orders_group.fields(buffer, offset, packet, parent, affected_orders_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.affected_orders_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9786,7 +10522,9 @@ cme_globex_ilink3_sbe_v8_9.affected_orders_group.dissect = function(buffer, offs
   end
 end
 
--- Affected Orders Groups
+-- ***********************************************************************
+-- Affected Orders Groups: NoAffectedOrders Block
+
 cme_globex_ilink3_sbe_v8_9.affected_orders_groups = {}
 
 -- Calculate size of: Affected Orders Groups
@@ -9829,12 +10567,12 @@ end
 cme_globex_ilink3_sbe_v8_9.affected_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.affected_orders_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.affected_orders_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.affected_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.affected_orders_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9843,7 +10581,10 @@ cme_globex_ilink3_sbe_v8_9.affected_orders_groups.dissect = function(buffer, off
   end
 end
 
--- Order Mass Action Report
+-- ***********************************************************************
+-- Order Mass Action Report: An Order Mass Action Report is used to acknowledge an Order Mass Action
+-- Request.
+
 cme_globex_ilink3_sbe_v8_9.order_mass_action_report = {}
 
 -- Calculate size of: Order Mass Action Report
@@ -10019,12 +10760,12 @@ end
 cme_globex_ilink3_sbe_v8_9.order_mass_action_report.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_mass_action_report, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_mass_action_report, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.order_mass_action_report.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.order_mass_action_report.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10033,7 +10774,10 @@ cme_globex_ilink3_sbe_v8_9.order_mass_action_report.dissect = function(buffer, o
   end
 end
 
--- Broken Dates Response Group
+-- ***********************************************************************
+-- Broken Dates Response Group: Used to indicate the number of custom bespoke broken dates for user
+-- defined tailor made repo
+
 cme_globex_ilink3_sbe_v8_9.broken_dates_response_group = {}
 
 -- Size: Broken Dates Response Group
@@ -10054,8 +10798,8 @@ cme_globex_ilink3_sbe_v8_9.broken_dates_response_group.fields = function(buffer,
 
   -- Implicit Broken Dates Response Group Index
   if broken_dates_response_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_response_group_index, broken_dates_response_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_response_group_index, broken_dates_response_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Broken Date Guid: uInt64NULL
@@ -10077,12 +10821,12 @@ end
 cme_globex_ilink3_sbe_v8_9.broken_dates_response_group.dissect = function(buffer, offset, packet, parent, broken_dates_response_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_response_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_response_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.broken_dates_response_group.fields(buffer, offset, packet, parent, broken_dates_response_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.broken_dates_response_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10091,7 +10835,9 @@ cme_globex_ilink3_sbe_v8_9.broken_dates_response_group.dissect = function(buffer
   end
 end
 
--- Broken Dates Response Groups
+-- ***********************************************************************
+-- Broken Dates Response Groups: NoBrokenDates Block
+
 cme_globex_ilink3_sbe_v8_9.broken_dates_response_groups = {}
 
 -- Calculate size of: Broken Dates Response Groups
@@ -10134,12 +10880,12 @@ end
 cme_globex_ilink3_sbe_v8_9.broken_dates_response_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_response_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_response_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.broken_dates_response_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.broken_dates_response_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10148,7 +10894,10 @@ cme_globex_ilink3_sbe_v8_9.broken_dates_response_groups.dissect = function(buffe
   end
 end
 
--- Leg Option Delta
+-- ***********************************************************************
+-- Leg Option Delta: Up to 26 legs (i.e., repeating groups) supported for UDS for options. Up to 40
+-- legs (i.e., repeating groups) supported for UDS for futures. Will be set to 0 for REPO
+
 cme_globex_ilink3_sbe_v8_9.leg_option_delta = {}
 
 -- Size: Leg Option Delta
@@ -10188,12 +10937,12 @@ end
 cme_globex_ilink3_sbe_v8_9.leg_option_delta.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.leg_option_delta, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.leg_option_delta, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.leg_option_delta.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.leg_option_delta.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10202,7 +10951,9 @@ cme_globex_ilink3_sbe_v8_9.leg_option_delta.dissect = function(buffer, offset, p
   end
 end
 
--- Response Legs Group
+-- ***********************************************************************
+-- Response Legs Group: Number of legs (repeating groups).
+
 cme_globex_ilink3_sbe_v8_9.response_legs_group = {}
 
 -- Size: Response Legs Group
@@ -10224,8 +10975,8 @@ cme_globex_ilink3_sbe_v8_9.response_legs_group.fields = function(buffer, offset,
 
   -- Implicit Response Legs Group Index
   if response_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.response_legs_group_index, response_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.response_legs_group_index, response_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Price: PRICENULL9
@@ -10250,12 +11001,12 @@ end
 cme_globex_ilink3_sbe_v8_9.response_legs_group.dissect = function(buffer, offset, packet, parent, response_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.response_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.response_legs_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.response_legs_group.fields(buffer, offset, packet, parent, response_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.response_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10264,7 +11015,9 @@ cme_globex_ilink3_sbe_v8_9.response_legs_group.dissect = function(buffer, offset
   end
 end
 
--- Response Legs Groups
+-- ***********************************************************************
+-- Response Legs Groups: NoLegs Block
+
 cme_globex_ilink3_sbe_v8_9.response_legs_groups = {}
 
 -- Calculate size of: Response Legs Groups
@@ -10307,12 +11060,12 @@ end
 cme_globex_ilink3_sbe_v8_9.response_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.response_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.response_legs_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.response_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.response_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10321,7 +11074,9 @@ cme_globex_ilink3_sbe_v8_9.response_legs_groups.dissect = function(buffer, offse
   end
 end
 
--- Maturity Month Year
+-- ***********************************************************************
+-- Maturity Month Year: SecurityDefinitionResponse
+
 cme_globex_ilink3_sbe_v8_9.maturity_month_year = {}
 
 -- Size: Maturity Month Year
@@ -10368,12 +11123,12 @@ end
 cme_globex_ilink3_sbe_v8_9.maturity_month_year.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.maturity_month_year, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.maturity_month_year, buffer(offset, 0))
     local index, year, month, day, week = cme_globex_ilink3_sbe_v8_9.maturity_month_year.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.maturity_month_year.display(packet, parent, year, month, day, week)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10382,7 +11137,10 @@ cme_globex_ilink3_sbe_v8_9.maturity_month_year.dissect = function(buffer, offset
   end
 end
 
--- Security Definition Response
+-- ***********************************************************************
+-- Security Definition Response: This message is sent in response to an attempt to create a new
+-- security definition.
+
 cme_globex_ilink3_sbe_v8_9.security_definition_response = {}
 
 -- Calculate size of: Security Definition Response
@@ -10563,12 +11321,12 @@ end
 cme_globex_ilink3_sbe_v8_9.security_definition_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_definition_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_definition_response, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.security_definition_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.security_definition_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10577,7 +11335,9 @@ cme_globex_ilink3_sbe_v8_9.security_definition_response.dissect = function(buffe
   end
 end
 
--- Contra Calculated Ccy Last Qty
+-- ***********************************************************************
+-- Contra Calculated Ccy Last Qty: Number of fills which comprise fill quantity
+
 cme_globex_ilink3_sbe_v8_9.contra_calculated_ccy_last_qty = {}
 
 -- Size: Contra Calculated Ccy Last Qty
@@ -10617,12 +11377,12 @@ end
 cme_globex_ilink3_sbe_v8_9.contra_calculated_ccy_last_qty.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.contra_calculated_ccy_last_qty, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.contra_calculated_ccy_last_qty, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.contra_calculated_ccy_last_qty.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.contra_calculated_ccy_last_qty.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10631,7 +11391,9 @@ cme_globex_ilink3_sbe_v8_9.contra_calculated_ccy_last_qty.dissect = function(buf
   end
 end
 
--- Contra Gross Trade Amt
+-- ***********************************************************************
+-- Contra Gross Trade Amt: Number of fills which comprise fill quantity
+
 cme_globex_ilink3_sbe_v8_9.contra_gross_trade_amt = {}
 
 -- Size: Contra Gross Trade Amt
@@ -10671,12 +11433,12 @@ end
 cme_globex_ilink3_sbe_v8_9.contra_gross_trade_amt.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.contra_gross_trade_amt, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.contra_gross_trade_amt, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.contra_gross_trade_amt.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.contra_gross_trade_amt.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10685,7 +11447,9 @@ cme_globex_ilink3_sbe_v8_9.contra_gross_trade_amt.dissect = function(buffer, off
   end
 end
 
--- Spread Leg Trade Events Group
+-- ***********************************************************************
+-- Spread Leg Trade Events Group: Number of fills which comprise fill quantity
+
 cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_group = {}
 
 -- Size: Spread Leg Trade Events Group
@@ -10711,8 +11475,8 @@ cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_group.fields = function(buffe
 
   -- Implicit Spread Leg Trade Events Group Index
   if spread_leg_trade_events_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_trade_events_group_index, spread_leg_trade_events_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_trade_events_group_index, spread_leg_trade_events_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Event Px: PRICE9
@@ -10749,12 +11513,12 @@ end
 cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_group.dissect = function(buffer, offset, packet, parent, spread_leg_trade_events_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_trade_events_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_trade_events_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_group.fields(buffer, offset, packet, parent, spread_leg_trade_events_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10763,7 +11527,9 @@ cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_group.dissect = function(buff
   end
 end
 
--- Spread Leg Trade Events Groups
+-- ***********************************************************************
+-- Spread Leg Trade Events Groups: NoOrderEvents Block
+
 cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_groups = {}
 
 -- Calculate size of: Spread Leg Trade Events Groups
@@ -10806,12 +11572,12 @@ end
 cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_trade_events_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_trade_events_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10820,7 +11586,9 @@ cme_globex_ilink3_sbe_v8_9.spread_leg_trade_events_groups.dissect = function(buf
   end
 end
 
--- Fills Group
+-- ***********************************************************************
+-- Fills Group: Specifies the number of fill reasons included in this Execution Report
+
 cme_globex_ilink3_sbe_v8_9.fills_group = {}
 
 -- Size: Fills Group
@@ -10841,8 +11609,8 @@ cme_globex_ilink3_sbe_v8_9.fills_group.fields = function(buffer, offset, packet,
 
   -- Implicit Fills Group Index
   if fills_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.fills_group_index, fills_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.fills_group_index, fills_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Fill Px: PRICE9
@@ -10864,12 +11632,12 @@ end
 cme_globex_ilink3_sbe_v8_9.fills_group.dissect = function(buffer, offset, packet, parent, fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.fills_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.fills_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.fills_group.fields(buffer, offset, packet, parent, fills_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.fills_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10878,7 +11646,9 @@ cme_globex_ilink3_sbe_v8_9.fills_group.dissect = function(buffer, offset, packet
   end
 end
 
--- Fills Groups
+-- ***********************************************************************
+-- Fills Groups: NoFills Block
+
 cme_globex_ilink3_sbe_v8_9.fills_groups = {}
 
 -- Calculate size of: Fills Groups
@@ -10921,12 +11691,12 @@ end
 cme_globex_ilink3_sbe_v8_9.fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.fills_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.fills_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.fills_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10935,7 +11705,9 @@ cme_globex_ilink3_sbe_v8_9.fills_groups.dissect = function(buffer, offset, packe
   end
 end
 
--- Gross Trade Amt
+-- ***********************************************************************
+-- Gross Trade Amt: ExecutionReportTradeOutright
+
 cme_globex_ilink3_sbe_v8_9.gross_trade_amt = {}
 
 -- Size: Gross Trade Amt
@@ -10975,12 +11747,12 @@ end
 cme_globex_ilink3_sbe_v8_9.gross_trade_amt.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.gross_trade_amt, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.gross_trade_amt, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.gross_trade_amt.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.gross_trade_amt.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10989,7 +11761,9 @@ cme_globex_ilink3_sbe_v8_9.gross_trade_amt.dissect = function(buffer, offset, pa
   end
 end
 
--- Calculated Ccy Last Qty
+-- ***********************************************************************
+-- Calculated Ccy Last Qty: ExecutionReportTradeOutright
+
 cme_globex_ilink3_sbe_v8_9.calculated_ccy_last_qty = {}
 
 -- Size: Calculated Ccy Last Qty
@@ -11029,12 +11803,12 @@ end
 cme_globex_ilink3_sbe_v8_9.calculated_ccy_last_qty.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.calculated_ccy_last_qty, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.calculated_ccy_last_qty, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.calculated_ccy_last_qty.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.calculated_ccy_last_qty.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11043,7 +11817,10 @@ cme_globex_ilink3_sbe_v8_9.calculated_ccy_last_qty.dissect = function(buffer, of
   end
 end
 
--- Execution Report Trade Addendum Spread Leg
+-- ***********************************************************************
+-- Execution Report Trade Addendum Spread Leg: The Execution Report - Trade Addendum Spread Leg
+-- message notifies client system of trade cancellation or correction for spread legs.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread_leg = {}
 
 -- Calculate size of: Execution Report Trade Addendum Spread Leg
@@ -11214,12 +11991,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread_leg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_addendum_spread_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_addendum_spread_leg, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread_leg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11228,7 +12005,9 @@ cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread_leg.dissect = 
   end
 end
 
--- Spread Trade Events Group
+-- ***********************************************************************
+-- Spread Trade Events Group: Number of fills which comprise fill quantity
+
 cme_globex_ilink3_sbe_v8_9.spread_trade_events_group = {}
 
 -- Size: Spread Trade Events Group
@@ -11252,8 +12031,8 @@ cme_globex_ilink3_sbe_v8_9.spread_trade_events_group.fields = function(buffer, o
 
   -- Implicit Spread Trade Events Group Index
   if spread_trade_events_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_trade_events_group_index, spread_trade_events_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_trade_events_group_index, spread_trade_events_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Event Px: PRICE9
@@ -11284,12 +12063,12 @@ end
 cme_globex_ilink3_sbe_v8_9.spread_trade_events_group.dissect = function(buffer, offset, packet, parent, spread_trade_events_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_trade_events_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_trade_events_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.spread_trade_events_group.fields(buffer, offset, packet, parent, spread_trade_events_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.spread_trade_events_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11298,7 +12077,9 @@ cme_globex_ilink3_sbe_v8_9.spread_trade_events_group.dissect = function(buffer, 
   end
 end
 
--- Spread Trade Events Groups
+-- ***********************************************************************
+-- Spread Trade Events Groups: NoOrderEvents Block
+
 cme_globex_ilink3_sbe_v8_9.spread_trade_events_groups = {}
 
 -- Calculate size of: Spread Trade Events Groups
@@ -11341,12 +12122,12 @@ end
 cme_globex_ilink3_sbe_v8_9.spread_trade_events_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_trade_events_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_trade_events_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.spread_trade_events_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.spread_trade_events_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11355,7 +12136,9 @@ cme_globex_ilink3_sbe_v8_9.spread_trade_events_groups.dissect = function(buffer,
   end
 end
 
--- Trade Addendum Legs Group
+-- ***********************************************************************
+-- Trade Addendum Legs Group: Number of legs (repeating groups).
+
 cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_group = {}
 
 -- Size: Trade Addendum Legs Group
@@ -11380,8 +12163,8 @@ cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_group.fields = function(buffer, o
 
   -- Implicit Trade Addendum Legs Group Index
   if trade_addendum_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trade_addendum_legs_group_index, trade_addendum_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trade_addendum_legs_group_index, trade_addendum_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Exec Id: uInt64
@@ -11415,12 +12198,12 @@ end
 cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_group.dissect = function(buffer, offset, packet, parent, trade_addendum_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trade_addendum_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trade_addendum_legs_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_group.fields(buffer, offset, packet, parent, trade_addendum_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11429,7 +12212,9 @@ cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_group.dissect = function(buffer, 
   end
 end
 
--- Trade Addendum Legs Groups
+-- ***********************************************************************
+-- Trade Addendum Legs Groups: NoLegs Block
+
 cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_groups = {}
 
 -- Calculate size of: Trade Addendum Legs Groups
@@ -11472,12 +12257,12 @@ end
 cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trade_addendum_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trade_addendum_legs_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11486,7 +12271,9 @@ cme_globex_ilink3_sbe_v8_9.trade_addendum_legs_groups.dissect = function(buffer,
   end
 end
 
--- Exec Inst
+-- ***********************************************************************
+-- Exec Inst: ExecInst bit set
+
 cme_globex_ilink3_sbe_v8_9.exec_inst = {}
 
 -- Size: Exec Inst
@@ -11519,16 +12306,16 @@ end
 cme_globex_ilink3_sbe_v8_9.exec_inst.bits = function(range, value, packet, parent)
 
   -- Aon: 1 Bit
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.aon, range, value)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.aon, range, value)
 
   -- Ob: 1 Bit
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.ob, range, value)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.ob, range, value)
 
   -- Nh: 1 Bit
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.nh, range, value)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.nh, range, value)
 
   -- Reserved 4 To 8: 5 Bit
-  parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.reserved_4_to_8, range, value)
+  tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.reserved_4_to_8, range, value)
 end
 
 -- Dissect: Exec Inst
@@ -11537,7 +12324,7 @@ cme_globex_ilink3_sbe_v8_9.exec_inst.dissect = function(buffer, offset, packet, 
   local range = buffer(offset, size)
   local value = cme_globex_ilink3_sbe_v8_9.exec_inst.parse(range)
   local display = cme_globex_ilink3_sbe_v8_9.exec_inst.display(range, value, packet, parent)
-  local element = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.exec_inst, range, display)
+  local element = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.exec_inst, range, display)
 
   if show.structs then
     cme_globex_ilink3_sbe_v8_9.exec_inst.bits(range, value, packet, element)
@@ -11546,7 +12333,10 @@ cme_globex_ilink3_sbe_v8_9.exec_inst.dissect = function(buffer, offset, packet, 
   return offset + size, value
 end
 
--- Execution Report Trade Addendum Spread
+-- ***********************************************************************
+-- Execution Report Trade Addendum Spread: The Execution Report - Trade Addendum Spread message
+-- notifies client system of trade cancellation or correction for spreads.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread = {}
 
 -- Calculate size of: Execution Report Trade Addendum Spread
@@ -11747,12 +12537,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_addendum_spread, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_addendum_spread, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11761,7 +12551,9 @@ cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_spread.dissect = func
   end
 end
 
--- Outright Trade Events Group
+-- ***********************************************************************
+-- Outright Trade Events Group: Number of fills which comprise fill quantity
+
 cme_globex_ilink3_sbe_v8_9.outright_trade_events_group = {}
 
 -- Size: Outright Trade Events Group
@@ -11787,8 +12579,8 @@ cme_globex_ilink3_sbe_v8_9.outright_trade_events_group.fields = function(buffer,
 
   -- Implicit Outright Trade Events Group Index
   if outright_trade_events_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.outright_trade_events_group_index, outright_trade_events_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.outright_trade_events_group_index, outright_trade_events_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Event Px: PRICE9
@@ -11825,12 +12617,12 @@ end
 cme_globex_ilink3_sbe_v8_9.outright_trade_events_group.dissect = function(buffer, offset, packet, parent, outright_trade_events_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.outright_trade_events_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.outright_trade_events_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.outright_trade_events_group.fields(buffer, offset, packet, parent, outright_trade_events_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.outright_trade_events_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11839,7 +12631,9 @@ cme_globex_ilink3_sbe_v8_9.outright_trade_events_group.dissect = function(buffer
   end
 end
 
--- Outright Trade Events Groups
+-- ***********************************************************************
+-- Outright Trade Events Groups: NoOrderEvents Block
+
 cme_globex_ilink3_sbe_v8_9.outright_trade_events_groups = {}
 
 -- Calculate size of: Outright Trade Events Groups
@@ -11882,12 +12676,12 @@ end
 cme_globex_ilink3_sbe_v8_9.outright_trade_events_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.outright_trade_events_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.outright_trade_events_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.outright_trade_events_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.outright_trade_events_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11896,7 +12690,10 @@ cme_globex_ilink3_sbe_v8_9.outright_trade_events_groups.dissect = function(buffe
   end
 end
 
--- Execution Report Trade Addendum Outright
+-- ***********************************************************************
+-- Execution Report Trade Addendum Outright: The Execution Report - Trade Addendum Outright message
+-- notifies client systems of trade cancellation or correction for outrights.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_outright = {}
 
 -- Calculate size of: Execution Report Trade Addendum Outright
@@ -12122,12 +12919,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_outright.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_addendum_outright, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_addendum_outright, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_outright.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_outright.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12136,7 +12933,10 @@ cme_globex_ilink3_sbe_v8_9.execution_report_trade_addendum_outright.dissect = fu
   end
 end
 
--- Request For Quote Ack
+-- ***********************************************************************
+-- Request For Quote Ack: Request for Quote Acknowledgment message is used in response to a Request
+-- for Quote message to either accept it or reject it.
+
 cme_globex_ilink3_sbe_v8_9.request_for_quote_ack = {}
 
 -- Size: Request For Quote Ack
@@ -12226,12 +13026,12 @@ end
 cme_globex_ilink3_sbe_v8_9.request_for_quote_ack.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.request_for_quote_ack, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.request_for_quote_ack, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.request_for_quote_ack.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.request_for_quote_ack.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12240,7 +13040,9 @@ cme_globex_ilink3_sbe_v8_9.request_for_quote_ack.dissect = function(buffer, offs
   end
 end
 
--- Quote Ack Entries Group
+-- ***********************************************************************
+-- Quote Ack Entries Group: The number of quoute entries for a quote set.
+
 cme_globex_ilink3_sbe_v8_9.quote_ack_entries_group = {}
 
 -- Size: Quote Ack Entries Group
@@ -12261,8 +13063,8 @@ cme_globex_ilink3_sbe_v8_9.quote_ack_entries_group.fields = function(buffer, off
 
   -- Implicit Quote Ack Entries Group Index
   if quote_ack_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_ack_entries_group_index, quote_ack_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_ack_entries_group_index, quote_ack_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Entry Id: uInt32
@@ -12284,12 +13086,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_ack_entries_group.dissect = function(buffer, offset, packet, parent, quote_ack_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_ack_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_ack_entries_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_ack_entries_group.fields(buffer, offset, packet, parent, quote_ack_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_ack_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12298,7 +13100,9 @@ cme_globex_ilink3_sbe_v8_9.quote_ack_entries_group.dissect = function(buffer, of
   end
 end
 
--- Quote Ack Entries Groups
+-- ***********************************************************************
+-- Quote Ack Entries Groups: NoQuoteEntries Block
+
 cme_globex_ilink3_sbe_v8_9.quote_ack_entries_groups = {}
 
 -- Calculate size of: Quote Ack Entries Groups
@@ -12341,12 +13145,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_ack_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_ack_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_ack_entries_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_ack_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_ack_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12355,7 +13159,10 @@ cme_globex_ilink3_sbe_v8_9.quote_ack_entries_groups.dissect = function(buffer, o
   end
 end
 
--- Mass Quote Ack
+-- ***********************************************************************
+-- Mass Quote Ack: The Mass Quote Acknowledgment message is used as the response to a Mass Quote to
+-- notify customers of accepted and rejected quotes.
+
 cme_globex_ilink3_sbe_v8_9.mass_quote_ack = {}
 
 -- Calculate size of: Mass Quote Ack
@@ -12506,12 +13313,12 @@ end
 cme_globex_ilink3_sbe_v8_9.mass_quote_ack.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_ack, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_ack, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.mass_quote_ack.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.mass_quote_ack.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12520,7 +13327,10 @@ cme_globex_ilink3_sbe_v8_9.mass_quote_ack.dissect = function(buffer, offset, pac
   end
 end
 
--- Trd Reg Publications Group
+-- ***********************************************************************
+-- Trd Reg Publications Group: Number of regulatory publication rules in repeating group. Should
+-- always be set to 1 if being used otherwise set to 0
+
 cme_globex_ilink3_sbe_v8_9.trd_reg_publications_group = {}
 
 -- Size: Trd Reg Publications Group
@@ -12539,8 +13349,8 @@ cme_globex_ilink3_sbe_v8_9.trd_reg_publications_group.fields = function(buffer, 
 
   -- Implicit Trd Reg Publications Group Index
   if trd_reg_publications_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publications_group_index, trd_reg_publications_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publications_group_index, trd_reg_publications_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Trd Reg Publication Type: uInt8
@@ -12556,12 +13366,12 @@ end
 cme_globex_ilink3_sbe_v8_9.trd_reg_publications_group.dissect = function(buffer, offset, packet, parent, trd_reg_publications_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publications_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publications_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.trd_reg_publications_group.fields(buffer, offset, packet, parent, trd_reg_publications_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.trd_reg_publications_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12570,7 +13380,9 @@ cme_globex_ilink3_sbe_v8_9.trd_reg_publications_group.dissect = function(buffer,
   end
 end
 
--- Trd Reg Publications Groups
+-- ***********************************************************************
+-- Trd Reg Publications Groups: NoTrdRegPublications Block
+
 cme_globex_ilink3_sbe_v8_9.trd_reg_publications_groups = {}
 
 -- Calculate size of: Trd Reg Publications Groups
@@ -12613,12 +13425,12 @@ end
 cme_globex_ilink3_sbe_v8_9.trd_reg_publications_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publications_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trd_reg_publications_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.trd_reg_publications_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.trd_reg_publications_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12627,7 +13439,10 @@ cme_globex_ilink3_sbe_v8_9.trd_reg_publications_groups.dissect = function(buffer
   end
 end
 
--- Party Details Group
+-- ***********************************************************************
+-- Party Details Group: Number of party details. More than one occurrence of the same party role is
+-- not allowed and will be rejected
+
 cme_globex_ilink3_sbe_v8_9.party_details_group = {}
 
 -- Size: Party Details Group
@@ -12646,8 +13461,8 @@ cme_globex_ilink3_sbe_v8_9.party_details_group.fields = function(buffer, offset,
 
   -- Implicit Party Details Group Index
   if party_details_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_group_index, party_details_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_group_index, party_details_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Party Detail Id: String20Req
@@ -12663,12 +13478,12 @@ end
 cme_globex_ilink3_sbe_v8_9.party_details_group.dissect = function(buffer, offset, packet, parent, party_details_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.party_details_group.fields(buffer, offset, packet, parent, party_details_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.party_details_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12677,7 +13492,9 @@ cme_globex_ilink3_sbe_v8_9.party_details_group.dissect = function(buffer, offset
   end
 end
 
--- Party Details Groups
+-- ***********************************************************************
+-- Party Details Groups: NoPartyDetails Block
+
 cme_globex_ilink3_sbe_v8_9.party_details_groups = {}
 
 -- Calculate size of: Party Details Groups
@@ -12720,12 +13537,12 @@ end
 cme_globex_ilink3_sbe_v8_9.party_details_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.party_details_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.party_details_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12734,7 +13551,10 @@ cme_globex_ilink3_sbe_v8_9.party_details_groups.dissect = function(buffer, offse
   end
 end
 
--- Party Details List Report
+-- ***********************************************************************
+-- Party Details List Report: Used to replay Party Details Definition information such as clearing
+-- instructions, order source, self-match parameters, etc. for a particular Firm ID.
+
 cme_globex_ilink3_sbe_v8_9.party_details_list_report = {}
 
 -- Calculate size of: Party Details List Report
@@ -12875,12 +13695,12 @@ end
 cme_globex_ilink3_sbe_v8_9.party_details_list_report.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_report, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_report, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.party_details_list_report.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.party_details_list_report.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12889,7 +13709,10 @@ cme_globex_ilink3_sbe_v8_9.party_details_list_report.dissect = function(buffer, 
   end
 end
 
--- Order Cancel Replace Reject
+-- ***********************************************************************
+-- Order Cancel Replace Reject: The Order Cancel Replace Reject message is issued upon receipt of a
+-- cancel replace request message that cannot be honored.
+
 cme_globex_ilink3_sbe_v8_9.order_cancel_replace_reject = {}
 
 -- Size: Order Cancel Replace Reject
@@ -12987,12 +13810,12 @@ end
 cme_globex_ilink3_sbe_v8_9.order_cancel_replace_reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_cancel_replace_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_cancel_replace_reject, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.order_cancel_replace_reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.order_cancel_replace_reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13001,7 +13824,10 @@ cme_globex_ilink3_sbe_v8_9.order_cancel_replace_reject.dissect = function(buffer
   end
 end
 
--- Order Cancel Reject
+-- ***********************************************************************
+-- Order Cancel Reject: The Order Cancel Reject message is issued upon receipt of a cancel request
+-- message which cannot be honored.
+
 cme_globex_ilink3_sbe_v8_9.order_cancel_reject = {}
 
 -- Size: Order Cancel Reject
@@ -13099,12 +13925,12 @@ end
 cme_globex_ilink3_sbe_v8_9.order_cancel_reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_cancel_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_cancel_reject, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.order_cancel_reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.order_cancel_reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13113,7 +13939,10 @@ cme_globex_ilink3_sbe_v8_9.order_cancel_reject.dissect = function(buffer, offset
   end
 end
 
--- Execution Report Cancel
+-- ***********************************************************************
+-- Execution Report Cancel: Execution Report - Cancel message is sent in response to Order Cancel
+-- Request as well as to report unsolicited cancellation of orders.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_cancel = {}
 
 -- Size: Execution Report Cancel
@@ -13299,12 +14128,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_cancel.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_cancel, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_cancel, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_cancel.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_cancel.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13313,7 +14142,10 @@ cme_globex_ilink3_sbe_v8_9.execution_report_cancel.dissect = function(buffer, of
   end
 end
 
--- Execution Report Status
+-- ***********************************************************************
+-- Execution Report Status: Execution Report - Status message is sent in response to Order Status
+-- Request or Order Mass Status Request.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_status = {}
 
 -- Size: Execution Report Status
@@ -13507,12 +14339,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_status.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_status, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_status, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_status.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_status.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13521,7 +14353,10 @@ cme_globex_ilink3_sbe_v8_9.execution_report_status.dissect = function(buffer, of
   end
 end
 
--- Execution Report Modify
+-- ***********************************************************************
+-- Execution Report Modify: Execution Report - Modify message is sent in response to Order Cancel
+-- Replace Request.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_modify = {}
 
 -- Size: Execution Report Modify
@@ -13695,12 +14530,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_modify.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_modify, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_modify, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_modify.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_modify.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13709,7 +14544,9 @@ cme_globex_ilink3_sbe_v8_9.execution_report_modify.dissect = function(buffer, of
   end
 end
 
--- Spread Leg Order Events Group
+-- ***********************************************************************
+-- Spread Leg Order Events Group: Number of fills which comprise fill quantity
+
 cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_group = {}
 
 -- Size: Spread Leg Order Events Group
@@ -13734,8 +14571,8 @@ cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_group.fields = function(buffe
 
   -- Implicit Spread Leg Order Events Group Index
   if spread_leg_order_events_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_order_events_group_index, spread_leg_order_events_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_order_events_group_index, spread_leg_order_events_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Event Px: PRICE9
@@ -13769,12 +14606,12 @@ end
 cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_group.dissect = function(buffer, offset, packet, parent, spread_leg_order_events_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_order_events_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_order_events_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_group.fields(buffer, offset, packet, parent, spread_leg_order_events_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13783,7 +14620,9 @@ cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_group.dissect = function(buff
   end
 end
 
--- Spread Leg Order Events Groups
+-- ***********************************************************************
+-- Spread Leg Order Events Groups: NoOrderEvents Block
+
 cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_groups = {}
 
 -- Calculate size of: Spread Leg Order Events Groups
@@ -13826,12 +14665,12 @@ end
 cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_order_events_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_leg_order_events_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13840,7 +14679,9 @@ cme_globex_ilink3_sbe_v8_9.spread_leg_order_events_groups.dissect = function(buf
   end
 end
 
--- Risk Free Rate
+-- ***********************************************************************
+-- Risk Free Rate: ExecutionReportTradeSpreadLeg
+
 cme_globex_ilink3_sbe_v8_9.risk_free_rate = {}
 
 -- Size: Risk Free Rate
@@ -13880,12 +14721,12 @@ end
 cme_globex_ilink3_sbe_v8_9.risk_free_rate.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.risk_free_rate, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.risk_free_rate, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.risk_free_rate.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.risk_free_rate.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13894,7 +14735,9 @@ cme_globex_ilink3_sbe_v8_9.risk_free_rate.dissect = function(buffer, offset, pac
   end
 end
 
--- Time To Expiration
+-- ***********************************************************************
+-- Time To Expiration: ExecutionReportTradeSpreadLeg
+
 cme_globex_ilink3_sbe_v8_9.time_to_expiration = {}
 
 -- Size: Time To Expiration
@@ -13934,12 +14777,12 @@ end
 cme_globex_ilink3_sbe_v8_9.time_to_expiration.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.time_to_expiration, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.time_to_expiration, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.time_to_expiration.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.time_to_expiration.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13948,7 +14791,9 @@ cme_globex_ilink3_sbe_v8_9.time_to_expiration.dissect = function(buffer, offset,
   end
 end
 
--- Option Delta
+-- ***********************************************************************
+-- Option Delta: ExecutionReportTradeSpreadLeg
+
 cme_globex_ilink3_sbe_v8_9.option_delta = {}
 
 -- Size: Option Delta
@@ -13988,12 +14833,12 @@ end
 cme_globex_ilink3_sbe_v8_9.option_delta.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.option_delta, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.option_delta, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.option_delta.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.option_delta.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14002,7 +14847,9 @@ cme_globex_ilink3_sbe_v8_9.option_delta.dissect = function(buffer, offset, packe
   end
 end
 
--- Volatility
+-- ***********************************************************************
+-- Volatility: ExecutionReportTradeSpreadLeg
+
 cme_globex_ilink3_sbe_v8_9.volatility = {}
 
 -- Size: Volatility
@@ -14042,12 +14889,12 @@ end
 cme_globex_ilink3_sbe_v8_9.volatility.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.volatility, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.volatility, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.volatility.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.volatility.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14056,7 +14903,10 @@ cme_globex_ilink3_sbe_v8_9.volatility.dissect = function(buffer, offset, packet,
   end
 end
 
--- Execution Report Trade Spread Leg
+-- ***********************************************************************
+-- Execution Report Trade Spread Leg: The Execution Report - Trade Spread Leg message is sent upon
+-- fill or partial fill of a client order for spread leg instruments.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread_leg = {}
 
 -- Calculate size of: Execution Report Trade Spread Leg
@@ -14237,12 +15087,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread_leg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_spread_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_spread_leg, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread_leg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14251,7 +15101,9 @@ cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread_leg.dissect = function(
   end
 end
 
--- Spread Order Events Group
+-- ***********************************************************************
+-- Spread Order Events Group: Number of fills which comprise fill quantity
+
 cme_globex_ilink3_sbe_v8_9.spread_order_events_group = {}
 
 -- Size: Spread Order Events Group
@@ -14274,8 +15126,8 @@ cme_globex_ilink3_sbe_v8_9.spread_order_events_group.fields = function(buffer, o
 
   -- Implicit Spread Order Events Group Index
   if spread_order_events_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_order_events_group_index, spread_order_events_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_order_events_group_index, spread_order_events_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Event Px: PRICE9
@@ -14303,12 +15155,12 @@ end
 cme_globex_ilink3_sbe_v8_9.spread_order_events_group.dissect = function(buffer, offset, packet, parent, spread_order_events_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_order_events_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_order_events_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.spread_order_events_group.fields(buffer, offset, packet, parent, spread_order_events_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.spread_order_events_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14317,7 +15169,9 @@ cme_globex_ilink3_sbe_v8_9.spread_order_events_group.dissect = function(buffer, 
   end
 end
 
--- Spread Order Events Groups
+-- ***********************************************************************
+-- Spread Order Events Groups: NoOrderEvents Block
+
 cme_globex_ilink3_sbe_v8_9.spread_order_events_groups = {}
 
 -- Calculate size of: Spread Order Events Groups
@@ -14360,12 +15214,12 @@ end
 cme_globex_ilink3_sbe_v8_9.spread_order_events_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.spread_order_events_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.spread_order_events_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.spread_order_events_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.spread_order_events_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14374,7 +15228,11 @@ cme_globex_ilink3_sbe_v8_9.spread_order_events_groups.dissect = function(buffer,
   end
 end
 
--- Trade Legs Group
+-- ***********************************************************************
+-- Trade Legs Group: Number of Leg executions; Will currently be set to 0 and in future will contain
+-- the leg fills for the spread when spread leg fills are consolidated with the spread fill as a
+-- single message
+
 cme_globex_ilink3_sbe_v8_9.trade_legs_group = {}
 
 -- Size: Trade Legs Group
@@ -14397,8 +15255,8 @@ cme_globex_ilink3_sbe_v8_9.trade_legs_group.fields = function(buffer, offset, pa
 
   -- Implicit Trade Legs Group Index
   if trade_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trade_legs_group_index, trade_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trade_legs_group_index, trade_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Exec Id: uInt64
@@ -14426,12 +15284,12 @@ end
 cme_globex_ilink3_sbe_v8_9.trade_legs_group.dissect = function(buffer, offset, packet, parent, trade_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trade_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trade_legs_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.trade_legs_group.fields(buffer, offset, packet, parent, trade_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.trade_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14440,7 +15298,9 @@ cme_globex_ilink3_sbe_v8_9.trade_legs_group.dissect = function(buffer, offset, p
   end
 end
 
--- Trade Legs Groups
+-- ***********************************************************************
+-- Trade Legs Groups: NoLegs Block
+
 cme_globex_ilink3_sbe_v8_9.trade_legs_groups = {}
 
 -- Calculate size of: Trade Legs Groups
@@ -14483,12 +15343,12 @@ end
 cme_globex_ilink3_sbe_v8_9.trade_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.trade_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.trade_legs_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.trade_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.trade_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14497,7 +15357,10 @@ cme_globex_ilink3_sbe_v8_9.trade_legs_groups.dissect = function(buffer, offset, 
   end
 end
 
--- Execution Report Trade Spread
+-- ***********************************************************************
+-- Execution Report Trade Spread: The Execution Report - Trade Spread message is sent upon fill or
+-- partial fill of a client order for spread instruments.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread = {}
 
 -- Calculate size of: Execution Report Trade Spread
@@ -14733,12 +15596,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_spread, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_spread, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14747,7 +15610,9 @@ cme_globex_ilink3_sbe_v8_9.execution_report_trade_spread.dissect = function(buff
   end
 end
 
--- Outright Order Events Group
+-- ***********************************************************************
+-- Outright Order Events Group: Number of fills which comprise fill quantity
+
 cme_globex_ilink3_sbe_v8_9.outright_order_events_group = {}
 
 -- Size: Outright Order Events Group
@@ -14772,8 +15637,8 @@ cme_globex_ilink3_sbe_v8_9.outright_order_events_group.fields = function(buffer,
 
   -- Implicit Outright Order Events Group Index
   if outright_order_events_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.outright_order_events_group_index, outright_order_events_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.outright_order_events_group_index, outright_order_events_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Event Px: PRICE9
@@ -14807,12 +15672,12 @@ end
 cme_globex_ilink3_sbe_v8_9.outright_order_events_group.dissect = function(buffer, offset, packet, parent, outright_order_events_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.outright_order_events_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.outright_order_events_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.outright_order_events_group.fields(buffer, offset, packet, parent, outright_order_events_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.outright_order_events_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14821,7 +15686,9 @@ cme_globex_ilink3_sbe_v8_9.outright_order_events_group.dissect = function(buffer
   end
 end
 
--- Outright Order Events Groups
+-- ***********************************************************************
+-- Outright Order Events Groups: NoOrderEvents Block
+
 cme_globex_ilink3_sbe_v8_9.outright_order_events_groups = {}
 
 -- Calculate size of: Outright Order Events Groups
@@ -14864,12 +15731,12 @@ end
 cme_globex_ilink3_sbe_v8_9.outright_order_events_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.outright_order_events_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.outright_order_events_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.outright_order_events_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.outright_order_events_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14878,7 +15745,10 @@ cme_globex_ilink3_sbe_v8_9.outright_order_events_groups.dissect = function(buffe
   end
 end
 
--- Execution Report Trade Outright
+-- ***********************************************************************
+-- Execution Report Trade Outright: The Execution Report - Trade Outright message is sent upon fill
+-- or partial fill of a client order for outright instruments.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_outright = {}
 
 -- Calculate size of: Execution Report Trade Outright
@@ -15174,12 +16044,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_trade_outright.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_outright, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_trade_outright, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_trade_outright.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_trade_outright.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15188,7 +16058,10 @@ cme_globex_ilink3_sbe_v8_9.execution_report_trade_outright.dissect = function(bu
   end
 end
 
--- Execution Report Elimination
+-- ***********************************************************************
+-- Execution Report Elimination: The Execution Report - Elimination message is sent at order
+-- elimination.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_elimination = {}
 
 -- Size: Execution Report Elimination
@@ -15350,12 +16223,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_elimination.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_elimination, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_elimination, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_elimination.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_elimination.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15364,7 +16237,10 @@ cme_globex_ilink3_sbe_v8_9.execution_report_elimination.dissect = function(buffe
   end
 end
 
--- Execution Report Reject
+-- ***********************************************************************
+-- Execution Report Reject: The Execution Report - Reject message notifies the client system of a
+-- rejected order.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_reject = {}
 
 -- Size: Execution Report Reject
@@ -15538,12 +16414,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_reject, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15552,7 +16428,10 @@ cme_globex_ilink3_sbe_v8_9.execution_report_reject.dissect = function(buffer, of
   end
 end
 
--- Execution Report New
+-- ***********************************************************************
+-- Execution Report New: Execution Report - New message is sent in response to New Order Single as
+-- well as activation of stop orders.
+
 cme_globex_ilink3_sbe_v8_9.execution_report_new = {}
 
 -- Size: Execution Report New
@@ -15722,12 +16601,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_report_new.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_new, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_report_new, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_report_new.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_report_new.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15736,7 +16615,10 @@ cme_globex_ilink3_sbe_v8_9.execution_report_new.dissect = function(buffer, offse
   end
 end
 
--- Business Reject
+-- ***********************************************************************
+-- Business Reject: The Business Message Reject message can reject an application-level message,
+-- which fulfills session level rules but fails the business rules.
+
 cme_globex_ilink3_sbe_v8_9.business_reject = {}
 
 -- Size: Business Reject
@@ -15818,12 +16700,12 @@ end
 cme_globex_ilink3_sbe_v8_9.business_reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.business_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.business_reject, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.business_reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.business_reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15832,7 +16714,10 @@ cme_globex_ilink3_sbe_v8_9.business_reject.dissect = function(buffer, offset, pa
   end
 end
 
--- Party Details Definition Request Ack
+-- ***********************************************************************
+-- Party Details Definition Request Ack: Used to respond to the Party Details Definition Request
+-- message indicating whether the request has been accepted.
+
 cme_globex_ilink3_sbe_v8_9.party_details_definition_request_ack = {}
 
 -- Calculate size of: Party Details Definition Request Ack
@@ -15973,12 +16858,12 @@ end
 cme_globex_ilink3_sbe_v8_9.party_details_definition_request_ack.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_definition_request_ack, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_definition_request_ack, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.party_details_definition_request_ack.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.party_details_definition_request_ack.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15987,7 +16872,9 @@ cme_globex_ilink3_sbe_v8_9.party_details_definition_request_ack.dissect = functi
   end
 end
 
--- Not Applied
+-- ***********************************************************************
+-- Not Applied: The Not Applied message is sent when CME detects a sequence gap from the customer.
+
 cme_globex_ilink3_sbe_v8_9.not_applied = {}
 
 -- Size: Not Applied
@@ -16025,12 +16912,12 @@ end
 cme_globex_ilink3_sbe_v8_9.not_applied.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.not_applied, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.not_applied, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.not_applied.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.not_applied.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16039,7 +16926,10 @@ cme_globex_ilink3_sbe_v8_9.not_applied.dissect = function(buffer, offset, packet
   end
 end
 
--- Retransmit Reject
+-- ***********************************************************************
+-- Retransmit Reject: CME Globex sends a Retransmit Reject message when a Retransmit Request message
+-- from the customer is rejected.
+
 cme_globex_ilink3_sbe_v8_9.retransmit_reject = {}
 
 -- Size: Retransmit Reject
@@ -16085,12 +16975,12 @@ end
 cme_globex_ilink3_sbe_v8_9.retransmit_reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.retransmit_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.retransmit_reject, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.retransmit_reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.retransmit_reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16099,7 +16989,10 @@ cme_globex_ilink3_sbe_v8_9.retransmit_reject.dissect = function(buffer, offset, 
   end
 end
 
--- Retransmission
+-- ***********************************************************************
+-- Retransmission: The Retransmission message is sent when a Retransmit Request message from the
+-- customer is accepted by CME.
+
 cme_globex_ilink3_sbe_v8_9.retransmission = {}
 
 -- Size: Retransmission
@@ -16145,12 +17038,12 @@ end
 cme_globex_ilink3_sbe_v8_9.retransmission.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.retransmission, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.retransmission, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.retransmission.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.retransmission.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16159,7 +17052,10 @@ cme_globex_ilink3_sbe_v8_9.retransmission.dissect = function(buffer, offset, pac
   end
 end
 
--- Terminate
+-- ***********************************************************************
+-- Terminate: The Terminate message is sent to indicate that the sender is going to disconnect the
+-- TCP socket connection.
+
 cme_globex_ilink3_sbe_v8_9.terminate = {}
 
 -- Size: Terminate
@@ -16201,12 +17097,12 @@ end
 cme_globex_ilink3_sbe_v8_9.terminate.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.terminate, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.terminate, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.terminate.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.terminate.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16215,7 +17111,10 @@ cme_globex_ilink3_sbe_v8_9.terminate.dissect = function(buffer, offset, packet, 
   end
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: The Sequence message is used in both Recoverable (CME to customer) and Idempotent
+-- (customer to CME) flows.
+
 cme_globex_ilink3_sbe_v8_9.sequence = {}
 
 -- Size: Sequence
@@ -16253,12 +17152,12 @@ end
 cme_globex_ilink3_sbe_v8_9.sequence.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.sequence, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.sequence, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.sequence.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.sequence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16267,7 +17166,10 @@ cme_globex_ilink3_sbe_v8_9.sequence.dissect = function(buffer, offset, packet, p
   end
 end
 
--- Establishment Reject
+-- ***********************************************************************
+-- Establishment Reject: The Establishment Reject message is sent when an Establish message from the
+-- customer is rejected by CME.
+
 cme_globex_ilink3_sbe_v8_9.establishment_reject = {}
 
 -- Size: Establishment Reject
@@ -16321,12 +17223,12 @@ end
 cme_globex_ilink3_sbe_v8_9.establishment_reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.establishment_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.establishment_reject, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.establishment_reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.establishment_reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16335,7 +17237,10 @@ cme_globex_ilink3_sbe_v8_9.establishment_reject.dissect = function(buffer, offse
   end
 end
 
--- Establishment Ack
+-- ***********************************************************************
+-- Establishment Ack: The Establishment Acknowledgment message is sent when an Establish message
+-- from a customer is accepted by CME.
+
 cme_globex_ilink3_sbe_v8_9.establishment_ack = {}
 
 -- Size: Establishment Ack
@@ -16397,12 +17302,12 @@ end
 cme_globex_ilink3_sbe_v8_9.establishment_ack.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.establishment_ack, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.establishment_ack, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.establishment_ack.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.establishment_ack.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16411,7 +17316,10 @@ cme_globex_ilink3_sbe_v8_9.establishment_ack.dissect = function(buffer, offset, 
   end
 end
 
--- Negotiation Reject
+-- ***********************************************************************
+-- Negotiation Reject: The Negotiation Reject message is sent when CME rejects a Negotiate message
+-- sent by the customer.
+
 cme_globex_ilink3_sbe_v8_9.negotiation_reject = {}
 
 -- Size: Negotiation Reject
@@ -16461,12 +17369,12 @@ end
 cme_globex_ilink3_sbe_v8_9.negotiation_reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.negotiation_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.negotiation_reject, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.negotiation_reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.negotiation_reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16475,7 +17383,9 @@ cme_globex_ilink3_sbe_v8_9.negotiation_reject.dissect = function(buffer, offset,
   end
 end
 
--- Credentials
+-- ***********************************************************************
+-- Credentials: Not used and will be set to 0
+
 cme_globex_ilink3_sbe_v8_9.credentials = {}
 
 -- Calculate size of: Credentials
@@ -16532,12 +17442,12 @@ end
 cme_globex_ilink3_sbe_v8_9.credentials.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.credentials, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.credentials, buffer(offset, 0))
     local index, value = cme_globex_ilink3_sbe_v8_9.credentials.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.credentials.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16546,7 +17456,10 @@ cme_globex_ilink3_sbe_v8_9.credentials.dissect = function(buffer, offset, packet
   end
 end
 
--- Negotiation Response
+-- ***********************************************************************
+-- Negotiation Response: The Negotiation Response message is sent when a Negotiate message from the
+-- customer is accepted by CME.
+
 cme_globex_ilink3_sbe_v8_9.negotiation_response = {}
 
 -- Calculate size of: Negotiation Response
@@ -16617,12 +17530,12 @@ end
 cme_globex_ilink3_sbe_v8_9.negotiation_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.negotiation_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.negotiation_response, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.negotiation_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.negotiation_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16631,7 +17544,9 @@ cme_globex_ilink3_sbe_v8_9.negotiation_response.dissect = function(buffer, offse
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: iLink3 message body sent by Cme to the firm
+
 cme_globex_ilink3_sbe_v8_9.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -16680,7 +17595,9 @@ cme_globex_ilink3_sbe_v8_9.server_payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Template ID and length of message root
+
 cme_globex_ilink3_sbe_v8_9.message_header = {}
 
 -- Size: Message Header
@@ -16718,12 +17635,12 @@ end
 cme_globex_ilink3_sbe_v8_9.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.message_header, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16732,7 +17649,9 @@ cme_globex_ilink3_sbe_v8_9.message_header.dissect = function(buffer, offset, pac
   end
 end
 
+-- ***********************************************************************
 -- Simple Open Framing Header
+
 cme_globex_ilink3_sbe_v8_9.simple_open_framing_header = {}
 
 -- Size: Simple Open Framing Header
@@ -16762,12 +17681,12 @@ end
 cme_globex_ilink3_sbe_v8_9.simple_open_framing_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.simple_open_framing_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.simple_open_framing_header, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.simple_open_framing_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.simple_open_framing_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16776,7 +17695,9 @@ cme_globex_ilink3_sbe_v8_9.simple_open_framing_header.dissect = function(buffer,
   end
 end
 
--- Server Simple Open Frame
+-- ***********************************************************************
+-- Server Simple Open Frame: Simple Open Frame sent by Cme to the firm
+
 cme_globex_ilink3_sbe_v8_9.server_simple_open_frame = {}
 
 -- Display: Server Simple Open Frame
@@ -16812,16 +17733,16 @@ cme_globex_ilink3_sbe_v8_9.server_simple_open_frame.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.server_simple_open_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.server_simple_open_frame, buffer(offset, 0))
     local decoded, failure = pcall(cme_globex_ilink3_sbe_v8_9.server_simple_open_frame.fields, bounded, offset, packet, parent, size_of_server_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, omi_cme_globex_ilink3_sbe_v8_9.experts.undecoded, "Server Simple Open Frame does not decode within its "..size_of_server_simple_open_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cme_globex_ilink3_sbe_v8_9.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Simple Open Frame reads "..(failure - offset).." of its "..size_of_server_simple_open_frame.." bytes")
     end
-    parent:set_len(size_of_server_simple_open_frame)
+    tree.set_len(parent, size_of_server_simple_open_frame)
     local display = cme_globex_ilink3_sbe_v8_9.server_simple_open_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16858,7 +17779,9 @@ local server_simple_open_frame_bytes_remaining = function(buffer, index, availab
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Simple Open Frame Packet sent by Cme to the firm
+
 cme_globex_ilink3_sbe_v8_9.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -16902,7 +17825,9 @@ cme_globex_ilink3_sbe_v8_9.server_packet.dissect = function(buffer, packet, pare
   return index
 end
 
--- Quote Cancel By Instrument Entries Group
+-- ***********************************************************************
+-- Quote Cancel By Instrument Entries Group: The number of instruments
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_group = {}
 
 -- Size: Quote Cancel By Instrument Entries Group
@@ -16920,8 +17845,8 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_group.fields = fun
 
   -- Implicit Quote Cancel By Instrument Entries Group Index
   if quote_cancel_by_instrument_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_instrument_entries_group_index, quote_cancel_by_instrument_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_instrument_entries_group_index, quote_cancel_by_instrument_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: Int32
@@ -16934,12 +17859,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_group.dissect = function(buffer, offset, packet, parent, quote_cancel_by_instrument_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_instrument_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_instrument_entries_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_group.fields(buffer, offset, packet, parent, quote_cancel_by_instrument_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16948,7 +17873,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_group.dissect = fu
   end
 end
 
--- Quote Cancel By Instrument Entries Groups
+-- ***********************************************************************
+-- Quote Cancel By Instrument Entries Groups: NoQuoteEntries Block
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_groups = {}
 
 -- Calculate size of: Quote Cancel By Instrument Entries Groups
@@ -16991,12 +17918,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_instrument_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_instrument_entries_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17005,7 +17932,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument_entries_groups.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Quote Cancel By Instrument
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument = {}
 
 -- Calculate size of: Quote Cancel By Instrument
@@ -17076,12 +18005,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_instrument, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_instrument, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17090,7 +18019,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_instrument.dissect = function(buffer,
   end
 end
 
--- Quote Cancel By Group Entries Group
+-- ***********************************************************************
+-- Quote Cancel By Group Entries Group: The number of Security Groups
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_group = {}
 
 -- Size: Quote Cancel By Group Entries Group
@@ -17108,8 +18039,8 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_group.fields = function
 
   -- Implicit Quote Cancel By Group Entries Group Index
   if quote_cancel_by_group_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_group_entries_group_index, quote_cancel_by_group_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_group_entries_group_index, quote_cancel_by_group_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Group: StringLength6
@@ -17122,12 +18053,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_group.dissect = function(buffer, offset, packet, parent, quote_cancel_by_group_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_group_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_group_entries_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_group.fields(buffer, offset, packet, parent, quote_cancel_by_group_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17136,7 +18067,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_group.dissect = functio
   end
 end
 
--- Quote Cancel By Group Entries Groups
+-- ***********************************************************************
+-- Quote Cancel By Group Entries Groups: NoQuoteEntries Block
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_groups = {}
 
 -- Calculate size of: Quote Cancel By Group Entries Groups
@@ -17179,12 +18112,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_group_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_group_entries_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17193,7 +18126,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group_entries_groups.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Quote Cancel By Group
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group = {}
 
 -- Calculate size of: Quote Cancel By Group
@@ -17269,12 +18204,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17283,7 +18218,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_group.dissect = function(buffer, offs
   end
 end
 
--- Quote Cancel By Set Entries Group
+-- ***********************************************************************
+-- Quote Cancel By Set Entries Group: The number of Quote Set IDs
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_group = {}
 
 -- Size: Quote Cancel By Set Entries Group
@@ -17301,8 +18238,8 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_group.fields = function(b
 
   -- Implicit Quote Cancel By Set Entries Group Index
   if quote_cancel_by_set_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_set_entries_group_index, quote_cancel_by_set_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_set_entries_group_index, quote_cancel_by_set_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Set Id: uInt16
@@ -17315,12 +18252,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_group.dissect = function(buffer, offset, packet, parent, quote_cancel_by_set_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_set_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_set_entries_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_group.fields(buffer, offset, packet, parent, quote_cancel_by_set_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17329,7 +18266,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_group.dissect = function(
   end
 end
 
--- Quote Cancel By Set Entries Groups
+-- ***********************************************************************
+-- Quote Cancel By Set Entries Groups: NoQuoteSets Block
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_groups = {}
 
 -- Calculate size of: Quote Cancel By Set Entries Groups
@@ -17372,12 +18311,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_set_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_set_entries_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17386,7 +18325,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set_entries_groups.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Quote Cancel By Set
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set = {}
 
 -- Calculate size of: Quote Cancel By Set
@@ -17462,12 +18403,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_set, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_by_set, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17476,7 +18417,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_by_set.dissect = function(buffer, offset
   end
 end
 
--- Mass Quote Request Entries Group
+-- ***********************************************************************
+-- Mass Quote Request Entries Group: The number of quote entries
+
 cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_group = {}
 
 -- Size: Mass Quote Request Entries Group
@@ -17499,8 +18442,8 @@ cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_group.fields = function(bu
 
   -- Implicit Mass Quote Request Entries Group Index
   if mass_quote_request_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_request_entries_group_index, mass_quote_request_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_request_entries_group_index, mass_quote_request_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: Int32
@@ -17528,12 +18471,12 @@ end
 cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_group.dissect = function(buffer, offset, packet, parent, mass_quote_request_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_request_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_request_entries_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_group.fields(buffer, offset, packet, parent, mass_quote_request_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17542,7 +18485,9 @@ cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_group.dissect = function(b
   end
 end
 
--- Mass Quote Request Entries Groups
+-- ***********************************************************************
+-- Mass Quote Request Entries Groups: NoQuoteEntries Block
+
 cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_groups = {}
 
 -- Calculate size of: Mass Quote Request Entries Groups
@@ -17585,12 +18530,12 @@ end
 cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_request_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_request_entries_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17599,7 +18544,9 @@ cme_globex_ilink3_sbe_v8_9.mass_quote_request_entries_groups.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Request
+
 cme_globex_ilink3_sbe_v8_9.mass_quote_request = {}
 
 -- Calculate size of: Mass Quote Request
@@ -17705,12 +18652,12 @@ end
 cme_globex_ilink3_sbe_v8_9.mass_quote_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.mass_quote_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.mass_quote_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17719,7 +18666,9 @@ cme_globex_ilink3_sbe_v8_9.mass_quote_request.dissect = function(buffer, offset,
   end
 end
 
--- Sides Group
+-- ***********************************************************************
+-- Sides Group: Number of Side repeating group instances
+
 cme_globex_ilink3_sbe_v8_9.sides_group = {}
 
 -- Size: Sides Group
@@ -17741,8 +18690,8 @@ cme_globex_ilink3_sbe_v8_9.sides_group.fields = function(buffer, offset, packet,
 
   -- Implicit Sides Group Index
   if sides_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.sides_group_index, sides_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.sides_group_index, sides_group_index)
+    tree.set_generated(iteration)
   end
 
   -- ClOrdId: String20Req
@@ -17767,12 +18716,12 @@ end
 cme_globex_ilink3_sbe_v8_9.sides_group.dissect = function(buffer, offset, packet, parent, sides_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.sides_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.sides_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.sides_group.fields(buffer, offset, packet, parent, sides_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.sides_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17781,7 +18730,9 @@ cme_globex_ilink3_sbe_v8_9.sides_group.dissect = function(buffer, offset, packet
   end
 end
 
--- Sides Groups
+-- ***********************************************************************
+-- Sides Groups: NoSides Block
+
 cme_globex_ilink3_sbe_v8_9.sides_groups = {}
 
 -- Calculate size of: Sides Groups
@@ -17824,12 +18775,12 @@ end
 cme_globex_ilink3_sbe_v8_9.sides_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.sides_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.sides_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.sides_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.sides_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17838,7 +18789,9 @@ cme_globex_ilink3_sbe_v8_9.sides_groups.dissect = function(buffer, offset, packe
   end
 end
 
+-- ***********************************************************************
 -- Request For Cross
+
 cme_globex_ilink3_sbe_v8_9.request_for_cross = {}
 
 -- Calculate size of: Request For Cross
@@ -17919,12 +18872,12 @@ end
 cme_globex_ilink3_sbe_v8_9.request_for_cross.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.request_for_cross, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.request_for_cross, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.request_for_cross.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.request_for_cross.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17933,7 +18886,10 @@ cme_globex_ilink3_sbe_v8_9.request_for_cross.dissect = function(buffer, offset, 
   end
 end
 
--- Broken Dates Request Group
+-- ***********************************************************************
+-- Broken Dates Request Group: Used to indicate the number of custom bespoke broken dates for user
+-- defined tailor made repo
+
 cme_globex_ilink3_sbe_v8_9.broken_dates_request_group = {}
 
 -- Size: Broken Dates Request Group
@@ -17952,8 +18908,8 @@ cme_globex_ilink3_sbe_v8_9.broken_dates_request_group.fields = function(buffer, 
 
   -- Implicit Broken Dates Request Group Index
   if broken_dates_request_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_request_group_index, broken_dates_request_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_request_group_index, broken_dates_request_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Broken Date Start: LocalMktDate
@@ -17969,12 +18925,12 @@ end
 cme_globex_ilink3_sbe_v8_9.broken_dates_request_group.dissect = function(buffer, offset, packet, parent, broken_dates_request_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_request_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_request_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.broken_dates_request_group.fields(buffer, offset, packet, parent, broken_dates_request_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.broken_dates_request_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17983,7 +18939,9 @@ cme_globex_ilink3_sbe_v8_9.broken_dates_request_group.dissect = function(buffer,
   end
 end
 
--- Broken Dates Request Groups
+-- ***********************************************************************
+-- Broken Dates Request Groups: NoBrokenDates Block
+
 cme_globex_ilink3_sbe_v8_9.broken_dates_request_groups = {}
 
 -- Calculate size of: Broken Dates Request Groups
@@ -18026,12 +18984,12 @@ end
 cme_globex_ilink3_sbe_v8_9.broken_dates_request_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_request_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.broken_dates_request_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.broken_dates_request_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.broken_dates_request_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18040,7 +18998,10 @@ cme_globex_ilink3_sbe_v8_9.broken_dates_request_groups.dissect = function(buffer
   end
 end
 
--- Request Legs Group
+-- ***********************************************************************
+-- Request Legs Group: Up to 26 legs (i.e., repeating groups) supported for UDS for options. Up to
+-- 40 legs (i.e., repeating groups) supported for UDS for futures. Will be set to 0 for REPO
+
 cme_globex_ilink3_sbe_v8_9.request_legs_group = {}
 
 -- Size: Request Legs Group
@@ -18062,8 +19023,8 @@ cme_globex_ilink3_sbe_v8_9.request_legs_group.fields = function(buffer, offset, 
 
   -- Implicit Request Legs Group Index
   if request_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.request_legs_group_index, request_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.request_legs_group_index, request_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Price: PRICENULL9
@@ -18088,12 +19049,12 @@ end
 cme_globex_ilink3_sbe_v8_9.request_legs_group.dissect = function(buffer, offset, packet, parent, request_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.request_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.request_legs_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.request_legs_group.fields(buffer, offset, packet, parent, request_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.request_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18102,7 +19063,9 @@ cme_globex_ilink3_sbe_v8_9.request_legs_group.dissect = function(buffer, offset,
   end
 end
 
--- Request Legs Groups
+-- ***********************************************************************
+-- Request Legs Groups: NoLegs Block
+
 cme_globex_ilink3_sbe_v8_9.request_legs_groups = {}
 
 -- Calculate size of: Request Legs Groups
@@ -18145,12 +19108,12 @@ end
 cme_globex_ilink3_sbe_v8_9.request_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.request_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.request_legs_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.request_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.request_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18159,7 +19122,10 @@ cme_globex_ilink3_sbe_v8_9.request_legs_groups.dissect = function(buffer, offset
   end
 end
 
--- Security Definition Request
+-- ***********************************************************************
+-- Security Definition Request: The Security Definition Request message creates a User Defined
+-- Spread (UDS) instrument.
+
 cme_globex_ilink3_sbe_v8_9.security_definition_request = {}
 
 -- Calculate size of: Security Definition Request
@@ -18260,12 +19226,12 @@ end
 cme_globex_ilink3_sbe_v8_9.security_definition_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.security_definition_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.security_definition_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.security_definition_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.security_definition_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18274,7 +19240,10 @@ cme_globex_ilink3_sbe_v8_9.security_definition_request.dissect = function(buffer
   end
 end
 
--- New Order Cross
+-- ***********************************************************************
+-- New Order Cross: The New Order Cross message submits a Cross on CME Globex, a two-sided order
+-- submitted by a single party/broker at the same price and quantity.
+
 cme_globex_ilink3_sbe_v8_9.new_order_cross = {}
 
 -- Calculate size of: New Order Cross
@@ -18355,12 +19324,12 @@ end
 cme_globex_ilink3_sbe_v8_9.new_order_cross.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.new_order_cross, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.new_order_cross, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.new_order_cross.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.new_order_cross.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18369,7 +19338,9 @@ cme_globex_ilink3_sbe_v8_9.new_order_cross.dissect = function(buffer, offset, pa
   end
 end
 
--- Related Sym Group
+-- ***********************************************************************
+-- Related Sym Group: Specifies the number of repeating symbols specified.
+
 cme_globex_ilink3_sbe_v8_9.related_sym_group = {}
 
 -- Size: Related Sym Group
@@ -18389,8 +19360,8 @@ cme_globex_ilink3_sbe_v8_9.related_sym_group.fields = function(buffer, offset, p
 
   -- Implicit Related Sym Group Index
   if related_sym_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.related_sym_group_index, related_sym_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.related_sym_group_index, related_sym_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: Int32
@@ -18409,12 +19380,12 @@ end
 cme_globex_ilink3_sbe_v8_9.related_sym_group.dissect = function(buffer, offset, packet, parent, related_sym_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.related_sym_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.related_sym_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.related_sym_group.fields(buffer, offset, packet, parent, related_sym_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.related_sym_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18423,7 +19394,9 @@ cme_globex_ilink3_sbe_v8_9.related_sym_group.dissect = function(buffer, offset, 
   end
 end
 
--- Related Sym Groups
+-- ***********************************************************************
+-- Related Sym Groups: NoRelatedSym Block
+
 cme_globex_ilink3_sbe_v8_9.related_sym_groups = {}
 
 -- Calculate size of: Related Sym Groups
@@ -18466,12 +19439,12 @@ end
 cme_globex_ilink3_sbe_v8_9.related_sym_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.related_sym_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.related_sym_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.related_sym_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.related_sym_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18480,7 +19453,10 @@ cme_globex_ilink3_sbe_v8_9.related_sym_groups.dissect = function(buffer, offset,
   end
 end
 
--- Request For Quote
+-- ***********************************************************************
+-- Request For Quote: The Request for Quote message generates a Request for Quote to solicit a quote
+-- on an instrument.
+
 cme_globex_ilink3_sbe_v8_9.request_for_quote = {}
 
 -- Calculate size of: Request For Quote
@@ -18551,12 +19527,12 @@ end
 cme_globex_ilink3_sbe_v8_9.request_for_quote.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.request_for_quote, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.request_for_quote, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.request_for_quote.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.request_for_quote.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18565,7 +19541,10 @@ cme_globex_ilink3_sbe_v8_9.request_for_quote.dissect = function(buffer, offset, 
   end
 end
 
--- Execution Ack
+-- ***********************************************************************
+-- Execution Ack: The Execution Acknowledgment message notifies CME that a given fill has either
+-- been accepted or rejected by a counterparty for EU bilateral trades.
+
 cme_globex_ilink3_sbe_v8_9.execution_ack = {}
 
 -- Size: Execution Ack
@@ -18647,12 +19626,12 @@ end
 cme_globex_ilink3_sbe_v8_9.execution_ack.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.execution_ack, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.execution_ack, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.execution_ack.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.execution_ack.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18661,7 +19640,10 @@ cme_globex_ilink3_sbe_v8_9.execution_ack.dissect = function(buffer, offset, pack
   end
 end
 
--- Party Ids Group
+-- ***********************************************************************
+-- Party Ids Group: Number of PartyID (448), PartyIDSource (447), and PartyRole (452) entries.
+-- Applicable only if specific PartyDetailsDefinitions are being requested otherwise set to 0
+
 cme_globex_ilink3_sbe_v8_9.party_ids_group = {}
 
 -- Size: Party Ids Group
@@ -18681,8 +19663,8 @@ cme_globex_ilink3_sbe_v8_9.party_ids_group.fields = function(buffer, offset, pac
 
   -- Implicit Party Ids Group Index
   if party_ids_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_ids_group_index, party_ids_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_ids_group_index, party_ids_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Party Id: uInt64
@@ -18701,12 +19683,12 @@ end
 cme_globex_ilink3_sbe_v8_9.party_ids_group.dissect = function(buffer, offset, packet, parent, party_ids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_ids_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_ids_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.party_ids_group.fields(buffer, offset, packet, parent, party_ids_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.party_ids_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18715,7 +19697,9 @@ cme_globex_ilink3_sbe_v8_9.party_ids_group.dissect = function(buffer, offset, pa
   end
 end
 
--- Party Ids Groups
+-- ***********************************************************************
+-- Party Ids Groups: NoPartyIDs Block
+
 cme_globex_ilink3_sbe_v8_9.party_ids_groups = {}
 
 -- Calculate size of: Party Ids Groups
@@ -18758,12 +19742,12 @@ end
 cme_globex_ilink3_sbe_v8_9.party_ids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_ids_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_ids_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.party_ids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.party_ids_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18772,7 +19756,11 @@ cme_globex_ilink3_sbe_v8_9.party_ids_groups.dissect = function(buffer, offset, p
   end
 end
 
--- Requesting Party Ids Group
+-- ***********************************************************************
+-- Requesting Party Ids Group: Number of requesting party identifiers. Will be zero if specific
+-- PartyDetailsDefinitionID's are being requested. Will be populated only if all
+-- PartyDetailsDefinitions are being requested for a specific Firm
+
 cme_globex_ilink3_sbe_v8_9.requesting_party_ids_group = {}
 
 -- Size: Requesting Party Ids Group
@@ -18792,8 +19780,8 @@ cme_globex_ilink3_sbe_v8_9.requesting_party_ids_group.fields = function(buffer, 
 
   -- Implicit Requesting Party Ids Group Index
   if requesting_party_ids_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_ids_group_index, requesting_party_ids_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_ids_group_index, requesting_party_ids_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Requesting Party Id: String5
@@ -18812,12 +19800,12 @@ end
 cme_globex_ilink3_sbe_v8_9.requesting_party_ids_group.dissect = function(buffer, offset, packet, parent, requesting_party_ids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_ids_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_ids_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.requesting_party_ids_group.fields(buffer, offset, packet, parent, requesting_party_ids_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.requesting_party_ids_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18826,7 +19814,9 @@ cme_globex_ilink3_sbe_v8_9.requesting_party_ids_group.dissect = function(buffer,
   end
 end
 
--- Requesting Party Ids Groups
+-- ***********************************************************************
+-- Requesting Party Ids Groups: NoRequestingPartyIDs Block
+
 cme_globex_ilink3_sbe_v8_9.requesting_party_ids_groups = {}
 
 -- Calculate size of: Requesting Party Ids Groups
@@ -18869,12 +19859,12 @@ end
 cme_globex_ilink3_sbe_v8_9.requesting_party_ids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_ids_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.requesting_party_ids_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.requesting_party_ids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.requesting_party_ids_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18883,7 +19873,12 @@ cme_globex_ilink3_sbe_v8_9.requesting_party_ids_groups.dissect = function(buffer
   end
 end
 
--- Party Details List Request
+-- ***********************************************************************
+-- Party Details List Request: The Party Details List Request message is used to request all of the
+-- Party Details Definition information such as clearing instructions, order source, self-match
+-- parameters, etc. for a particular Firm ID. Only one Party Details List Request is allowed at a
+-- time.
+
 cme_globex_ilink3_sbe_v8_9.party_details_list_request = {}
 
 -- Calculate size of: Party Details List Request
@@ -18934,12 +19929,12 @@ end
 cme_globex_ilink3_sbe_v8_9.party_details_list_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_list_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.party_details_list_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.party_details_list_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18948,7 +19943,11 @@ cme_globex_ilink3_sbe_v8_9.party_details_list_request.dissect = function(buffer,
   end
 end
 
--- Order Status Request
+-- ***********************************************************************
+-- Order Status Request: Submitted by the client system to obtain the current status of a specific
+-- order; CME Globex returns the order status in the form of an Execution Report (MsgType=8) with
+-- the status listed in tag 39-OrdStatus.
+
 cme_globex_ilink3_sbe_v8_9.order_status_request = {}
 
 -- Size: Order Status Request
@@ -19002,12 +20001,12 @@ end
 cme_globex_ilink3_sbe_v8_9.order_status_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_status_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_status_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.order_status_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.order_status_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19016,7 +20015,10 @@ cme_globex_ilink3_sbe_v8_9.order_status_request.dissect = function(buffer, offse
   end
 end
 
--- Order Mass Status Request
+-- ***********************************************************************
+-- Order Mass Status Request: The Order Mass Status Request message requests the status for orders
+-- matching criteria specified within the request.
+
 cme_globex_ilink3_sbe_v8_9.order_mass_status_request = {}
 
 -- Size: Order Mass Status Request
@@ -19090,12 +20092,12 @@ end
 cme_globex_ilink3_sbe_v8_9.order_mass_status_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_mass_status_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_mass_status_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.order_mass_status_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.order_mass_status_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19104,7 +20106,11 @@ cme_globex_ilink3_sbe_v8_9.order_mass_status_request.dissect = function(buffer, 
   end
 end
 
--- Order Mass Action Request
+-- ***********************************************************************
+-- Order Mass Action Request: An Order Mass Action Request is sent by the client system to cancel
+-- working orders for a particular SenderCompID for futures, options on futures, and BrokerTec
+-- markets on CME Globex.
+
 cme_globex_ilink3_sbe_v8_9.order_mass_action_request = {}
 
 -- Size: Order Mass Action Request
@@ -19194,12 +20200,12 @@ end
 cme_globex_ilink3_sbe_v8_9.order_mass_action_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_mass_action_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_mass_action_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.order_mass_action_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.order_mass_action_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19208,7 +20214,10 @@ cme_globex_ilink3_sbe_v8_9.order_mass_action_request.dissect = function(buffer, 
   end
 end
 
--- Quote Cancel Sets Group
+-- ***********************************************************************
+-- Quote Cancel Sets Group: The number of sets of quotes in the message. Conditionally required if
+-- 298=100
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_group = {}
 
 -- Size: Quote Cancel Sets Group
@@ -19228,8 +20237,8 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_group.fields = function(buffer, off
 
   -- Implicit Quote Cancel Sets Group Index
   if quote_cancel_sets_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_sets_group_index, quote_cancel_sets_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_sets_group_index, quote_cancel_sets_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Bid Size: uInt32NULL
@@ -19248,12 +20257,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_group.dissect = function(buffer, offset, packet, parent, quote_cancel_sets_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_sets_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_sets_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_group.fields(buffer, offset, packet, parent, quote_cancel_sets_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19262,7 +20271,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_group.dissect = function(buffer, of
   end
 end
 
--- Quote Cancel Sets Groups
+-- ***********************************************************************
+-- Quote Cancel Sets Groups: NoQuoteSets Block
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_groups = {}
 
 -- Calculate size of: Quote Cancel Sets Groups
@@ -19305,12 +20316,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_sets_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_sets_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19319,7 +20330,10 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_sets_groups.dissect = function(buffer, o
   end
 end
 
--- Quote Cancel Entries Group
+-- ***********************************************************************
+-- Quote Cancel Entries Group: The number of quote entries for quote sets, instruments, product
+-- group, cancel all; 298=1 (1 to 100); 298=3 (1); 298=4 (1); 298=100 (1 to 15)
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_group = {}
 
 -- Size: Quote Cancel Entries Group
@@ -19338,8 +20352,8 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_group.fields = function(buffer, 
 
   -- Implicit Quote Cancel Entries Group Index
   if quote_cancel_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_entries_group_index, quote_cancel_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_entries_group_index, quote_cancel_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Group: StringLength6
@@ -19355,12 +20369,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_group.dissect = function(buffer, offset, packet, parent, quote_cancel_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_entries_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_group.fields(buffer, offset, packet, parent, quote_cancel_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19369,7 +20383,9 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_group.dissect = function(buffer,
   end
 end
 
--- Quote Cancel Entries Groups
+-- ***********************************************************************
+-- Quote Cancel Entries Groups: NoQuoteEntries Block
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_groups = {}
 
 -- Calculate size of: Quote Cancel Entries Groups
@@ -19412,12 +20428,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel_entries_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19426,7 +20442,12 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel_entries_groups.dissect = function(buffer
   end
 end
 
--- Quote Cancel
+-- ***********************************************************************
+-- Quote Cancel: The Quote Cancel message is used by a market maker to cancel all quotes or a
+-- partial set of quotes submitted during a specific session which are still tradeable and have not
+-- been rejected or expired. Quote Cancel messages are processed upon receipt by CME regardless of
+-- whether the corresponding resting quotes are completely or partially filled.
+
 cme_globex_ilink3_sbe_v8_9.quote_cancel = {}
 
 -- Calculate size of: Quote Cancel
@@ -19517,12 +20538,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_cancel.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_cancel, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_cancel.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_cancel.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19531,7 +20552,11 @@ cme_globex_ilink3_sbe_v8_9.quote_cancel.dissect = function(buffer, offset, packe
   end
 end
 
--- Party Details Definition Request
+-- ***********************************************************************
+-- Party Details Definition Request: The Party Details Definition Request message is used to provide
+-- all customer information, clearing instructions, order source, self-match parameters, etc. Only
+-- one party update is allowed per message.
+
 cme_globex_ilink3_sbe_v8_9.party_details_definition_request = {}
 
 -- Calculate size of: Party Details Definition Request
@@ -19647,12 +20672,12 @@ end
 cme_globex_ilink3_sbe_v8_9.party_details_definition_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_definition_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.party_details_definition_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.party_details_definition_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.party_details_definition_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19661,7 +20686,9 @@ cme_globex_ilink3_sbe_v8_9.party_details_definition_request.dissect = function(b
   end
 end
 
--- Quote Entries Group
+-- ***********************************************************************
+-- Quote Entries Group: The number of quoute entries for a quote set
+
 cme_globex_ilink3_sbe_v8_9.quote_entries_group = {}
 
 -- Size: Quote Entries Group
@@ -19686,8 +20713,8 @@ cme_globex_ilink3_sbe_v8_9.quote_entries_group.fields = function(buffer, offset,
 
   -- Implicit Quote Entries Group Index
   if quote_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entries_group_index, quote_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entries_group_index, quote_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Bid Px: PRICENULL9
@@ -19721,12 +20748,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_entries_group.dissect = function(buffer, offset, packet, parent, quote_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entries_group, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_entries_group.fields(buffer, offset, packet, parent, quote_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19735,7 +20762,9 @@ cme_globex_ilink3_sbe_v8_9.quote_entries_group.dissect = function(buffer, offset
   end
 end
 
--- Quote Entries Groups
+-- ***********************************************************************
+-- Quote Entries Groups: NoQuoteEntries Block
+
 cme_globex_ilink3_sbe_v8_9.quote_entries_groups = {}
 
 -- Calculate size of: Quote Entries Groups
@@ -19778,12 +20807,12 @@ end
 cme_globex_ilink3_sbe_v8_9.quote_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.quote_entries_groups, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.quote_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.quote_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19792,7 +20821,10 @@ cme_globex_ilink3_sbe_v8_9.quote_entries_groups.dissect = function(buffer, offse
   end
 end
 
--- Mass Quote
+-- ***********************************************************************
+-- Mass Quote: Authorized market makers use the Mass Quote message to submit bid/ask pairs and
+-- generate two-sided markets for multiple instruments for options.
+
 cme_globex_ilink3_sbe_v8_9.mass_quote = {}
 
 -- Calculate size of: Mass Quote
@@ -19898,12 +20930,12 @@ end
 cme_globex_ilink3_sbe_v8_9.mass_quote.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.mass_quote, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.mass_quote.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.mass_quote.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19912,7 +20944,10 @@ cme_globex_ilink3_sbe_v8_9.mass_quote.dissect = function(buffer, offset, packet,
   end
 end
 
--- Order Cancel Request
+-- ***********************************************************************
+-- Order Cancel Request: Sent by client system to cancel an existing order; an order may be
+-- cancelled by referencing the Order ID.
+
 cme_globex_ilink3_sbe_v8_9.order_cancel_request = {}
 
 -- Size: Order Cancel Request
@@ -19986,12 +21021,12 @@ end
 cme_globex_ilink3_sbe_v8_9.order_cancel_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_cancel_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_cancel_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.order_cancel_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.order_cancel_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20000,7 +21035,9 @@ cme_globex_ilink3_sbe_v8_9.order_cancel_request.dissect = function(buffer, offse
   end
 end
 
--- Order Cancel Replace Request
+-- ***********************************************************************
+-- Order Cancel Replace Request: Sent by client system to replace an existing order.
+
 cme_globex_ilink3_sbe_v8_9.order_cancel_replace_request = {}
 
 -- Size: Order Cancel Replace Request
@@ -20126,12 +21163,12 @@ end
 cme_globex_ilink3_sbe_v8_9.order_cancel_replace_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.order_cancel_replace_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.order_cancel_replace_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.order_cancel_replace_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.order_cancel_replace_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20140,7 +21177,10 @@ cme_globex_ilink3_sbe_v8_9.order_cancel_replace_request.dissect = function(buffe
   end
 end
 
--- New Order Single
+-- ***********************************************************************
+-- New Order Single: Used to enter an order in the system; the behavior of an order can be affected
+-- by many parameters such as order type and order type qualifier.
+
 cme_globex_ilink3_sbe_v8_9.new_order_single = {}
 
 -- Size: New Order Single
@@ -20262,12 +21302,12 @@ end
 cme_globex_ilink3_sbe_v8_9.new_order_single.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.new_order_single, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.new_order_single, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.new_order_single.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.new_order_single.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20276,7 +21316,9 @@ cme_globex_ilink3_sbe_v8_9.new_order_single.dissect = function(buffer, offset, p
   end
 end
 
--- Retransmit Request
+-- ***********************************************************************
+-- Retransmit Request: Customers can send the Retransmit Request message to recover missed messages.
+
 cme_globex_ilink3_sbe_v8_9.retransmit_request = {}
 
 -- Size: Retransmit Request
@@ -20318,12 +21360,12 @@ end
 cme_globex_ilink3_sbe_v8_9.retransmit_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.retransmit_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.retransmit_request, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.retransmit_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.retransmit_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20332,7 +21374,10 @@ cme_globex_ilink3_sbe_v8_9.retransmit_request.dissect = function(buffer, offset,
   end
 end
 
--- Establish
+-- ***********************************************************************
+-- Establish: After negotiation is complete, the customer must send an Establish message to start
+-- assigning sequence numbers. Once established, customers can submit orders and quotes.
+
 cme_globex_ilink3_sbe_v8_9.establish = {}
 
 -- Calculate size of: Establish
@@ -20418,12 +21463,12 @@ end
 cme_globex_ilink3_sbe_v8_9.establish.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.establish, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.establish, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.establish.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.establish.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20432,7 +21477,9 @@ cme_globex_ilink3_sbe_v8_9.establish.dissect = function(buffer, offset, packet, 
   end
 end
 
--- Negotiate
+-- ***********************************************************************
+-- Negotiate: The customer sends the Negotiate message to CME to initiate a connection.
+
 cme_globex_ilink3_sbe_v8_9.negotiate = {}
 
 -- Calculate size of: Negotiate
@@ -20493,12 +21540,12 @@ end
 cme_globex_ilink3_sbe_v8_9.negotiate.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.negotiate, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.negotiate, buffer(offset, 0))
     local index = cme_globex_ilink3_sbe_v8_9.negotiate.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_ilink3_sbe_v8_9.negotiate.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20507,7 +21554,9 @@ cme_globex_ilink3_sbe_v8_9.negotiate.dissect = function(buffer, offset, packet, 
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: iLink3 message body sent by the firm to Cme
+
 cme_globex_ilink3_sbe_v8_9.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -20548,7 +21597,9 @@ cme_globex_ilink3_sbe_v8_9.client_payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Client Simple Open Frame
+-- ***********************************************************************
+-- Client Simple Open Frame: Simple Open Frame sent by the firm to Cme
+
 cme_globex_ilink3_sbe_v8_9.client_simple_open_frame = {}
 
 -- Display: Client Simple Open Frame
@@ -20584,16 +21635,16 @@ cme_globex_ilink3_sbe_v8_9.client_simple_open_frame.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cme_globex_ilink3_sbe_v8_9.fields.client_simple_open_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9.fields.client_simple_open_frame, buffer(offset, 0))
     local decoded, failure = pcall(cme_globex_ilink3_sbe_v8_9.client_simple_open_frame.fields, bounded, offset, packet, parent, size_of_client_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, omi_cme_globex_ilink3_sbe_v8_9.experts.undecoded, "Client Simple Open Frame does not decode within its "..size_of_client_simple_open_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cme_globex_ilink3_sbe_v8_9.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Simple Open Frame reads "..(failure - offset).." of its "..size_of_client_simple_open_frame.." bytes")
     end
-    parent:set_len(size_of_client_simple_open_frame)
+    tree.set_len(parent, size_of_client_simple_open_frame)
     local display = cme_globex_ilink3_sbe_v8_9.client_simple_open_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20630,7 +21681,9 @@ local client_simple_open_frame_bytes_remaining = function(buffer, index, availab
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Simple Open Frame Packet sent by the firm to Cme
+
 cme_globex_ilink3_sbe_v8_9.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -20775,12 +21828,12 @@ function omi_cme_globex_ilink3_sbe_v8_9.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_cme_globex_ilink3_sbe_v8_9, buffer(), omi_cme_globex_ilink3_sbe_v8_9.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9, buffer(), omi_cme_globex_ilink3_sbe_v8_9.description, "("..buffer:len().." Bytes)")
     return cme_globex_ilink3_sbe_v8_9.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cme_globex_ilink3_sbe_v8_9, buffer(), omi_cme_globex_ilink3_sbe_v8_9.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cme_globex_ilink3_sbe_v8_9, buffer(), omi_cme_globex_ilink3_sbe_v8_9.description, "("..buffer:len().." Bytes)")
   return cme_globex_ilink3_sbe_v8_9.server_packet.dissect(buffer, packet, protocol)
 end
 

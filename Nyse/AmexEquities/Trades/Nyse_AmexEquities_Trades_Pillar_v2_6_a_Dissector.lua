@@ -211,6 +211,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -244,7 +258,9 @@ nyse_amexequities_trades_pillar_v2_6_a.conversation.current = nil
 -- Nyse AmexEquities Trades Pillar 2.6.a Fields
 -----------------------------------------------------------------------
 
--- Begin Seq Num
+-- ***********************************************************************
+-- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
+
 nyse_amexequities_trades_pillar_v2_6_a.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -265,12 +281,14 @@ nyse_amexequities_trades_pillar_v2_6_a.begin_seq_num.dissect = function(buffer, 
   local value = nyse_amexequities_trades_pillar_v2_6_a.begin_seq_num.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: The ID of the multicast channel over which the packet was sent.
+
 nyse_amexequities_trades_pillar_v2_6_a.channel_id = {}
 
 -- Size: Channel Id
@@ -291,12 +309,15 @@ nyse_amexequities_trades_pillar_v2_6_a.channel_id.dissect = function(buffer, off
   local value = nyse_amexequities_trades_pillar_v2_6_a.channel_id.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.channel_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Close
+-- ***********************************************************************
+-- Close: The Closing price of the stock for the day. Use the Price scale from the symbol mapping
+-- index.
+
 nyse_amexequities_trades_pillar_v2_6_a.close = {}
 
 -- Size: Close
@@ -317,12 +338,14 @@ nyse_amexequities_trades_pillar_v2_6_a.close.dissect = function(buffer, offset, 
   local value = nyse_amexequities_trades_pillar_v2_6_a.close.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.close, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.close, range, value, display)
 
   return offset + length, value
 end
 
--- Current Refresh Pkt
+-- ***********************************************************************
+-- Current Refresh Pkt: The current refresh packet in the update.
+
 nyse_amexequities_trades_pillar_v2_6_a.current_refresh_pkt = {}
 
 -- Size: Current Refresh Pkt
@@ -343,12 +366,15 @@ nyse_amexequities_trades_pillar_v2_6_a.current_refresh_pkt.dissect = function(bu
   local value = nyse_amexequities_trades_pillar_v2_6_a.current_refresh_pkt.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.current_refresh_pkt, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.current_refresh_pkt, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
+-- message
+
 nyse_amexequities_trades_pillar_v2_6_a.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -383,12 +409,14 @@ nyse_amexequities_trades_pillar_v2_6_a.delivery_flag.dissect = function(buffer, 
   local value = nyse_amexequities_trades_pillar_v2_6_a.delivery_flag.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq Num
+-- ***********************************************************************
+-- End Seq Num: The end sequence number of the range of messages to be retransmitted.
+
 nyse_amexequities_trades_pillar_v2_6_a.end_seq_num = {}
 
 -- Size: End Seq Num
@@ -409,12 +437,14 @@ nyse_amexequities_trades_pillar_v2_6_a.end_seq_num.dissect = function(buffer, of
   local value = nyse_amexequities_trades_pillar_v2_6_a.end_seq_num.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.end_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Code
+-- ***********************************************************************
+-- Exchange Code: For listed equity markets, the market where this symbol is listed.
+
 nyse_amexequities_trades_pillar_v2_6_a.exchange_code = {}
 
 -- Size: Exchange Code
@@ -470,12 +500,15 @@ nyse_amexequities_trades_pillar_v2_6_a.exchange_code.dissect = function(buffer, 
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Day Time
+-- ***********************************************************************
+-- Exec Day Time: The date and time when this Trade occurred at the participant firm, in seconds
+-- since Jan 1, 1970 00:00:00 UTC.
+
 nyse_amexequities_trades_pillar_v2_6_a.exec_day_time = {}
 
 -- Size: Exec Day Time
@@ -496,12 +529,14 @@ nyse_amexequities_trades_pillar_v2_6_a.exec_day_time.dissect = function(buffer, 
   local value = nyse_amexequities_trades_pillar_v2_6_a.exec_day_time.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.exec_day_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.exec_day_time, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.exec_day_time, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Day Time Ns
+-- ***********************************************************************
+-- Exec Day Time Ns: The nanosecond offset from the ExecutionDayTime.
+
 nyse_amexequities_trades_pillar_v2_6_a.exec_day_time_ns = {}
 
 -- Size: Exec Day Time Ns
@@ -522,12 +557,15 @@ nyse_amexequities_trades_pillar_v2_6_a.exec_day_time_ns.dissect = function(buffe
   local value = nyse_amexequities_trades_pillar_v2_6_a.exec_day_time_ns.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.exec_day_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.exec_day_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.exec_day_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Fractional Volume
+-- ***********************************************************************
+-- Fractional Volume: The volume of the trade in shares, inclusive of any fractional quantity.
+-- Implied scale is 6.
+
 nyse_amexequities_trades_pillar_v2_6_a.fractional_volume = {}
 
 -- Size: Fractional Volume
@@ -548,12 +586,14 @@ nyse_amexequities_trades_pillar_v2_6_a.fractional_volume.dissect = function(buff
   local value = nyse_amexequities_trades_pillar_v2_6_a.fractional_volume.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.fractional_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.fractional_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.fractional_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Condition
+-- ***********************************************************************
+-- Halt Condition: The halt or other condition associated with the security status change.
+
 nyse_amexequities_trades_pillar_v2_6_a.halt_condition = {}
 
 -- Size: Halt Condition
@@ -636,12 +676,15 @@ nyse_amexequities_trades_pillar_v2_6_a.halt_condition.dissect = function(buffer,
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.halt_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.halt_condition, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.halt_condition, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: The High price of the stock for the day. Use the Price scale from the symbol mapping
+-- index.
+
 nyse_amexequities_trades_pillar_v2_6_a.high_price = {}
 
 -- Size: High Price
@@ -662,12 +705,14 @@ nyse_amexequities_trades_pillar_v2_6_a.high_price.dissect = function(buffer, off
   local value = nyse_amexequities_trades_pillar_v2_6_a.high_price.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.high_price, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Id
+-- ***********************************************************************
+-- Id: ID of the originating Matching Engine partition to which this message applies.
+
 nyse_amexequities_trades_pillar_v2_6_a.id = {}
 
 -- Size: Id
@@ -688,12 +733,15 @@ nyse_amexequities_trades_pillar_v2_6_a.id.dissect = function(buffer, offset, pac
   local value = nyse_amexequities_trades_pillar_v2_6_a.id.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.id, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
+-- state of the order book as of this sequence number.
+
 nyse_amexequities_trades_pillar_v2_6_a.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -714,12 +762,15 @@ nyse_amexequities_trades_pillar_v2_6_a.last_seq_num.dissect = function(buffer, o
   local value = nyse_amexequities_trades_pillar_v2_6_a.last_seq_num.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Symbol Seq Num
+-- ***********************************************************************
+-- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
+-- symbol state of this symbol as of this symbol sequence number.
+
 nyse_amexequities_trades_pillar_v2_6_a.last_symbol_seq_num = {}
 
 -- Size: Last Symbol Seq Num
@@ -740,12 +791,14 @@ nyse_amexequities_trades_pillar_v2_6_a.last_symbol_seq_num.dissect = function(bu
   local value = nyse_amexequities_trades_pillar_v2_6_a.last_symbol_seq_num.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.last_symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.last_symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Round lot size in shares.
+
 nyse_amexequities_trades_pillar_v2_6_a.lot_size = {}
 
 -- Size: Lot Size
@@ -766,12 +819,15 @@ nyse_amexequities_trades_pillar_v2_6_a.lot_size.dissect = function(buffer, offse
   local value = nyse_amexequities_trades_pillar_v2_6_a.lot_size.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.lot_size, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: The Low price of the stock for the day. Use the Price scale from the symbol mapping
+-- index.
+
 nyse_amexequities_trades_pillar_v2_6_a.low_price = {}
 
 -- Size: Low Price
@@ -792,12 +848,14 @@ nyse_amexequities_trades_pillar_v2_6_a.low_price.dissect = function(buffer, offs
   local value = nyse_amexequities_trades_pillar_v2_6_a.low_price.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.low_price, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: ID of the Originating Market.
+
 nyse_amexequities_trades_pillar_v2_6_a.market_id = {}
 
 -- Size: Market Id
@@ -829,12 +887,15 @@ nyse_amexequities_trades_pillar_v2_6_a.market_id.dissect = function(buffer, offs
   local value = nyse_amexequities_trades_pillar_v2_6_a.market_id.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.market_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: The current Market State, which this msg updates if the Security Status field
+-- contains a Market State Code.
+
 nyse_amexequities_trades_pillar_v2_6_a.market_state = {}
 
 -- Size: Market State
@@ -881,12 +942,14 @@ nyse_amexequities_trades_pillar_v2_6_a.market_state.dissect = function(buffer, o
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.market_state, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: The size of this message in bytes
+
 nyse_amexequities_trades_pillar_v2_6_a.message_size = {}
 
 -- Size: Message Size
@@ -907,12 +970,14 @@ nyse_amexequities_trades_pillar_v2_6_a.message_size.dissect = function(buffer, o
   local value = nyse_amexequities_trades_pillar_v2_6_a.message_size.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_amexequities_trades_pillar_v2_6_a.message_type = {}
 
 -- Size: Message Type
@@ -957,12 +1022,15 @@ nyse_amexequities_trades_pillar_v2_6_a.message_type.dissect = function(buffer, o
   local value = nyse_amexequities_trades_pillar_v2_6_a.message_type.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
+-- for some Tick Pilot stocks, can be 500, or $0.05.
+
 nyse_amexequities_trades_pillar_v2_6_a.mpv = {}
 
 -- Size: Mpv
@@ -983,12 +1051,14 @@ nyse_amexequities_trades_pillar_v2_6_a.mpv.dissect = function(buffer, offset, pa
   local value = nyse_amexequities_trades_pillar_v2_6_a.mpv.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.mpv, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_amexequities_trades_pillar_v2_6_a.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1009,12 +1079,14 @@ nyse_amexequities_trades_pillar_v2_6_a.nanoseconds.dissect = function(buffer, of
   local value = nyse_amexequities_trades_pillar_v2_6_a.nanoseconds.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Next Source Seq Num
+-- ***********************************************************************
+-- Next Source Seq Num: The sequence number in the next message for this symbol.
+
 nyse_amexequities_trades_pillar_v2_6_a.next_source_seq_num = {}
 
 -- Size: Next Source Seq Num
@@ -1035,12 +1107,14 @@ nyse_amexequities_trades_pillar_v2_6_a.next_source_seq_num.dissect = function(bu
   local value = nyse_amexequities_trades_pillar_v2_6_a.next_source_seq_num.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.next_source_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.next_source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msgs
+-- ***********************************************************************
+-- Number Msgs: The number of messages in this packet
+
 nyse_amexequities_trades_pillar_v2_6_a.number_msgs = {}
 
 -- Size: Number Msgs
@@ -1061,12 +1135,15 @@ nyse_amexequities_trades_pillar_v2_6_a.number_msgs.dissect = function(buffer, of
   local value = nyse_amexequities_trades_pillar_v2_6_a.number_msgs.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.number_msgs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.number_msgs, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.number_msgs, range, value, display)
 
   return offset + length, value
 end
 
--- Open
+-- ***********************************************************************
+-- Open: The Opening price of the stock for the day. Use the Price scale from the symbol mapping
+-- index.
+
 nyse_amexequities_trades_pillar_v2_6_a.open = {}
 
 -- Size: Open
@@ -1087,12 +1164,14 @@ nyse_amexequities_trades_pillar_v2_6_a.open.dissect = function(buffer, offset, p
   local value = nyse_amexequities_trades_pillar_v2_6_a.open.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.open.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.open, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.open, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Id
+-- ***********************************************************************
+-- Original Trade Id: The original TradeID of the Trade being cancelled.
+
 nyse_amexequities_trades_pillar_v2_6_a.original_trade_id = {}
 
 -- Size: Original Trade Id
@@ -1113,12 +1192,14 @@ nyse_amexequities_trades_pillar_v2_6_a.original_trade_id.dissect = function(buff
   local value = nyse_amexequities_trades_pillar_v2_6_a.original_trade_id.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.original_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.original_trade_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.original_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_amexequities_trades_pillar_v2_6_a.pkt_size = {}
 
 -- Size: Pkt Size
@@ -1139,12 +1220,14 @@ nyse_amexequities_trades_pillar_v2_6_a.pkt_size.dissect = function(buffer, offse
   local value = nyse_amexequities_trades_pillar_v2_6_a.pkt_size.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Price
+-- ***********************************************************************
+-- Prev Close Price: The previous day's closing price for this security.
+
 nyse_amexequities_trades_pillar_v2_6_a.prev_close_price = {}
 
 -- Size: Prev Close Price
@@ -1165,12 +1248,14 @@ nyse_amexequities_trades_pillar_v2_6_a.prev_close_price.dissect = function(buffe
   local value = nyse_amexequities_trades_pillar_v2_6_a.prev_close_price.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.prev_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.prev_close_price, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.prev_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Volume
+-- ***********************************************************************
+-- Prev Close Volume: The previous day's closing volume for the security.
+
 nyse_amexequities_trades_pillar_v2_6_a.prev_close_volume = {}
 
 -- Size: Prev Close Volume
@@ -1191,12 +1276,14 @@ nyse_amexequities_trades_pillar_v2_6_a.prev_close_volume.dissect = function(buff
   local value = nyse_amexequities_trades_pillar_v2_6_a.prev_close_volume.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.prev_close_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.prev_close_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.prev_close_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the Trade. Use the Price scale from the Symbol Index Mapping message.
+
 nyse_amexequities_trades_pillar_v2_6_a.price = {}
 
 -- Size: Price
@@ -1217,12 +1304,16 @@ nyse_amexequities_trades_pillar_v2_6_a.price.dissect = function(buffer, offset, 
   local value = nyse_amexequities_trades_pillar_v2_6_a.price.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price 1
+-- ***********************************************************************
+-- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
+-- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
+-- the Indication Low Price.
+
 nyse_amexequities_trades_pillar_v2_6_a.price_1 = {}
 
 -- Size: Price 1
@@ -1243,12 +1334,15 @@ nyse_amexequities_trades_pillar_v2_6_a.price_1.dissect = function(buffer, offset
   local value = nyse_amexequities_trades_pillar_v2_6_a.price_1.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.price_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_1, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_1, range, value, display)
 
   return offset + length, value
 end
 
--- Price 2
+-- ***********************************************************************
+-- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
+-- Price.
+
 nyse_amexequities_trades_pillar_v2_6_a.price_2 = {}
 
 -- Size: Price 2
@@ -1269,12 +1363,14 @@ nyse_amexequities_trades_pillar_v2_6_a.price_2.dissect = function(buffer, offset
   local value = nyse_amexequities_trades_pillar_v2_6_a.price_2.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_2, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Price Resolution
+-- ***********************************************************************
+-- Price Resolution: Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
+
 nyse_amexequities_trades_pillar_v2_6_a.price_resolution = {}
 
 -- Size: Price Resolution
@@ -1301,12 +1397,14 @@ nyse_amexequities_trades_pillar_v2_6_a.price_resolution.dissect = function(buffe
   local value = nyse_amexequities_trades_pillar_v2_6_a.price_resolution.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.price_resolution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_resolution, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_resolution, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
+
 nyse_amexequities_trades_pillar_v2_6_a.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -1327,12 +1425,15 @@ nyse_amexequities_trades_pillar_v2_6_a.price_scale_code.dissect = function(buffe
   local value = nyse_amexequities_trades_pillar_v2_6_a.price_scale_code.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Prior Day Time
+-- ***********************************************************************
+-- Prior Day Time: The date and time when this Trade occurred at the participant firm, in seconds
+-- since Jan 1, 1970 00:00:00 UTC.
+
 nyse_amexequities_trades_pillar_v2_6_a.prior_day_time = {}
 
 -- Size: Prior Day Time
@@ -1353,12 +1454,14 @@ nyse_amexequities_trades_pillar_v2_6_a.prior_day_time.dissect = function(buffer,
   local value = nyse_amexequities_trades_pillar_v2_6_a.prior_day_time.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.prior_day_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.prior_day_time, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.prior_day_time, range, value, display)
 
   return offset + length, value
 end
 
--- Prior Day Time Ns
+-- ***********************************************************************
+-- Prior Day Time Ns: The nanosecond offset from the Prior Day Time
+
 nyse_amexequities_trades_pillar_v2_6_a.prior_day_time_ns = {}
 
 -- Size: Prior Day Time Ns
@@ -1379,12 +1482,14 @@ nyse_amexequities_trades_pillar_v2_6_a.prior_day_time_ns.dissect = function(buff
   local value = nyse_amexequities_trades_pillar_v2_6_a.prior_day_time_ns.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.prior_day_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.prior_day_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.prior_day_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
+
 nyse_amexequities_trades_pillar_v2_6_a.product_id = {}
 
 -- Size: Product Id
@@ -1405,12 +1510,15 @@ nyse_amexequities_trades_pillar_v2_6_a.product_id.dissect = function(buffer, off
   local value = nyse_amexequities_trades_pillar_v2_6_a.product_id.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Request Seq Num
+-- ***********************************************************************
+-- Request Seq Num: The sequence number of the request message sent by the client. This can be used
+-- by the client to couple this response with the original request message.
+
 nyse_amexequities_trades_pillar_v2_6_a.request_seq_num = {}
 
 -- Size: Request Seq Num
@@ -1431,12 +1539,14 @@ nyse_amexequities_trades_pillar_v2_6_a.request_seq_num.dissect = function(buffer
   local value = nyse_amexequities_trades_pillar_v2_6_a.request_seq_num.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.request_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.request_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.request_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: This field is reserved for future use.
+
 nyse_amexequities_trades_pillar_v2_6_a.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1457,12 +1567,14 @@ nyse_amexequities_trades_pillar_v2_6_a.reserved_1.dissect = function(buffer, off
   local value = nyse_amexequities_trades_pillar_v2_6_a.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexequities_trades_pillar_v2_6_a.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use. Disregard any content.
+
 nyse_amexequities_trades_pillar_v2_6_a.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1483,12 +1595,14 @@ nyse_amexequities_trades_pillar_v2_6_a.reserved_2.dissect = function(buffer, off
   local value = nyse_amexequities_trades_pillar_v2_6_a.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_amexequities_trades_pillar_v2_6_a.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Future use. Any field content should be ignored.
+
 nyse_amexequities_trades_pillar_v2_6_a.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -1509,12 +1623,15 @@ nyse_amexequities_trades_pillar_v2_6_a.reserved_4.dissect = function(buffer, off
   local value = nyse_amexequities_trades_pillar_v2_6_a.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_amexequities_trades_pillar_v2_6_a.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Retransmit Method
+-- ***********************************************************************
+-- Retransmit Method: The delivery method for the requested symbol index mapping information. Valid
+-- values: 0 - deliver via UDP.
+
 nyse_amexequities_trades_pillar_v2_6_a.retransmit_method = {}
 
 -- Size: Retransmit Method
@@ -1539,12 +1656,14 @@ nyse_amexequities_trades_pillar_v2_6_a.retransmit_method.dissect = function(buff
   local value = nyse_amexequities_trades_pillar_v2_6_a.retransmit_method.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.retransmit_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.retransmit_method, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.retransmit_method, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot
+-- ***********************************************************************
+-- Round Lot: Round Lots Accepted: Y - Yes, N - No.
+
 nyse_amexequities_trades_pillar_v2_6_a.round_lot = {}
 
 -- Size: Round Lot
@@ -1582,12 +1701,14 @@ nyse_amexequities_trades_pillar_v2_6_a.round_lot.dissect = function(buffer, offs
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.round_lot, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
+
 nyse_amexequities_trades_pillar_v2_6_a.seconds = {}
 
 -- Size: Seconds
@@ -1608,12 +1729,14 @@ nyse_amexequities_trades_pillar_v2_6_a.seconds.dissect = function(buffer, offset
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: The new status that this security is transitioning to.
+
 nyse_amexequities_trades_pillar_v2_6_a.security_status = {}
 
 -- Size: Security Status
@@ -1687,12 +1810,14 @@ nyse_amexequities_trades_pillar_v2_6_a.security_status.dissect = function(buffer
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.security_status, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Type of Security used by Pillar-powered markets.
+
 nyse_amexequities_trades_pillar_v2_6_a.security_type = {}
 
 -- Size: Security Type
@@ -1772,12 +1897,14 @@ nyse_amexequities_trades_pillar_v2_6_a.security_type.dissect = function(buffer, 
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.security_type, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: The message sequence number of the first message in this packet
+
 nyse_amexequities_trades_pillar_v2_6_a.seq_num = {}
 
 -- Size: Seq Num
@@ -1798,12 +1925,14 @@ nyse_amexequities_trades_pillar_v2_6_a.seq_num.dissect = function(buffer, offset
   local value = nyse_amexequities_trades_pillar_v2_6_a.seq_num.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Session State
+-- ***********************************************************************
+-- Session State: Unused. Defaulted to 0x00.
+
 nyse_amexequities_trades_pillar_v2_6_a.session_state = {}
 
 -- Size: Session State
@@ -1839,12 +1968,15 @@ nyse_amexequities_trades_pillar_v2_6_a.session_state.dissect = function(buffer, 
     display = "Session State: No Value"
   end
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.session_state, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.session_state, range, value, display)
 
   return offset + length, value
 end
 
--- Source Id
+-- ***********************************************************************
+-- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
+-- NULL.
+
 nyse_amexequities_trades_pillar_v2_6_a.source_id = {}
 
 -- Size: Source Id
@@ -1878,12 +2010,15 @@ nyse_amexequities_trades_pillar_v2_6_a.source_id.dissect = function(buffer, offs
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.source_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_id, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
+-- 00:00:00 UTC.
+
 nyse_amexequities_trades_pillar_v2_6_a.source_time = {}
 
 -- Size: Source Time
@@ -1900,8 +2035,8 @@ nyse_amexequities_trades_pillar_v2_6_a.source_time.generated = function(value, r
   -- The preference picks the field declared in its time base
   local field = omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_time
   if nyse_amexequities_trades_pillar_v2_6_a.timestamp_format == 3 then field = omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_time_utc end
-  local source_time = parent:add(field, range, NSTime.new(value, 0))
-  source_time:set_generated()
+  local source_time = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(source_time)
 end
 
 -- Dissect: Source Time
@@ -1916,12 +2051,14 @@ nyse_amexequities_trades_pillar_v2_6_a.source_time.dissect = function(buffer, of
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Source Time Ns
+-- ***********************************************************************
+-- Source Time Ns: The nanosecond offset from the Source Time
+
 nyse_amexequities_trades_pillar_v2_6_a.source_time_ns = {}
 
 -- Size: Source Time Ns
@@ -1942,12 +2079,15 @@ nyse_amexequities_trades_pillar_v2_6_a.source_time_ns.dissect = function(buffer,
   local value = nyse_amexequities_trades_pillar_v2_6_a.source_time_ns.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.source_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr State
+-- ***********************************************************************
+-- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
+-- SSR Code.
+
 nyse_amexequities_trades_pillar_v2_6_a.ssr_state = {}
 
 -- Size: Ssr State
@@ -1985,12 +2125,15 @@ nyse_amexequities_trades_pillar_v2_6_a.ssr_state.dissect = function(buffer, offs
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.ssr_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.ssr_state, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.ssr_state, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Exchange Id
+-- ***********************************************************************
+-- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
+-- security is listed on this exchange. Otherwise it is defaulted to 0x20.
+
 nyse_amexequities_trades_pillar_v2_6_a.ssr_triggering_exchange_id = {}
 
 -- Size: Ssr Triggering Exchange Id
@@ -2088,12 +2231,15 @@ nyse_amexequities_trades_pillar_v2_6_a.ssr_triggering_exchange_id.dissect = func
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.ssr_triggering_exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.ssr_triggering_exchange_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.ssr_triggering_exchange_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Volume
+-- ***********************************************************************
+-- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
+-- and this security is listed on this exchange.
+
 nyse_amexequities_trades_pillar_v2_6_a.ssr_triggering_volume = {}
 
 -- Size: Ssr Triggering Volume
@@ -2114,12 +2260,14 @@ nyse_amexequities_trades_pillar_v2_6_a.ssr_triggering_volume.dissect = function(
   local value = nyse_amexequities_trades_pillar_v2_6_a.ssr_triggering_volume.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.ssr_triggering_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.ssr_triggering_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: The reason why the request was rejected.
+
 nyse_amexequities_trades_pillar_v2_6_a.status = {}
 
 -- Size: Status
@@ -2178,12 +2326,14 @@ nyse_amexequities_trades_pillar_v2_6_a.status.dissect = function(buffer, offset,
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.status, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
+
 nyse_amexequities_trades_pillar_v2_6_a.symbol = {}
 
 -- Size: Symbol
@@ -2217,12 +2367,14 @@ nyse_amexequities_trades_pillar_v2_6_a.symbol.dissect = function(buffer, offset,
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: The ID of the symbol in the Symbol Index message
+
 nyse_amexequities_trades_pillar_v2_6_a.symbol_index = {}
 
 -- Size: Symbol Index
@@ -2240,7 +2392,7 @@ nyse_amexequities_trades_pillar_v2_6_a.symbol_index.lookup = function(buffer, of
 
   if not show.records then
     nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_message.current = nil
-    parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index, range, value, display)
+    tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index, range, value, display)
 
     return offset + length, value
   end
@@ -2256,16 +2408,16 @@ nyse_amexequities_trades_pillar_v2_6_a.symbol_index.lookup = function(buffer, of
   -- A key with no record clears the last one, so nothing reads another key's values
   nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_message.current = record
 
-  local field_tree = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index, range, value, display)
 
   if record ~= nil then
     if record.symbol ~= nil then
-      local entry_symbol = field_tree:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol, record.symbol)
-      entry_symbol:set_generated()
+      local entry_symbol = tree.add(field_tree, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol, record.symbol)
+      tree.set_generated(entry_symbol)
     end
     if record.price_scale_code ~= nil then
-      local entry_price_scale_code = field_tree:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_scale_code, record.price_scale_code)
-      entry_price_scale_code:set_generated()
+      local entry_price_scale_code = tree.add(field_tree, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_scale_code, record.price_scale_code)
+      tree.set_generated(entry_price_scale_code)
     end
   end
 
@@ -2284,12 +2436,14 @@ nyse_amexequities_trades_pillar_v2_6_a.symbol_index.dissect = function(buffer, o
   local value = nyse_amexequities_trades_pillar_v2_6_a.symbol_index.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: The symbol sequence number.
+
 nyse_amexequities_trades_pillar_v2_6_a.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -2310,12 +2464,14 @@ nyse_amexequities_trades_pillar_v2_6_a.symbol_seq_num.dissect = function(buffer,
   local value = nyse_amexequities_trades_pillar_v2_6_a.symbol_seq_num.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: ID of the Originating matching engine server.
+
 nyse_amexequities_trades_pillar_v2_6_a.system_id = {}
 
 -- Size: System Id
@@ -2336,12 +2492,15 @@ nyse_amexequities_trades_pillar_v2_6_a.system_id.dissect = function(buffer, offs
   local value = nyse_amexequities_trades_pillar_v2_6_a.system_id.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.system_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
+-- security is listed on this exchange, then this field is the SSR Trigger Time.
+
 nyse_amexequities_trades_pillar_v2_6_a.time = {}
 
 -- Size: Time
@@ -2372,12 +2531,14 @@ nyse_amexequities_trades_pillar_v2_6_a.time.dissect = function(buffer, offset, p
   local value = nyse_amexequities_trades_pillar_v2_6_a.time.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.time, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Total Refresh Pkts
+-- ***********************************************************************
+-- Total Refresh Pkts: The total number of refresh packets you should expect in the update.
+
 nyse_amexequities_trades_pillar_v2_6_a.total_refresh_pkts = {}
 
 -- Size: Total Refresh Pkts
@@ -2398,12 +2559,14 @@ nyse_amexequities_trades_pillar_v2_6_a.total_refresh_pkts.dissect = function(buf
   local value = nyse_amexequities_trades_pillar_v2_6_a.total_refresh_pkts.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.total_refresh_pkts, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.total_refresh_pkts, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: The cumulative volume for the stock throughout the day.
+
 nyse_amexequities_trades_pillar_v2_6_a.total_volume = {}
 
 -- Size: Total Volume
@@ -2424,12 +2587,14 @@ nyse_amexequities_trades_pillar_v2_6_a.total_volume.dissect = function(buffer, o
   local value = nyse_amexequities_trades_pillar_v2_6_a.total_volume.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.total_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 1
+-- ***********************************************************************
+-- Trade Cond 1: Settlement related conditions.
+
 nyse_amexequities_trades_pillar_v2_6_a.trade_cond_1 = {}
 
 -- Size: Trade Cond 1
@@ -2473,12 +2638,14 @@ nyse_amexequities_trades_pillar_v2_6_a.trade_cond_1.dissect = function(buffer, o
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.trade_cond_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cond_1, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cond_1, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 2
+-- ***********************************************************************
+-- Trade Cond 2: The reason for Trade Through Exemptions.
+
 nyse_amexequities_trades_pillar_v2_6_a.trade_cond_2 = {}
 
 -- Size: Trade Cond 2
@@ -2534,12 +2701,14 @@ nyse_amexequities_trades_pillar_v2_6_a.trade_cond_2.dissect = function(buffer, o
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.trade_cond_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cond_2, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cond_2, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 3
+-- ***********************************************************************
+-- Trade Cond 3: Extended hours/sequencing related conditions.
+
 nyse_amexequities_trades_pillar_v2_6_a.trade_cond_3 = {}
 
 -- Size: Trade Cond 3
@@ -2583,12 +2752,14 @@ nyse_amexequities_trades_pillar_v2_6_a.trade_cond_3.dissect = function(buffer, o
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.trade_cond_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cond_3, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cond_3, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 4
+-- ***********************************************************************
+-- Trade Cond 4: SRO Required Detail.
+
 nyse_amexequities_trades_pillar_v2_6_a.trade_cond_4 = {}
 
 -- Size: Trade Cond 4
@@ -2641,12 +2812,14 @@ nyse_amexequities_trades_pillar_v2_6_a.trade_cond_4.dissect = function(buffer, o
 
   local display = nyse_amexequities_trades_pillar_v2_6_a.trade_cond_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cond_4, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cond_4, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier for this trade.
+
 nyse_amexequities_trades_pillar_v2_6_a.trade_id = {}
 
 -- Size: Trade Id
@@ -2667,12 +2840,15 @@ nyse_amexequities_trades_pillar_v2_6_a.trade_id.dissect = function(buffer, offse
   local value = nyse_amexequities_trades_pillar_v2_6_a.trade_id.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Trade
+-- ***********************************************************************
+-- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
+-- 50 and 100.
+
 nyse_amexequities_trades_pillar_v2_6_a.unit_of_trade = {}
 
 -- Size: Unit Of Trade
@@ -2693,12 +2869,14 @@ nyse_amexequities_trades_pillar_v2_6_a.unit_of_trade.dissect = function(buffer, 
   local value = nyse_amexequities_trades_pillar_v2_6_a.unit_of_trade.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.unit_of_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.unit_of_trade, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.unit_of_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The volume of the trade in shares.
+
 nyse_amexequities_trades_pillar_v2_6_a.volume = {}
 
 -- Size: Volume
@@ -2719,12 +2897,14 @@ nyse_amexequities_trades_pillar_v2_6_a.volume.dissect = function(buffer, offset,
   local value = nyse_amexequities_trades_pillar_v2_6_a.volume.parse(range)
   local display = nyse_amexequities_trades_pillar_v2_6_a.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.volume, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Price Calculate
+
 nyse_amexequities_trades_pillar_v2_6_a.high_price_calculate = {}
 
 -- Display: High Price Calculate
@@ -2739,13 +2919,13 @@ nyse_amexequities_trades_pillar_v2_6_a.high_price_calculate.composite = function
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_amexequities_trades_pillar_v2_6_a.high_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.high_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.high_price_calculate, range, value, display)
   local mantissa_display = nyse_amexequities_trades_pillar_v2_6_a.high_price.display(mantissa)
 
-  field_tree:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.high_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.high_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2762,7 +2942,9 @@ nyse_amexequities_trades_pillar_v2_6_a.high_price_calculate.dissect = function(b
   return nyse_amexequities_trades_pillar_v2_6_a.high_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Low Price Calculate
+
 nyse_amexequities_trades_pillar_v2_6_a.low_price_calculate = {}
 
 -- Display: Low Price Calculate
@@ -2777,13 +2959,13 @@ nyse_amexequities_trades_pillar_v2_6_a.low_price_calculate.composite = function(
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_amexequities_trades_pillar_v2_6_a.low_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.low_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.low_price_calculate, range, value, display)
   local mantissa_display = nyse_amexequities_trades_pillar_v2_6_a.low_price.display(mantissa)
 
-  field_tree:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.low_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.low_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2800,7 +2982,9 @@ nyse_amexequities_trades_pillar_v2_6_a.low_price_calculate.dissect = function(bu
   return nyse_amexequities_trades_pillar_v2_6_a.low_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Price Calculate
+
 nyse_amexequities_trades_pillar_v2_6_a.price_calculate = {}
 
 -- Display: Price Calculate
@@ -2815,13 +2999,13 @@ nyse_amexequities_trades_pillar_v2_6_a.price_calculate.composite = function(buff
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_amexequities_trades_pillar_v2_6_a.price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price_calculate, range, value, display)
   local mantissa_display = nyse_amexequities_trades_pillar_v2_6_a.price.display(mantissa)
 
-  field_tree:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2838,7 +3022,9 @@ nyse_amexequities_trades_pillar_v2_6_a.price_calculate.dissect = function(buffer
   return nyse_amexequities_trades_pillar_v2_6_a.price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nyse_amexequities_trades_pillar_v2_6_a.timestamp = {}
 
 -- Translate: Timestamp
@@ -2863,12 +3049,12 @@ nyse_amexequities_trades_pillar_v2_6_a.timestamp.composite = function(buffer, of
   local source_time_ns = range:le_uint()
   local value = nyse_amexequities_trades_pillar_v2_6_a.timestamp.translate(source_time_ns, stored_source_time)
   local display = nyse_amexequities_trades_pillar_v2_6_a.timestamp.display(source_time_ns, stored_source_time, packet)
-  parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.timestamp, range, value, display)
 
   nyse_amexequities_trades_pillar_v2_6_a.source_time.generated(stored_source_time, range, packet, parent)
 
   display = nyse_amexequities_trades_pillar_v2_6_a.source_time_ns.display(source_time_ns)
-  parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_time_ns, range, source_time_ns, display)
+  tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_time_ns, range, source_time_ns, display)
 
   return offset + length, value
 end
@@ -2891,7 +3077,12 @@ end
 -- Dissect Nyse AmexEquities Trades Pillar 2.6.a
 -----------------------------------------------------------------------
 
--- Trf Fractional Prior Day Trade Cancel Message
+-- ***********************************************************************
+-- Trf Fractional Prior Day Trade Cancel Message: If a TRF participant firm discovers that it has
+-- reported a trade with an inaccurate price or volume on a previous day, the firm may correct the
+-- trade on a subsequent day by publishing a Prior Day Trade Cancel message, followed by a Prior Day
+-- Trade.
+
 nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_cancel_message = {}
 
 -- Size: Trf Fractional Prior Day Trade Cancel Message
@@ -2956,12 +3147,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_fractional_prior_day_trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_fractional_prior_day_trade_cancel_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2970,7 +3161,11 @@ nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_cancel_mes
   end
 end
 
--- Trf Fractional Prior Day Trade Message
+-- ***********************************************************************
+-- Trf Fractional Prior Day Trade Message: If a TRF participant firm fails to report a trade on the
+-- day in which it occurs, the firm may report the trade on a subsequent day by publishing a Prior
+-- Day Trade message.
+
 nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_message = {}
 
 -- Size: Trf Fractional Prior Day Trade Message
@@ -3051,12 +3246,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_fractional_prior_day_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_fractional_prior_day_trade_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3065,7 +3260,9 @@ nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_message.di
   end
 end
 
--- Trf Fractional Trade Correction Message
+-- ***********************************************************************
+-- Trf Fractional Trade Correction Message: TRF Fractional Trade Correction Message.
+
 nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_correction_message = {}
 
 -- Size: Trf Fractional Trade Correction Message
@@ -3150,12 +3347,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_fractional_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_fractional_trade_correction_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3164,7 +3361,9 @@ nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_correction_message.d
   end
 end
 
--- Trf Trade Cancel Message
+-- ***********************************************************************
+-- Trf Trade Cancel Message: TRF Trade Cancel Message. Same structure as Trade Cancel Message (221).
+
 nyse_amexequities_trades_pillar_v2_6_a.trf_trade_cancel_message = {}
 
 -- Size: Trf Trade Cancel Message
@@ -3213,12 +3412,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.trf_trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_trade_cancel_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.trf_trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.trf_trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3227,7 +3426,9 @@ nyse_amexequities_trades_pillar_v2_6_a.trf_trade_cancel_message.dissect = functi
   end
 end
 
--- Trf Fractional Trade Message
+-- ***********************************************************************
+-- Trf Fractional Trade Message: TRF Fractional Trade Message.
+
 nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_message = {}
 
 -- Size: Trf Fractional Trade Message
@@ -3308,12 +3509,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_fractional_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trf_fractional_trade_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3322,7 +3523,10 @@ nyse_amexequities_trades_pillar_v2_6_a.trf_fractional_trade_message.dissect = fu
   end
 end
 
--- Stock Summary Message
+-- ***********************************************************************
+-- Stock Summary Message: The stock summary message is sent every 1 minute on a separate channel
+-- from the main trades feed.
+
 nyse_amexequities_trades_pillar_v2_6_a.stock_summary_message = {}
 
 -- Size: Stock Summary Message
@@ -3383,12 +3587,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.stock_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.stock_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.stock_summary_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.stock_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.stock_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3397,7 +3601,10 @@ nyse_amexequities_trades_pillar_v2_6_a.stock_summary_message.dissect = function(
   end
 end
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: In the event that an earlier trade has been reported with one or
+-- multiple fields in error, a Trade Correction message is sent.
+
 nyse_amexequities_trades_pillar_v2_6_a.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -3474,12 +3681,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_correction_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3488,7 +3695,10 @@ nyse_amexequities_trades_pillar_v2_6_a.trade_correction_message.dissect = functi
   end
 end
 
--- Trade Cancel Message
+-- ***********************************************************************
+-- Trade Cancel Message: In the event that an earlier trade has been reported in error, a Trade
+-- Cancel message is sent.
+
 nyse_amexequities_trades_pillar_v2_6_a.trade_cancel_message = {}
 
 -- Size: Trade Cancel Message
@@ -3537,12 +3747,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_cancel_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3551,7 +3761,9 @@ nyse_amexequities_trades_pillar_v2_6_a.trade_cancel_message.dissect = function(b
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: A Trade message is sent when there is an execution on the order book.
+
 nyse_amexequities_trades_pillar_v2_6_a.trade_message = {}
 
 -- Size: Trade Message
@@ -3624,12 +3836,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.trade_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3638,7 +3850,11 @@ nyse_amexequities_trades_pillar_v2_6_a.trade_message.dissect = function(buffer, 
   end
 end
 
--- Heartbeat Response Message
+-- ***********************************************************************
+-- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
+-- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
+-- client response is received, the connection will be closed.
+
 nyse_amexequities_trades_pillar_v2_6_a.heartbeat_response_message = {}
 
 -- Size: Heartbeat Response Message
@@ -3664,12 +3880,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.heartbeat_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.heartbeat_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.heartbeat_response_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.heartbeat_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.heartbeat_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3678,7 +3894,10 @@ nyse_amexequities_trades_pillar_v2_6_a.heartbeat_response_message.dissect = func
   end
 end
 
--- Request Response Message
+-- ***********************************************************************
+-- Request Response Message: This message will be sent immediately via TCP/IP in response to the
+-- client's request for retransmission, refresh or Symbol Mapping messages.
+
 nyse_amexequities_trades_pillar_v2_6_a.request_response_message = {}
 
 -- Size: Request Response Message
@@ -3728,12 +3947,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.request_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.request_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.request_response_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.request_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.request_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3742,7 +3961,9 @@ nyse_amexequities_trades_pillar_v2_6_a.request_response_message.dissect = functi
   end
 end
 
--- Full Refresh Header
+-- ***********************************************************************
+-- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
+
 nyse_amexequities_trades_pillar_v2_6_a.full_refresh_header = {}
 
 -- Size: Full Refresh Header
@@ -3772,12 +3993,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.full_refresh_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.full_refresh_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.full_refresh_header, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.full_refresh_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.full_refresh_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3786,7 +4007,10 @@ nyse_amexequities_trades_pillar_v2_6_a.full_refresh_header.dissect = function(bu
   end
 end
 
--- Refresh Header Message
+-- ***********************************************************************
+-- Refresh Header Message: The first message in each packet of refresh messages published over the
+-- Refresh multicast channels is of this type.
+
 nyse_amexequities_trades_pillar_v2_6_a.refresh_header_message = {}
 
 -- Calculate size of: Refresh Header Message
@@ -3838,12 +4062,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.refresh_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.refresh_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.refresh_header_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.refresh_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.refresh_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3852,7 +4076,11 @@ nyse_amexequities_trades_pillar_v2_6_a.refresh_header_message.dissect = function
   end
 end
 
--- Message Unavailable Message
+-- ***********************************************************************
+-- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
+-- to inform clients of unavailability of a range of messages (or part of a range) for which they
+-- may have requested a retransmission.
+
 nyse_amexequities_trades_pillar_v2_6_a.message_unavailable_message = {}
 
 -- Size: Message Unavailable Message
@@ -3890,12 +4118,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.message_unavailable_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_unavailable_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_unavailable_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.message_unavailable_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.message_unavailable_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3904,7 +4132,11 @@ nyse_amexequities_trades_pillar_v2_6_a.message_unavailable_message.dissect = fun
   end
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
+-- of one or all symbols in a specific channel should send a Refresh Request message via TCP to the
+-- Request Controller.
+
 nyse_amexequities_trades_pillar_v2_6_a.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -3942,12 +4174,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.refresh_request_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3956,7 +4188,10 @@ nyse_amexequities_trades_pillar_v2_6_a.refresh_request_message.dissect = functio
   end
 end
 
--- Symbol Index Mapping Request Message
+-- ***********************************************************************
+-- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
+-- Symbol Index Mapping messages for one or all symbols in a specified channel.
+
 nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_request_message = {}
 
 -- Size: Symbol Index Mapping Request Message
@@ -3998,12 +4233,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index_mapping_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index_mapping_request_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4012,7 +4247,11 @@ nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_request_message.diss
   end
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
+-- retransmission of the missed messages should send a Retransmission Request message via TCP to the
+-- Request Controller.
+
 nyse_amexequities_trades_pillar_v2_6_a.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -4054,12 +4293,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.retransmission_request_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4068,7 +4307,10 @@ nyse_amexequities_trades_pillar_v2_6_a.retransmission_request_message.dissect = 
   end
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: This message informs clients of changes in the status of a specific
+-- security, such as Trading Halts, Short Sale Restriction state changes, etc.
+
 nyse_amexequities_trades_pillar_v2_6_a.security_status_message = {}
 
 -- Size: Security Status Message
@@ -4161,12 +4403,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.security_status_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4175,7 +4417,13 @@ nyse_amexequities_trades_pillar_v2_6_a.security_status_message.dissect = functio
   end
 end
 
--- Symbol Clear Message
+-- ***********************************************************************
+-- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an Pillar
+-- Publisher, the publisher may send a full state refresh for every symbol affected. This
+-- unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of
+-- a Symbol Clear message by clearing all state information for the specified symbol in anticipation
+-- of receiving a full state refresh.
+
 nyse_amexequities_trades_pillar_v2_6_a.symbol_clear_message = {}
 
 -- Size: Symbol Clear Message
@@ -4220,12 +4468,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.symbol_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_clear_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.symbol_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.symbol_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4234,7 +4482,11 @@ nyse_amexequities_trades_pillar_v2_6_a.symbol_clear_message.dissect = function(b
   end
 end
 
--- Symbol Index Mapping Message
+-- ***********************************************************************
+-- Symbol Index Mapping Message: This message is published over the real-time data channels at
+-- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
+-- Publisher failover. It provides referential data for a single specified symbol.
+
 nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_message = {}
 
 -- Size: Symbol Index Mapping Message
@@ -4339,12 +4591,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.symbol_index_mapping_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4353,7 +4605,12 @@ nyse_amexequities_trades_pillar_v2_6_a.symbol_index_mapping_message.dissect = fu
   end
 end
 
--- Source Time Reference Message
+-- ***********************************************************************
+-- Source Time Reference Message: For high-volume feeds, this message is sent at the start of every
+-- second during periods of active data publication. The client can concatenate the SourceTime field
+-- with the SourceTimeNS field in subsequent market data messages to get full 8-byte Matching Engine
+-- event timestamps.
+
 nyse_amexequities_trades_pillar_v2_6_a.source_time_reference_message = {}
 
 -- Size: Source Time Reference Message
@@ -4394,12 +4651,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.source_time_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_time_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.source_time_reference_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.source_time_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.source_time_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4408,7 +4665,10 @@ nyse_amexequities_trades_pillar_v2_6_a.source_time_reference_message.dissect = f
   end
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
+-- of day, or in response to failures.
+
 nyse_amexequities_trades_pillar_v2_6_a.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -4453,12 +4713,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4467,7 +4727,9 @@ nyse_amexequities_trades_pillar_v2_6_a.sequence_number_reset_message.dissect = f
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_amexequities_trades_pillar_v2_6_a.payload = {}
 
 -- Dispatch: Payload
@@ -4505,7 +4767,9 @@ nyse_amexequities_trades_pillar_v2_6_a.payload.dissect = function(buffer, offset
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Pillar message header
+
 nyse_amexequities_trades_pillar_v2_6_a.message_header = {}
 
 -- Size: Message Header
@@ -4535,12 +4799,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_header, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4549,7 +4813,9 @@ nyse_amexequities_trades_pillar_v2_6_a.message_header.dissect = function(buffer,
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Pillar message
+
 nyse_amexequities_trades_pillar_v2_6_a.message = {}
 
 -- Read runtime size of: Message
@@ -4573,14 +4839,14 @@ nyse_amexequities_trades_pillar_v2_6_a.message.fields = function(buffer, offset,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nyse_amexequities_trades_pillar_v2_6_a.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_sequence_number, UInt64.new(nyse_amexequities_trades_pillar_v2_6_a.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message_sequence_number, UInt64.new(nyse_amexequities_trades_pillar_v2_6_a.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -4602,11 +4868,11 @@ nyse_amexequities_trades_pillar_v2_6_a.message.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.message, buffer(offset, 0))
     local current = nyse_amexequities_trades_pillar_v2_6_a.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_amexequities_trades_pillar_v2_6_a.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4617,7 +4883,9 @@ nyse_amexequities_trades_pillar_v2_6_a.message.dissect = function(buffer, offset
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
+
 nyse_amexequities_trades_pillar_v2_6_a.heartbeat = {}
 
 -- Display: Heartbeat
@@ -4634,7 +4902,9 @@ nyse_amexequities_trades_pillar_v2_6_a.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nyse_amexequities_trades_pillar_v2_6_a.messages = {}
 
 -- Dispatch: Messages
@@ -4660,7 +4930,9 @@ nyse_amexequities_trades_pillar_v2_6_a.messages.dissect = function(buffer, offse
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was published to the multicast channel
+
 nyse_amexequities_trades_pillar_v2_6_a.send_time = {}
 
 -- Size: Send Time
@@ -4711,7 +4983,7 @@ nyse_amexequities_trades_pillar_v2_6_a.send_time.dissect = function(buffer, offs
     -- The preference picks the field declared in its time base
     local field = omi_nyse_amexequities_trades_pillar_v2_6_a.fields.send_time_utc
     if nyse_amexequities_trades_pillar_v2_6_a.timestamp_format == 2 then field = omi_nyse_amexequities_trades_pillar_v2_6_a.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_amexequities_trades_pillar_v2_6_a.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -4721,7 +4993,9 @@ nyse_amexequities_trades_pillar_v2_6_a.send_time.dissect = function(buffer, offs
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Pillar common client udp packet header
+
 nyse_amexequities_trades_pillar_v2_6_a.packet_header = {}
 
 -- Size: Packet Header
@@ -4766,12 +5040,12 @@ end
 nyse_amexequities_trades_pillar_v2_6_a.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a.fields.packet_header, buffer(offset, 0))
     local index = nyse_amexequities_trades_pillar_v2_6_a.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_trades_pillar_v2_6_a.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4780,7 +5054,9 @@ nyse_amexequities_trades_pillar_v2_6_a.packet_header.dissect = function(buffer, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pillar common client udp packet
+
 nyse_amexequities_trades_pillar_v2_6_a.packet = {}
 
 -- Verify required size of Udp packet
@@ -4854,7 +5130,7 @@ function omi_nyse_amexequities_trades_pillar_v2_6_a.dissector(buffer, packet, pa
   packet.cols.protocol = omi_nyse_amexequities_trades_pillar_v2_6_a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_amexequities_trades_pillar_v2_6_a, buffer(), omi_nyse_amexequities_trades_pillar_v2_6_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_amexequities_trades_pillar_v2_6_a, buffer(), omi_nyse_amexequities_trades_pillar_v2_6_a.description, "("..buffer:len().." Bytes)")
   return nyse_amexequities_trades_pillar_v2_6_a.packet.dissect(buffer, packet, protocol)
 end
 

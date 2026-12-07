@@ -149,6 +149,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -165,7 +179,10 @@ end
 -- BlueOceanAts BlueEquities MemoirDepthFeed Sbe 1.3 Fields
 -----------------------------------------------------------------------
 
--- As Of Sequence Number
+-- ***********************************************************************
+-- As Of Sequence Number: The sequence number on the real time multicast channel the snapshot is
+-- based upon; discard buffered messages at or below it and apply those above it
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.as_of_sequence_number = {}
 
 -- Size: As Of Sequence Number
@@ -186,12 +203,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.as_of_sequence_number.dissect
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.as_of_sequence_number.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.as_of_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.as_of_sequence_number, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.as_of_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Blue Ocean Udp Block length
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.block_length = {}
 
 -- Size: Block Length
@@ -212,12 +231,15 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.block_length.dissect = functi
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.block_length.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.block_length, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Price
+-- ***********************************************************************
+-- Corrected Price: The new price of the trade, a signed mantissa scaled by a constant exponent of
+-- -6
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_price = {}
 
 -- Size: Corrected Price
@@ -244,12 +266,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_price.dissect = fun
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_price.translate(raw)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.corrected_price, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.corrected_price, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Quantity
+-- ***********************************************************************
+-- Corrected Quantity: The corrected quantity of the trade
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_quantity = {}
 
 -- Size: Corrected Quantity
@@ -270,12 +294,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_quantity.dissect = 
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_quantity.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.corrected_quantity, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.corrected_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Header Length
+-- ***********************************************************************
+-- Header Length: Total bytes in this header
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.header_length = {}
 
 -- Size: Header Length
@@ -296,12 +322,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.header_length.dissect = funct
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.header_length.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.header_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.header_length, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.header_length, range, value, display)
 
   return offset + length, value
 end
 
--- Is Test Symbol
+-- ***********************************************************************
+-- Is Test Symbol: Determines if this security is a test instrument
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.is_test_symbol = {}
 
 -- Size: Is Test Symbol
@@ -327,12 +355,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.is_test_symbol.dissect = func
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.is_test_symbol.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.is_test_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.is_test_symbol, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.is_test_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in this packet
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_count = {}
 
 -- Size: Message Count
@@ -353,12 +383,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_count.dissect = funct
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_count.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_count, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Number of bytes in the following message
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_length = {}
 
 -- Size: Message Length
@@ -379,12 +411,15 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_length.dissect = func
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_length.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_length, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The kind of datagram that follows the header, a heartbeat, a session shutdown or a
+-- sequenced message
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_type = {}
 
 -- Size: Message Type
@@ -411,12 +446,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_type.dissect = functi
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_type.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_type, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: The minimum price variation for an instrument, the smallest price increment of the stock
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.mpv = {}
 
 -- Size: Mpv
@@ -443,12 +480,15 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.mpv.dissect = function(buffer
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.mpv.translate(raw)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.mpv, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The trading session unique reference number assigned to the order by the Order Added
+-- message
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_id = {}
 
 -- Size: Order Id
@@ -469,12 +509,15 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_id.dissect = function(b
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_id.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Price
+-- ***********************************************************************
+-- Original Price: The original price of the trade being broken or corrected, a signed mantissa
+-- scaled by a constant exponent of -6
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.original_price = {}
 
 -- Size: Original Price
@@ -501,12 +544,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.original_price.dissect = func
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.original_price.translate(raw)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.original_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.original_price, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.original_price, range, value, display)
 
   return offset + length, value
 end
 
--- Original Quantity
+-- ***********************************************************************
+-- Original Quantity: The original quantity of the trade being broken or corrected
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.original_quantity = {}
 
 -- Size: Original Quantity
@@ -527,12 +572,16 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.original_quantity.dissect = f
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.original_quantity.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.original_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.original_quantity, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.original_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the event, a signed mantissa scaled by a constant exponent of -6; an
+-- execution price may differ from the displayed order price through price improvement or price
+-- sliding
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.price = {}
 
 -- Size: Price
@@ -559,12 +608,15 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.price.dissect = function(buff
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.price.translate(raw)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.price, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The total quantity of the event, added, reduced, executed or traded; a reduction is
+-- always greater than zero
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.quantity = {}
 
 -- Size: Quantity
@@ -585,12 +637,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.quantity.dissect = function(b
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.quantity.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.quantity, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved for future use
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.reserved = {}
 
 -- Size: Reserved
@@ -611,12 +665,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.reserved.dissect = function(b
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.reserved.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.reserved, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.reserved, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot
+-- ***********************************************************************
+-- Round Lot: The number of shares in a round lot for the instrument
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.round_lot = {}
 
 -- Size: Round Lot
@@ -637,12 +693,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.round_lot.dissect = function(
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.round_lot.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.round_lot, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: The identifier of a message schema
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.schema_id = {}
 
 -- Size: Schema Id
@@ -667,12 +725,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.schema_id.dissect = function(
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.schema_id.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.schema_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: An instrument code uniquely identifying the security from the Instrument Directory
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_id = {}
 
 -- Size: Security Id
@@ -693,12 +753,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_id.dissect = functio
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_id.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.security_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Trading Status
+-- ***********************************************************************
+-- Security Trading Status: The current trading state
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status = {}
 
 -- Size: Security Trading Status
@@ -742,12 +804,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status.disse
 
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.security_trading_status, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.security_trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Trading Status Reason
+-- ***********************************************************************
+-- Security Trading Status Reason: The source of the trading status change
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status_reason = {}
 
 -- Size: Security Trading Status Reason
@@ -788,12 +852,16 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status_reaso
 
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.security_trading_status_reason, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.security_trading_status_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message in the datagram; on a heartbeat or a
+-- session shutdown it is instead the highest sequence published so far, zero before any message is
+-- published
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequence_number = {}
 
 -- Size: Sequence Number
@@ -814,12 +882,15 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequence_number.dissect = fun
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequence_number.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Identifier of the data session the datagram belongs to; heartbeats on the session
+-- report it as active
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.session_id = {}
 
 -- Size: Session Id
@@ -840,12 +911,15 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.session_id.dissect = function
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.session_id.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.session_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Restriction
+-- ***********************************************************************
+-- Short Sale Restriction: Identifies if this security is subject to the Regulation SHO short sales
+-- restrictions
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.short_sale_restriction = {}
 
 -- Size: Short Sale Restriction
@@ -871,12 +945,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.short_sale_restriction.dissec
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.short_sale_restriction.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.short_sale_restriction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.short_sale_restriction, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.short_sale_restriction, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The side of the order being added
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.side = {}
 
 -- Size: Side
@@ -914,12 +990,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.side.dissect = function(buffe
 
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.side, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: The Cms root for the tradable instrument
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.symbol = {}
 
 -- Size: Symbol
@@ -953,12 +1031,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.symbol.dissect = function(buf
 
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.symbol, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Sfx
+-- ***********************************************************************
+-- Symbol Sfx: The Cms suffix for the tradable instrument
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.symbol_sfx = {}
 
 -- Size: Symbol Sfx
@@ -992,12 +1072,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.symbol_sfx.dissect = function
 
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.symbol_sfx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.symbol_sfx, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.symbol_sfx, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: T8 Identifier of the message template
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.template_id = {}
 
 -- Size: Template Id
@@ -1034,12 +1116,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.template_id.dissect = functio
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.template_id.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.template_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: The timestamp when the event occurred, nanoseconds since the unix epoch
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.timestamp = {}
 
 -- Size: Timestamp
@@ -1060,12 +1144,15 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.timestamp.dissect = function(
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: A trading session unique match number of the trade, assigned by the Trade or Order
+-- Executed message
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trade_id = {}
 
 -- Size: Trade Id
@@ -1086,12 +1173,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trade_id.dissect = function(b
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trade_id.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.trade_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session
+-- ***********************************************************************
+-- Trading Session: The trading session which was entered
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trading_session = {}
 
 -- Size: Trading Session
@@ -1135,12 +1224,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trading_session.dissect = fun
 
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trading_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.trading_session, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.trading_session, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: The version number of the message schema that was used to encode a message
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.version = {}
 
 -- Size: Version
@@ -1165,7 +1256,7 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.version.dissect = function(bu
   local value = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.version.parse(range)
   local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.version, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1175,7 +1266,10 @@ end
 -- Dissect BlueOceanAts BlueEquities MemoirDepthFeed Sbe 1.3
 -----------------------------------------------------------------------
 
--- Snapshot Complete Message
+-- ***********************************************************************
+-- Snapshot Complete Message: End of the snapshot, every message has been sent; disconnect from the
+-- snapshot feed and reconcile against the incremental feed
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.snapshot_complete_message = {}
 
 -- Size: Snapshot Complete Message
@@ -1205,12 +1299,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.snapshot_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.snapshot_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.snapshot_complete_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.snapshot_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.snapshot_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1219,7 +1313,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.snapshot_complete_message.dis
   end
 end
 
--- Clear Book Message
+-- ***********************************************************************
+-- Clear Book Message: An operational or regulatory action has reset the book state; remove every
+-- existing order for the security
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.clear_book_message = {}
 
 -- Size: Clear Book Message
@@ -1249,12 +1346,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.clear_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.clear_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.clear_book_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.clear_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.clear_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1263,7 +1360,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.clear_book_message.dissect = 
   end
 end
 
--- Corrected Trade Message
+-- ***********************************************************************
+-- Corrected Trade Message: An operational or regulatory action has corrected an execution without
+-- busting it; replace the original volume and price with the corrected values
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_trade_message = {}
 
 -- Size: Corrected Trade Message
@@ -1313,12 +1413,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.corrected_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.corrected_trade_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1327,7 +1427,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.corrected_trade_message.disse
   end
 end
 
--- Broken Trade Message
+-- ***********************************************************************
+-- Broken Trade Message: An operational or regulatory action has busted an execution; remove it from
+-- daily volume and average price, it cannot be reinstated
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -1369,12 +1472,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.broken_trade_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1383,7 +1486,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.broken_trade_message.dissect 
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: A non displayed order on the book was executed; the displayed book is unchanged
+-- but cumulative volume and average price are affected
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trade_message = {}
 
 -- Size: Trade Message
@@ -1425,12 +1531,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.trade_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1439,7 +1545,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trade_message.dissect = funct
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: A visible order on the book was executed; remove it when the remaining
+-- quantity reaches zero, otherwise it keeps its time priority
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -1485,12 +1594,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_executed_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1499,7 +1608,11 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_executed_message.dissec
   end
 end
 
--- Order Reduced Message
+-- ***********************************************************************
+-- Order Reduced Message: A visible order was reduced in quantity while keeping its matching
+-- priority; subtract the quantity from the order and remove it from the book when the remainder
+-- reaches zero
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_reduced_message = {}
 
 -- Size: Order Reduced Message
@@ -1537,12 +1650,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_reduced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_reduced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_reduced_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_reduced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_reduced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1551,7 +1664,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_reduced_message.dissect
   end
 end
 
--- Order Deleted Message
+-- ***********************************************************************
+-- Order Deleted Message: A visible order was removed from the book, cancelled by the customer or by
+-- an administrative operation; the Order Id is no longer tracked
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_deleted_message = {}
 
 -- Size: Order Deleted Message
@@ -1585,12 +1701,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_deleted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_deleted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_deleted_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_deleted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_deleted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1599,7 +1715,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_deleted_message.dissect
   end
 end
 
--- Order Added Message
+-- ***********************************************************************
+-- Order Added Message: A visible order has been added to the book; its Order Id is the key tracking
+-- the order through the rest of its lifecycle
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_added_message = {}
 
 -- Size: Order Added Message
@@ -1645,12 +1764,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_added_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_added_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.order_added_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_added_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_added_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1659,7 +1778,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.order_added_message.dissect =
   end
 end
 
--- Trading Session Status Message
+-- ***********************************************************************
+-- Trading Session Status Message: The exchange has entered a new trading session
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trading_session_status_message = {}
 
 -- Size: Trading Session Status Message
@@ -1689,12 +1810,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.trading_session_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.trading_session_status_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trading_session_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trading_session_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1703,7 +1824,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.trading_session_status_messag
   end
 end
 
--- Security Trading Status Message
+-- ***********************************************************************
+-- Security Trading Status Message: Current trading status of a security, halted or paused by the
+-- listing market over the Sip or by the exchange itself; assume Halted until one is received
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status_message = {}
 
 -- Size: Security Trading Status Message
@@ -1741,12 +1865,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.security_trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.security_trading_status_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1755,7 +1879,11 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.security_trading_status_messa
   end
 end
 
--- Reg Sho Restriction Message
+-- ***********************************************************************
+-- Reg Sho Restriction Message: Indicates that a security is subject to the Rule 201 Regulation SHO
+-- short sale price restriction; may follow the Instrument Directory message when the restriction is
+-- already in effect
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.reg_sho_restriction_message = {}
 
 -- Size: Reg Sho Restriction Message
@@ -1789,12 +1917,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.reg_sho_restriction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.reg_sho_restriction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.reg_sho_restriction_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.reg_sho_restriction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.reg_sho_restriction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1803,7 +1931,11 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.reg_sho_restriction_message.d
   end
 end
 
--- Instrument Directory Message
+-- ***********************************************************************
+-- Instrument Directory Message: Maps a tradable security to the Security ID used in place of its
+-- ticker on every later message of the session; sent for all tradable securities at the start of
+-- the trading day
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.instrument_directory_message = {}
 
 -- Size: Instrument Directory Message
@@ -1857,12 +1989,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.instrument_directory_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1871,7 +2003,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.instrument_directory_message.
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.payload = {}
 
 -- Dispatch: Payload
@@ -1901,7 +2035,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.payload.dissect = function(bu
   return offset
 end
 
+-- ***********************************************************************
 -- Sbe Header
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_header = {}
 
 -- Size: Sbe Header
@@ -1939,12 +2075,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.sbe_header, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1953,7 +2089,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_header.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Sbe Message
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message = {}
 
 -- Display: Sbe Message
@@ -1986,16 +2124,16 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
-    parent:set_len(size_of_sbe_message)
+    tree.set_len(parent, size_of_sbe_message)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2011,7 +2149,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message.dissect = functio
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: One element of the message list, its length followed by that many bytes of payload
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message = {}
 
 -- Display: Message
@@ -2025,14 +2165,14 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.fields = function(buf
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.packet_sequence ~= nil then
-    local sequence = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_sequence_number, UInt64.new(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_sequence_number, UInt64.new(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Length: 2 Byte Unsigned Fixed Width Integer
@@ -2059,16 +2199,16 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2084,7 +2224,11 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.dissect = function(bu
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: A datagram carrying one or more business messages; the first has the sequence
+-- in the common header and each one after it adds one, so the next datagram starts at this sequence
+-- plus this message count
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequenced_message = {}
 
 -- Calculate size of: Sequenced Message
@@ -2132,12 +2276,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequenced_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.sequenced_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequenced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequenced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2146,7 +2290,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequenced_message.dissect = f
   end
 end
 
--- Session Shutdown
+-- ***********************************************************************
+-- Session Shutdown: Memx Udp session shutdown: no further sequenced message will be sent for this
+-- session id
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.session_shutdown = {}
 
 -- Display: Session Shutdown
@@ -2163,7 +2310,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.session_shutdown.dissect = fu
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Memx Udp heartbeat: the session is alive and no sequenced message follows the header
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2180,7 +2329,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.heartbeat.dissect = function(
   return offset
 end
 
--- Sequenced Messages
+-- ***********************************************************************
+-- Sequenced Messages: Branch
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequenced_messages = {}
 
 -- Dispatch: Sequenced Messages
@@ -2200,7 +2351,10 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sequenced_messages.dissect = 
   return offset
 end
 
--- Common Header
+-- ***********************************************************************
+-- Common Header: The header every datagram opens with, naming the message type, the data session
+-- and the sequence the payload starts at
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.common_header = {}
 
 -- Size: Common Header
@@ -2241,12 +2395,12 @@ end
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.common_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.common_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.common_header, buffer(offset, 0))
     local index = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.common_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.common_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2255,7 +2409,11 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.common_header.dissect = funct
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: A Memx Udp datagram, a common header followed by the payload its message type calls for;
+-- the protocol is broadcast only, nothing is sent back to the source and missed data is recovered
+-- out of band over Memx Tcp
+
 blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.packet = {}
 
 -- Verify required size of Udp packet
@@ -2294,7 +2452,7 @@ function omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.dissector(buffer
   packet.cols.protocol = omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3, buffer(), omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3, buffer(), omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.description, "("..buffer:len().." Bytes)")
   return blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.packet.dissect(buffer, packet, protocol)
 end
 

@@ -144,6 +144,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -163,7 +177,9 @@ end
 -- Currenex CurrenexForex Now Cbp 10 Fields
 -----------------------------------------------------------------------
 
--- Activity Indicator
+-- ***********************************************************************
+-- Activity Indicator: 45s
+
 currenex_currenexforex_now_cbp_v10.activity_indicator = {}
 
 -- Size: Activity Indicator
@@ -194,12 +210,14 @@ currenex_currenexforex_now_cbp_v10.activity_indicator.dissect = function(buffer,
 
   local display = currenex_currenexforex_now_cbp_v10.activity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.activity_indicator, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.activity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Amount
+-- ***********************************************************************
+-- Amount: Aggregated amount at this level
+
 currenex_currenexforex_now_cbp_v10.amount = {}
 
 -- Size: Amount
@@ -226,12 +244,14 @@ currenex_currenexforex_now_cbp_v10.amount.dissect = function(buffer, offset, pac
   local value = currenex_currenexforex_now_cbp_v10.amount.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.amount, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price
+
 currenex_currenexforex_now_cbp_v10.bid_price = {}
 
 -- Size: Bid Price
@@ -258,12 +278,14 @@ currenex_currenexforex_now_cbp_v10.bid_price.dissect = function(buffer, offset, 
   local value = currenex_currenexforex_now_cbp_v10.bid_price.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.bid_price, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Calculation Timestamp
+-- ***********************************************************************
+-- Calculation Timestamp: Epoch microseconds of WAMR calc
+
 currenex_currenexforex_now_cbp_v10.calculation_timestamp = {}
 
 -- Size: Calculation Timestamp
@@ -284,12 +306,14 @@ currenex_currenexforex_now_cbp_v10.calculation_timestamp.dissect = function(buff
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Currency pair or metal code
+
 currenex_currenexforex_now_cbp_v10.instrument_id = {}
 
 -- Size: Instrument Id
@@ -307,12 +331,14 @@ currenex_currenexforex_now_cbp_v10.instrument_id.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = currenex_currenexforex_now_cbp_v10.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Index
+-- ***********************************************************************
+-- Instrument Index: Instrument numeric index
+
 currenex_currenexforex_now_cbp_v10.instrument_index = {}
 
 -- Size: Instrument Index
@@ -333,12 +359,14 @@ currenex_currenexforex_now_cbp_v10.instrument_index.dissect = function(buffer, o
   local value = currenex_currenexforex_now_cbp_v10.instrument_index.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.instrument_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.instrument_index, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.instrument_index, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type
+-- ***********************************************************************
+-- Instrument Type: 1=Foreign Exchange,2=Cash Metals
+
 currenex_currenexforex_now_cbp_v10.instrument_type = {}
 
 -- Size: Instrument Type
@@ -376,12 +404,14 @@ currenex_currenexforex_now_cbp_v10.instrument_type.dissect = function(buffer, of
 
   local display = currenex_currenexforex_now_cbp_v10.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Itch Message End
+-- ***********************************************************************
+-- Itch Message End: End of Currenex Itch message
+
 currenex_currenexforex_now_cbp_v10.itch_message_end = {}
 
 -- Size: Itch Message End
@@ -402,12 +432,14 @@ currenex_currenexforex_now_cbp_v10.itch_message_end.dissect = function(buffer, o
   local value = currenex_currenexforex_now_cbp_v10.itch_message_end.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.itch_message_end.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_end, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_end, range, value, display)
 
   return offset + length, value
 end
 
--- Itch Message Start
+-- ***********************************************************************
+-- Itch Message Start: Start of Currenex Itch message
+
 currenex_currenexforex_now_cbp_v10.itch_message_start = {}
 
 -- Size: Itch Message Start
@@ -432,12 +464,14 @@ currenex_currenexforex_now_cbp_v10.itch_message_start.dissect = function(buffer,
   local value = currenex_currenexforex_now_cbp_v10.itch_message_start.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.itch_message_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_start, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_start, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of message being sent
+
 currenex_currenexforex_now_cbp_v10.message_type = {}
 
 -- Size: Message Type
@@ -475,12 +509,14 @@ currenex_currenexforex_now_cbp_v10.message_type.dissect = function(buffer, offse
   local value = currenex_currenexforex_now_cbp_v10.message_type.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.message_type, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Price
+
 currenex_currenexforex_now_cbp_v10.offer_price = {}
 
 -- Size: Offer Price
@@ -507,12 +543,14 @@ currenex_currenexforex_now_cbp_v10.offer_price.dissect = function(buffer, offset
   local value = currenex_currenexforex_now_cbp_v10.offer_price.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.offer_price, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Paid Given Indicator
+-- ***********************************************************************
+-- Paid Given Indicator: Paid or given
+
 currenex_currenexforex_now_cbp_v10.paid_given_indicator = {}
 
 -- Size: Paid Given Indicator
@@ -543,12 +581,14 @@ currenex_currenexforex_now_cbp_v10.paid_given_indicator.dissect = function(buffe
 
   local display = currenex_currenexforex_now_cbp_v10.paid_given_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.paid_given_indicator, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.paid_given_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: User password
+
 currenex_currenexforex_now_cbp_v10.password = {}
 
 -- Size: Password
@@ -566,12 +606,14 @@ currenex_currenexforex_now_cbp_v10.password.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = currenex_currenexforex_now_cbp_v10.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.password, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: WAMR scaled six decimals
+
 currenex_currenexforex_now_cbp_v10.price = {}
 
 -- Size: Price
@@ -598,12 +640,14 @@ currenex_currenexforex_now_cbp_v10.price.dissect = function(buffer, offset, pack
   local value = currenex_currenexforex_now_cbp_v10.price.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.price, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Rate
+-- ***********************************************************************
+-- Rate: Trade rate
+
 currenex_currenexforex_now_cbp_v10.rate = {}
 
 -- Size: Rate
@@ -630,12 +674,14 @@ currenex_currenexforex_now_cbp_v10.rate.dissect = function(buffer, offset, packe
   local value = currenex_currenexforex_now_cbp_v10.rate.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.rate, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.rate, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Alpha 3
+-- ***********************************************************************
+-- Reason Alpha 3: Logout reason code
+
 currenex_currenexforex_now_cbp_v10.reason_alpha_3 = {}
 
 -- Size: Reason Alpha 3
@@ -653,12 +699,14 @@ currenex_currenexforex_now_cbp_v10.reason_alpha_3.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = currenex_currenexforex_now_cbp_v10.reason_alpha_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.reason_alpha_3, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.reason_alpha_3, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Alpha 50
+-- ***********************************************************************
+-- Reason Alpha 50: Rejection reason text
+
 currenex_currenexforex_now_cbp_v10.reason_alpha_50 = {}
 
 -- Size: Reason Alpha 50
@@ -676,12 +724,14 @@ currenex_currenexforex_now_cbp_v10.reason_alpha_50.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = currenex_currenexforex_now_cbp_v10.reason_alpha_50.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.reason_alpha_50, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.reason_alpha_50, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Msg Type
+-- ***********************************************************************
+-- Reject Msg Type: Message type rejected
+
 currenex_currenexforex_now_cbp_v10.reject_msg_type = {}
 
 -- Size: Reject Msg Type
@@ -712,12 +762,14 @@ currenex_currenexforex_now_cbp_v10.reject_msg_type.dissect = function(buffer, of
 
   local display = currenex_currenexforex_now_cbp_v10.reject_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.reject_msg_type, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.reject_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Directional session based sequence number
+
 currenex_currenexforex_now_cbp_v10.sequence_number = {}
 
 -- Size: Sequence Number
@@ -738,12 +790,14 @@ currenex_currenexforex_now_cbp_v10.sequence_number.dissect = function(buffer, of
   local value = currenex_currenexforex_now_cbp_v10.sequence_number.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Unique session ID
+
 currenex_currenexforex_now_cbp_v10.session_id = {}
 
 -- Size: Session Id
@@ -764,12 +818,14 @@ currenex_currenexforex_now_cbp_v10.session_id.dissect = function(buffer, offset,
   local value = currenex_currenexforex_now_cbp_v10.session_id.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.session_id, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Date
+-- ***********************************************************************
+-- Settlement Date: Epoch ms for settlement date
+
 currenex_currenexforex_now_cbp_v10.settlement_date = {}
 
 -- Size: Settlement Date
@@ -790,12 +846,14 @@ currenex_currenexforex_now_cbp_v10.settlement_date.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Size Indicator
+-- ***********************************************************************
+-- Size Indicator: 2M
+
 currenex_currenexforex_now_cbp_v10.size_indicator = {}
 
 -- Size: Size Indicator
@@ -826,12 +884,14 @@ currenex_currenexforex_now_cbp_v10.size_indicator.dissect = function(buffer, off
 
   local display = currenex_currenexforex_now_cbp_v10.size_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.size_indicator, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.size_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Subscribe To Now Depth Of Book
+-- ***********************************************************************
+-- Subscribe To Now Depth Of Book: Subscribe to price updates with full depth of the book
+
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_depth_of_book = {}
 
 -- Size: Subscribe To Now Depth Of Book
@@ -869,12 +929,14 @@ currenex_currenexforex_now_cbp_v10.subscribe_to_now_depth_of_book.dissect = func
 
   local display = currenex_currenexforex_now_cbp_v10.subscribe_to_now_depth_of_book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_depth_of_book, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_depth_of_book, range, value, display)
 
   return offset + length, value
 end
 
--- Subscribe To Now Mid Activity Indicator
+-- ***********************************************************************
+-- Subscribe To Now Mid Activity Indicator: Subscribe to Mid Activity Indicator updates
+
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_mid_activity_indicator = {}
 
 -- Size: Subscribe To Now Mid Activity Indicator
@@ -905,12 +967,14 @@ currenex_currenexforex_now_cbp_v10.subscribe_to_now_mid_activity_indicator.disse
 
   local display = currenex_currenexforex_now_cbp_v10.subscribe_to_now_mid_activity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_mid_activity_indicator, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_mid_activity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Subscribe To Now Paid Given With Bucketed Size
+-- ***********************************************************************
+-- Subscribe To Now Paid Given With Bucketed Size: Subscribe to now paid/given with bucketed size
+
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size = {}
 
 -- Size: Subscribe To Now Paid Given With Bucketed Size
@@ -931,12 +995,14 @@ currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_siz
   local value = currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_paid_given_with_bucketed_size, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_paid_given_with_bucketed_size, range, value, display)
 
   return offset + length, value
 end
 
--- Subscribe To Now Wamr With Confidence Factor
+-- ***********************************************************************
+-- Subscribe To Now Wamr With Confidence Factor: Subscribe to WAMR updates with confidence factor
+
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_wamr_with_confidence_factor = {}
 
 -- Size: Subscribe To Now Wamr With Confidence Factor
@@ -967,12 +1033,14 @@ currenex_currenexforex_now_cbp_v10.subscribe_to_now_wamr_with_confidence_factor.
 
   local display = currenex_currenexforex_now_cbp_v10.subscribe_to_now_wamr_with_confidence_factor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_wamr_with_confidence_factor, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_wamr_with_confidence_factor, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Subscription Type
+
 currenex_currenexforex_now_cbp_v10.subscription_type = {}
 
 -- Size: Subscription Type
@@ -1013,12 +1081,14 @@ currenex_currenexforex_now_cbp_v10.subscription_type.dissect = function(buffer, 
 
   local display = currenex_currenexforex_now_cbp_v10.subscription_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.subscription_type, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.subscription_type, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time in milliseconds since midnight GMT
+
 currenex_currenexforex_now_cbp_v10.timestamp = {}
 
 -- Size: Timestamp
@@ -1063,12 +1133,14 @@ currenex_currenexforex_now_cbp_v10.timestamp.dissect = function(buffer, offset, 
   local value = currenex_currenexforex_now_cbp_v10.timestamp.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.timestamp, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Epoch ms of trade
+
 currenex_currenexforex_now_cbp_v10.transact_time = {}
 
 -- Size: Transact Time
@@ -1089,12 +1161,14 @@ currenex_currenexforex_now_cbp_v10.transact_time.dissect = function(buffer, offs
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Type
+-- ***********************************************************************
+-- Type: 1=Accepted,2=Rejected
+
 currenex_currenexforex_now_cbp_v10.type = {}
 
 -- Size: Type
@@ -1125,12 +1199,14 @@ currenex_currenexforex_now_cbp_v10.type.dissect = function(buffer, offset, packe
 
   local display = currenex_currenexforex_now_cbp_v10.type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.type, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.type, range, value, display)
 
   return offset + length, value
 end
 
--- User Id
+-- ***********************************************************************
+-- User Id: User session login id
+
 currenex_currenexforex_now_cbp_v10.user_id = {}
 
 -- Size: User Id
@@ -1148,7 +1224,7 @@ currenex_currenexforex_now_cbp_v10.user_id.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = currenex_currenexforex_now_cbp_v10.user_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.user_id, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.user_id, range, value, display)
 
   return offset + length, value
 end
@@ -1158,7 +1234,9 @@ end
 -- Dissect Currenex CurrenexForex Now Cbp 10
 -----------------------------------------------------------------------
 
--- Reject Message
+-- ***********************************************************************
+-- Reject Message: Reject incorrectly formatted or invalid messages
+
 currenex_currenexforex_now_cbp_v10.reject_message = {}
 
 -- Size: Reject Message
@@ -1192,12 +1270,12 @@ end
 currenex_currenexforex_now_cbp_v10.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.reject_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1206,7 +1284,9 @@ currenex_currenexforex_now_cbp_v10.reject_message.dissect = function(buffer, off
   end
 end
 
--- Mid Activity Indicator Message
+-- ***********************************************************************
+-- Mid Activity Indicator Message: Indicator of mid-rate activity windows
+
 currenex_currenexforex_now_cbp_v10.mid_activity_indicator_message = {}
 
 -- Size: Mid Activity Indicator Message
@@ -1236,12 +1316,12 @@ end
 currenex_currenexforex_now_cbp_v10.mid_activity_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.mid_activity_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.mid_activity_indicator_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.mid_activity_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.mid_activity_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1250,7 +1330,9 @@ currenex_currenexforex_now_cbp_v10.mid_activity_indicator_message.dissect = func
   end
 end
 
--- Conf Factor 25
+-- ***********************************************************************
+-- Conf Factor 25: 25th percentile confidence factor
+
 currenex_currenexforex_now_cbp_v10.conf_factor_25 = {}
 
 -- Size: Conf Factor 25
@@ -1280,12 +1362,12 @@ end
 currenex_currenexforex_now_cbp_v10.conf_factor_25.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.conf_factor_25, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.conf_factor_25, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.conf_factor_25.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.conf_factor_25.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1294,7 +1376,9 @@ currenex_currenexforex_now_cbp_v10.conf_factor_25.dissect = function(buffer, off
   end
 end
 
--- Conf Factor 50
+-- ***********************************************************************
+-- Conf Factor 50: 50th percentile confidence factor
+
 currenex_currenexforex_now_cbp_v10.conf_factor_50 = {}
 
 -- Size: Conf Factor 50
@@ -1324,12 +1408,12 @@ end
 currenex_currenexforex_now_cbp_v10.conf_factor_50.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.conf_factor_50, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.conf_factor_50, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.conf_factor_50.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.conf_factor_50.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1338,7 +1422,9 @@ currenex_currenexforex_now_cbp_v10.conf_factor_50.dissect = function(buffer, off
   end
 end
 
--- Conf Factor 75
+-- ***********************************************************************
+-- Conf Factor 75: 75th percentile confidence factor
+
 currenex_currenexforex_now_cbp_v10.conf_factor_75 = {}
 
 -- Size: Conf Factor 75
@@ -1368,12 +1454,12 @@ end
 currenex_currenexforex_now_cbp_v10.conf_factor_75.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.conf_factor_75, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.conf_factor_75, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.conf_factor_75.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.conf_factor_75.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1382,7 +1468,9 @@ currenex_currenexforex_now_cbp_v10.conf_factor_75.dissect = function(buffer, off
   end
 end
 
--- Wamr With Confidence Factor Message
+-- ***********************************************************************
+-- Wamr With Confidence Factor Message: Weighted average mid-rate with confidence factors
+
 currenex_currenexforex_now_cbp_v10.wamr_with_confidence_factor_message = {}
 
 -- Size: Wamr With Confidence Factor Message
@@ -1428,12 +1516,12 @@ end
 currenex_currenexforex_now_cbp_v10.wamr_with_confidence_factor_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.wamr_with_confidence_factor_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.wamr_with_confidence_factor_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.wamr_with_confidence_factor_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.wamr_with_confidence_factor_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1442,7 +1530,9 @@ currenex_currenexforex_now_cbp_v10.wamr_with_confidence_factor_message.dissect =
   end
 end
 
--- Paid Given Message
+-- ***********************************************************************
+-- Paid Given Message: Latest trade versus liquidity
+
 currenex_currenexforex_now_cbp_v10.paid_given_message = {}
 
 -- Size: Paid Given Message
@@ -1484,12 +1574,12 @@ end
 currenex_currenexforex_now_cbp_v10.paid_given_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.paid_given_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.paid_given_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.paid_given_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.paid_given_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1498,7 +1588,9 @@ currenex_currenexforex_now_cbp_v10.paid_given_message.dissect = function(buffer,
   end
 end
 
--- Offer
+-- ***********************************************************************
+-- Offer: Market level offer
+
 currenex_currenexforex_now_cbp_v10.offer = {}
 
 -- Size: Offer
@@ -1528,12 +1620,12 @@ end
 currenex_currenexforex_now_cbp_v10.offer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.offer, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.offer, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.offer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.offer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1542,7 +1634,9 @@ currenex_currenexforex_now_cbp_v10.offer.dissect = function(buffer, offset, pack
   end
 end
 
--- Bid
+-- ***********************************************************************
+-- Bid: Market level bid
+
 currenex_currenexforex_now_cbp_v10.bid = {}
 
 -- Size: Bid
@@ -1572,12 +1666,12 @@ end
 currenex_currenexforex_now_cbp_v10.bid.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.bid, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.bid, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.bid.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.bid.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1586,7 +1680,9 @@ currenex_currenexforex_now_cbp_v10.bid.dissect = function(buffer, offset, packet
   end
 end
 
--- Level
+-- ***********************************************************************
+-- Level: Market level
+
 currenex_currenexforex_now_cbp_v10.level = {}
 
 -- Size: Level
@@ -1605,8 +1701,8 @@ currenex_currenexforex_now_cbp_v10.level.fields = function(buffer, offset, packe
 
   -- Implicit Level Index
   if level_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.level_index, level_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.level_index, level_index)
+    tree.set_generated(iteration)
   end
 
   -- Bid: Struct of 2 fields
@@ -1622,12 +1718,12 @@ end
 currenex_currenexforex_now_cbp_v10.level.dissect = function(buffer, offset, packet, parent, level_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.level, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.level, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.level.fields(buffer, offset, packet, parent, level_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1636,7 +1732,9 @@ currenex_currenexforex_now_cbp_v10.level.dissect = function(buffer, offset, pack
   end
 end
 
--- Depth Of Book Message
+-- ***********************************************************************
+-- Depth Of Book Message: Depth of book updates up to 20 levels
+
 currenex_currenexforex_now_cbp_v10.depth_of_book_message = {}
 
 -- Size: Depth Of Book Message
@@ -1668,12 +1766,12 @@ end
 currenex_currenexforex_now_cbp_v10.depth_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.depth_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.depth_of_book_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.depth_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.depth_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1682,7 +1780,9 @@ currenex_currenexforex_now_cbp_v10.depth_of_book_message.dissect = function(buff
   end
 end
 
--- Mass Subscription Reply Message
+-- ***********************************************************************
+-- Mass Subscription Reply Message: Response to MassSubscriptionRequest
+
 currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message = {}
 
 -- Size: Mass Subscription Reply Message
@@ -1716,12 +1816,12 @@ end
 currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.mass_subscription_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.mass_subscription_reply_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1730,7 +1830,9 @@ currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message.dissect = fun
   end
 end
 
--- Subscription Reply Message
+-- ***********************************************************************
+-- Subscription Reply Message: Response to SubscriptionRequest
+
 currenex_currenexforex_now_cbp_v10.subscription_reply_message = {}
 
 -- Size: Subscription Reply Message
@@ -1768,12 +1870,12 @@ end
 currenex_currenexforex_now_cbp_v10.subscription_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.subscription_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.subscription_reply_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.subscription_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.subscription_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1782,7 +1884,9 @@ currenex_currenexforex_now_cbp_v10.subscription_reply_message.dissect = function
   end
 end
 
--- Mass Subscription Request Message
+-- ***********************************************************************
+-- Mass Subscription Request Message: Subscribe or unsubscribe all instruments at once
+
 currenex_currenexforex_now_cbp_v10.mass_subscription_request_message = {}
 
 -- Size: Mass Subscription Request Message
@@ -1828,12 +1932,12 @@ end
 currenex_currenexforex_now_cbp_v10.mass_subscription_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.mass_subscription_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.mass_subscription_request_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.mass_subscription_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.mass_subscription_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1842,7 +1946,9 @@ currenex_currenexforex_now_cbp_v10.mass_subscription_request_message.dissect = f
   end
 end
 
--- Subscription Request Message
+-- ***********************************************************************
+-- Subscription Request Message: Request market data for a specific instrument
+
 currenex_currenexforex_now_cbp_v10.subscription_request_message = {}
 
 -- Size: Subscription Request Message
@@ -1892,12 +1998,12 @@ end
 currenex_currenexforex_now_cbp_v10.subscription_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.subscription_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.subscription_request_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.subscription_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.subscription_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1906,7 +2012,9 @@ currenex_currenexforex_now_cbp_v10.subscription_request_message.dissect = functi
   end
 end
 
--- Instrument Info Ack Message
+-- ***********************************************************************
+-- Instrument Info Ack Message: Acknowledge receipt of InstrumentInfo
+
 currenex_currenexforex_now_cbp_v10.instrument_info_ack_message = {}
 
 -- Size: Instrument Info Ack Message
@@ -1936,12 +2044,12 @@ end
 currenex_currenexforex_now_cbp_v10.instrument_info_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.instrument_info_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.instrument_info_ack_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.instrument_info_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.instrument_info_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1950,7 +2058,9 @@ currenex_currenexforex_now_cbp_v10.instrument_info_ack_message.dissect = functio
   end
 end
 
--- Instrument Info
+-- ***********************************************************************
+-- Instrument Info: Definition of a currency or metal instrument
+
 currenex_currenexforex_now_cbp_v10.instrument_info = {}
 
 -- Size: Instrument Info
@@ -1992,12 +2102,12 @@ end
 currenex_currenexforex_now_cbp_v10.instrument_info.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.instrument_info, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.instrument_info, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.instrument_info.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.instrument_info.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2006,7 +2116,9 @@ currenex_currenexforex_now_cbp_v10.instrument_info.dissect = function(buffer, of
   end
 end
 
--- Heart Beat Message
+-- ***********************************************************************
+-- Heart Beat Message: Keep-alive ping sent every 15 seconds; client must respond
+
 currenex_currenexforex_now_cbp_v10.heart_beat_message = {}
 
 -- Size: Heart Beat Message
@@ -2032,12 +2144,12 @@ end
 currenex_currenexforex_now_cbp_v10.heart_beat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.heart_beat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.heart_beat_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.heart_beat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.heart_beat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2046,7 +2158,9 @@ currenex_currenexforex_now_cbp_v10.heart_beat_message.dissect = function(buffer,
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Terminate a session by sending or receiving a Logout message
+
 currenex_currenexforex_now_cbp_v10.logout_message = {}
 
 -- Size: Logout Message
@@ -2080,12 +2194,12 @@ end
 currenex_currenexforex_now_cbp_v10.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.logout_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2094,7 +2208,9 @@ currenex_currenexforex_now_cbp_v10.logout_message.dissect = function(buffer, off
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: Client initiates a session by submitting a Logon message to Currenex_NOW
+
 currenex_currenexforex_now_cbp_v10.logon_message = {}
 
 -- Size: Logon Message
@@ -2128,12 +2244,12 @@ end
 currenex_currenexforex_now_cbp_v10.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.logon_message, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2142,7 +2258,9 @@ currenex_currenexforex_now_cbp_v10.logon_message.dissect = function(buffer, offs
   end
 end
 
--- Message Body
+-- ***********************************************************************
+-- Message Body: Branch
+
 currenex_currenexforex_now_cbp_v10.message_body = {}
 
 -- Dispatch: Message Body
@@ -2173,7 +2291,9 @@ currenex_currenexforex_now_cbp_v10.message_body.dissect = function(buffer, offse
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Currenex Itch Market Data Message Header
+
 currenex_currenexforex_now_cbp_v10.message_header = {}
 
 -- Size: Message Header
@@ -2207,12 +2327,12 @@ end
 currenex_currenexforex_now_cbp_v10.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.message_header, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2221,7 +2341,9 @@ currenex_currenexforex_now_cbp_v10.message_header.dissect = function(buffer, off
   end
 end
 
--- Itch Frame
+-- ***********************************************************************
+-- Itch Frame: One Currenex Itch record, from SOH through ETX
+
 currenex_currenexforex_now_cbp_v10.itch_frame = {}
 
 -- Calculate size of: Itch Frame
@@ -2281,12 +2403,12 @@ end
 currenex_currenexforex_now_cbp_v10.itch_frame.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.itch_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.itch_frame, buffer(offset, 0))
     local index = currenex_currenexforex_now_cbp_v10.itch_frame.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = currenex_currenexforex_now_cbp_v10.itch_frame.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2295,7 +2417,9 @@ currenex_currenexforex_now_cbp_v10.itch_frame.dissect = function(buffer, offset,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Currenex Itch Udp Packet
+
 currenex_currenexforex_now_cbp_v10.packet = {}
 
 -- Verify required size of Udp packet
@@ -2341,7 +2465,7 @@ function omi_currenex_currenexforex_now_cbp_v10.dissector(buffer, packet, parent
   packet.cols.protocol = omi_currenex_currenexforex_now_cbp_v10.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_currenex_currenexforex_now_cbp_v10, buffer(), omi_currenex_currenexforex_now_cbp_v10.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_currenex_currenexforex_now_cbp_v10, buffer(), omi_currenex_currenexforex_now_cbp_v10.description, "("..buffer:len().." Bytes)")
   return currenex_currenexforex_now_cbp_v10.packet.dissect(buffer, packet, protocol)
 end
 

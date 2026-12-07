@@ -618,6 +618,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -664,7 +678,9 @@ end
 -- Tmx Mx SolaTcpRetransmission Hsvf 1.12.2 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Ask Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator = {}
 
 -- Size: Ask Price Fraction Indicator
@@ -705,12 +721,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.dissect =
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Numeric
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric = {}
 
 -- Size: Ask Price Futures Depth Numeric
@@ -730,25 +748,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric, range, value, "Ask Price Futures Depth Numeric: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric, range, value, "Ask Price Futures Depth Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric, range, value, "Ask Price Futures Depth Numeric: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric, range, value, "Ask Price Futures Depth Numeric: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Ask Price Futures Depth Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Opening
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_opening = {}
 
 -- Size: Ask Price Futures Depth Opening
@@ -769,12 +789,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_opening.dissec
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_opening.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_opening.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_opening, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_opening, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Numeric
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric = {}
 
 -- Size: Ask Price Quote Numeric
@@ -794,25 +816,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Ask Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Opening
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_opening = {}
 
 -- Size: Ask Price Quote Opening
@@ -833,12 +857,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_opening.dissect = func
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_opening.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_opening.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_opening, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_opening, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price Sign
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_sign = {}
 
 -- Size: Ask Price Sign
@@ -864,12 +890,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_sign.dissect = function(buff
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_sign, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_sign, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price Summary
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary = {}
 
 -- Size: Ask Price Summary
@@ -889,25 +917,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary, range, value, "Ask Price Summary: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary, range, value, "Ask Price Summary: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary, range, value, "Ask Price Summary: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary, range, value, "Ask Price Summary: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Ask Price Summary is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Size
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_size = {}
 
 -- Size: Ask Size
@@ -945,12 +975,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_size.dissect = function(buffer, of
     display = "Ask Size: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_size, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator = {}
 
 -- Size: Bid Price Fraction Indicator
@@ -991,12 +1023,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.dissect =
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Numeric
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric = {}
 
 -- Size: Bid Price Quote Numeric
@@ -1016,25 +1050,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Bid Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Opening
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_opening = {}
 
 -- Size: Bid Price Quote Opening
@@ -1055,12 +1091,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_opening.dissect = func
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_opening.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_opening.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_opening, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_opening, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price Sign
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_sign = {}
 
 -- Size: Bid Price Sign
@@ -1086,12 +1124,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_sign.dissect = function(buff
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_sign, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_sign, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price Summary
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary = {}
 
 -- Size: Bid Price Summary
@@ -1111,25 +1151,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary, range, value, "Bid Price Summary: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary, range, value, "Bid Price Summary: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary, range, value, "Bid Price Summary: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary, range, value, "Bid Price Summary: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Bid Price Summary is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Size
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_size = {}
 
 -- Size: Bid Size
@@ -1167,12 +1209,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_size.dissect = function(buffer, of
     display = "Bid Size: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_size, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bulletin Type
+-- ***********************************************************************
+-- Bulletin Type: 1 = Regular text bulletin, 2 = Special text bulletin
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletin_type = {}
 
 -- Size: Bulletin Type
@@ -1198,12 +1242,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletin_type.dissect = function(buffe
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletin_type.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletin_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bulletin_type, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bulletin_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Call Put Code
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.call_put_code = {}
 
 -- Size: Call Put Code
@@ -1229,12 +1275,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.call_put_code.dissect = function(buffe
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.call_put_code.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.call_put_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.call_put_code, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.call_put_code, range, value, display)
 
   return offset + length, value
 end
 
--- Client Message Type
+-- ***********************************************************************
+-- Client Message Type: Identifies the type of message being sent
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_type = {}
 
 -- Size: Client Message Type
@@ -1258,12 +1306,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_type.dissect = function
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.client_message_type, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.client_message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Continue Marker
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.continue_marker = {}
 
 -- Size: Continue Marker
@@ -1288,25 +1338,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.continue_marker.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.continue_marker, range, value, "Continue Marker: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.continue_marker, range, value, "Continue Marker: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.continue_marker, range, value, "Continue Marker: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.continue_marker, range, value, "Continue Marker: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Continue Marker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.continue_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.continue_marker, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.continue_marker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Size
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.contract_size = {}
 
 -- Size: Contract Size
@@ -1326,25 +1378,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.contract_size.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.contract_size, range, value, "Contract Size: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.contract_size, range, value, "Contract Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.contract_size, range, value, "Contract Size: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.contract_size, range, value, "Contract Size: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Contract Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.contract_size, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.contract_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.currency = {}
 
 -- Size: Currency
@@ -1372,12 +1426,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.currency.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.currency, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Delivery Type
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.delivery_type = {}
 
 -- Size: Delivery Type
@@ -1403,12 +1459,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.delivery_type.dissect = function(buffe
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.delivery_type.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.delivery_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.delivery_type, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.delivery_type, range, value, display)
 
   return offset + length, value
 end
 
--- End
+-- ***********************************************************************
+-- End: Ending message number
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_ = {}
 
 -- Size: End
@@ -1428,25 +1486,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_, range, value, "End: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_, range, value, "End: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_, range, value, "End: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_, range, value, "End: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "End is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Error Code
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_code = {}
 
 -- Size: Error Code
@@ -1481,25 +1541,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_code.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_code, range, value, "Error Code: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_code, range, value, "Error Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_code, range, value, "Error Code: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_code, range, value, "Error Code: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Error Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_code, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
--- Error Msg
+-- ***********************************************************************
+-- Error Msg: Error Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_msg = {}
 
 -- Size: Error Msg
@@ -1520,12 +1582,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_msg.dissect = function(buffer, o
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_msg.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_msg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_msg, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_msg, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exchange Id
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.exchange_id = {}
 
 -- Size: Exchange Id
@@ -1550,12 +1614,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.exchange_id.dissect = function(buffer,
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.exchange_id.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.exchange_id, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.exchange_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expiry Date
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_date = {}
 
 -- Size: Expiry Date
@@ -1585,12 +1651,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_date.dissect = function(buffer,
     display = "Expiry Date: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expiry Day
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_day = {}
 
 -- Size: Expiry Day
@@ -1610,25 +1678,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_day.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_day, range, value, "Expiry Day: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_day, range, value, "Expiry Day: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_day, range, value, "Expiry Day: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_day, range, value, "Expiry Day: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Expiry Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_day, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_day, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expiry Month
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_month = {}
 
 -- Size: Expiry Month
@@ -1676,12 +1746,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_month.dissect = function(buffer
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_month.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_month, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_month, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Month Strategy
+-- ***********************************************************************
+-- Expiry Month Strategy: Contract expiry month from the first expiring leg Refer to Month Codes
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_month_strategy = {}
 
 -- Size: Expiry Month Strategy
@@ -1702,12 +1774,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_month_strategy.dissect = functi
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_month_strategy.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_month_strategy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_month_strategy, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_month_strategy, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expiry Year
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_year = {}
 
 -- Size: Expiry Year
@@ -1727,25 +1801,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_year.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_year, range, value, "Expiry Year: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_year, range, value, "Expiry Year: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_year, range, value, "Expiry Year: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_year, range, value, "Expiry Year: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Expiry Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.expiry_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_year, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.expiry_year, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- External Price At Source
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source = {}
 
 -- Size: External Price At Source
@@ -1765,25 +1841,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source, range, value, "External Price At Source: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source, range, value, "External Price At Source: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source, range, value, "External Price At Source: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source, range, value, "External Price At Source: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "External Price At Source is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- External Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_fraction_indicator = {}
 
 -- Size: External Price Fraction Indicator
@@ -1824,12 +1902,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_fraction_indicator.diss
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler 1
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_1 = {}
 
 -- Size: Filler 1
@@ -1850,12 +1930,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_1.dissect = function(buffer, of
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_1.parse(range):tohex(false, " ")
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.filler_1, range, range:raw(), display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.filler_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler 2
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_2 = {}
 
 -- Size: Filler 2
@@ -1876,12 +1958,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_2.dissect = function(buffer, of
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_2.parse(range):tohex(false, " ")
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.filler_2, range, range:raw(), display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.filler_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler 6
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_6 = {}
 
 -- Size: Filler 6
@@ -1902,12 +1986,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_6.dissect = function(buffer, of
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_6.parse(range):tohex(false, " ")
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.filler_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.filler_6, range, range:raw(), display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.filler_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Group Instrument
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_instrument = {}
 
 -- Size: Group Instrument
@@ -1928,12 +2014,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_instrument.dissect = function(bu
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_instrument.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.group_instrument, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.group_instrument, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Group Status
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status = {}
 
 -- Size: Group Status
@@ -1982,12 +2070,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status.dissect = function(buffer
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.group_status, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.group_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price = {}
 
 -- Size: High Price
@@ -2007,25 +2097,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price, range, value, "High Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price, range, value, "High Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price, range, value, "High Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price, range, value, "High Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_indicator = {}
 
 -- Size: High Price Fraction Indicator
@@ -2066,12 +2158,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_indicator.dissect 
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Price Sign
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_sign = {}
 
 -- Size: High Price Sign
@@ -2097,12 +2191,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_sign.dissect = function(buf
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_sign, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_sign, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument = {}
 
 -- Size: Instrument
@@ -2123,12 +2219,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument.dissect = function(buffer, 
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument External Code
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_external_code = {}
 
 -- Size: Instrument External Code
@@ -2146,12 +2244,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_external_code.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_external_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_external_code, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_external_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Status Marker
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_status_marker = {}
 
 -- Size: Instrument Status Marker
@@ -2206,12 +2306,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_status_marker.dissect = fun
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_status_marker.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_status_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_status_marker, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_status_marker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price = {}
 
 -- Size: Last Price
@@ -2231,25 +2333,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price, range, value, "Last Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price, range, value, "Last Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price, range, value, "Last Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price, range, value, "Last Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Last Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_indicator = {}
 
 -- Size: Last Price Fraction Indicator
@@ -2290,12 +2394,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_indicator.dissect 
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Price Sign
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_sign = {}
 
 -- Size: Last Price Sign
@@ -2321,12 +2427,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_sign.dissect = function(buf
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_sign, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_sign, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -2346,25 +2454,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_ratio.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_ratio, range, value, "Leg Ratio: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_ratio, range, value, "Leg Ratio: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_ratio, range, value, "Leg Ratio: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_ratio, range, value, "Leg Ratio: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Leg Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio Sign
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_ratio_sign = {}
 
 -- Size: Leg Ratio Sign
@@ -2390,12 +2500,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_ratio_sign.dissect = function(buff
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_ratio_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_ratio_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_ratio_sign, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_ratio_sign, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Symbol
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_symbol = {}
 
 -- Size: Leg Symbol
@@ -2416,12 +2528,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_symbol.dissect = function(buffer, 
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_symbol.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.leg_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_symbol, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.leg_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Level Of Market Depth
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.level_of_market_depth = {}
 
 -- Size: Level Of Market Depth
@@ -2451,12 +2565,15 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.level_of_market_depth.dissect = functi
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.level_of_market_depth.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.level_of_market_depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.level_of_market_depth, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.level_of_market_depth, range, value, display)
 
   return offset + length, value
 end
 
--- Line
+-- ***********************************************************************
+-- Line: Specific address and port on which market is disseminated based on a list of CPUs and
+-- Market Depth Setting. Refer to Line Definitions
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.line = {}
 
 -- Size: Line
@@ -2484,12 +2601,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.line.dissect = function(buffer, offset
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.line.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.line.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.line, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.line, range, value, display)
 
   return offset + length, value
 end
 
--- Login Timestamp
+-- ***********************************************************************
+-- Login Timestamp: Time submitted
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_timestamp = {}
 
 -- Size: Login Timestamp
@@ -2509,25 +2628,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_timestamp.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.login_timestamp, range, value, "Login Timestamp: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.login_timestamp, range, value, "Login Timestamp: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.login_timestamp, range, value, "Login Timestamp: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.login_timestamp, range, value, "Login Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Login Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.login_timestamp, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.login_timestamp, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price = {}
 
 -- Size: Low Price
@@ -2547,25 +2668,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price, range, value, "Low Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price, range, value, "Low Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price, range, value, "Low Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price, range, value, "Low Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_indicator = {}
 
 -- Size: Low Price Fraction Indicator
@@ -2606,12 +2729,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_indicator.dissect =
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Price Sign
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_sign = {}
 
 -- Size: Low Price Sign
@@ -2637,12 +2762,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_sign.dissect = function(buff
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_sign, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_sign, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Flow Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_flow_indicator = {}
 
 -- Size: Market Flow Indicator
@@ -2663,12 +2790,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_flow_indicator.dissect = functi
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_flow_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_flow_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.market_flow_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.market_flow_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maximum Number Of Contracts Per Order
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_number_of_contracts_per_order = {}
 
 -- Size: Maximum Number Of Contracts Per Order
@@ -2706,12 +2835,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_number_of_contracts_per_order.
     display = "Maximum Number Of Contracts Per Order: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_number_of_contracts_per_order, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_number_of_contracts_per_order, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price = {}
 
 -- Size: Maximum Threshold Price
@@ -2731,25 +2862,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Maximum Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator = {}
 
 -- Size: Maximum Threshold Price Fraction Indicator
@@ -2790,12 +2923,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indic
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Futures
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures = {}
 
 -- Size: Maximum Threshold Price Futures
@@ -2815,25 +2950,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures, range, value, "Maximum Threshold Price Futures: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures, range, value, "Maximum Threshold Price Futures: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures, range, value, "Maximum Threshold Price Futures: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures, range, value, "Maximum Threshold Price Futures: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Maximum Threshold Price Futures is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Timestamp
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_timestamp = {}
 
 -- Size: Message Timestamp
@@ -2863,12 +3000,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_timestamp.dissect = function(b
     display = "Message Timestamp: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.message_timestamp, range, UInt64(tonumber(value) or 0), display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.message_timestamp, range, UInt64(tonumber(value) or 0), display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Identifies the type of message being sent
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_type = {}
 
 -- Size: Message Type
@@ -2939,12 +3078,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_type.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.message_type, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price = {}
 
 -- Size: Min Price
@@ -2964,25 +3105,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price, range, value, "Min Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price, range, value, "Min Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price, range, value, "Min Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price, range, value, "Min Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Min Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_indicator = {}
 
 -- Size: Min Price Fraction Indicator
@@ -3023,12 +3166,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_indicator.dissect =
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Number Of Contracts Per Order
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_number_of_contracts_per_order = {}
 
 -- Size: Minimum Number Of Contracts Per Order
@@ -3066,12 +3211,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_number_of_contracts_per_order.
     display = "Minimum Number Of Contracts Per Order: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_number_of_contracts_per_order, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_number_of_contracts_per_order, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price = {}
 
 -- Size: Minimum Threshold Price
@@ -3091,25 +3238,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Minimum Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator = {}
 
 -- Size: Minimum Threshold Price Fraction Indicator
@@ -3150,12 +3299,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indic
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Futures
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures = {}
 
 -- Size: Minimum Threshold Price Futures
@@ -3175,25 +3326,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures, range, value, "Minimum Threshold Price Futures: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures, range, value, "Minimum Threshold Price Futures: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures, range, value, "Minimum Threshold Price Futures: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures, range, value, "Minimum Threshold Price Futures: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Minimum Threshold Price Futures is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nb Entries
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.nb_entries = {}
 
 -- Size: Nb Entries
@@ -3213,25 +3366,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.nb_entries.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.nb_entries, range, value, "Nb Entries: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.nb_entries, range, value, "Nb Entries: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.nb_entries, range, value, "Nb Entries: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.nb_entries, range, value, "Nb Entries: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Nb Entries is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.nb_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.nb_entries, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.nb_entries, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Net Change
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change = {}
 
 -- Size: Net Change
@@ -3251,25 +3406,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change, range, value, "Net Change: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change, range, value, "Net Change: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change, range, value, "Net Change: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change, range, value, "Net Change: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Net Change Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_indicator = {}
 
 -- Size: Net Change Fraction Indicator
@@ -3310,12 +3467,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_indicator.dissect 
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Net Change Sign
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_sign = {}
 
 -- Size: Net Change Sign
@@ -3341,12 +3500,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_sign.dissect = function(buf
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_sign, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_sign, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Ask Orders
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_ask_orders = {}
 
 -- Size: Number Of Ask Orders
@@ -3384,12 +3545,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_ask_orders.dissect = functio
     display = "Number Of Ask Orders: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_ask_orders, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_ask_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Bid Orders
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_bid_orders = {}
 
 -- Size: Number Of Bid Orders
@@ -3427,12 +3590,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_bid_orders.dissect = functio
     display = "Number Of Bid Orders: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_bid_orders, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_bid_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Legs
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -3452,25 +3617,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_legs.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_legs, range, value, "Number Of Legs: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_legs, range, value, "Number Of Legs: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Number Of Legs is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Level
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_level = {}
 
 -- Size: Number Of Level
@@ -3490,25 +3657,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_level.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_level, range, value, "Number Of Level: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_level, range, value, "Number Of Level: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_level, range, value, "Number Of Level: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_level, range, value, "Number Of Level: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Number Of Level is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.number_of_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_level, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.number_of_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Interest
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_interest = {}
 
 -- Size: Open Interest
@@ -3546,12 +3715,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_interest.dissect = function(buffe
     display = "Open Interest: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_interest, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Interest Date
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_interest_date = {}
 
 -- Size: Open Interest Date
@@ -3581,12 +3752,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_interest_date.dissect = function(
     display = "Open Interest Date: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_interest_date, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_interest_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price = {}
 
 -- Size: Open Price
@@ -3606,25 +3779,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price, range, value, "Open Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price, range, value, "Open Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price, range, value, "Open Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price, range, value, "Open Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Open Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_indicator = {}
 
 -- Size: Open Price Fraction Indicator
@@ -3665,12 +3840,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_indicator.dissect 
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Price Sign
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_sign = {}
 
 -- Size: Open Price Sign
@@ -3696,12 +3873,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_sign.dissect = function(buf
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_sign, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_sign, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Opening Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price = {}
 
 -- Size: Opening Price
@@ -3721,25 +3900,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price, range, value, "Opening Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price, range, value, "Opening Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price, range, value, "Opening Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price, range, value, "Opening Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Opening Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Opening Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_indicator = {}
 
 -- Size: Opening Price Fraction Indicator
@@ -3780,12 +3961,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_indicator.disse
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Marker
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_marker = {}
 
 -- Size: Option Marker
@@ -3816,12 +3999,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_marker.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_marker, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_marker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Type
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_type = {}
 
 -- Size: Option Type
@@ -3847,12 +4032,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_type.dissect = function(buffer,
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_type.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_type, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Previous Settlement
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement = {}
 
 -- Size: Previous Settlement
@@ -3872,25 +4059,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement, range, value, "Previous Settlement: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement, range, value, "Previous Settlement: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement, range, value, "Previous Settlement: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement, range, value, "Previous Settlement: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Previous Settlement is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Previous Settlement Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_indicator = {}
 
 -- Size: Previous Settlement Fraction Indicator
@@ -3931,12 +4120,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_indicator
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price = {}
 
 -- Size: Previous Settlement Price
@@ -3956,25 +4147,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price, range, value, "Previous Settlement Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price, range, value, "Previous Settlement Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price, range, value, "Previous Settlement Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price, range, value, "Previous Settlement Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Previous Settlement Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_indicator = {}
 
 -- Size: Previous Settlement Price Fraction Indicator
@@ -4015,12 +4208,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_ind
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price = {}
 
 -- Size: Price
@@ -4040,25 +4235,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price.dissect = function(buffer, offse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price, range, value, "Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price, range, value, "Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price, range, value, "Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_indicator = {}
 
 -- Size: Price Fraction Indicator
@@ -4099,12 +4296,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_indicator.dissect = fun
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Indicator Marker
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_indicator_marker = {}
 
 -- Size: Price Indicator Marker
@@ -4195,12 +4394,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_indicator_marker.dissect = funct
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_indicator_marker.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_indicator_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_indicator_marker, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_indicator_marker, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol
+-- ***********************************************************************
+-- Protocol: Refer to Protocol Version
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.protocol = {}
 
 -- Size: Protocol
@@ -4225,12 +4426,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.protocol.dissect = function(buffer, of
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.protocol.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.protocol, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Pwd
+-- ***********************************************************************
+-- Pwd: Participant password. For future use
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.pwd = {}
 
 -- Size: Pwd
@@ -4251,12 +4454,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.pwd.dissect = function(buffer, offset,
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.pwd.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.pwd.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.pwd, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.pwd, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Ask Price Futures Depth Numeric
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_ask_price_futures_depth_numeric = {}
 
 -- Size: Raw Ask Price Futures Depth Numeric
@@ -4276,25 +4481,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_ask_price_futures_depth_numeric.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_futures_depth_numeric, range, value, "Raw Ask Price Futures Depth Numeric: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_futures_depth_numeric, range, value, "Raw Ask Price Futures Depth Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_futures_depth_numeric, range, value, "Raw Ask Price Futures Depth Numeric: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_futures_depth_numeric, range, value, "Raw Ask Price Futures Depth Numeric: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Ask Price Futures Depth Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_ask_price_futures_depth_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_futures_depth_numeric, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_futures_depth_numeric, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Ask Price Quote Numeric
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_ask_price_quote_numeric = {}
 
 -- Size: Raw Ask Price Quote Numeric
@@ -4314,25 +4521,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_ask_price_quote_numeric.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_quote_numeric, range, value, "Raw Ask Price Quote Numeric: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_quote_numeric, range, value, "Raw Ask Price Quote Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_quote_numeric, range, value, "Raw Ask Price Quote Numeric: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_quote_numeric, range, value, "Raw Ask Price Quote Numeric: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Ask Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_ask_price_quote_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_quote_numeric, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_quote_numeric, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Ask Price Summary
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_ask_price_summary = {}
 
 -- Size: Raw Ask Price Summary
@@ -4352,25 +4561,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_ask_price_summary.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_summary, range, value, "Raw Ask Price Summary: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_summary, range, value, "Raw Ask Price Summary: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_summary, range, value, "Raw Ask Price Summary: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_summary, range, value, "Raw Ask Price Summary: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Ask Price Summary is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_ask_price_summary.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_summary, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_ask_price_summary, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Bid Price Quote Numeric
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_bid_price_quote_numeric = {}
 
 -- Size: Raw Bid Price Quote Numeric
@@ -4390,25 +4601,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_bid_price_quote_numeric.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_quote_numeric, range, value, "Raw Bid Price Quote Numeric: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_quote_numeric, range, value, "Raw Bid Price Quote Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_quote_numeric, range, value, "Raw Bid Price Quote Numeric: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_quote_numeric, range, value, "Raw Bid Price Quote Numeric: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Bid Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_bid_price_quote_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_quote_numeric, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_quote_numeric, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Bid Price Summary
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_bid_price_summary = {}
 
 -- Size: Raw Bid Price Summary
@@ -4428,25 +4641,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_bid_price_summary.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_summary, range, value, "Raw Bid Price Summary: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_summary, range, value, "Raw Bid Price Summary: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_summary, range, value, "Raw Bid Price Summary: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_summary, range, value, "Raw Bid Price Summary: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Bid Price Summary is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_bid_price_summary.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_summary, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_bid_price_summary, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw External Price At Source
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_external_price_at_source = {}
 
 -- Size: Raw External Price At Source
@@ -4466,25 +4681,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_external_price_at_source.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_external_price_at_source, range, value, "Raw External Price At Source: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_external_price_at_source, range, value, "Raw External Price At Source: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_external_price_at_source, range, value, "Raw External Price At Source: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_external_price_at_source, range, value, "Raw External Price At Source: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw External Price At Source is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_external_price_at_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_external_price_at_source, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_external_price_at_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw High Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_high_price = {}
 
 -- Size: Raw High Price
@@ -4504,25 +4721,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_high_price.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_high_price, range, value, "Raw High Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_high_price, range, value, "Raw High Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_high_price, range, value, "Raw High Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_high_price, range, value, "Raw High Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_high_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_high_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Last Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_last_price = {}
 
 -- Size: Raw Last Price
@@ -4542,25 +4761,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_last_price.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_last_price, range, value, "Raw Last Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_last_price, range, value, "Raw Last Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_last_price, range, value, "Raw Last Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_last_price, range, value, "Raw Last Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Last Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_last_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_last_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Low Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_low_price = {}
 
 -- Size: Raw Low Price
@@ -4580,25 +4801,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_low_price.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_low_price, range, value, "Raw Low Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_low_price, range, value, "Raw Low Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_low_price, range, value, "Raw Low Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_low_price, range, value, "Raw Low Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_low_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_low_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Maximum Threshold Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_maximum_threshold_price = {}
 
 -- Size: Raw Maximum Threshold Price
@@ -4618,25 +4841,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_maximum_threshold_price.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price, range, value, "Raw Maximum Threshold Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price, range, value, "Raw Maximum Threshold Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price, range, value, "Raw Maximum Threshold Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price, range, value, "Raw Maximum Threshold Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Maximum Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_maximum_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Maximum Threshold Price Futures
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_maximum_threshold_price_futures = {}
 
 -- Size: Raw Maximum Threshold Price Futures
@@ -4656,25 +4881,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_maximum_threshold_price_futures.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price_futures, range, value, "Raw Maximum Threshold Price Futures: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price_futures, range, value, "Raw Maximum Threshold Price Futures: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price_futures, range, value, "Raw Maximum Threshold Price Futures: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price_futures, range, value, "Raw Maximum Threshold Price Futures: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Maximum Threshold Price Futures is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_maximum_threshold_price_futures.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price_futures, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_maximum_threshold_price_futures, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Min Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_min_price = {}
 
 -- Size: Raw Min Price
@@ -4694,25 +4921,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_min_price.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_min_price, range, value, "Raw Min Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_min_price, range, value, "Raw Min Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_min_price, range, value, "Raw Min Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_min_price, range, value, "Raw Min Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Min Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_min_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_min_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_min_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Minimum Threshold Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_minimum_threshold_price = {}
 
 -- Size: Raw Minimum Threshold Price
@@ -4732,25 +4961,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_minimum_threshold_price.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price, range, value, "Raw Minimum Threshold Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price, range, value, "Raw Minimum Threshold Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price, range, value, "Raw Minimum Threshold Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price, range, value, "Raw Minimum Threshold Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Minimum Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_minimum_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Minimum Threshold Price Futures
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_minimum_threshold_price_futures = {}
 
 -- Size: Raw Minimum Threshold Price Futures
@@ -4770,25 +5001,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_minimum_threshold_price_futures.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price_futures, range, value, "Raw Minimum Threshold Price Futures: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price_futures, range, value, "Raw Minimum Threshold Price Futures: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price_futures, range, value, "Raw Minimum Threshold Price Futures: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price_futures, range, value, "Raw Minimum Threshold Price Futures: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Minimum Threshold Price Futures is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_minimum_threshold_price_futures.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price_futures, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_minimum_threshold_price_futures, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Net Change
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_net_change = {}
 
 -- Size: Raw Net Change
@@ -4808,25 +5041,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_net_change.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change, range, value, "Raw Net Change: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change, range, value, "Raw Net Change: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change, range, value, "Raw Net Change: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change, range, value, "Raw Net Change: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Net Change is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_net_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Net Change Future Options Trade Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_net_change_future_options_trade_message = {}
 
 -- Size: Raw Net Change Future Options Trade Message
@@ -4846,25 +5081,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_net_change_future_options_trade_me
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change_future_options_trade_message, range, value, "Raw Net Change Future Options Trade Message: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change_future_options_trade_message, range, value, "Raw Net Change Future Options Trade Message: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change_future_options_trade_message, range, value, "Raw Net Change Future Options Trade Message: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change_future_options_trade_message, range, value, "Raw Net Change Future Options Trade Message: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Net Change Future Options Trade Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_net_change_future_options_trade_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change_future_options_trade_message, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_net_change_future_options_trade_message, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Open Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_open_price = {}
 
 -- Size: Raw Open Price
@@ -4884,25 +5121,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_open_price.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_open_price, range, value, "Raw Open Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_open_price, range, value, "Raw Open Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_open_price, range, value, "Raw Open Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_open_price, range, value, "Raw Open Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Open Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_open_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_open_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Opening Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_opening_price = {}
 
 -- Size: Raw Opening Price
@@ -4922,25 +5161,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_opening_price.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_opening_price, range, value, "Raw Opening Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_opening_price, range, value, "Raw Opening Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_opening_price, range, value, "Raw Opening Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_opening_price, range, value, "Raw Opening Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Opening Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_opening_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_opening_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Previous Settlement
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_previous_settlement = {}
 
 -- Size: Raw Previous Settlement
@@ -4960,25 +5201,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_previous_settlement.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement, range, value, "Raw Previous Settlement: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement, range, value, "Raw Previous Settlement: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement, range, value, "Raw Previous Settlement: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement, range, value, "Raw Previous Settlement: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Previous Settlement is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_previous_settlement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Previous Settlement Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_previous_settlement_price = {}
 
 -- Size: Raw Previous Settlement Price
@@ -4998,25 +5241,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_previous_settlement_price.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement_price, range, value, "Raw Previous Settlement Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement_price, range, value, "Raw Previous Settlement Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement_price, range, value, "Raw Previous Settlement Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement_price, range, value, "Raw Previous Settlement Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Previous Settlement Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_previous_settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_previous_settlement_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_price = {}
 
 -- Size: Raw Price
@@ -5036,25 +5281,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_price.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_price, range, value, "Raw Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_price, range, value, "Raw Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_price, range, value, "Raw Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_price, range, value, "Raw Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Settlement Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_settlement_price = {}
 
 -- Size: Raw Settlement Price
@@ -5074,25 +5321,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_settlement_price.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price, range, value, "Raw Settlement Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price, range, value, "Raw Settlement Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price, range, value, "Raw Settlement Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price, range, value, "Raw Settlement Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Settlement Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Settlement Price Future Options Summary Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_settlement_price_future_options_summary_message = {}
 
 -- Size: Raw Settlement Price Future Options Summary Message
@@ -5112,25 +5361,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_settlement_price_future_options_su
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price_future_options_summary_message, range, value, "Raw Settlement Price Future Options Summary Message: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price_future_options_summary_message, range, value, "Raw Settlement Price Future Options Summary Message: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price_future_options_summary_message, range, value, "Raw Settlement Price Future Options Summary Message: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price_future_options_summary_message, range, value, "Raw Settlement Price Future Options Summary Message: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Settlement Price Future Options Summary Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_settlement_price_future_options_summary_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price_future_options_summary_message, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_settlement_price_future_options_summary_message, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Strike Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_strike_price = {}
 
 -- Size: Raw Strike Price
@@ -5150,25 +5401,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_strike_price.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price, range, value, "Raw Strike Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price, range, value, "Raw Strike Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price, range, value, "Raw Strike Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price, range, value, "Raw Strike Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Strike Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Strike Price Schedule Notice
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_strike_price_schedule_notice = {}
 
 -- Size: Raw Strike Price Schedule Notice
@@ -5188,25 +5441,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_strike_price_schedule_notice.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price_schedule_notice, range, value, "Raw Strike Price Schedule Notice: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price_schedule_notice, range, value, "Raw Strike Price Schedule Notice: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price_schedule_notice, range, value, "Raw Strike Price Schedule Notice: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price_schedule_notice, range, value, "Raw Strike Price Schedule Notice: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Strike Price Schedule Notice is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_strike_price_schedule_notice.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price_schedule_notice, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_strike_price_schedule_notice, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Tick Increment Numeric
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_tick_increment_numeric = {}
 
 -- Size: Raw Tick Increment Numeric
@@ -5226,25 +5481,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_tick_increment_numeric.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_increment_numeric, range, value, "Raw Tick Increment Numeric: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_increment_numeric, range, value, "Raw Tick Increment Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_increment_numeric, range, value, "Raw Tick Increment Numeric: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_increment_numeric, range, value, "Raw Tick Increment Numeric: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Tick Increment Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_tick_increment_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_increment_numeric, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_increment_numeric, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Tick Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_tick_price = {}
 
 -- Size: Raw Tick Price
@@ -5264,25 +5521,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_tick_price.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_price, range, value, "Raw Tick Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_price, range, value, "Raw Tick Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_price, range, value, "Raw Tick Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_price, range, value, "Raw Tick Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Tick Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_tick_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Tick Value
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_tick_value = {}
 
 -- Size: Raw Tick Value
@@ -5302,25 +5561,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_tick_value.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_value, range, value, "Raw Tick Value: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_value, range, value, "Raw Tick Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_value, range, value, "Raw Tick Value: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_value, range, value, "Raw Tick Value: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Tick Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_tick_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_value, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_tick_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Raw Trade Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_trade_price = {}
 
 -- Size: Raw Trade Price
@@ -5340,25 +5601,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_trade_price.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_trade_price, range, value, "Raw Trade Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_trade_price, range, value, "Raw Trade Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_trade_price, range, value, "Raw Trade Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_trade_price, range, value, "Raw Trade Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Raw Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.raw_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_trade_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.raw_trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reason
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.reason = {}
 
 -- Size: Reason
@@ -5386,12 +5649,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.reason.dissect = function(buffer, offs
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.reason.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.reason, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Regular Bulletin Contents
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.regular_bulletin_contents = {}
 
 -- Size: Regular Bulletin Contents
@@ -5409,12 +5674,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.regular_bulletin_contents.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.regular_bulletin_contents.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.regular_bulletin_contents, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.regular_bulletin_contents, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Requested Market Side
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.requested_market_side = {}
 
 -- Size: Requested Market Side
@@ -5441,12 +5708,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.requested_market_side.dissect = functi
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.requested_market_side.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.requested_market_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.requested_market_side, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.requested_market_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Requested Size
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.requested_size = {}
 
 -- Size: Requested Size
@@ -5484,12 +5753,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.requested_size.dissect = function(buff
     display = "Requested Size: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.requested_size, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.requested_size, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved for future use
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.reserved = {}
 
 -- Size: Reserved
@@ -5510,12 +5781,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.reserved.dissect = function(buffer, of
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.reserved.parse(range):tohex(false, " ")
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.reserved, range, range:raw(), display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Symbol
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.root_symbol = {}
 
 -- Size: Root Symbol
@@ -5533,12 +5806,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.root_symbol.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.root_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.root_symbol, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.root_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Root Symbol Group
+-- ***********************************************************************
+-- Root Symbol Group: Root of the instrument group
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.root_symbol_group = {}
 
 -- Size: Root Symbol Group
@@ -5559,12 +5834,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.root_symbol_group.dissect = function(b
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.root_symbol_group.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.root_symbol_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.root_symbol_group, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.root_symbol_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scheduled Status Change Time
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scheduled_status_change_time = {}
 
 -- Size: Scheduled Status Change Time
@@ -5594,12 +5871,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scheduled_status_change_time.dissect =
     display = "Scheduled Status Change Time: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scheduled_status_change_time, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scheduled_status_change_time, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence numbers will range from ascii decimal 000000001 to 999999999
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.sequence_number = {}
 
 -- Size: Sequence Number
@@ -5619,25 +5898,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.sequence_number.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sequence_number, range, value, "Sequence Number: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sequence_number, range, value, "Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Series Status
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.series_status = {}
 
 -- Size: Series Status
@@ -5692,12 +5973,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.series_status.dissect = function(buffe
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.series_status.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.series_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.series_status, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.series_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price = {}
 
 -- Size: Settlement Price
@@ -5717,25 +6000,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price, range, value, "Settlement Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price, range, value, "Settlement Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price, range, value, "Settlement Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price, range, value, "Settlement Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Settlement Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_indicator = {}
 
 -- Size: Settlement Price Fraction Indicator
@@ -5776,12 +6061,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_indicator.di
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Sola Message End
+-- ***********************************************************************
+-- Sola Message End: End of Hsvf message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.sola_message_end = {}
 
 -- Size: Sola Message End
@@ -5806,12 +6093,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.sola_message_end.dissect = function(bu
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.sola_message_end.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.sola_message_end.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sola_message_end, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sola_message_end, range, value, display)
 
   return offset + length, value
 end
 
--- Sola Message Start
+-- ***********************************************************************
+-- Sola Message Start: Start of Hsvf message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.sola_message_start = {}
 
 -- Size: Sola Message Start
@@ -5836,12 +6125,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.sola_message_start.dissect = function(
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.sola_message_start.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.sola_message_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sola_message_start, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.sola_message_start, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Special Bulletin Contents
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.special_bulletin_contents = {}
 
 -- Size: Special Bulletin Contents
@@ -5859,12 +6150,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.special_bulletin_contents.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.special_bulletin_contents.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.special_bulletin_contents, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.special_bulletin_contents, range, value, display)
 
   return offset + length, value
 end
 
--- Start
+-- ***********************************************************************
+-- Start: Starting message number
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.start = {}
 
 -- Size: Start
@@ -5884,25 +6177,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.start.dissect = function(buffer, offse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.start, range, value, "Start: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.start, range, value, "Start: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.start, range, value, "Start: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.start, range, value, "Start: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Start is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.start, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.start, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strategy Allow Implied
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_allow_implied = {}
 
 -- Size: Strategy Allow Implied
@@ -5928,12 +6223,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_allow_implied.dissect = funct
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_allow_implied.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_allow_implied.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_allow_implied, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_allow_implied, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strategy Code
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_code = {}
 
 -- Size: Strategy Code
@@ -5954,12 +6251,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_code.dissect = function(buffe
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_code.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_code, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strategy Symbol
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_symbol = {}
 
 -- Size: Strategy Symbol
@@ -5977,12 +6276,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_symbol.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_symbol, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price = {}
 
 -- Size: Strike Price
@@ -6002,25 +6303,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price, range, value, "Strike Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price, range, value, "Strike Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price, range, value, "Strike Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price, range, value, "Strike Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price Currency
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_currency = {}
 
 -- Size: Strike Price Currency
@@ -6048,12 +6351,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_currency.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_currency, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator = {}
 
 -- Size: Strike Price Fraction Indicator
@@ -6094,12 +6399,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.dissec
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price Schedule Notice
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice = {}
 
 -- Size: Strike Price Schedule Notice
@@ -6119,25 +6426,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice, range, value, "Strike Price Schedule Notice: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice, range, value, "Strike Price Schedule Notice: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice, range, value, "Strike Price Schedule Notice: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice, range, value, "Strike Price Schedule Notice: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Strike Price Schedule Notice is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol = {}
 
 -- Size: Symbol
@@ -6155,12 +6464,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol Month
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol_month = {}
 
 -- Size: Symbol Month
@@ -6196,12 +6507,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol_month.dissect = function(buffer
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol_month.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol_month, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol_month, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol Year
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol_year = {}
 
 -- Size: Symbol Year
@@ -6221,25 +6534,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol_year.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol_year, range, value, "Symbol Year: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol_year, range, value, "Symbol Year: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol_year, range, value, "Symbol Year: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol_year, range, value, "Symbol Year: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Symbol Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.symbol_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol_year, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.symbol_year, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick = {}
 
 -- Size: Tick
@@ -6265,12 +6580,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick.dissect = function(buffer, offset
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Increment Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_fraction_indicator = {}
 
 -- Size: Tick Increment Fraction Indicator
@@ -6311,12 +6628,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_fraction_indicator.diss
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Increment Numeric
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric = {}
 
 -- Size: Tick Increment Numeric
@@ -6336,25 +6655,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric, range, value, "Tick Increment Numeric: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric, range, value, "Tick Increment Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric, range, value, "Tick Increment Numeric: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric, range, value, "Tick Increment Numeric: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Tick Increment Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Increment Raw
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw = {}
 
 -- Size: Tick Increment Raw
@@ -6375,12 +6696,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw.dissect = function(
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_raw, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_raw, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price = {}
 
 -- Size: Tick Price
@@ -6400,25 +6723,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price, range, value, "Tick Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price, range, value, "Tick Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price, range, value, "Tick Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price, range, value, "Tick Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Tick Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_indicator = {}
 
 -- Size: Tick Price Fraction Indicator
@@ -6459,12 +6784,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_indicator.dissect 
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Table Name
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_name = {}
 
 -- Size: Tick Table Name
@@ -6485,12 +6812,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_name.dissect = function(buf
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_name.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_table_name, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_table_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Table Short Name
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_short_name = {}
 
 -- Size: Tick Table Short Name
@@ -6511,12 +6840,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_short_name.dissect = functi
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_short_name.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_short_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_table_short_name, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_table_short_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Value
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value = {}
 
 -- Size: Tick Value
@@ -6536,25 +6867,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value, range, value, "Tick Value: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value, range, value, "Tick Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value, range, value, "Tick Value: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value, range, value, "Tick Value: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Tick Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Value Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_indicator = {}
 
 -- Size: Tick Value Fraction Indicator
@@ -6595,12 +6928,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_indicator.dissect 
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.time = {}
 
 -- Size: Time
@@ -6630,12 +6965,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.time.dissect = function(buffer, offset
     display = "Time: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.time, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Number
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_number = {}
 
 -- Size: Trade Number
@@ -6656,12 +6993,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_number.dissect = function(buffer
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_number.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_number, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price = {}
 
 -- Size: Trade Price
@@ -6681,25 +7020,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price, range, value, "Trade Price: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price, range, value, "Trade Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price, range, value, "Trade Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price, range, value, "Trade Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price Fraction Indicator
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_indicator = {}
 
 -- Size: Trade Price Fraction Indicator
@@ -6740,12 +7081,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_indicator.dissect
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price Sign
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_sign = {}
 
 -- Size: Trade Price Sign
@@ -6771,12 +7114,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_sign.dissect = function(bu
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_sign, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_sign, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Timestamp
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_timestamp = {}
 
 -- Size: Trade Timestamp
@@ -6806,12 +7151,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_timestamp.dissect = function(buf
     display = "Trade Timestamp: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_timestamp, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_timestamp, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Root Symbol
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_root_symbol = {}
 
 -- Size: Underlying Root Symbol
@@ -6829,12 +7176,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_root_symbol.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_root_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_root_symbol, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_root_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -6855,12 +7204,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol.dissect = function(b
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol Month
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_month = {}
 
 -- Size: Underlying Symbol Month
@@ -6896,12 +7247,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_month.dissect = func
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_month.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_month, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_month, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol Root
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_root = {}
 
 -- Size: Underlying Symbol Root
@@ -6922,12 +7275,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_root.dissect = funct
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_root.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_root.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_root, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_root, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol Year
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_year = {}
 
 -- Size: Underlying Symbol Year
@@ -6947,25 +7302,27 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_year.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_year, range, value, "Underlying Symbol Year: No Value")
+    tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_year, range, value, "Underlying Symbol Year: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_year, range, value, "Underlying Symbol Year: Not Applicable")
+    local item = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_year, range, value, "Underlying Symbol Year: Not Applicable")
     item:add_proto_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.not_a_number, "Underlying Symbol Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_symbol_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_year, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_symbol_year, range, value, display)
 
   return offset + length, value
 end
 
--- User
+-- ***********************************************************************
+-- User: Participant logging in. For future use
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.user = {}
 
 -- Size: User
@@ -6986,12 +7343,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.user.dissect = function(buffer, offset
   local value = tmx_mx_solatcpretransmission_hsvf_v1_12_2.user.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.user.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.user, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.user, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Volume
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.volume = {}
 
 -- Size: Volume
@@ -7029,12 +7388,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.volume.dissect = function(buffer, offs
     display = "Volume: No Value"
   end
 
-  parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.volume, range, value, display)
+  tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Ask Price Futures Depth
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_ask_price_futures_depth = {}
 
 -- Display: Scaled Ask Price Futures Depth
@@ -7113,17 +7474,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_ask_price_futures_depth.dissect
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_ask_price_futures_depth.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_ask_price_futures_depth, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_ask_price_futures_depth, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric.display(mantissa)
   local ask_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.display(ask_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Ask Price Quote
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_ask_price_quote = {}
 
 -- Display: Scaled Ask Price Quote
@@ -7202,17 +7565,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_ask_price_quote.dissect = funct
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_ask_price_quote.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_ask_price_quote, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_ask_price_quote, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric.display(mantissa)
   local ask_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.display(ask_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Ask Price Summary
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_ask_price_summary = {}
 
 -- Display: Scaled Ask Price Summary
@@ -7291,17 +7656,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_ask_price_summary.dissect = fun
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_ask_price_summary.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_ask_price_summary, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_ask_price_summary, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary.display(mantissa)
   local ask_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.display(ask_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Bid Price Quote
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_bid_price_quote = {}
 
 -- Display: Scaled Bid Price Quote
@@ -7380,17 +7747,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_bid_price_quote.dissect = funct
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_bid_price_quote.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_bid_price_quote, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_bid_price_quote, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric.display(mantissa)
   local bid_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.display(bid_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_fraction_indicator, bid_price_fraction_indicator_range, bid_price_fraction_indicator, bid_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_fraction_indicator, bid_price_fraction_indicator_range, bid_price_fraction_indicator, bid_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Bid Price Summary
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_bid_price_summary = {}
 
 -- Display: Scaled Bid Price Summary
@@ -7469,17 +7838,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_bid_price_summary.dissect = fun
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_bid_price_summary.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_bid_price_summary, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_bid_price_summary, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary.display(mantissa)
   local bid_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.display(bid_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_fraction_indicator, bid_price_fraction_indicator_range, bid_price_fraction_indicator, bid_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_fraction_indicator, bid_price_fraction_indicator_range, bid_price_fraction_indicator, bid_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled External Price At Source
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_external_price_at_source = {}
 
 -- Display: Scaled External Price At Source
@@ -7558,17 +7929,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_external_price_at_source.dissec
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_external_price_at_source.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_external_price_at_source, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_external_price_at_source, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source.display(mantissa)
   local external_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_fraction_indicator.display(external_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_fraction_indicator, external_price_fraction_indicator_range, external_price_fraction_indicator, external_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_fraction_indicator, external_price_fraction_indicator_range, external_price_fraction_indicator, external_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled High Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_high_price = {}
 
 -- Display: Scaled High Price
@@ -7647,17 +8020,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_high_price.dissect = function(b
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_high_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_high_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_high_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price.display(mantissa)
   local high_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_indicator.display(high_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_fraction_indicator, high_price_fraction_indicator_range, high_price_fraction_indicator, high_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_fraction_indicator, high_price_fraction_indicator_range, high_price_fraction_indicator, high_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Last Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_last_price = {}
 
 -- Display: Scaled Last Price
@@ -7736,17 +8111,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_last_price.dissect = function(b
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_last_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_last_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_last_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price.display(mantissa)
   local last_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_indicator.display(last_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_fraction_indicator, last_price_fraction_indicator_range, last_price_fraction_indicator, last_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_fraction_indicator, last_price_fraction_indicator_range, last_price_fraction_indicator, last_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Low Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_low_price = {}
 
 -- Display: Scaled Low Price
@@ -7825,17 +8202,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_low_price.dissect = function(bu
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_low_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_low_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_low_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price.display(mantissa)
   local low_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_indicator.display(low_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_fraction_indicator, low_price_fraction_indicator_range, low_price_fraction_indicator, low_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_fraction_indicator, low_price_fraction_indicator_range, low_price_fraction_indicator, low_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Maximum Threshold Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_maximum_threshold_price = {}
 
 -- Display: Scaled Maximum Threshold Price
@@ -7914,17 +8293,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_maximum_threshold_price.dissect
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_maximum_threshold_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_maximum_threshold_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_maximum_threshold_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price.display(mantissa)
   local maximum_threshold_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.display(maximum_threshold_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_range, maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_range, maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Maximum Threshold Price Futures
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_maximum_threshold_price_futures = {}
 
 -- Display: Scaled Maximum Threshold Price Futures
@@ -8003,17 +8384,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_maximum_threshold_price_futures
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_maximum_threshold_price_futures.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_maximum_threshold_price_futures, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_maximum_threshold_price_futures, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures.display(mantissa)
   local maximum_threshold_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.display(maximum_threshold_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_range, maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_range, maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Min Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_min_price = {}
 
 -- Display: Scaled Min Price
@@ -8092,17 +8475,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_min_price.dissect = function(bu
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_min_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_min_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_min_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price.display(mantissa)
   local min_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_indicator.display(min_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_fraction_indicator, min_price_fraction_indicator_range, min_price_fraction_indicator, min_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_fraction_indicator, min_price_fraction_indicator_range, min_price_fraction_indicator, min_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Minimum Threshold Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_minimum_threshold_price = {}
 
 -- Display: Scaled Minimum Threshold Price
@@ -8181,17 +8566,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_minimum_threshold_price.dissect
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_minimum_threshold_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_minimum_threshold_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_minimum_threshold_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price.display(mantissa)
   local minimum_threshold_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.display(minimum_threshold_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_range, minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_range, minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Minimum Threshold Price Futures
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_minimum_threshold_price_futures = {}
 
 -- Display: Scaled Minimum Threshold Price Futures
@@ -8270,17 +8657,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_minimum_threshold_price_futures
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_minimum_threshold_price_futures.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_minimum_threshold_price_futures, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_minimum_threshold_price_futures, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures.display(mantissa)
   local minimum_threshold_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.display(minimum_threshold_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_range, minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_range, minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Net Change
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_net_change = {}
 
 -- Display: Scaled Net Change
@@ -8359,17 +8748,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_net_change.dissect = function(b
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_net_change.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_net_change, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_net_change, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change.display(mantissa)
   local net_change_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_indicator.display(net_change_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_fraction_indicator, net_change_fraction_indicator_range, net_change_fraction_indicator, net_change_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_fraction_indicator, net_change_fraction_indicator_range, net_change_fraction_indicator, net_change_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Open Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_open_price = {}
 
 -- Display: Scaled Open Price
@@ -8448,17 +8839,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_open_price.dissect = function(b
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_open_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_open_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_open_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price.display(mantissa)
   local open_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_indicator.display(open_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_fraction_indicator, open_price_fraction_indicator_range, open_price_fraction_indicator, open_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_fraction_indicator, open_price_fraction_indicator_range, open_price_fraction_indicator, open_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Opening Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_opening_price = {}
 
 -- Display: Scaled Opening Price
@@ -8537,17 +8930,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_opening_price.dissect = functio
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_opening_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_opening_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_opening_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price.display(mantissa)
   local opening_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_indicator.display(opening_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_fraction_indicator, opening_price_fraction_indicator_range, opening_price_fraction_indicator, opening_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_fraction_indicator, opening_price_fraction_indicator_range, opening_price_fraction_indicator, opening_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Previous Settlement
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_previous_settlement = {}
 
 -- Display: Scaled Previous Settlement
@@ -8626,17 +9021,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_previous_settlement.dissect = f
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_previous_settlement.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_previous_settlement, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_previous_settlement, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement.display(mantissa)
   local previous_settlement_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_indicator.display(previous_settlement_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_fraction_indicator, previous_settlement_fraction_indicator_range, previous_settlement_fraction_indicator, previous_settlement_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_fraction_indicator, previous_settlement_fraction_indicator_range, previous_settlement_fraction_indicator, previous_settlement_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Previous Settlement Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_previous_settlement_price = {}
 
 -- Display: Scaled Previous Settlement Price
@@ -8715,17 +9112,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_previous_settlement_price.disse
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_previous_settlement_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_previous_settlement_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_previous_settlement_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price.display(mantissa)
   local previous_settlement_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_indicator.display(previous_settlement_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_fraction_indicator, previous_settlement_price_fraction_indicator_range, previous_settlement_price_fraction_indicator, previous_settlement_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_fraction_indicator, previous_settlement_price_fraction_indicator_range, previous_settlement_price_fraction_indicator, previous_settlement_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_price = {}
 
 -- Display: Scaled Price
@@ -8804,17 +9203,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_price.dissect = function(buffer
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price.display(mantissa)
   local price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_indicator.display(price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_fraction_indicator, price_fraction_indicator_range, price_fraction_indicator, price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_fraction_indicator, price_fraction_indicator_range, price_fraction_indicator, price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Settlement Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_settlement_price = {}
 
 -- Display: Scaled Settlement Price
@@ -8893,17 +9294,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_settlement_price.dissect = func
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_settlement_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_settlement_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_settlement_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price.display(mantissa)
   local settlement_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_indicator.display(settlement_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_fraction_indicator, settlement_price_fraction_indicator_range, settlement_price_fraction_indicator, settlement_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_fraction_indicator, settlement_price_fraction_indicator_range, settlement_price_fraction_indicator, settlement_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Strike Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_strike_price = {}
 
 -- Display: Scaled Strike Price
@@ -8982,17 +9385,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_strike_price.dissect = function
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_strike_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_strike_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_strike_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price.display(mantissa)
   local strike_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.display(strike_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_fraction_indicator, strike_price_fraction_indicator_range, strike_price_fraction_indicator, strike_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_fraction_indicator, strike_price_fraction_indicator_range, strike_price_fraction_indicator, strike_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Strike Price Schedule Notice
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_strike_price_schedule_notice = {}
 
 -- Display: Scaled Strike Price Schedule Notice
@@ -9071,17 +9476,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_strike_price_schedule_notice.di
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_strike_price_schedule_notice.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_strike_price_schedule_notice, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_strike_price_schedule_notice, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice.display(mantissa)
   local strike_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.display(strike_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_fraction_indicator, strike_price_fraction_indicator_range, strike_price_fraction_indicator, strike_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_fraction_indicator, strike_price_fraction_indicator_range, strike_price_fraction_indicator, strike_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Tick Increment
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_tick_increment = {}
 
 -- Display: Scaled Tick Increment
@@ -9160,17 +9567,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_tick_increment.dissect = functi
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_tick_increment.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_tick_increment, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_tick_increment, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric.display(mantissa)
   local tick_increment_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_fraction_indicator.display(tick_increment_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_fraction_indicator, tick_increment_fraction_indicator_range, tick_increment_fraction_indicator, tick_increment_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_fraction_indicator, tick_increment_fraction_indicator_range, tick_increment_fraction_indicator, tick_increment_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Tick Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_tick_price = {}
 
 -- Display: Scaled Tick Price
@@ -9249,17 +9658,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_tick_price.dissect = function(b
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_tick_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_tick_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_tick_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price.display(mantissa)
   local tick_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_indicator.display(tick_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_fraction_indicator, tick_price_fraction_indicator_range, tick_price_fraction_indicator, tick_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_fraction_indicator, tick_price_fraction_indicator_range, tick_price_fraction_indicator, tick_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Tick Value
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_tick_value = {}
 
 -- Display: Scaled Tick Value
@@ -9338,17 +9749,19 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_tick_value.dissect = function(b
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_tick_value.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_tick_value, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_tick_value, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value.display(mantissa)
   local tick_value_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_indicator.display(tick_value_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_fraction_indicator, tick_value_fraction_indicator_range, tick_value_fraction_indicator, tick_value_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_fraction_indicator, tick_value_fraction_indicator_range, tick_value_fraction_indicator, tick_value_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Trade Price
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_trade_price = {}
 
 -- Display: Scaled Trade Price
@@ -9427,12 +9840,12 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_trade_price.dissect = function(
     display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.scaled_trade_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_trade_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.scaled_trade_price, buffer(offset, length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_indicator.size), value, display)
   local mantissa_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price.display(mantissa)
   local trade_price_fraction_indicator_display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_indicator.display(trade_price_fraction_indicator)
 
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_fraction_indicator, trade_price_fraction_indicator_range, trade_price_fraction_indicator, trade_price_fraction_indicator_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_fraction_indicator, trade_price_fraction_indicator_range, trade_price_fraction_indicator, trade_price_fraction_indicator_display)
 
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_indicator.size, value
 end
@@ -9442,7 +9855,11 @@ end
 -- Dissect Tmx Mx SolaTcpRetransmission Hsvf 1.12.2
 -----------------------------------------------------------------------
 
--- Long Message Header
+-- ***********************************************************************
+-- Long Message Header: The guide states these fields once, as Table 3: Long Message Header, for
+-- every message the eight Table 2 frames do not. Sequence Number and Message Type are read by the
+-- packet, so they are not repeated here.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.long_message_header = {}
 
 -- Size: Long Message Header
@@ -9468,12 +9885,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.long_message_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.long_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.long_message_header, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.long_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.long_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9482,7 +9899,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.long_message_header.dissect = function
   end
 end
 
--- Circuit Assurance Message
+-- ***********************************************************************
+-- Circuit Assurance Message: This message is sent out if no messages are sent by SAM for more than
+-- one minute after the broadcast has started (i.e., at the termination of the Test Loop message).
+-- This will be an assurance that the line is up. This message will continue to be sent until the U:
+-- End of Transmission message is sent. The Circuit Assurance message will repeat the sequence
+-- number of the previous record transmitted (except if it is a re-transmit message), i.e. it will
+-- not increase the sequence number.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.circuit_assurance_message = {}
 
 -- Size: Circuit Assurance Message
@@ -9512,12 +9936,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.circuit_assurance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.circuit_assurance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.circuit_assurance_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.circuit_assurance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.circuit_assurance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9526,7 +9950,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.circuit_assurance_message.dissect = fu
   end
 end
 
--- End Of Transmission Message
+-- ***********************************************************************
+-- End Of Transmission Message: This message will be sent daily to indicate that the day’s
+-- transmission is complete. No HSVF messages will be transmitted afterwards. Transmission will
+-- resume the following day.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_transmission_message = {}
 
 -- Size: End Of Transmission Message
@@ -9560,12 +9988,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_transmission_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_of_transmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_of_transmission_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_transmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_transmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9574,7 +10002,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_transmission_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Tick Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_numeric_pair = {}
 
 -- Size: Tick Price Numeric Pair
@@ -9603,12 +10033,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9617,7 +10047,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_numeric_pair.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Tick Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_million_pair = {}
 
 -- Size: Tick Price Negative Million Pair
@@ -9647,12 +10079,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9661,7 +10093,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_million_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Tick Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_thousand_pair = {}
 
 -- Size: Tick Price Negative Hundred Thousand Pair
@@ -9691,12 +10125,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9705,7 +10139,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_thousand_p
   end
 end
 
+-- ***********************************************************************
 -- Tick Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_thousand_pair = {}
 
 -- Size: Tick Price Negative Ten Thousand Pair
@@ -9735,12 +10171,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9749,7 +10185,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_thousand_pair.
   end
 end
 
+-- ***********************************************************************
 -- Tick Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_thousand_pair = {}
 
 -- Size: Tick Price Negative Thousand Pair
@@ -9779,12 +10217,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9793,7 +10231,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_thousand_pair.diss
   end
 end
 
+-- ***********************************************************************
 -- Tick Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_pair = {}
 
 -- Size: Tick Price Negative Hundred Pair
@@ -9823,12 +10263,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9837,7 +10277,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_hundred_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Tick Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_pair = {}
 
 -- Size: Tick Price Negative Ten Pair
@@ -9867,12 +10309,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9881,7 +10323,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_ten_pair.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Tick Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_whole_pair = {}
 
 -- Size: Tick Price Negative Whole Pair
@@ -9911,12 +10355,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9925,7 +10369,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_negative_whole_pair.dissect
   end
 end
 
--- Tick Price Fraction Pair
+-- ***********************************************************************
+-- Tick Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_pair = {}
 
 -- Size: Tick Price Fraction Pair
@@ -9954,7 +10400,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Min Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_numeric_pair = {}
 
 -- Size: Min Price Numeric Pair
@@ -9983,12 +10431,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9997,7 +10445,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_numeric_pair.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Min Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_million_pair = {}
 
 -- Size: Min Price Negative Million Pair
@@ -10027,12 +10477,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10041,7 +10491,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_million_pair.dissec
   end
 end
 
+-- ***********************************************************************
 -- Min Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_thousand_pair = {}
 
 -- Size: Min Price Negative Hundred Thousand Pair
@@ -10071,12 +10523,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10085,7 +10537,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_thousand_pa
   end
 end
 
+-- ***********************************************************************
 -- Min Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_thousand_pair = {}
 
 -- Size: Min Price Negative Ten Thousand Pair
@@ -10115,12 +10569,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10129,7 +10583,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_thousand_pair.d
   end
 end
 
+-- ***********************************************************************
 -- Min Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_thousand_pair = {}
 
 -- Size: Min Price Negative Thousand Pair
@@ -10159,12 +10615,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10173,7 +10629,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_thousand_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Min Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_pair = {}
 
 -- Size: Min Price Negative Hundred Pair
@@ -10203,12 +10661,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10217,7 +10675,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_hundred_pair.dissec
   end
 end
 
+-- ***********************************************************************
 -- Min Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_pair = {}
 
 -- Size: Min Price Negative Ten Pair
@@ -10247,12 +10707,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10261,7 +10721,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_ten_pair.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Min Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_whole_pair = {}
 
 -- Size: Min Price Negative Whole Pair
@@ -10291,12 +10753,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.min_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10305,7 +10767,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_negative_whole_pair.dissect 
   end
 end
 
--- Min Price Fraction Pair
+-- ***********************************************************************
+-- Min Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_pair = {}
 
 -- Size: Min Price Fraction Pair
@@ -10334,7 +10798,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_fraction_pair.dissect = func
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.min_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Tick Entry
+-- ***********************************************************************
+-- Tick Entry: One tick table entry.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_entry = {}
 
 -- Size: Tick Entry
@@ -10353,8 +10819,8 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_entry.fields = function(buffer, o
 
   -- Implicit Tick Entry Index
   if tick_entry_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_entry_index, tick_entry_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_entry_index, tick_entry_index)
+    tree.set_generated(iteration)
   end
 
   -- Min Price Fraction Pair: Runtime Type with 8 branches
@@ -10370,12 +10836,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_entry.dissect = function(buffer, offset, packet, parent, tick_entry_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_entry, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_entry.fields(buffer, offset, packet, parent, tick_entry_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10384,7 +10850,10 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_entry.dissect = function(buffer, 
   end
 end
 
--- Tick Table Message
+-- ***********************************************************************
+-- Tick Table Message: The TT: Tick Table message is used to send the Tick Table information via
+-- HSVF.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_message = {}
 
 -- Calculate size of: Tick Table Message
@@ -10444,12 +10913,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_table_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_table_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10458,7 +10927,10 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_table_message.dissect = function(
   end
 end
 
--- End Of Sales Message
+-- ***********************************************************************
+-- End Of Sales Message: The S: End of Sales message is sent when there is no more trading activity
+-- to be transmitted. This occurs after the closing of the market.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_sales_message = {}
 
 -- Size: End Of Sales Message
@@ -10496,12 +10968,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_sales_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_of_sales_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.end_of_sales_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_sales_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_sales_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10510,7 +10982,10 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.end_of_sales_message.dissect = functio
   end
 end
 
--- Special Text Bulletin
+-- ***********************************************************************
+-- Special Text Bulletin: This bulletin type will be used for bulletins relating to a specific
+-- trading instrument.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.special_text_bulletin = {}
 
 -- Size: Special Text Bulletin
@@ -10544,12 +11019,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.special_text_bulletin.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.special_text_bulletin, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.special_text_bulletin, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.special_text_bulletin.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.special_text_bulletin.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10558,7 +11033,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.special_text_bulletin.dissect = functi
   end
 end
 
--- Regular Text Bulletin
+-- ***********************************************************************
+-- Regular Text Bulletin: Bulletin Type 1, which the Bulletin Type field selects.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.regular_text_bulletin = {}
 
 -- Size: Regular Text Bulletin
@@ -10588,12 +11065,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.regular_text_bulletin.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.regular_text_bulletin, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.regular_text_bulletin, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.regular_text_bulletin.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.regular_text_bulletin.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10602,7 +11079,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.regular_text_bulletin.dissect = functi
   end
 end
 
--- Bulletin
+-- ***********************************************************************
+-- Bulletin: The bulletin body the Bulletin Type selects
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletin = {}
 
 -- Dispatch: Bulletin
@@ -10621,7 +11100,16 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletin.dissect = function(buffer, of
   return offset
 end
 
--- Bulletins Message
+-- ***********************************************************************
+-- Bulletins Message: Bulletins will be sent throughout the trading day. More than one message will
+-- be used if the bulletin is longer than 79 characters. The continuation character ‘0’ indicates
+-- that the bulletin continues to the next record. When a Trading instrument has been halted by the
+-- Bourse de Montréal Inc., a Bulletin Message explaining the reason for the halt will be
+-- transmitted. When the trading instrument is reinstated, another bulletin message explaining the
+-- news that accompanied the reinstatement will be transmitted. All records that make up a
+-- particular bulletin will be sent out together. No other message will be interspersed among the
+-- records that make up a complete bulletin.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletins_message = {}
 
 -- Calculate size of: Bulletins Message
@@ -10674,12 +11162,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletins_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bulletins_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bulletins_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletins_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletins_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10688,7 +11176,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bulletins_message.dissect = function(b
   end
 end
 
--- Group Status Strategies Message
+-- ***********************************************************************
+-- Group Status Strategies Message: This message will be sent when a strategy group of trading
+-- instruments enters a new status. All strategies have a predetermined group that can be found in
+-- the JS: Strategy Instrument Keys message.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_strategies_message = {}
 
 -- Size: Group Status Strategies Message
@@ -10726,12 +11218,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_strategies_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.group_status_strategies_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.group_status_strategies_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_strategies_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_strategies_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10740,7 +11232,10 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_strategies_message.dissec
   end
 end
 
--- Group Status Message
+-- ***********************************************************************
+-- Group Status Message: This message will be sent when a group of trading instruments enters a new
+-- status.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_message = {}
 
 -- Size: Group Status Message
@@ -10778,12 +11273,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.group_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.group_status_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10792,7 +11287,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.group_status_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Net Change Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_numeric_pair = {}
 
 -- Size: Net Change Numeric Pair
@@ -10821,12 +11318,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10835,7 +11332,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_numeric_pair.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Net Change Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_million_pair = {}
 
 -- Size: Net Change Negative Million Pair
@@ -10865,12 +11364,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10879,7 +11378,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_million_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Net Change Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_thousand_pair = {}
 
 -- Size: Net Change Negative Hundred Thousand Pair
@@ -10909,12 +11410,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10923,7 +11424,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_thousand_p
   end
 end
 
+-- ***********************************************************************
 -- Net Change Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_thousand_pair = {}
 
 -- Size: Net Change Negative Ten Thousand Pair
@@ -10953,12 +11456,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10967,7 +11470,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_thousand_pair.
   end
 end
 
+-- ***********************************************************************
 -- Net Change Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_thousand_pair = {}
 
 -- Size: Net Change Negative Thousand Pair
@@ -10997,12 +11502,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11011,7 +11516,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_thousand_pair.diss
   end
 end
 
+-- ***********************************************************************
 -- Net Change Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_pair = {}
 
 -- Size: Net Change Negative Hundred Pair
@@ -11041,12 +11548,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11055,7 +11562,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_hundred_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Net Change Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_pair = {}
 
 -- Size: Net Change Negative Ten Pair
@@ -11085,12 +11594,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11099,7 +11608,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_ten_pair.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Net Change Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_whole_pair = {}
 
 -- Size: Net Change Negative Whole Pair
@@ -11129,12 +11640,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11143,7 +11654,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_negative_whole_pair.dissect
   end
 end
 
--- Net Change Fraction Pair
+-- ***********************************************************************
+-- Net Change Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_pair = {}
 
 -- Size: Net Change Fraction Pair
@@ -11172,7 +11685,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Trade Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_numeric_pair = {}
 
 -- Size: Trade Price Numeric Pair
@@ -11201,12 +11716,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11215,7 +11730,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_numeric_pair.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Trade Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_million_pair = {}
 
 -- Size: Trade Price Negative Million Pair
@@ -11245,12 +11762,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11259,7 +11776,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_million_pair.diss
   end
 end
 
+-- ***********************************************************************
 -- Trade Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_thousand_pair = {}
 
 -- Size: Trade Price Negative Hundred Thousand Pair
@@ -11289,12 +11808,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11303,7 +11822,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_thousand_
   end
 end
 
+-- ***********************************************************************
 -- Trade Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_thousand_pair = {}
 
 -- Size: Trade Price Negative Ten Thousand Pair
@@ -11333,12 +11854,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11347,7 +11868,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_thousand_pair
   end
 end
 
+-- ***********************************************************************
 -- Trade Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_thousand_pair = {}
 
 -- Size: Trade Price Negative Thousand Pair
@@ -11377,12 +11900,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11391,7 +11914,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_thousand_pair.dis
   end
 end
 
+-- ***********************************************************************
 -- Trade Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_pair = {}
 
 -- Size: Trade Price Negative Hundred Pair
@@ -11421,12 +11946,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11435,7 +11960,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_hundred_pair.diss
   end
 end
 
+-- ***********************************************************************
 -- Trade Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_pair = {}
 
 -- Size: Trade Price Negative Ten Pair
@@ -11465,12 +11992,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11479,7 +12006,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_ten_pair.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Trade Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_whole_pair = {}
 
 -- Size: Trade Price Negative Whole Pair
@@ -11509,12 +12038,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.trade_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11523,7 +12052,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_negative_whole_pair.dissec
   end
 end
 
--- Trade Price Fraction Pair
+-- ***********************************************************************
+-- Trade Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_pair = {}
 
 -- Size: Trade Price Fraction Pair
@@ -11552,7 +12083,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_fraction_pair.dissect = fu
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.trade_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Future Product
+-- ***********************************************************************
+-- Future Product: The guide states the future product once and every futures message carries it.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_product = {}
 
 -- Size: Future Product
@@ -11590,12 +12123,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_product.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_product, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_product, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_product.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_product.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11604,7 +12137,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_product.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Futures Trade Correction Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_correction_message = {}
 
 -- Size: Futures Trade Correction Message
@@ -11674,12 +12209,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_trade_correction_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11688,7 +12223,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_correction_message.disse
   end
 end
 
--- Beginning Of Strategy Summary Message
+-- ***********************************************************************
+-- Beginning Of Strategy Summary Message: This message indicates that the beginning or the end of
+-- day NS: Strategy Summary messages are to follow. Other messages can be interspersed with the
+-- summaries.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_strategy_summary_message = {}
 
 -- Size: Beginning Of Strategy Summary Message
@@ -11718,12 +12257,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_strategy_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.beginning_of_strategy_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.beginning_of_strategy_summary_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_strategy_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_strategy_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11732,7 +12271,10 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_strategy_summary_message.
   end
 end
 
--- Beginning Of Futures Summary Message
+-- ***********************************************************************
+-- Beginning Of Futures Summary Message: This message indicates that the beginning or end-of-day NF:
+-- Future Summary messages are to follow. Other messages can be interspersed with the summaries.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_futures_summary_message = {}
 
 -- Size: Beginning Of Futures Summary Message
@@ -11762,12 +12304,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_futures_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.beginning_of_futures_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.beginning_of_futures_summary_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_futures_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_futures_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11776,7 +12318,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_futures_summary_message.d
   end
 end
 
--- Beginning Of Future Options Summary Message
+-- ***********************************************************************
+-- Beginning Of Future Options Summary Message: This message indicates that the beginning and the
+-- end of day NB: Future Options Summary messages are to follow. Other messages (such as bulletins)
+-- can be interspersed with the summaries.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_future_options_summary_message = {}
 
 -- Size: Beginning Of Future Options Summary Message
@@ -11806,12 +12352,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_future_options_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.beginning_of_future_options_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.beginning_of_future_options_summary_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_future_options_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_future_options_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11820,7 +12366,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_future_options_summary_me
   end
 end
 
--- Beginning Of Options Summary Message
+-- ***********************************************************************
+-- Beginning Of Options Summary Message: This message indicates that the beginning and the end of
+-- day N: Option Summary messages are to follow. Other messages (such as bulletins) can be
+-- interspersed with the summaries.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_options_summary_message = {}
 
 -- Size: Beginning Of Options Summary Message
@@ -11850,12 +12400,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_options_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.beginning_of_options_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.beginning_of_options_summary_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_options_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_options_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11864,7 +12414,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.beginning_of_options_summary_message.d
   end
 end
 
+-- ***********************************************************************
 -- Low Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_numeric_pair = {}
 
 -- Size: Low Price Numeric Pair
@@ -11893,12 +12445,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11907,7 +12459,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_numeric_pair.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Low Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_million_pair = {}
 
 -- Size: Low Price Negative Million Pair
@@ -11937,12 +12491,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11951,7 +12505,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_million_pair.dissec
   end
 end
 
+-- ***********************************************************************
 -- Low Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_thousand_pair = {}
 
 -- Size: Low Price Negative Hundred Thousand Pair
@@ -11981,12 +12537,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11995,7 +12551,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_thousand_pa
   end
 end
 
+-- ***********************************************************************
 -- Low Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_thousand_pair = {}
 
 -- Size: Low Price Negative Ten Thousand Pair
@@ -12025,12 +12583,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12039,7 +12597,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_thousand_pair.d
   end
 end
 
+-- ***********************************************************************
 -- Low Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_thousand_pair = {}
 
 -- Size: Low Price Negative Thousand Pair
@@ -12069,12 +12629,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12083,7 +12643,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_thousand_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Low Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_pair = {}
 
 -- Size: Low Price Negative Hundred Pair
@@ -12113,12 +12675,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12127,7 +12689,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_hundred_pair.dissec
   end
 end
 
+-- ***********************************************************************
 -- Low Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_pair = {}
 
 -- Size: Low Price Negative Ten Pair
@@ -12157,12 +12721,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12171,7 +12735,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_ten_pair.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Low Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_whole_pair = {}
 
 -- Size: Low Price Negative Whole Pair
@@ -12201,12 +12767,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.low_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12215,7 +12781,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_negative_whole_pair.dissect 
   end
 end
 
--- Low Price Fraction Pair
+-- ***********************************************************************
+-- Low Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_pair = {}
 
 -- Size: Low Price Fraction Pair
@@ -12244,7 +12812,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_fraction_pair.dissect = func
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.low_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- High Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_numeric_pair = {}
 
 -- Size: High Price Numeric Pair
@@ -12273,12 +12843,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12287,7 +12857,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_numeric_pair.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- High Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_million_pair = {}
 
 -- Size: High Price Negative Million Pair
@@ -12317,12 +12889,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12331,7 +12903,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_million_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- High Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_thousand_pair = {}
 
 -- Size: High Price Negative Hundred Thousand Pair
@@ -12361,12 +12935,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12375,7 +12949,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_thousand_p
   end
 end
 
+-- ***********************************************************************
 -- High Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_thousand_pair = {}
 
 -- Size: High Price Negative Ten Thousand Pair
@@ -12405,12 +12981,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12419,7 +12995,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_thousand_pair.
   end
 end
 
+-- ***********************************************************************
 -- High Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_thousand_pair = {}
 
 -- Size: High Price Negative Thousand Pair
@@ -12449,12 +13027,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12463,7 +13041,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_thousand_pair.diss
   end
 end
 
+-- ***********************************************************************
 -- High Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_pair = {}
 
 -- Size: High Price Negative Hundred Pair
@@ -12493,12 +13073,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12507,7 +13087,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_hundred_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- High Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_pair = {}
 
 -- Size: High Price Negative Ten Pair
@@ -12537,12 +13119,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12551,7 +13133,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_ten_pair.dissect =
   end
 end
 
+-- ***********************************************************************
 -- High Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_whole_pair = {}
 
 -- Size: High Price Negative Whole Pair
@@ -12581,12 +13165,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.high_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12595,7 +13179,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_negative_whole_pair.dissect
   end
 end
 
--- High Price Fraction Pair
+-- ***********************************************************************
+-- High Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_pair = {}
 
 -- Size: High Price Fraction Pair
@@ -12624,7 +13210,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.high_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Open Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_numeric_pair = {}
 
 -- Size: Open Price Numeric Pair
@@ -12653,12 +13241,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12667,7 +13255,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_numeric_pair.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Open Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_million_pair = {}
 
 -- Size: Open Price Negative Million Pair
@@ -12697,12 +13287,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12711,7 +13301,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_million_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Open Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_thousand_pair = {}
 
 -- Size: Open Price Negative Hundred Thousand Pair
@@ -12741,12 +13333,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12755,7 +13347,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_thousand_p
   end
 end
 
+-- ***********************************************************************
 -- Open Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_thousand_pair = {}
 
 -- Size: Open Price Negative Ten Thousand Pair
@@ -12785,12 +13379,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12799,7 +13393,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_thousand_pair.
   end
 end
 
+-- ***********************************************************************
 -- Open Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_thousand_pair = {}
 
 -- Size: Open Price Negative Thousand Pair
@@ -12829,12 +13425,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12843,7 +13439,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_thousand_pair.diss
   end
 end
 
+-- ***********************************************************************
 -- Open Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_pair = {}
 
 -- Size: Open Price Negative Hundred Pair
@@ -12873,12 +13471,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12887,7 +13485,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_hundred_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Open Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_pair = {}
 
 -- Size: Open Price Negative Ten Pair
@@ -12917,12 +13517,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12931,7 +13531,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_ten_pair.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Open Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_whole_pair = {}
 
 -- Size: Open Price Negative Whole Pair
@@ -12961,12 +13563,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.open_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12975,7 +13577,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_negative_whole_pair.dissect
   end
 end
 
--- Open Price Fraction Pair
+-- ***********************************************************************
+-- Open Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_pair = {}
 
 -- Size: Open Price Fraction Pair
@@ -13004,7 +13608,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.open_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Last Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_numeric_pair = {}
 
 -- Size: Last Price Numeric Pair
@@ -13033,12 +13639,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13047,7 +13653,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_numeric_pair.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Last Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_million_pair = {}
 
 -- Size: Last Price Negative Million Pair
@@ -13077,12 +13685,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13091,7 +13699,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_million_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Last Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_thousand_pair = {}
 
 -- Size: Last Price Negative Hundred Thousand Pair
@@ -13121,12 +13731,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13135,7 +13745,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_thousand_p
   end
 end
 
+-- ***********************************************************************
 -- Last Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_thousand_pair = {}
 
 -- Size: Last Price Negative Ten Thousand Pair
@@ -13165,12 +13777,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13179,7 +13791,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_thousand_pair.
   end
 end
 
+-- ***********************************************************************
 -- Last Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_thousand_pair = {}
 
 -- Size: Last Price Negative Thousand Pair
@@ -13209,12 +13823,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13223,7 +13837,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_thousand_pair.diss
   end
 end
 
+-- ***********************************************************************
 -- Last Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_pair = {}
 
 -- Size: Last Price Negative Hundred Pair
@@ -13253,12 +13869,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13267,7 +13883,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_hundred_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Last Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_pair = {}
 
 -- Size: Last Price Negative Ten Pair
@@ -13297,12 +13915,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13311,7 +13929,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_ten_pair.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Last Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_whole_pair = {}
 
 -- Size: Last Price Negative Whole Pair
@@ -13341,12 +13961,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.last_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13355,7 +13975,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_negative_whole_pair.dissect
   end
 end
 
--- Last Price Fraction Pair
+-- ***********************************************************************
+-- Last Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_pair = {}
 
 -- Size: Last Price Fraction Pair
@@ -13384,7 +14006,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.last_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Ask Price Summary Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_numeric_pair = {}
 
 -- Size: Ask Price Summary Numeric Pair
@@ -13413,12 +14037,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13427,7 +14051,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_numeric_pair.dissect
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Summary Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_million_pair = {}
 
 -- Size: Ask Price Summary Negative Million Pair
@@ -13457,12 +14083,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13471,7 +14097,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_million_pai
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Summary Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_thousand_pair = {}
 
 -- Size: Ask Price Summary Negative Hundred Thousand Pair
@@ -13501,12 +14129,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13515,7 +14143,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_tho
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Summary Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_thousand_pair = {}
 
 -- Size: Ask Price Summary Negative Ten Thousand Pair
@@ -13545,12 +14175,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13559,7 +14189,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_thousan
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Summary Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_thousand_pair = {}
 
 -- Size: Ask Price Summary Negative Thousand Pair
@@ -13589,12 +14221,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13603,7 +14235,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_thousand_pa
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Summary Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_pair = {}
 
 -- Size: Ask Price Summary Negative Hundred Pair
@@ -13633,12 +14267,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13647,7 +14281,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_hundred_pai
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Summary Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_pair = {}
 
 -- Size: Ask Price Summary Negative Ten Pair
@@ -13677,12 +14313,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13691,7 +14327,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_ten_pair.di
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Summary Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_whole_pair = {}
 
 -- Size: Ask Price Summary Negative Whole Pair
@@ -13721,12 +14359,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_summary_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13735,7 +14373,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_negative_whole_pair.
   end
 end
 
--- Ask Price Summary Fraction Pair
+-- ***********************************************************************
+-- Ask Price Summary Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_fraction_pair = {}
 
 -- Size: Ask Price Summary Fraction Pair
@@ -13764,7 +14404,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_fraction_pair.dissec
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_summary_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Bid Price Summary Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_numeric_pair = {}
 
 -- Size: Bid Price Summary Numeric Pair
@@ -13793,12 +14435,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13807,7 +14449,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_numeric_pair.dissect
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Summary Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_million_pair = {}
 
 -- Size: Bid Price Summary Negative Million Pair
@@ -13837,12 +14481,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13851,7 +14495,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_million_pai
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Summary Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_thousand_pair = {}
 
 -- Size: Bid Price Summary Negative Hundred Thousand Pair
@@ -13881,12 +14527,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13895,7 +14541,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_tho
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Summary Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_thousand_pair = {}
 
 -- Size: Bid Price Summary Negative Ten Thousand Pair
@@ -13925,12 +14573,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13939,7 +14587,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_thousan
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Summary Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_thousand_pair = {}
 
 -- Size: Bid Price Summary Negative Thousand Pair
@@ -13969,12 +14619,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13983,7 +14633,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_thousand_pa
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Summary Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_pair = {}
 
 -- Size: Bid Price Summary Negative Hundred Pair
@@ -14013,12 +14665,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14027,7 +14679,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_hundred_pai
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Summary Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_pair = {}
 
 -- Size: Bid Price Summary Negative Ten Pair
@@ -14057,12 +14711,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14071,7 +14725,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_ten_pair.di
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Summary Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_whole_pair = {}
 
 -- Size: Bid Price Summary Negative Whole Pair
@@ -14101,12 +14757,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_summary_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14115,7 +14771,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_negative_whole_pair.
   end
 end
 
--- Bid Price Summary Fraction Pair
+-- ***********************************************************************
+-- Bid Price Summary Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_fraction_pair = {}
 
 -- Size: Bid Price Summary Fraction Pair
@@ -14144,7 +14802,14 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_fraction_pair.dissec
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_summary_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Strategy Summary Message
+-- ***********************************************************************
+-- Strategy Summary Message: A Strategy Summary is sent following a Strategy Trade Cancellation. A
+-- Strategy Summary is also sent each day at the start of the day in order to provide a list of
+-- Strategies which will be trading each day. At that point, all price fields will contain zero
+-- values. Any Strategy Summary sent after the QS: Beginning of Strategy Summary message contains
+-- the list of trading instruments for the day (sent prior to market opening) or the summaries after
+-- the close of the market for Bourse de Montréal Inc. Strategies.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_summary_message = {}
 
 -- Size: Strategy Summary Message
@@ -14250,12 +14915,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_summary_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14264,7 +14929,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_summary_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- External Price At Source Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_numeric_pair = {}
 
 -- Size: External Price At Source Numeric Pair
@@ -14293,12 +14960,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14307,7 +14974,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_numeric_pair.
   end
 end
 
+-- ***********************************************************************
 -- External Price At Source Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_million_pair = {}
 
 -- Size: External Price At Source Negative Million Pair
@@ -14337,12 +15006,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14351,7 +15020,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_mill
   end
 end
 
+-- ***********************************************************************
 -- External Price At Source Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hundred_thousand_pair = {}
 
 -- Size: External Price At Source Negative Hundred Thousand Pair
@@ -14381,12 +15052,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14395,7 +15066,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hund
   end
 end
 
+-- ***********************************************************************
 -- External Price At Source Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_thousand_pair = {}
 
 -- Size: External Price At Source Negative Ten Thousand Pair
@@ -14425,12 +15098,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14439,7 +15112,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_
   end
 end
 
+-- ***********************************************************************
 -- External Price At Source Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_thousand_pair = {}
 
 -- Size: External Price At Source Negative Thousand Pair
@@ -14469,12 +15144,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14483,7 +15158,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_thou
   end
 end
 
+-- ***********************************************************************
 -- External Price At Source Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hundred_pair = {}
 
 -- Size: External Price At Source Negative Hundred Pair
@@ -14513,12 +15190,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14527,7 +15204,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_hund
   end
 end
 
+-- ***********************************************************************
 -- External Price At Source Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_pair = {}
 
 -- Size: External Price At Source Negative Ten Pair
@@ -14557,12 +15236,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14571,7 +15250,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_ten_
   end
 end
 
+-- ***********************************************************************
 -- External Price At Source Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_whole_pair = {}
 
 -- Size: External Price At Source Negative Whole Pair
@@ -14601,12 +15282,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.external_price_at_source_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14615,7 +15296,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_negative_whol
   end
 end
 
--- External Price At Source Fraction Pair
+-- ***********************************************************************
+-- External Price At Source Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_fraction_pair = {}
 
 -- Size: External Price At Source Fraction Pair
@@ -14644,7 +15327,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_fraction_pair
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.external_price_at_source_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Previous Settlement Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_numeric_pair = {}
 
 -- Size: Previous Settlement Numeric Pair
@@ -14673,12 +15358,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14687,7 +15372,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_numeric_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_million_pair = {}
 
 -- Size: Previous Settlement Negative Million Pair
@@ -14717,12 +15404,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14731,7 +15418,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_million_p
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_thousand_pair = {}
 
 -- Size: Previous Settlement Negative Hundred Thousand Pair
@@ -14761,12 +15450,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14775,7 +15464,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_t
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_thousand_pair = {}
 
 -- Size: Previous Settlement Negative Ten Thousand Pair
@@ -14805,12 +15496,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14819,7 +15510,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_thous
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_thousand_pair = {}
 
 -- Size: Previous Settlement Negative Thousand Pair
@@ -14849,12 +15542,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14863,7 +15556,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_thousand_
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_pair = {}
 
 -- Size: Previous Settlement Negative Hundred Pair
@@ -14893,12 +15588,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14907,7 +15602,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_hundred_p
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_pair = {}
 
 -- Size: Previous Settlement Negative Ten Pair
@@ -14937,12 +15634,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14951,7 +15648,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_ten_pair.
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_whole_pair = {}
 
 -- Size: Previous Settlement Negative Whole Pair
@@ -14981,12 +15680,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14995,7 +15694,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_negative_whole_pai
   end
 end
 
--- Previous Settlement Fraction Pair
+-- ***********************************************************************
+-- Previous Settlement Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_pair = {}
 
 -- Size: Previous Settlement Fraction Pair
@@ -15024,7 +15725,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_fraction_pair.diss
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Settlement Price Future Options Summary Message Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_numeric_pair = {}
 
 -- Size: Settlement Price Future Options Summary Message Numeric Pair
@@ -15053,12 +15756,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15067,7 +15770,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summar
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Future Options Summary Message Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_million_pair = {}
 
 -- Size: Settlement Price Future Options Summary Message Negative Million Pair
@@ -15097,12 +15802,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15111,7 +15816,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summar
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Future Options Summary Message Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_hundred_thousand_pair = {}
 
 -- Size: Settlement Price Future Options Summary Message Negative Hundred Thousand Pair
@@ -15141,12 +15848,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15155,7 +15862,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summar
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Future Options Summary Message Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_ten_thousand_pair = {}
 
 -- Size: Settlement Price Future Options Summary Message Negative Ten Thousand Pair
@@ -15185,12 +15894,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15199,7 +15908,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summar
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Future Options Summary Message Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_thousand_pair = {}
 
 -- Size: Settlement Price Future Options Summary Message Negative Thousand Pair
@@ -15229,12 +15940,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15243,7 +15954,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summar
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Future Options Summary Message Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_hundred_pair = {}
 
 -- Size: Settlement Price Future Options Summary Message Negative Hundred Pair
@@ -15273,12 +15986,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15287,7 +16000,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summar
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Future Options Summary Message Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_ten_pair = {}
 
 -- Size: Settlement Price Future Options Summary Message Negative Ten Pair
@@ -15317,12 +16032,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15331,7 +16046,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summar
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Future Options Summary Message Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_whole_pair = {}
 
 -- Size: Settlement Price Future Options Summary Message Negative Whole Pair
@@ -15361,12 +16078,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_future_options_summary_message_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15375,7 +16092,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summar
   end
 end
 
--- Settlement Price Future Options Summary Message Fraction Pair
+-- ***********************************************************************
+-- Settlement Price Future Options Summary Message Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_fraction_pair = {}
 
 -- Size: Settlement Price Future Options Summary Message Fraction Pair
@@ -15404,7 +16123,15 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summar
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_future_options_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Futures Summary Message
+-- ***********************************************************************
+-- Futures Summary Message: A Futures Summary is sent following a Futures trade cancellation. A
+-- Futures summary is also sent each day at the start of the day in order to provide a list of
+-- Futures which will be trading each day. At that point, all price fields with the exception of
+-- previous settlement will contain zero values. Any summary sent after the QB: Beginning of Future
+-- Options Summary message contains the list of trading instruments for the day (sent prior to
+-- market opening) or the summaries after the close of the market for Bourse de Montréal Inc.
+-- Futures.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_summary_message = {}
 
 -- Size: Futures Summary Message
@@ -15506,12 +16233,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_summary_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15520,7 +16247,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_summary_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_numeric_pair = {}
 
 -- Size: Previous Settlement Price Numeric Pair
@@ -15549,12 +16278,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15563,7 +16292,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_numeric_pair
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_million_pair = {}
 
 -- Size: Previous Settlement Price Negative Million Pair
@@ -15593,12 +16324,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15607,7 +16338,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_mil
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hundred_thousand_pair = {}
 
 -- Size: Previous Settlement Price Negative Hundred Thousand Pair
@@ -15637,12 +16370,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15651,7 +16384,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hun
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten_thousand_pair = {}
 
 -- Size: Previous Settlement Price Negative Ten Thousand Pair
@@ -15681,12 +16416,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15695,7 +16430,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_thousand_pair = {}
 
 -- Size: Previous Settlement Price Negative Thousand Pair
@@ -15725,12 +16462,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15739,7 +16476,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_tho
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hundred_pair = {}
 
 -- Size: Previous Settlement Price Negative Hundred Pair
@@ -15769,12 +16508,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15783,7 +16522,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_hun
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten_pair = {}
 
 -- Size: Previous Settlement Price Negative Ten Pair
@@ -15813,12 +16554,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15827,7 +16568,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_ten
   end
 end
 
+-- ***********************************************************************
 -- Previous Settlement Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_whole_pair = {}
 
 -- Size: Previous Settlement Price Negative Whole Pair
@@ -15857,12 +16600,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.previous_settlement_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15871,7 +16614,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_negative_who
   end
 end
 
--- Previous Settlement Price Fraction Pair
+-- ***********************************************************************
+-- Previous Settlement Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_pair = {}
 
 -- Size: Previous Settlement Price Fraction Pair
@@ -15900,7 +16645,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_fraction_pai
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.previous_settlement_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Opening Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_numeric_pair = {}
 
 -- Size: Opening Price Numeric Pair
@@ -15929,12 +16676,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15943,7 +16690,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_numeric_pair.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Opening Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_million_pair = {}
 
 -- Size: Opening Price Negative Million Pair
@@ -15973,12 +16722,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15987,7 +16736,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_million_pair.di
   end
 end
 
+-- ***********************************************************************
 -- Opening Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_thousand_pair = {}
 
 -- Size: Opening Price Negative Hundred Thousand Pair
@@ -16017,12 +16768,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16031,7 +16782,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_thousan
   end
 end
 
+-- ***********************************************************************
 -- Opening Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_thousand_pair = {}
 
 -- Size: Opening Price Negative Ten Thousand Pair
@@ -16061,12 +16814,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16075,7 +16828,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_thousand_pa
   end
 end
 
+-- ***********************************************************************
 -- Opening Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_thousand_pair = {}
 
 -- Size: Opening Price Negative Thousand Pair
@@ -16105,12 +16860,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16119,7 +16874,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_thousand_pair.d
   end
 end
 
+-- ***********************************************************************
 -- Opening Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_pair = {}
 
 -- Size: Opening Price Negative Hundred Pair
@@ -16149,12 +16906,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16163,7 +16920,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_hundred_pair.di
   end
 end
 
+-- ***********************************************************************
 -- Opening Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_pair = {}
 
 -- Size: Opening Price Negative Ten Pair
@@ -16193,12 +16952,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16207,7 +16966,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_ten_pair.dissec
   end
 end
 
+-- ***********************************************************************
 -- Opening Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_whole_pair = {}
 
 -- Size: Opening Price Negative Whole Pair
@@ -16237,12 +16998,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.opening_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16251,7 +17012,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_negative_whole_pair.diss
   end
 end
 
--- Opening Price Fraction Pair
+-- ***********************************************************************
+-- Opening Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_pair = {}
 
 -- Size: Opening Price Fraction Pair
@@ -16280,7 +17043,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_fraction_pair.dissect = 
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.opening_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Strike Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_numeric_pair = {}
 
 -- Size: Strike Price Numeric Pair
@@ -16309,12 +17074,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16323,7 +17088,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_numeric_pair.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_million_pair = {}
 
 -- Size: Strike Price Negative Million Pair
@@ -16353,12 +17120,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16367,7 +17134,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_million_pair.dis
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_thousand_pair = {}
 
 -- Size: Strike Price Negative Hundred Thousand Pair
@@ -16397,12 +17166,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16411,7 +17180,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_thousand
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_thousand_pair = {}
 
 -- Size: Strike Price Negative Ten Thousand Pair
@@ -16441,12 +17212,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16455,7 +17226,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_thousand_pai
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_thousand_pair = {}
 
 -- Size: Strike Price Negative Thousand Pair
@@ -16485,12 +17258,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16499,7 +17272,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_thousand_pair.di
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_pair = {}
 
 -- Size: Strike Price Negative Hundred Pair
@@ -16529,12 +17304,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16543,7 +17318,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_hundred_pair.dis
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_pair = {}
 
 -- Size: Strike Price Negative Ten Pair
@@ -16573,12 +17350,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16587,7 +17364,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_ten_pair.dissect
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_whole_pair = {}
 
 -- Size: Strike Price Negative Whole Pair
@@ -16617,12 +17396,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16631,7 +17410,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_negative_whole_pair.disse
   end
 end
 
--- Strike Price Fraction Pair
+-- ***********************************************************************
+-- Strike Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_pair = {}
 
 -- Size: Strike Price Fraction Pair
@@ -16660,7 +17441,10 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_fraction_pair.dissect = f
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Future Option Symbol
+-- ***********************************************************************
+-- Future Option Symbol: The guide states the future option symbol once and every future options
+-- message carries it.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_option_symbol = {}
 
 -- Size: Future Option Symbol
@@ -16706,12 +17490,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_option_symbol.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_option_symbol, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_option_symbol, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_option_symbol.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_option_symbol.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16720,7 +17504,15 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_option_symbol.dissect = functio
   end
 end
 
--- Future Options Summary Message
+-- ***********************************************************************
+-- Future Options Summary Message: A Future Options Summary is sent following a future option trade
+-- cancellation. A Future options summary is also sent each day at the start of the day in order to
+-- provide a list of Future options which will be trading each day. At that point, all price fields
+-- with the exception of Previous Settlement Price (closing from previous day) will contain zero
+-- values. Any Future Options Summary sent after the QB: Beginning of Future Options Summary message
+-- contains the list of trading instruments for the day (sent prior to market opening) or the
+-- summaries after the close of the market for Bourse de Montréal Inc. Future options.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_summary_message = {}
 
 -- Size: Future Options Summary Message
@@ -16830,12 +17622,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_summary_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16844,7 +17636,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_summary_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_numeric_pair = {}
 
 -- Size: Settlement Price Numeric Pair
@@ -16873,12 +17667,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16887,7 +17681,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_numeric_pair.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_million_pair = {}
 
 -- Size: Settlement Price Negative Million Pair
@@ -16917,12 +17713,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16931,7 +17727,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_million_pair
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_thousand_pair = {}
 
 -- Size: Settlement Price Negative Hundred Thousand Pair
@@ -16961,12 +17759,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16975,7 +17773,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_thou
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_thousand_pair = {}
 
 -- Size: Settlement Price Negative Ten Thousand Pair
@@ -17005,12 +17805,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17019,7 +17819,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_thousand
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_thousand_pair = {}
 
 -- Size: Settlement Price Negative Thousand Pair
@@ -17049,12 +17851,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17063,7 +17865,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_thousand_pai
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_pair = {}
 
 -- Size: Settlement Price Negative Hundred Pair
@@ -17093,12 +17897,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17107,7 +17911,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_hundred_pair
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_pair = {}
 
 -- Size: Settlement Price Negative Ten Pair
@@ -17137,12 +17943,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17151,7 +17957,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_ten_pair.dis
   end
 end
 
+-- ***********************************************************************
 -- Settlement Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_whole_pair = {}
 
 -- Size: Settlement Price Negative Whole Pair
@@ -17181,12 +17989,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.settlement_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17195,7 +18003,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_negative_whole_pair.d
   end
 end
 
--- Settlement Price Fraction Pair
+-- ***********************************************************************
+-- Settlement Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_pair = {}
 
 -- Size: Settlement Price Fraction Pair
@@ -17224,7 +18034,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_fraction_pair.dissect
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.settlement_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Option Symbol
+-- ***********************************************************************
+-- Option Symbol: The guide states the option symbol once and every option message carries it.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol = {}
 
 -- Size: Option Symbol
@@ -17274,12 +18086,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_symbol, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_symbol, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17288,7 +18100,15 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol.dissect = function(buffe
   end
 end
 
--- Option Summary Message
+-- ***********************************************************************
+-- Option Summary Message: An option summary message is sent following an option trade cancellation.
+-- An option summary message is also sent each day at the start of the day in order to provide a
+-- list of options which will be trading each day. At that point, all price fields with the
+-- exception of Last Price (closing from the previous day), will contain zero values. Any option
+-- summary sent after the Q: Beginning of Option Summary message contains the list of trading
+-- instruments for the day (sent prior to market opening) or the summaries after the close of the
+-- market for Bourse de Montréal Inc. options.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_summary_message = {}
 
 -- Size: Option Summary Message
@@ -17394,12 +18214,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_summary_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17408,7 +18228,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_summary_message.dissect = funct
   end
 end
 
--- Strategy Instrument Leg
+-- ***********************************************************************
+-- Strategy Instrument Leg: One leg of a strategy instrument.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_leg = {}
 
 -- Size: Strategy Instrument Leg
@@ -17428,8 +18250,8 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_leg.fields = funct
 
   -- Implicit Strategy Instrument Leg Index
   if strategy_instrument_leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_instrument_leg_index, strategy_instrument_leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_instrument_leg_index, strategy_instrument_leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Ratio Sign: X
@@ -17448,12 +18270,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_leg.dissect = function(buffer, offset, packet, parent, strategy_instrument_leg_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_instrument_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_instrument_leg, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_leg.fields(buffer, offset, packet, parent, strategy_instrument_leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17462,7 +18284,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_leg.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Tick Increment Raw Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw_pair = {}
 
 -- Size: Tick Increment Raw Pair
@@ -17492,12 +18316,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_raw_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_raw_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17506,7 +18330,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw_pair.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Tick Increment Numeric Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_million_pair = {}
 
 -- Size: Tick Increment Numeric Negative Million Pair
@@ -17536,12 +18362,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17550,7 +18376,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_millio
   end
 end
 
+-- ***********************************************************************
 -- Tick Increment Numeric Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundred_thousand_pair = {}
 
 -- Size: Tick Increment Numeric Negative Hundred Thousand Pair
@@ -17580,12 +18408,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17594,7 +18422,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundre
   end
 end
 
+-- ***********************************************************************
 -- Tick Increment Numeric Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_thousand_pair = {}
 
 -- Size: Tick Increment Numeric Negative Ten Thousand Pair
@@ -17624,12 +18454,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17638,7 +18468,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_th
   end
 end
 
+-- ***********************************************************************
 -- Tick Increment Numeric Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_thousand_pair = {}
 
 -- Size: Tick Increment Numeric Negative Thousand Pair
@@ -17668,12 +18500,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17682,7 +18514,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_thousa
   end
 end
 
+-- ***********************************************************************
 -- Tick Increment Numeric Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundred_pair = {}
 
 -- Size: Tick Increment Numeric Negative Hundred Pair
@@ -17712,12 +18546,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17726,7 +18560,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_hundre
   end
 end
 
+-- ***********************************************************************
 -- Tick Increment Numeric Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_pair = {}
 
 -- Size: Tick Increment Numeric Negative Ten Pair
@@ -17756,12 +18592,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17770,7 +18606,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_ten_pa
   end
 end
 
+-- ***********************************************************************
 -- Tick Increment Numeric Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_whole_pair = {}
 
 -- Size: Tick Increment Numeric Negative Whole Pair
@@ -17800,12 +18638,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17814,7 +18652,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_negative_whole_
   end
 end
 
+-- ***********************************************************************
 -- Tick Increment Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_pair = {}
 
 -- Size: Tick Increment Numeric Pair
@@ -17843,12 +18683,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_increment_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17857,7 +18697,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_numeric_pair.dissect = 
   end
 end
 
--- Tick Increment
+-- ***********************************************************************
+-- Tick Increment: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment = {}
 
 -- Size: Tick Increment
@@ -17896,7 +18738,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment.dissect = function(buff
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_increment_raw_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_numeric_pair = {}
 
 -- Size: Minimum Threshold Price Numeric Pair
@@ -17925,12 +18769,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17939,7 +18783,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_numeric_pair.d
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_million_pair = {}
 
 -- Size: Minimum Threshold Price Negative Million Pair
@@ -17969,12 +18815,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17983,7 +18829,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_milli
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundred_thousand_pair = {}
 
 -- Size: Minimum Threshold Price Negative Hundred Thousand Pair
@@ -18013,12 +18861,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18027,7 +18875,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundr
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_thousand_pair = {}
 
 -- Size: Minimum Threshold Price Negative Ten Thousand Pair
@@ -18057,12 +18907,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18071,7 +18921,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_t
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_thousand_pair = {}
 
 -- Size: Minimum Threshold Price Negative Thousand Pair
@@ -18101,12 +18953,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18115,7 +18967,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_thous
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundred_pair = {}
 
 -- Size: Minimum Threshold Price Negative Hundred Pair
@@ -18145,12 +18999,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18159,7 +19013,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_hundr
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_pair = {}
 
 -- Size: Minimum Threshold Price Negative Ten Pair
@@ -18189,12 +19045,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18203,7 +19059,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_ten_p
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_whole_pair = {}
 
 -- Size: Minimum Threshold Price Negative Whole Pair
@@ -18233,12 +19091,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18247,7 +19105,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_negative_whole
   end
 end
 
--- Minimum Threshold Price Fraction Pair
+-- ***********************************************************************
+-- Minimum Threshold Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_pair = {}
 
 -- Size: Minimum Threshold Price Fraction Pair
@@ -18276,7 +19136,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_fraction_pair.
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_numeric_pair = {}
 
 -- Size: Maximum Threshold Price Numeric Pair
@@ -18305,12 +19167,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18319,7 +19181,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_numeric_pair.d
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_million_pair = {}
 
 -- Size: Maximum Threshold Price Negative Million Pair
@@ -18349,12 +19213,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18363,7 +19227,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_milli
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundred_thousand_pair = {}
 
 -- Size: Maximum Threshold Price Negative Hundred Thousand Pair
@@ -18393,12 +19259,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18407,7 +19273,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundr
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_thousand_pair = {}
 
 -- Size: Maximum Threshold Price Negative Ten Thousand Pair
@@ -18437,12 +19305,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18451,7 +19319,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_t
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_thousand_pair = {}
 
 -- Size: Maximum Threshold Price Negative Thousand Pair
@@ -18481,12 +19351,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18495,7 +19365,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_thous
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundred_pair = {}
 
 -- Size: Maximum Threshold Price Negative Hundred Pair
@@ -18525,12 +19397,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18539,7 +19411,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_hundr
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_pair = {}
 
 -- Size: Maximum Threshold Price Negative Ten Pair
@@ -18569,12 +19443,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18583,7 +19457,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_ten_p
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_whole_pair = {}
 
 -- Size: Maximum Threshold Price Negative Whole Pair
@@ -18613,12 +19489,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18627,7 +19503,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_negative_whole
   end
 end
 
--- Maximum Threshold Price Fraction Pair
+-- ***********************************************************************
+-- Maximum Threshold Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_pair = {}
 
 -- Size: Maximum Threshold Price Fraction Pair
@@ -18656,7 +19534,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_fraction_pair.
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Strategy Instrument Keys Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_keys_message = {}
 
 -- Calculate size of: Strategy Instrument Keys Message
@@ -18781,12 +19661,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_keys_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_instrument_keys_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_instrument_keys_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_keys_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_keys_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18795,7 +19675,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_instrument_keys_message.disse
   end
 end
 
--- Associated Product
+-- ***********************************************************************
+-- Associated Product: Associated future product symbology
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.associated_product = {}
 
 -- Size: Associated Product
@@ -18833,12 +19715,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.associated_product.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.associated_product, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.associated_product, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.associated_product.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.associated_product.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18847,7 +19729,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.associated_product.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Tick Value Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_numeric_pair = {}
 
 -- Size: Tick Value Numeric Pair
@@ -18876,12 +19760,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18890,7 +19774,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_numeric_pair.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Tick Value Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_million_pair = {}
 
 -- Size: Tick Value Negative Million Pair
@@ -18920,12 +19806,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18934,7 +19820,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_million_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Tick Value Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_thousand_pair = {}
 
 -- Size: Tick Value Negative Hundred Thousand Pair
@@ -18964,12 +19852,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18978,7 +19866,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_thousand_p
   end
 end
 
+-- ***********************************************************************
 -- Tick Value Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_thousand_pair = {}
 
 -- Size: Tick Value Negative Ten Thousand Pair
@@ -19008,12 +19898,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19022,7 +19912,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_thousand_pair.
   end
 end
 
+-- ***********************************************************************
 -- Tick Value Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_thousand_pair = {}
 
 -- Size: Tick Value Negative Thousand Pair
@@ -19052,12 +19944,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19066,7 +19958,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_thousand_pair.diss
   end
 end
 
+-- ***********************************************************************
 -- Tick Value Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_pair = {}
 
 -- Size: Tick Value Negative Hundred Pair
@@ -19096,12 +19990,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19110,7 +20004,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_hundred_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Tick Value Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_pair = {}
 
 -- Size: Tick Value Negative Ten Pair
@@ -19140,12 +20036,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19154,7 +20050,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_ten_pair.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Tick Value Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_whole_pair = {}
 
 -- Size: Tick Value Negative Whole Pair
@@ -19184,12 +20082,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.tick_value_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19198,7 +20096,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_negative_whole_pair.dissect
   end
 end
 
--- Tick Value Fraction Pair
+-- ***********************************************************************
+-- Tick Value Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_pair = {}
 
 -- Size: Tick Value Fraction Pair
@@ -19227,7 +20127,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.tick_value_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Futures Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_numeric_pair = {}
 
 -- Size: Minimum Threshold Price Futures Numeric Pair
@@ -19256,12 +20158,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19270,7 +20172,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_numeri
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Futures Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_million_pair = {}
 
 -- Size: Minimum Threshold Price Futures Negative Million Pair
@@ -19300,12 +20204,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19314,7 +20218,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Futures Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_hundred_thousand_pair = {}
 
 -- Size: Minimum Threshold Price Futures Negative Hundred Thousand Pair
@@ -19344,12 +20250,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19358,7 +20264,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Futures Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_ten_thousand_pair = {}
 
 -- Size: Minimum Threshold Price Futures Negative Ten Thousand Pair
@@ -19388,12 +20296,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19402,7 +20310,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Futures Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_thousand_pair = {}
 
 -- Size: Minimum Threshold Price Futures Negative Thousand Pair
@@ -19432,12 +20342,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19446,7 +20356,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Futures Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_hundred_pair = {}
 
 -- Size: Minimum Threshold Price Futures Negative Hundred Pair
@@ -19476,12 +20388,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19490,7 +20402,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Futures Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_ten_pair = {}
 
 -- Size: Minimum Threshold Price Futures Negative Ten Pair
@@ -19520,12 +20434,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19534,7 +20448,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Minimum Threshold Price Futures Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_whole_pair = {}
 
 -- Size: Minimum Threshold Price Futures Negative Whole Pair
@@ -19564,12 +20480,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.minimum_threshold_price_futures_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19578,7 +20494,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_negati
   end
 end
 
--- Minimum Threshold Price Futures Fraction Pair
+-- ***********************************************************************
+-- Minimum Threshold Price Futures Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_fraction_pair = {}
 
 -- Size: Minimum Threshold Price Futures Fraction Pair
@@ -19607,7 +20525,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_fracti
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.minimum_threshold_price_futures_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Futures Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_numeric_pair = {}
 
 -- Size: Maximum Threshold Price Futures Numeric Pair
@@ -19636,12 +20556,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19650,7 +20570,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_numeri
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Futures Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_million_pair = {}
 
 -- Size: Maximum Threshold Price Futures Negative Million Pair
@@ -19680,12 +20602,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19694,7 +20616,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Futures Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_hundred_thousand_pair = {}
 
 -- Size: Maximum Threshold Price Futures Negative Hundred Thousand Pair
@@ -19724,12 +20648,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19738,7 +20662,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Futures Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_ten_thousand_pair = {}
 
 -- Size: Maximum Threshold Price Futures Negative Ten Thousand Pair
@@ -19768,12 +20694,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19782,7 +20708,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Futures Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_thousand_pair = {}
 
 -- Size: Maximum Threshold Price Futures Negative Thousand Pair
@@ -19812,12 +20740,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19826,7 +20754,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Futures Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_hundred_pair = {}
 
 -- Size: Maximum Threshold Price Futures Negative Hundred Pair
@@ -19856,12 +20786,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19870,7 +20800,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Futures Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_ten_pair = {}
 
 -- Size: Maximum Threshold Price Futures Negative Ten Pair
@@ -19900,12 +20832,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19914,7 +20846,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negati
   end
 end
 
+-- ***********************************************************************
 -- Maximum Threshold Price Futures Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_whole_pair = {}
 
 -- Size: Maximum Threshold Price Futures Negative Whole Pair
@@ -19944,12 +20878,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.maximum_threshold_price_futures_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19958,7 +20892,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_negati
   end
 end
 
--- Maximum Threshold Price Futures Fraction Pair
+-- ***********************************************************************
+-- Maximum Threshold Price Futures Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_fraction_pair = {}
 
 -- Size: Maximum Threshold Price Futures Fraction Pair
@@ -19987,7 +20923,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_fracti
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.maximum_threshold_price_futures_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Futures Instrument Keys Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_instrument_keys_message = {}
 
 -- Size: Futures Instrument Keys Message
@@ -20085,12 +21023,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_instrument_keys_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_instrument_keys_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_instrument_keys_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_instrument_keys_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_instrument_keys_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20099,7 +21037,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_instrument_keys_message.dissec
   end
 end
 
--- Underlying Instrument Keys Message
+-- ***********************************************************************
+-- Underlying Instrument Keys Message: The 'Underlying Instrument Keys' message will be the first
+-- messages sent during the day. There is no 'Underlying Summary' message attached to the
+-- 'Instrument Keys' messages
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_instrument_keys_message = {}
 
 -- Size: Underlying Instrument Keys Message
@@ -20141,12 +21083,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_instrument_keys_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_instrument_keys_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.underlying_instrument_keys_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_instrument_keys_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_instrument_keys_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20155,7 +21097,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.underlying_instrument_keys_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Future Options Instrument Keys Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_instrument_keys_message = {}
 
 -- Size: Future Options Instrument Keys Message
@@ -20261,12 +21205,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_instrument_keys_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_instrument_keys_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_instrument_keys_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_instrument_keys_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_instrument_keys_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20275,7 +21219,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_instrument_keys_message
   end
 end
 
+-- ***********************************************************************
 -- Option Instrument Keys Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_instrument_keys_message = {}
 
 -- Size: Option Instrument Keys Message
@@ -20377,12 +21323,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_instrument_keys_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_instrument_keys_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_instrument_keys_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_instrument_keys_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_instrument_keys_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20391,7 +21337,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_instrument_keys_message.dissect
   end
 end
 
--- Strategy Trade Cancellation Message
+-- ***********************************************************************
+-- Strategy Trade Cancellation Message: A cancellation will reduce the total volume, value and
+-- transactions by the amount of the cancelled trade. A cancellation message is followed by a NS:
+-- Strategy Summary message which will reflect the corrected market.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_cancellation_message = {}
 
 -- Size: Strategy Trade Cancellation Message
@@ -20461,12 +21411,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_trade_cancellation_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20475,7 +21425,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_cancellation_message.di
   end
 end
 
--- Futures Trade Cancellation Message
+-- ***********************************************************************
+-- Futures Trade Cancellation Message: A cancellation will reduce the total volume, value and
+-- transactions by the amount of the cancelled trade. A cancellation message is followed by a NF:
+-- Future Summary message which will reflect the corrected market.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_cancellation_message = {}
 
 -- Size: Futures Trade Cancellation Message
@@ -20537,12 +21491,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_trade_cancellation_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20551,7 +21505,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_cancellation_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Price Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_numeric_pair = {}
 
 -- Size: Price Numeric Pair
@@ -20580,12 +21536,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20594,7 +21550,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_numeric_pair.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Price Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_million_pair = {}
 
 -- Size: Price Negative Million Pair
@@ -20624,12 +21582,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20638,7 +21596,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_million_pair.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Price Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_thousand_pair = {}
 
 -- Size: Price Negative Hundred Thousand Pair
@@ -20668,12 +21628,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20682,7 +21642,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_thousand_pair.d
   end
 end
 
+-- ***********************************************************************
 -- Price Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_thousand_pair = {}
 
 -- Size: Price Negative Ten Thousand Pair
@@ -20712,12 +21674,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20726,7 +21688,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_thousand_pair.disse
   end
 end
 
+-- ***********************************************************************
 -- Price Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_thousand_pair = {}
 
 -- Size: Price Negative Thousand Pair
@@ -20756,12 +21720,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20770,7 +21734,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_thousand_pair.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Price Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_pair = {}
 
 -- Size: Price Negative Hundred Pair
@@ -20800,12 +21766,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20814,7 +21780,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_hundred_pair.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Price Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_pair = {}
 
 -- Size: Price Negative Ten Pair
@@ -20844,12 +21812,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20858,7 +21826,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_ten_pair.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Price Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_whole_pair = {}
 
 -- Size: Price Negative Whole Pair
@@ -20888,12 +21858,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.price_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20902,7 +21872,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_negative_whole_pair.dissect = fu
   end
 end
 
--- Price Fraction Pair
+-- ***********************************************************************
+-- Price Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_pair = {}
 
 -- Size: Price Fraction Pair
@@ -20931,7 +21903,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_fraction_pair.dissect = function
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Future Options Trade Cancellation Message
+-- ***********************************************************************
+-- Future Options Trade Cancellation Message: A cancellation will reduce the total volume, value and
+-- transactions by the amount of the cancelled trade. A cancellation message is followed by a NB:
+-- Future Options Summary message which will reflect the corrected market.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_cancellation_message = {}
 
 -- Size: Future Options Trade Cancellation Message
@@ -21001,12 +21977,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_trade_cancellation_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21015,7 +21991,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_cancellation_mess
   end
 end
 
--- Option Trade Cancellation Message
+-- ***********************************************************************
+-- Option Trade Cancellation Message: A cancellation will reduce the total volume, value and
+-- transactions by the amount of the cancelled trade. A cancellation message is followed by a N:
+-- Option Summary which will reflect the corrected market.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_cancellation_message = {}
 
 -- Size: Option Trade Cancellation Message
@@ -21085,12 +22065,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_trade_cancellation_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21099,7 +22079,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_cancellation_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_pair = {}
 
 -- Size: Ask Price Quote Numeric Pair
@@ -21128,12 +22110,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21142,7 +22124,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_pair.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Numeric Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_million_pair = {}
 
 -- Size: Ask Price Quote Numeric Negative Million Pair
@@ -21172,12 +22156,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21186,7 +22170,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_milli
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Numeric Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundred_thousand_pair = {}
 
 -- Size: Ask Price Quote Numeric Negative Hundred Thousand Pair
@@ -21216,12 +22202,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21230,7 +22216,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundr
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Numeric Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_thousand_pair = {}
 
 -- Size: Ask Price Quote Numeric Negative Ten Thousand Pair
@@ -21260,12 +22248,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21274,7 +22262,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_t
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Numeric Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_thousand_pair = {}
 
 -- Size: Ask Price Quote Numeric Negative Thousand Pair
@@ -21304,12 +22294,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21318,7 +22308,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_thous
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Numeric Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundred_pair = {}
 
 -- Size: Ask Price Quote Numeric Negative Hundred Pair
@@ -21348,12 +22340,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21362,7 +22354,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_hundr
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Numeric Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_pair = {}
 
 -- Size: Ask Price Quote Numeric Negative Ten Pair
@@ -21392,12 +22386,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21406,7 +22400,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_ten_p
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Numeric Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_whole_pair = {}
 
 -- Size: Ask Price Quote Numeric Negative Whole Pair
@@ -21436,12 +22432,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_numeric_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21450,7 +22446,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_negative_whole
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Quote Opening Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_opening_pair = {}
 
 -- Size: Ask Price Quote Opening Pair
@@ -21480,12 +22478,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_opening_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_opening_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_quote_opening_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_opening_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_opening_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21494,7 +22492,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_opening_pair.dissect =
   end
 end
 
--- Ask Price Quote
+-- ***********************************************************************
+-- Ask Price Quote: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote = {}
 
 -- Size: Ask Price Quote
@@ -21541,7 +22541,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote.dissect = function(buf
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_quote_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_pair = {}
 
 -- Size: Bid Price Quote Numeric Pair
@@ -21570,12 +22572,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21584,7 +22586,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_pair.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Numeric Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_million_pair = {}
 
 -- Size: Bid Price Quote Numeric Negative Million Pair
@@ -21614,12 +22618,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21628,7 +22632,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_milli
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Numeric Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundred_thousand_pair = {}
 
 -- Size: Bid Price Quote Numeric Negative Hundred Thousand Pair
@@ -21658,12 +22664,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21672,7 +22678,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundr
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Numeric Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_thousand_pair = {}
 
 -- Size: Bid Price Quote Numeric Negative Ten Thousand Pair
@@ -21702,12 +22710,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21716,7 +22724,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_t
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Numeric Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_thousand_pair = {}
 
 -- Size: Bid Price Quote Numeric Negative Thousand Pair
@@ -21746,12 +22756,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21760,7 +22770,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_thous
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Numeric Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundred_pair = {}
 
 -- Size: Bid Price Quote Numeric Negative Hundred Pair
@@ -21790,12 +22802,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21804,7 +22816,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_hundr
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Numeric Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_pair = {}
 
 -- Size: Bid Price Quote Numeric Negative Ten Pair
@@ -21834,12 +22848,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21848,7 +22862,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_ten_p
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Numeric Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_whole_pair = {}
 
 -- Size: Bid Price Quote Numeric Negative Whole Pair
@@ -21878,12 +22894,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_numeric_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21892,7 +22908,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_negative_whole
   end
 end
 
+-- ***********************************************************************
 -- Bid Price Quote Opening Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_opening_pair = {}
 
 -- Size: Bid Price Quote Opening Pair
@@ -21922,12 +22940,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_opening_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_opening_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.bid_price_quote_opening_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_opening_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_opening_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21936,7 +22954,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_opening_pair.dissect =
   end
 end
 
--- Bid Price Quote
+-- ***********************************************************************
+-- Bid Price Quote: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote = {}
 
 -- Size: Bid Price Quote
@@ -21983,7 +23003,10 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote.dissect = function(buf
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.bid_price_quote_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Strategy Market Depth Level
+-- ***********************************************************************
+-- Strategy Market Depth Level: One level of strategy market depth, which carries a sign with each
+-- price.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_level = {}
 
 -- Size: Strategy Market Depth Level
@@ -22009,8 +23032,8 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_level.fields = f
 
   -- Implicit Strategy Market Depth Level Index
   if strategy_market_depth_level_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_market_depth_level_index, strategy_market_depth_level_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_market_depth_level_index, strategy_market_depth_level_index)
+    tree.set_generated(iteration)
   end
 
   -- Level Of Market Depth: X
@@ -22047,12 +23070,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_level.dissect = function(buffer, offset, packet, parent, strategy_market_depth_level_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_market_depth_level, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_market_depth_level, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_level.fields(buffer, offset, packet, parent, strategy_market_depth_level_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22061,7 +23084,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_level.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Strategy Market Depth Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_message = {}
 
 -- Calculate size of: Strategy Market Depth Message
@@ -22121,12 +23146,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_market_depth_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_market_depth_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22135,7 +23160,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_market_depth_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Market Depth Level HF Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf_numeric_pair = {}
 
 -- Size: Ask Price Futures Depth Market Depth Level HF Numeric Pair
@@ -22164,12 +23191,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_market_depth_level_hf_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_market_depth_level_hf_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22178,7 +23205,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_l
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Numeric Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_million_pair = {}
 
 -- Size: Ask Price Futures Depth Numeric Negative Million Pair
@@ -22208,12 +23237,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22222,7 +23251,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negati
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Numeric Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_hundred_thousand_pair = {}
 
 -- Size: Ask Price Futures Depth Numeric Negative Hundred Thousand Pair
@@ -22252,12 +23283,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22266,7 +23297,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negati
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Numeric Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_ten_thousand_pair = {}
 
 -- Size: Ask Price Futures Depth Numeric Negative Ten Thousand Pair
@@ -22296,12 +23329,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22310,7 +23343,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negati
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Numeric Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_thousand_pair = {}
 
 -- Size: Ask Price Futures Depth Numeric Negative Thousand Pair
@@ -22340,12 +23375,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22354,7 +23389,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negati
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Numeric Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_hundred_pair = {}
 
 -- Size: Ask Price Futures Depth Numeric Negative Hundred Pair
@@ -22384,12 +23421,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22398,7 +23435,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negati
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Numeric Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_ten_pair = {}
 
 -- Size: Ask Price Futures Depth Numeric Negative Ten Pair
@@ -22428,12 +23467,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22442,7 +23481,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negati
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Numeric Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_whole_pair = {}
 
 -- Size: Ask Price Futures Depth Numeric Negative Whole Pair
@@ -22472,12 +23513,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_numeric_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22486,7 +23527,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_numeric_negati
   end
 end
 
+-- ***********************************************************************
 -- Ask Price Futures Depth Market Depth Level HF Opening Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf_opening_pair = {}
 
 -- Size: Ask Price Futures Depth Market Depth Level HF Opening Pair
@@ -22516,12 +23559,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf_opening_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_market_depth_level_hf_opening_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.ask_price_futures_depth_market_depth_level_hf_opening_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf_opening_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf_opening_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22530,7 +23573,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_l
   end
 end
 
--- Ask Price Futures Depth Market Depth Level HF
+-- ***********************************************************************
+-- Ask Price Futures Depth Market Depth Level HF: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf = {}
 
 -- Size: Ask Price Futures Depth Market Depth Level HF
@@ -22577,7 +23622,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_l
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.ask_price_futures_depth_market_depth_level_hf_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Futures Market Depth Level
+-- ***********************************************************************
+-- Futures Market Depth Level: One level of market depth. The guide prints Ask Price as N for
+-- futures alone, where every other depth message prints X; read as N it could not hold the
+-- indicator codes its own description refers to, so it is marked y, an Omi type.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_level = {}
 
 -- Size: Futures Market Depth Level
@@ -22601,8 +23650,8 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_level.fields = fu
 
   -- Implicit Futures Market Depth Level Index
   if futures_market_depth_level_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_market_depth_level_index, futures_market_depth_level_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_market_depth_level_index, futures_market_depth_level_index)
+    tree.set_generated(iteration)
   end
 
   -- Level Of Market Depth: X
@@ -22633,12 +23682,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_level.dissect = function(buffer, offset, packet, parent, futures_market_depth_level_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_market_depth_level, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_market_depth_level, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_level.fields(buffer, offset, packet, parent, futures_market_depth_level_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22647,7 +23696,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_level.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Futures Market Depth Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_message = {}
 
 -- Calculate size of: Futures Market Depth Message
@@ -22707,12 +23758,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_market_depth_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_market_depth_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22721,7 +23772,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_market_depth_message.dissect =
   end
 end
 
--- Market Depth Level
+-- ***********************************************************************
+-- Market Depth Level: One level of market depth. The guide prints Ask Price as N for futures alone,
+-- where every other depth message prints X; read as N it could not hold the indicator codes its own
+-- description refers to, so it is marked y, an Omi type.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_depth_level = {}
 
 -- Size: Market Depth Level
@@ -22745,8 +23800,8 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_depth_level.fields = function(b
 
   -- Implicit Market Depth Level Index
   if market_depth_level_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.market_depth_level_index, market_depth_level_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.market_depth_level_index, market_depth_level_index)
+    tree.set_generated(iteration)
   end
 
   -- Level Of Market Depth: X
@@ -22777,12 +23832,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_depth_level.dissect = function(buffer, offset, packet, parent, market_depth_level_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.market_depth_level, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.market_depth_level, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_depth_level.fields(buffer, offset, packet, parent, market_depth_level_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_depth_level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22791,7 +23846,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.market_depth_level.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Future Options Market Depth Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_market_depth_message = {}
 
 -- Calculate size of: Future Options Market Depth Message
@@ -22851,12 +23908,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_market_depth_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_market_depth_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_market_depth_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_market_depth_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_market_depth_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22865,7 +23922,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_market_depth_message.di
   end
 end
 
+-- ***********************************************************************
 -- Option Market Depth Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_market_depth_message = {}
 
 -- Calculate size of: Option Market Depth Message
@@ -22925,12 +23984,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_market_depth_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_market_depth_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_market_depth_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_market_depth_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_market_depth_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22939,7 +23998,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_market_depth_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Strategy Quote Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_quote_message = {}
 
 -- Size: Strategy Quote Message
@@ -23001,12 +24062,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_quote_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23015,7 +24076,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_quote_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Futures Quote Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_quote_message = {}
 
 -- Size: Futures Quote Message
@@ -23069,12 +24132,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_quote_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23083,7 +24146,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_quote_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Future Options Quote Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_quote_message = {}
 
 -- Size: Future Options Quote Message
@@ -23145,12 +24210,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_quote_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23159,7 +24224,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_quote_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Option Quote Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_quote_message = {}
 
 -- Size: Option Quote Message
@@ -23221,12 +24288,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_quote_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23235,7 +24302,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_quote_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Instrument Schedule Notice Strategy Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_strategy_message = {}
 
 -- Size: Instrument Schedule Notice Strategy Message
@@ -23277,12 +24346,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_strategy_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_schedule_notice_strategy_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_schedule_notice_strategy_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_strategy_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_strategy_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23291,7 +24360,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_strategy_me
   end
 end
 
+-- ***********************************************************************
 -- Instrument Schedule Notice Future Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_future_message = {}
 
 -- Size: Instrument Schedule Notice Future Message
@@ -23333,12 +24404,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_future_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_schedule_notice_future_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_schedule_notice_future_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_future_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_future_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23347,7 +24418,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_future_mess
   end
 end
 
+-- ***********************************************************************
 -- Instrument Schedule Notice Futures Option Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_futures_option_message = {}
 
 -- Size: Instrument Schedule Notice Futures Option Message
@@ -23389,12 +24462,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_futures_option_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_schedule_notice_futures_option_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_schedule_notice_futures_option_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_futures_option_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_futures_option_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23403,7 +24476,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_futures_opt
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Schedule Notice Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_numeric_pair = {}
 
 -- Size: Strike Price Schedule Notice Numeric Pair
@@ -23432,12 +24507,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23446,7 +24521,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_numeric_p
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Schedule Notice Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_million_pair = {}
 
 -- Size: Strike Price Schedule Notice Negative Million Pair
@@ -23476,12 +24553,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23490,7 +24567,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Schedule Notice Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_hundred_thousand_pair = {}
 
 -- Size: Strike Price Schedule Notice Negative Hundred Thousand Pair
@@ -23520,12 +24599,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23534,7 +24613,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Schedule Notice Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_ten_thousand_pair = {}
 
 -- Size: Strike Price Schedule Notice Negative Ten Thousand Pair
@@ -23564,12 +24645,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23578,7 +24659,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Schedule Notice Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_thousand_pair = {}
 
 -- Size: Strike Price Schedule Notice Negative Thousand Pair
@@ -23608,12 +24691,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23622,7 +24705,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Schedule Notice Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_hundred_pair = {}
 
 -- Size: Strike Price Schedule Notice Negative Hundred Pair
@@ -23652,12 +24737,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23666,7 +24751,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Schedule Notice Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_ten_pair = {}
 
 -- Size: Strike Price Schedule Notice Negative Ten Pair
@@ -23696,12 +24783,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23710,7 +24797,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_
   end
 end
 
+-- ***********************************************************************
 -- Strike Price Schedule Notice Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_whole_pair = {}
 
 -- Size: Strike Price Schedule Notice Negative Whole Pair
@@ -23740,12 +24829,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strike_price_schedule_notice_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23754,7 +24843,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_negative_
   end
 end
 
--- Strike Price Schedule Notice Fraction Pair
+-- ***********************************************************************
+-- Strike Price Schedule Notice Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_fraction_pair = {}
 
 -- Size: Strike Price Schedule Notice Fraction Pair
@@ -23783,7 +24874,10 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_fraction_
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.strike_price_schedule_notice_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Option Symbol Schedule Notice
+-- ***********************************************************************
+-- Option Symbol Schedule Notice: The guide states the option symbol once and every option message
+-- carries it.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol_schedule_notice = {}
 
 -- Size: Option Symbol Schedule Notice
@@ -23833,12 +24927,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol_schedule_notice.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_symbol_schedule_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_symbol_schedule_notice, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol_schedule_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol_schedule_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23847,7 +24941,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_symbol_schedule_notice.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Instrument Schedule Notice Option Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_option_message = {}
 
 -- Size: Instrument Schedule Notice Option Message
@@ -23889,12 +24985,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_option_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_schedule_notice_option_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.instrument_schedule_notice_option_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_option_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_option_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23903,7 +24999,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.instrument_schedule_notice_option_mess
   end
 end
 
--- Strategy Request For Quote Rfq Message
+-- ***********************************************************************
+-- Strategy Request For Quote Rfq Message: Strategy Request for Quote (RFQ) message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_request_for_quote_rfq_message = {}
 
 -- Size: Strategy Request For Quote Rfq Message
@@ -23945,12 +25043,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_request_for_quote_rfq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_request_for_quote_rfq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_request_for_quote_rfq_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_request_for_quote_rfq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_request_for_quote_rfq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23959,7 +25057,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_request_for_quote_rfq_message
   end
 end
 
--- Futures Request For Quote Rfq Message
+-- ***********************************************************************
+-- Futures Request For Quote Rfq Message: Futures Request for Quote (RFQ) message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_request_for_quote_rfq_message = {}
 
 -- Size: Futures Request For Quote Rfq Message
@@ -24001,12 +25101,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_request_for_quote_rfq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_request_for_quote_rfq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_request_for_quote_rfq_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_request_for_quote_rfq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_request_for_quote_rfq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24015,7 +25115,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_request_for_quote_rfq_message.
   end
 end
 
--- Future Options Request For Quote Rfq Message
+-- ***********************************************************************
+-- Future Options Request For Quote Rfq Message: Future Options Request for Quote (RFQ) message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_request_for_quote_rfq_message = {}
 
 -- Size: Future Options Request For Quote Rfq Message
@@ -24057,12 +25159,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_request_for_quote_rfq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_request_for_quote_rfq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_request_for_quote_rfq_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_request_for_quote_rfq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_request_for_quote_rfq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24071,7 +25173,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_request_for_quote_rfq_m
   end
 end
 
--- Option Request For Quote Rfq Message
+-- ***********************************************************************
+-- Option Request For Quote Rfq Message: Option Request for Quote (RFQ) message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_request_for_quote_rfq_message = {}
 
 -- Size: Option Request For Quote Rfq Message
@@ -24113,12 +25217,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_request_for_quote_rfq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_request_for_quote_rfq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_request_for_quote_rfq_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_request_for_quote_rfq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_request_for_quote_rfq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24127,7 +25231,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_request_for_quote_rfq_message.d
   end
 end
 
+-- ***********************************************************************
 -- Strategy Trade Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_message = {}
 
 -- Size: Strategy Trade Message
@@ -24201,12 +25307,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.strategy_trade_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24215,7 +25321,12 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.strategy_trade_message.dissect = funct
   end
 end
 
--- Futures Trade Message
+-- ***********************************************************************
+-- Futures Trade Message: Before the closing settlement prices are determined and transmitted for
+-- all CGB (10-Year Canadian Government Bond Futures) and BAX (3-Month Canadian Bankers' Acceptance
+-- Futures) products, most fields for each series will be blank/zero filled except for the Price
+-- field, which will contain the closing settlement price.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_message = {}
 
 -- Size: Futures Trade Message
@@ -24285,12 +25396,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.futures_trade_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24299,7 +25410,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.futures_trade_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Net Change Future Options Trade Message Numeric Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_numeric_pair = {}
 
 -- Size: Net Change Future Options Trade Message Numeric Pair
@@ -24328,12 +25441,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_numeric_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_numeric_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_numeric_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_numeric_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_numeric_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24342,7 +25455,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_messag
   end
 end
 
+-- ***********************************************************************
 -- Net Change Future Options Trade Message Negative Million Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_million_pair = {}
 
 -- Size: Net Change Future Options Trade Message Negative Million Pair
@@ -24372,12 +25487,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_million_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_million_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_million_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_million_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_million_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24386,7 +25501,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_messag
   end
 end
 
+-- ***********************************************************************
 -- Net Change Future Options Trade Message Negative Hundred Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_hundred_thousand_pair = {}
 
 -- Size: Net Change Future Options Trade Message Negative Hundred Thousand Pair
@@ -24416,12 +25533,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_hundred_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_hundred_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_hundred_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_hundred_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_hundred_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24430,7 +25547,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_messag
   end
 end
 
+-- ***********************************************************************
 -- Net Change Future Options Trade Message Negative Ten Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_ten_thousand_pair = {}
 
 -- Size: Net Change Future Options Trade Message Negative Ten Thousand Pair
@@ -24460,12 +25579,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_ten_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_ten_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_ten_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_ten_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_ten_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24474,7 +25593,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_messag
   end
 end
 
+-- ***********************************************************************
 -- Net Change Future Options Trade Message Negative Thousand Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_thousand_pair = {}
 
 -- Size: Net Change Future Options Trade Message Negative Thousand Pair
@@ -24504,12 +25625,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_thousand_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_thousand_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_thousand_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_thousand_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_thousand_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24518,7 +25639,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_messag
   end
 end
 
+-- ***********************************************************************
 -- Net Change Future Options Trade Message Negative Hundred Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_hundred_pair = {}
 
 -- Size: Net Change Future Options Trade Message Negative Hundred Pair
@@ -24548,12 +25671,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_hundred_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_hundred_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_hundred_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_hundred_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_hundred_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24562,7 +25685,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_messag
   end
 end
 
+-- ***********************************************************************
 -- Net Change Future Options Trade Message Negative Ten Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_ten_pair = {}
 
 -- Size: Net Change Future Options Trade Message Negative Ten Pair
@@ -24592,12 +25717,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_ten_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_ten_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_ten_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_ten_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_ten_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24606,7 +25731,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_messag
   end
 end
 
+-- ***********************************************************************
 -- Net Change Future Options Trade Message Negative Whole Pair
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_whole_pair = {}
 
 -- Size: Net Change Future Options Trade Message Negative Whole Pair
@@ -24636,12 +25763,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_whole_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_whole_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.net_change_future_options_trade_message_negative_whole_pair, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_whole_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_negative_whole_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24650,7 +25777,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_messag
   end
 end
 
--- Net Change Future Options Trade Message Fraction Pair
+-- ***********************************************************************
+-- Net Change Future Options Trade Message Fraction Pair: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_fraction_pair = {}
 
 -- Size: Net Change Future Options Trade Message Fraction Pair
@@ -24679,7 +25808,12 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_messag
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.net_change_future_options_trade_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- Future Options Trade Message
+-- ***********************************************************************
+-- Future Options Trade Message: Before the closing settlement prices are determined and transmitted
+-- for all OGB (Options on the 10-Year Canadian Government Bond Futures) and OBX (Options on the
+-- 3-Month Canadian Bankers' Acceptance Futures), most fields for each series will be blank/zero
+-- filled except for the Price field, which will contain the closing settlement price.
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_message = {}
 
 -- Size: Future Options Trade Message
@@ -24757,12 +25891,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.future_options_trade_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24771,7 +25905,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.future_options_trade_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Option Trade Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_message = {}
 
 -- Size: Option Trade Message
@@ -24849,12 +25985,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.option_trade_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24863,7 +25999,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.option_trade_message.dissect = functio
   end
 end
 
--- Message Body
+-- ***********************************************************************
+-- Message Body: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_body = {}
 
 -- Dispatch: Message Body
@@ -24925,7 +26063,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_body.dissect = function(buffer
   return offset
 end
 
--- Retransmitted Message
+-- ***********************************************************************
+-- Retransmitted Message: Retransmitted market data with its original message layout
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmitted_message = {}
 
 -- Calculate size of: Retransmitted Message
@@ -24962,15 +26102,15 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmitted_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.retransmitted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.retransmitted_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmitted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmitted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24979,7 +26119,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmitted_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Error Message
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_message = {}
 
 -- Size: Error Message
@@ -25009,12 +26151,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.error_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -25023,7 +26165,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.error_message.dissect = function(buffe
   end
 end
 
--- Retransmission End Message
+-- ***********************************************************************
+-- Retransmission End Message: Retransmission End
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmission_end_message = {}
 
 -- Display: Retransmission End Message
@@ -25040,7 +26184,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmission_end_message.dissect = f
   return offset
 end
 
--- Retransmission Begin Message
+-- ***********************************************************************
+-- Retransmission Begin Message: Retransmission Begin
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmission_begin_message = {}
 
 -- Display: Retransmission Begin Message
@@ -25057,7 +26203,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmission_begin_message.dissect =
   return offset
 end
 
--- Logout Acknowledgement Message
+-- ***********************************************************************
+-- Logout Acknowledgement Message: Logout Acknowledgement
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.logout_acknowledgement_message = {}
 
 -- Display: Logout Acknowledgement Message
@@ -25074,7 +26222,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.logout_acknowledgement_message.dissect
   return offset
 end
 
--- Login Acknowledgement Message
+-- ***********************************************************************
+-- Login Acknowledgement Message: Login Acknowledgement
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_acknowledgement_message = {}
 
 -- Display: Login Acknowledgement Message
@@ -25091,7 +26241,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_acknowledgement_message.dissect 
   return offset
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_message = {}
 
 -- Dispatch: Server Message
@@ -25114,7 +26266,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_message.dissect = function(buff
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmitted_message.dissect(buffer, offset, packet, parent)
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Standard Hsvf message header
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_header = {}
 
 -- Size: Message Header
@@ -25144,12 +26298,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.message_header, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -25158,7 +26312,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_header.dissect = function(buff
   end
 end
 
--- Server Sola Frame
+-- ***********************************************************************
+-- Server Sola Frame: One Hsvf record, from STX through ETX
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_sola_frame = {}
 
 -- Display: Server Sola Frame
@@ -25205,16 +26361,16 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_sola_frame.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.server_sola_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.server_sola_frame, buffer(offset, 0))
     local decoded, failure = pcall(tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_sola_frame.fields, bounded, offset, packet, parent, size_of_server_sola_frame)
     if not decoded then
       undecoded(failure, parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.undecoded, "Server Sola Frame does not decode within its "..size_of_server_sola_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Sola Frame reads "..(failure - offset).." of its "..size_of_server_sola_frame.." bytes")
     end
-    parent:set_len(size_of_server_sola_frame)
+    tree.set_len(parent, size_of_server_sola_frame)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_sola_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -25253,7 +26409,9 @@ local server_sola_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Hsvf Tcp stream sent by the exchange
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -25291,7 +26449,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_packet.dissect = function(buffe
   return index
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: Retransmission Request
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -25325,12 +26485,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.retransmission_request_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -25339,7 +26499,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.retransmission_request_message.dissect
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Logout
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.logout_message = {}
 
 -- Display: Logout Message
@@ -25356,7 +26518,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.logout_message.dissect = function(buff
   return offset
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: Login
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_message = {}
 
 -- Size: Login Message
@@ -25394,12 +26558,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.login_message, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -25408,7 +26572,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.login_message.dissect = function(buffe
   end
 end
 
--- Client Message Body
+-- ***********************************************************************
+-- Client Message Body: Branch
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_body = {}
 
 -- Dispatch: Client Message Body
@@ -25428,7 +26594,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_body.dissect = function
   return offset
 end
 
--- Client Message Header
+-- ***********************************************************************
+-- Client Message Header: Standard Hsvf message header
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_header = {}
 
 -- Size: Client Message Header
@@ -25458,12 +26626,12 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.client_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.client_message_header, buffer(offset, 0))
     local index = tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -25472,7 +26640,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_message_header.dissect = functi
   end
 end
 
--- Client Sola Frame
+-- ***********************************************************************
+-- Client Sola Frame: One Hsvf record, from STX through ETX
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_sola_frame = {}
 
 -- Display: Client Sola Frame
@@ -25519,16 +26689,16 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_sola_frame.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.client_sola_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.fields.client_sola_frame, buffer(offset, 0))
     local decoded, failure = pcall(tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_sola_frame.fields, bounded, offset, packet, parent, size_of_client_sola_frame)
     if not decoded then
       undecoded(failure, parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.undecoded, "Client Sola Frame does not decode within its "..size_of_client_sola_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Sola Frame reads "..(failure - offset).." of its "..size_of_client_sola_frame.." bytes")
     end
-    parent:set_len(size_of_client_sola_frame)
+    tree.set_len(parent, size_of_client_sola_frame)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_sola_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -25567,7 +26737,9 @@ local client_sola_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Hsvf Tcp stream sent by the participant
+
 tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -25706,12 +26878,12 @@ function omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.dissector(buffer, packet,
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2, buffer(), omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2, buffer(), omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.description, "("..buffer:len().." Bytes)")
     return tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2, buffer(), omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2, buffer(), omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.description, "("..buffer:len().." Bytes)")
   return tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_packet.dissect(buffer, packet, protocol)
 end
 

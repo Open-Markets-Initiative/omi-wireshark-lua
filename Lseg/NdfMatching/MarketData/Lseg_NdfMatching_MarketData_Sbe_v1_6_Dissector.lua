@@ -266,6 +266,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -282,7 +296,9 @@ end
 -- Lseg NdfMatching MarketData Sbe 1.6 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Aggressor Side
+
 lseg_ndfmatching_marketdata_sbe_v1_6.aggressor_side = {}
 
 -- Size: Aggressor Side
@@ -328,12 +344,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.aggressor_side.dissect = function(buffer, o
     display = "Aggressor Side: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.aggressor_side, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.aggressor_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.appl_id = {}
 
 -- Size: Appl Id
@@ -367,12 +385,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.appl_id.dissect = function(buffer, offset, 
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.appl_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.appl_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.appl_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Seq No
+
 lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no = {}
 
 -- Size: Appl Seq No
@@ -398,12 +418,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.dissect = function(buffer, offs
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.appl_seq_no, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.appl_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 lseg_ndfmatching_marketdata_sbe_v1_6.block_length = {}
 
 -- Size: Block Length
@@ -424,12 +446,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.block_length.dissect = function(buffer, off
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.block_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.block_length, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book Depth Price Threshold
+
 lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold = {}
 
 -- Size: Book Depth Price Threshold
@@ -466,12 +490,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.dissect = functi
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.book_depth_price_threshold, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.book_depth_price_threshold, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book State Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id = {}
 
 -- Size: Book State Id
@@ -497,12 +523,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.dissect = function(buffer, of
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.book_state_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.book_state_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Conflation Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id = {}
 
 -- Size: Conflation Id
@@ -523,12 +551,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.dissect = function(buffer, of
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.conflation_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.conflation_id, range, value, display)
 
   return offset + length, value
 end
 
--- Conflation Id Optional
+-- ***********************************************************************
+-- Conflation Id Optional: ConflationID
+
 lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional = {}
 
 -- Size: Conflation Id Optional
@@ -554,12 +584,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.dissect = function(b
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.conflation_id_optional, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.conflation_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Credit Code
+
 lseg_ndfmatching_marketdata_sbe_v1_6.credit_code = {}
 
 -- Size: Credit Code
@@ -598,12 +630,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.credit_code.dissect = function(buffer, offs
     display = "Credit Code: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.credit_code, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.credit_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Credit State Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id = {}
 
 -- Size: Credit State Id
@@ -629,12 +663,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.dissect = function(buffer, 
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.credit_state_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.credit_state_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency 1
+
 lseg_ndfmatching_marketdata_sbe_v1_6.currency_1 = {}
 
 -- Size: Currency 1
@@ -673,12 +709,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.currency_1.dissect = function(buffer, offse
     display = "Currency 1: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.currency_1, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.currency_1, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency 2
+
 lseg_ndfmatching_marketdata_sbe_v1_6.currency_2 = {}
 
 -- Size: Currency 2
@@ -717,12 +755,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.currency_2.dissect = function(buffer, offse
     display = "Currency 2: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.currency_2, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.currency_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Decryption Key Data
+
 lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_data = {}
 
 -- Display: Decryption Key Data
@@ -736,12 +776,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_data.dissect = function(buff
   local value = range:bytes():tohex(false, " ")
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_data.display(value, packet, parent, size)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.decryption_key_data, range, range:raw(), display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.decryption_key_data, range, range:raw(), display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Decryption Key Length
+
 lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length = {}
 
 -- Size: Decryption Key Length
@@ -762,12 +804,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.dissect = function(bu
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.decryption_key_length, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.decryption_key_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Depth Of Book
+
 lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book = {}
 
 -- Size: Depth Of Book
@@ -793,12 +837,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.dissect = function(buffer, of
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.depth_of_book, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.depth_of_book, range, value, display)
 
   return offset + length, value
 end
 
--- Encoding Type
+-- ***********************************************************************
+-- Encoding Type: Always Big Endian, represented by unicode char 0x5BE0
+
 lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type = {}
 
 -- Size: Encoding Type
@@ -823,12 +869,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.dissect = function(buffer, of
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encoding_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encoding_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Encrypted Payload Data
+
 lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_data = {}
 
 -- Display: Encrypted Payload Data
@@ -842,12 +890,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_data.dissect = function(b
   local value = range:bytes():tohex(false, " ")
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_data.display(value, packet, parent, size)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encrypted_payload_data, range, range:raw(), display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encrypted_payload_data, range, range:raw(), display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Encrypted Payload Length
+
 lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length = {}
 
 -- Size: Encrypted Payload Length
@@ -868,12 +918,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.dissect = function
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encrypted_payload_length, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encrypted_payload_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Encryption Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type = {}
 
 -- Size: Encryption Type
@@ -899,12 +951,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.dissect = function(buffer, 
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encryption_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encryption_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ex Destination
+
 lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination = {}
 
 -- Size: Ex Destination
@@ -933,12 +987,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.dissect = function(buffer, o
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.ex_destination, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.ex_destination, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fixing Date
+
 lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date = {}
 
 -- Size: Fixing Date
@@ -964,12 +1020,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.dissect = function(buffer, offs
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.fixing_date, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.fixing_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Flow
+
 lseg_ndfmatching_marketdata_sbe_v1_6.flow = {}
 
 -- Size: Flow
@@ -1013,12 +1071,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.flow.dissect = function(buffer, offset, pac
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.flow.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.flow, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.flow, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Iceberg Tip Delay Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_id = {}
 
 -- Size: Iceberg Tip Delay Id
@@ -1057,12 +1117,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_id.dissect = function(buf
     display = "Iceberg Tip Delay Id: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Keep Alive Interval
+
 lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval = {}
 
 -- Size: Keep Alive Interval
@@ -1083,12 +1145,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.dissect = function(buff
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.keep_alive_interval, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.keep_alive_interval, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Fragment
+
 lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment = {}
 
 -- Size: Last Fragment
@@ -1119,12 +1183,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.dissect = function(buffer, of
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_fragment, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_fragment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Rpt Requested
+
 lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested = {}
 
 -- Size: Last Rpt Requested
@@ -1155,12 +1221,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.dissect = function(buffe
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_rpt_requested, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_rpt_requested, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Seq No
+
 lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no = {}
 
 -- Size: Last Seq No
@@ -1181,12 +1249,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.dissect = function(buffer, offs
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_seq_no, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_id = {}
 
 -- Size: Leg Id
@@ -1217,12 +1287,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.dissect = function(buffer, offset, p
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Security Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id = {}
 
 -- Size: Leg Security Id
@@ -1261,12 +1333,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id.dissect = function(buffer, 
     display = "Leg Security Id: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_security_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Security Id Source
+
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id_source = {}
 
 -- Size: Leg Security Id Source
@@ -1309,12 +1383,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id_source.dissect = function(b
     display = "Leg Security Id Source: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_security_id_source, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_security_id_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Settl Date
+
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date = {}
 
 -- Size: Leg Settl Date
@@ -1340,12 +1416,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.dissect = function(buffer, o
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_settl_date, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_settl_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Settl Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_type = {}
 
 -- Size: Leg Settl Type
@@ -1384,12 +1462,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_type.dissect = function(buffer, o
     display = "Leg Settl Type: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_settl_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_settl_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lot Size
+
 lseg_ndfmatching_marketdata_sbe_v1_6.lot_size = {}
 
 -- Size: Lot Size
@@ -1426,12 +1506,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.dissect = function(buffer, offset,
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.lot_size, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Segment Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -1457,12 +1539,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.dissect = function(buffer
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Iceberg Order Tip Size
+
 lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size = {}
 
 -- Size: Max Iceberg Order Tip Size
@@ -1499,12 +1583,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.dissect = functi
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.max_iceberg_order_tip_size, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.max_iceberg_order_tip_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Replenish Delay
+
 lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay = {}
 
 -- Size: Max Replenish Delay
@@ -1530,12 +1616,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.dissect = function(buff
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.max_replenish_delay, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.max_replenish_delay, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maximum Value
+
 lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value = {}
 
 -- Size: Maximum Value
@@ -1572,12 +1660,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.dissect = function(buffer, of
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.maximum_value, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.maximum_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Calculation Period
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period = {}
 
 -- Size: Md Entry Calculation Period
@@ -1603,12 +1693,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.dissect = funct
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_calculation_period, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_calculation_period, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Closing Time
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_closing_time = {}
 
 -- Size: Md Entry Closing Time
@@ -1629,19 +1721,21 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_closing_time.dissect = function(bu
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Md Entry Closing Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_id = {}
 
 -- Size: Md Entry Id
@@ -1680,12 +1774,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_id.dissect = function(buffer, offs
     display = "Md Entry Id: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Position No
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no = {}
 
 -- Size: Md Entry Position No
@@ -1711,12 +1807,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.dissect = function(buf
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_position_no, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_position_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Px
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -1753,12 +1851,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.dissect = function(buffer, offs
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_px, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Size
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -1795,12 +1895,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.dissect = function(buffer, of
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Time
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_time = {}
 
 -- Size: Md Entry Time
@@ -1821,19 +1923,21 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_time.dissect = function(buffer, of
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Md Entry Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -1895,12 +1999,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type.dissect = function(buffer, of
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Type Optional
+-- ***********************************************************************
+-- Md Entry Type Optional: MDEntryType
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_optional = {}
 
 -- Size: Md Entry Type Optional
@@ -1970,12 +2076,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_optional.dissect = function(b
     display = "Md Entry Type Optional: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_optional, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Halt Reason
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason = {}
 
 -- Size: Md Halt Reason
@@ -2027,12 +2135,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.dissect = function(buffer, o
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_halt_reason, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_halt_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Instance Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id = {}
 
 -- Size: Md Instance Id
@@ -2053,12 +2163,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.dissect = function(buffer, o
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_instance_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_instance_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Partition Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id = {}
 
 -- Size: Md Partition Id
@@ -2079,12 +2191,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.dissect = function(buffer, 
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_partition_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_partition_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Price Level
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level = {}
 
 -- Size: Md Price Level
@@ -2110,12 +2224,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.dissect = function(buffer, o
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_price_level, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_price_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Primary Port
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port = {}
 
 -- Size: Md Primary Port
@@ -2141,12 +2257,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.dissect = function(buffer, 
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_primary_port, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_primary_port, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Req Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_req_id = {}
 
 -- Size: Md Req Id
@@ -2180,12 +2298,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_req_id.dissect = function(buffer, offset
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_req_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_req_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Req Rej Reason Data
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_data = {}
 
 -- Display: Md Req Rej Reason Data
@@ -2199,12 +2319,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_data.dissect = function(b
   local value = range:string(ENC_UTF_8)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_data.display(value, packet, parent, size)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_req_rej_reason_data, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_req_rej_reason_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Md Req Rej Reason Length
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length = {}
 
 -- Size: Md Req Rej Reason Length
@@ -2225,12 +2347,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.dissect = function
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_req_rej_reason_length, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_req_rej_reason_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Secondary Port
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port = {}
 
 -- Size: Md Secondary Port
@@ -2256,12 +2380,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.dissect = function(buffer
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_secondary_port, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_secondary_port, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Security Trading Status
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status = {}
 
 -- Size: Md Security Trading Status
@@ -2291,12 +2417,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.dissect = functi
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_security_trading_status, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_security_trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Md Security Trading Status Optional
+-- ***********************************************************************
+-- Md Security Trading Status Optional: MDSecurityTradingStatus
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional = {}
 
 -- Size: Md Security Trading Status Optional
@@ -2339,12 +2467,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.dissect
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_security_trading_status_optional, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_security_trading_status_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Sub Book Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type = {}
 
 -- Size: Md Sub Book Type
@@ -2369,12 +2499,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.dissect = function(buffer,
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_sub_book_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_sub_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Md Sub Book Type Optional
+-- ***********************************************************************
+-- Md Sub Book Type Optional: MDSubBookType
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional = {}
 
 -- Size: Md Sub Book Type Optional
@@ -2402,12 +2534,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.dissect = functio
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_sub_book_type_optional, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_sub_book_type_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Update Action
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_update_action = {}
 
 -- Size: Md Update Action
@@ -2448,12 +2582,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_update_action.dissect = function(buffer,
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_update_action, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_update_action, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Event Source
+
 lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source = {}
 
 -- Size: Message Event Source
@@ -2490,12 +2626,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.dissect = function(buf
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message_event_source, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message_event_source, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total message length
+
 lseg_ndfmatching_marketdata_sbe_v1_6.message_length = {}
 
 -- Size: Message Length
@@ -2516,12 +2654,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message_length.dissect = function(buffer, o
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.message_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.message_type = {}
 
 -- Size: Message Type
@@ -2586,12 +2726,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message_type.dissect = function(buffer, off
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Iceberg Order Tip Size
+
 lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size = {}
 
 -- Size: Min Iceberg Order Tip Size
@@ -2628,12 +2770,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.dissect = functi
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.min_iceberg_order_tip_size, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.min_iceberg_order_tip_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Qty
+
 lseg_ndfmatching_marketdata_sbe_v1_6.min_qty = {}
 
 -- Size: Min Qty
@@ -2670,12 +2814,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.dissect = function(buffer, offset, 
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.min_qty, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Replenish Delay
+
 lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay = {}
 
 -- Size: Min Replenish Delay
@@ -2701,12 +2847,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.dissect = function(buff
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.min_replenish_delay, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.min_replenish_delay, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Quote Life
+
 lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life = {}
 
 -- Size: Minimum Quote Life
@@ -2732,12 +2880,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.dissect = function(buffe
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.minimum_quote_life, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.minimum_quote_life, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Value
+
 lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value = {}
 
 -- Size: Minimum Value
@@ -2774,12 +2924,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.dissect = function(buffer, of
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.minimum_value, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.minimum_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Password
+
 lseg_ndfmatching_marketdata_sbe_v1_6.new_password = {}
 
 -- Size: New Password
@@ -2818,12 +2970,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.new_password.dissect = function(buffer, off
     display = "New Password: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.new_password, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.new_password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Next Seq No
+
 lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no = {}
 
 -- Size: Next Seq No
@@ -2844,12 +2998,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.dissect = function(buffer, offs
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.next_seq_no, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.next_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nonce
+
 lseg_ndfmatching_marketdata_sbe_v1_6.nonce = {}
 
 -- Size: Nonce
@@ -2870,12 +3026,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.nonce.dissect = function(buffer, offset, pa
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.nonce.parse(range):tohex(false, " ")
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.nonce.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.nonce, range, range:raw(), display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.nonce, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num Groups
+
 lseg_ndfmatching_marketdata_sbe_v1_6.num_groups = {}
 
 -- Size: Num Groups
@@ -2896,12 +3054,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.dissect = function(buffer, offse
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_groups, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_groups, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group = {}
 
 -- Size: Num In Group
@@ -2922,12 +3082,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.dissect = function(buffer, off
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num Var Data Fields
+
 lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields = {}
 
 -- Size: Num Var Data Fields
@@ -2948,12 +3110,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.dissect = function(buff
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_var_data_fields, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_var_data_fields, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Orders
+
 lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders = {}
 
 -- Size: Number Of Orders
@@ -2979,12 +3143,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.dissect = function(buffer,
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.number_of_orders, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.number_of_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord P Fill
+
 lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill = {}
 
 -- Size: Ord P Fill
@@ -3015,12 +3181,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.dissect = function(buffer, offse
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.ord_p_fill, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.ord_p_fill, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.party_id = {}
 
 -- Size: Party Id
@@ -3059,12 +3227,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.party_id.dissect = function(buffer, offset,
     display = "Party Id: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Source
+
 lseg_ndfmatching_marketdata_sbe_v1_6.party_id_source = {}
 
 -- Size: Party Id Source
@@ -3107,12 +3277,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.party_id_source.dissect = function(buffer, 
     display = "Party Id Source: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_id_source, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_id_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Role
+
 lseg_ndfmatching_marketdata_sbe_v1_6.party_role = {}
 
 -- Size: Party Role
@@ -3140,12 +3312,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.party_role.dissect = function(buffer, offse
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.party_role.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.party_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_role, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_role, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Password
+
 lseg_ndfmatching_marketdata_sbe_v1_6.password = {}
 
 -- Size: Password
@@ -3184,12 +3358,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.password.dissect = function(buffer, offset,
     display = "Password: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.password, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rate Precision
+
 lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision = {}
 
 -- Size: Rate Precision
@@ -3215,12 +3391,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.dissect = function(buffer, o
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reason Data
+
 lseg_ndfmatching_marketdata_sbe_v1_6.reason_data = {}
 
 -- Display: Reason Data
@@ -3234,12 +3412,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.reason_data.dissect = function(buffer, offs
   local value = range:string(ENC_UTF_8)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.reason_data.display(value, packet, parent, size)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason_data, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Reason Length
+
 lseg_ndfmatching_marketdata_sbe_v1_6.reason_length = {}
 
 -- Size: Reason Length
@@ -3260,12 +3440,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.dissect = function(buffer, of
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason_length, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reject Code
+
 lseg_ndfmatching_marketdata_sbe_v1_6.reject_code = {}
 
 -- Size: Reject Code
@@ -3321,12 +3503,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.reject_code.dissect = function(buffer, offs
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reject_code, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reject_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Right Dps
+
 lseg_ndfmatching_marketdata_sbe_v1_6.right_dps = {}
 
 -- Size: Right Dps
@@ -3352,12 +3536,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.dissect = function(buffer, offset
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.right_dps, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.right_dps, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Specific to the XML schema file
+
 lseg_ndfmatching_marketdata_sbe_v1_6.schema_id = {}
 
 -- Size: Schema Id
@@ -3382,12 +3568,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.dissect = function(buffer, offset
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.schema_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Screened Md Request Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type = {}
 
 -- Size: Screened Md Request Type
@@ -3421,12 +3609,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.dissect = function
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.screened_md_request_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.screened_md_request_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Screened Md Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type = {}
 
 -- Size: Screened Md Type
@@ -3460,12 +3650,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.dissect = function(buffer,
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.screened_md_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.screened_md_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Alt Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id = {}
 
 -- Size: Security Alt Id
@@ -3504,12 +3696,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id.dissect = function(buffer, 
     display = "Security Alt Id: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_alt_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_alt_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Alt Id Source
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id_source = {}
 
 -- Size: Security Alt Id Source
@@ -3555,12 +3749,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id_source.dissect = function(b
     display = "Security Alt Id Source: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_alt_id_source, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_alt_id_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_id = {}
 
 -- Size: Security Id
@@ -3594,12 +3790,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_id.dissect = function(buffer, offs
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Optional
+-- ***********************************************************************
+-- Security Id Optional: SecurityID
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_id_optional = {}
 
 -- Size: Security Id Optional
@@ -3638,12 +3836,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_id_optional.dissect = function(buf
     display = "Security Id Optional: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_id_optional, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Reject Reason
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_reject_reason = {}
 
 -- Size: Security Reject Reason
@@ -3698,12 +3898,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_reject_reason.dissect = function(b
     display = "Security Reject Reason: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_reject_reason, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Req Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_req_id = {}
 
 -- Size: Security Req Id
@@ -3737,12 +3939,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_req_id.dissect = function(buffer, 
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_req_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_req_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Request Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_request_type = {}
 
 -- Size: Security Request Type
@@ -3777,12 +3981,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_request_type.dissect = function(bu
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_request_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_request_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Response Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_response_type = {}
 
 -- Size: Security Response Type
@@ -3834,12 +4040,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_response_type.dissect = function(b
     display = "Security Response Type: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_response_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_response_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Status
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_status = {}
 
 -- Size: Security Status
@@ -3891,12 +4099,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_status.dissect = function(buffer, 
     display = "Security Status: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_status, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_type = {}
 
 -- Size: Security Type
@@ -3935,12 +4145,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_type.dissect = function(buffer, of
     display = "Security Type: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Id
+
 lseg_ndfmatching_marketdata_sbe_v1_6.session_id = {}
 
 -- Size: Session Id
@@ -3974,12 +4186,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.session_id.dissect = function(buffer, offse
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.session_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Date
+
 lseg_ndfmatching_marketdata_sbe_v1_6.settl_date = {}
 
 -- Size: Settl Date
@@ -4005,12 +4219,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.dissect = function(buffer, offse
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.settl_date, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.settl_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.settl_type = {}
 
 -- Size: Settl Type
@@ -4049,12 +4265,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.settl_type.dissect = function(buffer, offse
     display = "Settl Type: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.settl_type, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.settl_type, range, value, display)
 
   return offset + length, value
 end
 
--- Subscription Request Type Subscription Request Type Enum
+-- ***********************************************************************
+-- Subscription Request Type Subscription Request Type Enum: SubscriptionRequestType
+
 lseg_ndfmatching_marketdata_sbe_v1_6.subscription_request_type_subscription_request_type_enum = {}
 
 -- Size: Subscription Request Type Subscription Request Type Enum
@@ -4095,12 +4313,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.subscription_request_type_subscription_requ
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.subscription_request_type_subscription_request_type_enum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.subscription_request_type_subscription_request_type_enum, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.subscription_request_type_subscription_request_type_enum, range, value, display)
 
   return offset + length, value
 end
 
--- Subscription Request Type Subscription Request Type Enum Sec Def
+-- ***********************************************************************
+-- Subscription Request Type Subscription Request Type Enum Sec Def: SubscriptionRequestType
+
 lseg_ndfmatching_marketdata_sbe_v1_6.subscription_request_type_subscription_request_type_enum_sec_def = {}
 
 -- Size: Subscription Request Type Subscription Request Type Enum Sec Def
@@ -4141,12 +4361,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.subscription_request_type_subscription_requ
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.subscription_request_type_subscription_request_type_enum_sec_def.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.subscription_request_type_subscription_request_type_enum_sec_def, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.subscription_request_type_subscription_request_type_enum_sec_def, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 lseg_ndfmatching_marketdata_sbe_v1_6.symbol = {}
 
 -- Size: Symbol
@@ -4185,12 +4407,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.symbol.dissect = function(buffer, offset, p
     display = "Symbol: No Value"
   end
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.symbol, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Identifier of the message type
+
 lseg_ndfmatching_marketdata_sbe_v1_6.template_id = {}
 
 -- Size: Template Id
@@ -4231,12 +4455,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.template_id.dissect = function(buffer, offs
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.template_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.template_id, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Termination Code
+
 lseg_ndfmatching_marketdata_sbe_v1_6.termination_code = {}
 
 -- Size: Termination Code
@@ -4280,12 +4506,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.termination_code.dissect = function(buffer,
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.termination_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.termination_code, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.termination_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timed Order Max Duration
+
 lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration = {}
 
 -- Size: Timed Order Max Duration
@@ -4311,12 +4539,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.dissect = function
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.timed_order_max_duration, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.timed_order_max_duration, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timed Order Min Duration
+
 lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration = {}
 
 -- Size: Timed Order Min Duration
@@ -4342,12 +4572,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.dissect = function
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.timed_order_min_duration, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.timed_order_min_duration, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 lseg_ndfmatching_marketdata_sbe_v1_6.timestamp = {}
 
 -- Size: Timestamp
@@ -4368,12 +4600,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.timestamp.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 lseg_ndfmatching_marketdata_sbe_v1_6.transact_time = {}
 
 -- Size: Transact Time
@@ -4394,12 +4628,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.transact_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- User Name
+
 lseg_ndfmatching_marketdata_sbe_v1_6.user_name = {}
 
 -- Size: User Name
@@ -4433,12 +4669,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.user_name.dissect = function(buffer, offset
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.user_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.user_name, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.user_name, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: References the schema version
+
 lseg_ndfmatching_marketdata_sbe_v1_6.version = {}
 
 -- Size: Version
@@ -4463,7 +4701,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.version.dissect = function(buffer, offset, 
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.version.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.version, range, value, display)
+  tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -4473,7 +4711,9 @@ end
 -- Dissect Lseg NdfMatching MarketData Sbe 1.6
 -----------------------------------------------------------------------
 
--- Encrypted Payload
+-- ***********************************************************************
+-- Encrypted Payload: EncryptedPayload data struct
+
 lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload = {}
 
 -- Calculate size of: Encrypted Payload
@@ -4523,12 +4763,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encrypted_payload, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encrypted_payload, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4537,7 +4777,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Encrypted Wrap Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_wrap_message = {}
 
 -- Calculate size of: Encrypted Wrap Message
@@ -4583,12 +4825,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_wrap_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encrypted_wrap_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encrypted_wrap_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_wrap_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_wrap_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4597,7 +4839,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_wrap_message.dissect = function(b
   end
 end
 
--- Decryption Key
+-- ***********************************************************************
+-- Decryption Key: DecryptionKey data struct
+
 lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key = {}
 
 -- Calculate size of: Decryption Key
@@ -4647,12 +4891,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.decryption_key, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.decryption_key, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4661,7 +4905,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- End Of Conflation Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.end_of_conflation_message = {}
 
 -- Calculate size of: End Of Conflation Message
@@ -4697,12 +4943,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.end_of_conflation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.end_of_conflation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.end_of_conflation_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.end_of_conflation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.end_of_conflation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4711,7 +4957,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.end_of_conflation_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Security Status Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_status_message = {}
 
 -- Size: Security Status Message
@@ -4761,12 +5009,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_status_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4775,7 +5023,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_status_message.dissect = function(
   end
 end
 
--- Market Data Incremental Refresh Message Parties Group
+-- ***********************************************************************
+-- Market Data Incremental Refresh Message Parties Group: Parties
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group = {}
 
 -- Size: Market Data Incremental Refresh Message Parties Group
@@ -4795,8 +5045,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_par
 
   -- Implicit Market Data Incremental Refresh Message Parties Group Index
   if market_data_incremental_refresh_message_parties_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_group_index, market_data_incremental_refresh_message_parties_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_group_index, market_data_incremental_refresh_message_parties_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Party Id: string8
@@ -4815,12 +5065,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.dissect = function(buffer, offset, packet, parent, market_data_incremental_refresh_message_parties_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.fields(buffer, offset, packet, parent, market_data_incremental_refresh_message_parties_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4829,7 +5079,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_par
   end
 end
 
+-- ***********************************************************************
 -- Group Size Encoding
+
 lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding = {}
 
 -- Size: Group Size Encoding
@@ -4867,12 +5119,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.group_size_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.group_size_encoding, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4881,7 +5133,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.dissect = function(buff
   end
 end
 
--- Market Data Incremental Refresh Message Parties Groups
+-- ***********************************************************************
+-- Market Data Incremental Refresh Message Parties Groups: Parties Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups = {}
 
 -- Calculate size of: Market Data Incremental Refresh Message Parties Groups
@@ -4924,12 +5178,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4938,7 +5192,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_par
   end
 end
 
--- Market Data Incremental Refresh Message M D Inc Grp Group
+-- ***********************************************************************
+-- Market Data Incremental Refresh Message M D Inc Grp Group: MDIncGrp
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group = {}
 
 -- Calculate size of: Market Data Incremental Refresh Message M D Inc Grp Group
@@ -4995,8 +5251,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d
 
   -- Implicit Market Data Incremental Refresh Message M D Inc Grp Group Index
   if market_data_incremental_refresh_message_m_d_inc_grp_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_group_index, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_group_index, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Update Action: updateActionEnum
@@ -5060,12 +5316,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.dissect = function(buffer, offset, packet, parent, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.fields(buffer, offset, packet, parent, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5074,7 +5330,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d
   end
 end
 
--- Market Data Incremental Refresh Message M D Inc Grp Groups
+-- ***********************************************************************
+-- Market Data Incremental Refresh Message M D Inc Grp Groups: MDIncGrp Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups = {}
 
 -- Calculate size of: Market Data Incremental Refresh Message M D Inc Grp Groups
@@ -5118,12 +5376,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5132,7 +5390,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d
   end
 end
 
+-- ***********************************************************************
 -- Market Data Incremental Refresh Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message = {}
 
 -- Calculate size of: Market Data Incremental Refresh Message
@@ -5188,12 +5448,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5202,7 +5462,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message.dis
   end
 end
 
--- Market Data Snapshot Full Refresh Message Parties Group
+-- ***********************************************************************
+-- Market Data Snapshot Full Refresh Message Parties Group: Parties
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group = {}
 
 -- Size: Market Data Snapshot Full Refresh Message Parties Group
@@ -5222,8 +5484,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_p
 
   -- Implicit Market Data Snapshot Full Refresh Message Parties Group Index
   if market_data_snapshot_full_refresh_message_parties_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_group_index, market_data_snapshot_full_refresh_message_parties_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_group_index, market_data_snapshot_full_refresh_message_parties_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Party Id: string8
@@ -5242,12 +5504,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.dissect = function(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_parties_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.fields(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_parties_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5256,7 +5518,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_p
   end
 end
 
--- Market Data Snapshot Full Refresh Message Parties Groups
+-- ***********************************************************************
+-- Market Data Snapshot Full Refresh Message Parties Groups: Parties Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups = {}
 
 -- Calculate size of: Market Data Snapshot Full Refresh Message Parties Groups
@@ -5299,12 +5563,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5313,7 +5577,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_p
   end
 end
 
--- Market Data Snapshot Full Refresh Message M D Entries Group
+-- ***********************************************************************
+-- Market Data Snapshot Full Refresh Message M D Entries Group: MDEntries
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group = {}
 
 -- Calculate size of: Market Data Snapshot Full Refresh Message M D Entries Group
@@ -5364,8 +5630,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m
 
   -- Implicit Market Data Snapshot Full Refresh Message M D Entries Group Index
   if market_data_snapshot_full_refresh_message_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_group_index, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_group_index, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: entryTypeEnum
@@ -5420,12 +5686,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.dissect = function(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.fields(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5434,7 +5700,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m
   end
 end
 
--- Market Data Snapshot Full Refresh Message M D Entries Groups
+-- ***********************************************************************
+-- Market Data Snapshot Full Refresh Message M D Entries Groups: MDEntries Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups = {}
 
 -- Calculate size of: Market Data Snapshot Full Refresh Message M D Entries Groups
@@ -5478,12 +5746,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5492,7 +5760,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m
   end
 end
 
+-- ***********************************************************************
 -- Market Data Snapshot Full Refresh Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message = {}
 
 -- Calculate size of: Market Data Snapshot Full Refresh Message
@@ -5578,12 +5848,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5592,7 +5862,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message.d
   end
 end
 
--- Security Definition Message Iceberg Tip Delay Grp Group
+-- ***********************************************************************
+-- Security Definition Message Iceberg Tip Delay Grp Group: IcebergTipDelayGrp
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group = {}
 
 -- Size: Security Definition Message Iceberg Tip Delay Grp Group
@@ -5612,8 +5884,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_del
 
   -- Implicit Security Definition Message Iceberg Tip Delay Grp Group Index
   if security_definition_message_iceberg_tip_delay_grp_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_group_index, security_definition_message_iceberg_tip_delay_grp_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_group_index, security_definition_message_iceberg_tip_delay_grp_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Iceberg Tip Delay Id: string10
@@ -5632,12 +5904,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.dissect = function(buffer, offset, packet, parent, security_definition_message_iceberg_tip_delay_grp_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.fields(buffer, offset, packet, parent, security_definition_message_iceberg_tip_delay_grp_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5646,7 +5918,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_del
   end
 end
 
--- Security Definition Message Iceberg Tip Delay Grp Groups
+-- ***********************************************************************
+-- Security Definition Message Iceberg Tip Delay Grp Groups: IcebergTipDelayGrp Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups = {}
 
 -- Calculate size of: Security Definition Message Iceberg Tip Delay Grp Groups
@@ -5689,12 +5963,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5703,7 +5977,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_del
   end
 end
 
--- Security Definition Message Legs Grp Group
+-- ***********************************************************************
+-- Security Definition Message Legs Grp Group: LegsGrp
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group = {}
 
 -- Size: Security Definition Message Legs Grp Group
@@ -5725,8 +6001,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.
 
   -- Implicit Security Definition Message Legs Grp Group Index
   if security_definition_message_legs_grp_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_group_index, security_definition_message_legs_grp_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_group_index, security_definition_message_legs_grp_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Id: legIDEnum
@@ -5751,12 +6027,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.dissect = function(buffer, offset, packet, parent, security_definition_message_legs_grp_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.fields(buffer, offset, packet, parent, security_definition_message_legs_grp_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5765,7 +6041,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.
   end
 end
 
--- Security Definition Message Legs Grp Groups
+-- ***********************************************************************
+-- Security Definition Message Legs Grp Groups: LegsGrp Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups = {}
 
 -- Calculate size of: Security Definition Message Legs Grp Groups
@@ -5808,12 +6086,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5822,7 +6100,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups
   end
 end
 
--- Security Definition Message Sec Alt I D Grp Group
+-- ***********************************************************************
+-- Security Definition Message Sec Alt I D Grp Group: SecAltIDGrp
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group = {}
 
 -- Size: Security Definition Message Sec Alt I D Grp Group
@@ -5841,8 +6121,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp
 
   -- Implicit Security Definition Message Sec Alt I D Grp Group Index
   if security_definition_message_sec_alt_i_d_grp_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_group_index, security_definition_message_sec_alt_i_d_grp_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_group_index, security_definition_message_sec_alt_i_d_grp_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Alt Id: ISIN
@@ -5858,12 +6138,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.dissect = function(buffer, offset, packet, parent, security_definition_message_sec_alt_i_d_grp_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.fields(buffer, offset, packet, parent, security_definition_message_sec_alt_i_d_grp_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5872,7 +6152,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp
   end
 end
 
--- Security Definition Message Sec Alt I D Grp Groups
+-- ***********************************************************************
+-- Security Definition Message Sec Alt I D Grp Groups: SecAltIDGrp Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups = {}
 
 -- Calculate size of: Security Definition Message Sec Alt I D Grp Groups
@@ -5915,12 +6197,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5929,7 +6211,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp
   end
 end
 
--- Security Definition Message Rate Precision Grp Group
+-- ***********************************************************************
+-- Security Definition Message Rate Precision Grp Group: RatePrecisionGrp
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group = {}
 
 -- Size: Security Definition Message Rate Precision Grp Group
@@ -5950,8 +6234,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_
 
   -- Implicit Security Definition Message Rate Precision Grp Group Index
   if security_definition_message_rate_precision_grp_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_group_index, security_definition_message_rate_precision_grp_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_group_index, security_definition_message_rate_precision_grp_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Minimum Value: decimalEncoding
@@ -5973,12 +6257,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.dissect = function(buffer, offset, packet, parent, security_definition_message_rate_precision_grp_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.fields(buffer, offset, packet, parent, security_definition_message_rate_precision_grp_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5987,7 +6271,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_
   end
 end
 
--- Security Definition Message Rate Precision Grp Groups
+-- ***********************************************************************
+-- Security Definition Message Rate Precision Grp Groups: RatePrecisionGrp Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups = {}
 
 -- Calculate size of: Security Definition Message Rate Precision Grp Groups
@@ -6030,12 +6316,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6044,7 +6330,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_
   end
 end
 
+-- ***********************************************************************
 -- Security Definition Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message = {}
 
 -- Calculate size of: Security Definition Message
@@ -6225,12 +6513,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6239,7 +6527,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message.dissect = funct
   end
 end
 
--- Md Req Rej Reason
+-- ***********************************************************************
+-- Md Req Rej Reason: MDReqRejReason data struct
+
 lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason = {}
 
 -- Calculate size of: Md Req Rej Reason
@@ -6296,12 +6586,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_req_rej_reason, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_req_rej_reason, buffer(offset, 0))
     local index, value = lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6310,7 +6600,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Market Data Request Rejection Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_rejection_message = {}
 
 -- Calculate size of: Market Data Request Rejection Message
@@ -6346,12 +6638,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_rejection_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_rejection_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_rejection_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_rejection_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_rejection_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6360,7 +6652,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_rejection_message.disse
   end
 end
 
--- Market Data Request Message Related Sym Grp Group
+-- ***********************************************************************
+-- Market Data Request Message Related Sym Grp Group: RelatedSymGrp
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group = {}
 
 -- Size: Market Data Request Message Related Sym Grp Group
@@ -6379,8 +6673,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp
 
   -- Implicit Market Data Request Message Related Sym Grp Group Index
   if market_data_request_message_related_sym_grp_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_group_index, market_data_request_message_related_sym_grp_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_group_index, market_data_request_message_related_sym_grp_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id Optional: string10
@@ -6396,12 +6690,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.dissect = function(buffer, offset, packet, parent, market_data_request_message_related_sym_grp_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.fields(buffer, offset, packet, parent, market_data_request_message_related_sym_grp_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6410,7 +6704,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp
   end
 end
 
--- Market Data Request Message Related Sym Grp Groups
+-- ***********************************************************************
+-- Market Data Request Message Related Sym Grp Groups: RelatedSymGrp Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups = {}
 
 -- Calculate size of: Market Data Request Message Related Sym Grp Groups
@@ -6453,12 +6749,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6467,7 +6763,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp
   end
 end
 
--- Market Data Request Message M D Entry Type Grp Group
+-- ***********************************************************************
+-- Market Data Request Message M D Entry Type Grp Group: MDEntryTypeGrp
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group = {}
 
 -- Size: Market Data Request Message M D Entry Type Grp Group
@@ -6485,8 +6783,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_
 
   -- Implicit Market Data Request Message M D Entry Type Grp Group Index
   if market_data_request_message_m_d_entry_type_grp_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_group_index, market_data_request_message_m_d_entry_type_grp_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_group_index, market_data_request_message_m_d_entry_type_grp_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type Optional: entryTypeEnum
@@ -6499,12 +6797,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.dissect = function(buffer, offset, packet, parent, market_data_request_message_m_d_entry_type_grp_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_group, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.fields(buffer, offset, packet, parent, market_data_request_message_m_d_entry_type_grp_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6513,7 +6811,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_
   end
 end
 
--- Market Data Request Message M D Entry Type Grp Groups
+-- ***********************************************************************
+-- Market Data Request Message M D Entry Type Grp Groups: MDEntryTypeGrp Block
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups = {}
 
 -- Calculate size of: Market Data Request Message M D Entry Type Grp Groups
@@ -6556,12 +6856,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_groups, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6570,7 +6870,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_
   end
 end
 
+-- ***********************************************************************
 -- Market Data Request Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message = {}
 
 -- Calculate size of: Market Data Request Message
@@ -6616,12 +6918,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6630,7 +6932,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Security Definition Request Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_request_message = {}
 
 -- Size: Security Definition Request Message
@@ -6664,12 +6968,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_request_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6678,7 +6982,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_request_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Finished Sending Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.finished_sending_message = {}
 
 -- Size: Finished Sending Message
@@ -6712,12 +7018,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.finished_sending_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.finished_sending_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.finished_sending_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.finished_sending_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.finished_sending_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6726,7 +7032,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.finished_sending_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Context Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.context_message = {}
 
 -- Size: Context Message
@@ -6760,12 +7068,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.context_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.context_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.context_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.context_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.context_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6774,7 +7082,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.context_message.dissect = function(buffer, 
   end
 end
 
--- Classification
+-- ***********************************************************************
+-- Classification: TopicMessage
+
 lseg_ndfmatching_marketdata_sbe_v1_6.classification = {}
 
 -- Size: Classification
@@ -6804,12 +7114,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.classification.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.classification, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.classification, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.classification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.classification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6818,7 +7128,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.classification.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Topic Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.topic_message = {}
 
 -- Size: Topic Message
@@ -6856,12 +7168,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.topic_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.topic_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.topic_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.topic_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.topic_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6870,7 +7182,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.topic_message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -6896,12 +7210,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.heartbeat_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6910,7 +7224,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.heartbeat_message.dissect = function(buffer
   end
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason data struct
+
 lseg_ndfmatching_marketdata_sbe_v1_6.reason = {}
 
 -- Calculate size of: Reason
@@ -6967,12 +7283,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.reason.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason, buffer(offset, 0))
     local index, value = lseg_ndfmatching_marketdata_sbe_v1_6.reason.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.reason.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6981,7 +7297,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.reason.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- Terminate Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.terminate_message = {}
 
 -- Calculate size of: Terminate Message
@@ -7027,12 +7345,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.terminate_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.terminate_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.terminate_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.terminate_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.terminate_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7041,7 +7359,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.terminate_message.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Session Reject Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.session_reject_message = {}
 
 -- Calculate size of: Session Reject Message
@@ -7092,12 +7412,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.session_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.session_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.session_reject_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.session_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.session_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7106,7 +7426,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.session_reject_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Establish Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.establish_message = {}
 
 -- Size: Establish Message
@@ -7144,12 +7466,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.establish_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.establish_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.establish_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.establish_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.establish_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7158,7 +7480,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.establish_message.dissect = function(buffer
   end
 end
 
--- Credentials
+-- ***********************************************************************
+-- Credentials: NegotiateMessage
+
 lseg_ndfmatching_marketdata_sbe_v1_6.credentials = {}
 
 -- Size: Credentials
@@ -7192,12 +7516,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.credentials.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.credentials, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.credentials, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.credentials.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.credentials.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7206,7 +7530,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.credentials.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Negotiate Message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.negotiate_message = {}
 
 -- Size: Negotiate Message
@@ -7248,12 +7574,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.negotiate_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.negotiate_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.negotiate_message, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.negotiate_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.negotiate_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7262,7 +7588,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.negotiate_message.dissect = function(buffer
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Sbe message body
+
 lseg_ndfmatching_marketdata_sbe_v1_6.payload = {}
 
 -- Dispatch: Payload
@@ -7296,7 +7624,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Sbe Header
+-- ***********************************************************************
+-- Sbe Header: Simple Binary Encoding Header
+
 lseg_ndfmatching_marketdata_sbe_v1_6.sbe_header = {}
 
 -- Size: Sbe Header
@@ -7342,12 +7672,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sbe_header, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7356,7 +7686,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.sbe_header.dissect = function(buffer, offse
   end
 end
 
--- Sof Header
+-- ***********************************************************************
+-- Sof Header: Simple Open Framing Header
+
 lseg_ndfmatching_marketdata_sbe_v1_6.sof_header = {}
 
 -- Size: Sof Header
@@ -7386,12 +7718,12 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.sof_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sof_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sof_header, buffer(offset, 0))
     local index = lseg_ndfmatching_marketdata_sbe_v1_6.sof_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.sof_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7400,7 +7732,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.sof_header.dissect = function(buffer, offse
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: One Simple Open Framing Header framed Sbe message
+
 lseg_ndfmatching_marketdata_sbe_v1_6.message = {}
 
 -- Display: Message
@@ -7436,16 +7770,16 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_ndfmatching_marketdata_sbe_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7461,7 +7795,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message.dissect = function(buffer, offset, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Lseg NDF Matching Sbe Udp Packet
+
 lseg_ndfmatching_marketdata_sbe_v1_6.packet = {}
 
 -- Verify required size of Udp packet
@@ -7524,7 +7860,7 @@ function omi_lseg_ndfmatching_marketdata_sbe_v1_6.dissector(buffer, packet, pare
   packet.cols.protocol = omi_lseg_ndfmatching_marketdata_sbe_v1_6.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6, buffer(), omi_lseg_ndfmatching_marketdata_sbe_v1_6.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6, buffer(), omi_lseg_ndfmatching_marketdata_sbe_v1_6.description, "("..buffer:len().." Bytes)")
   return lseg_ndfmatching_marketdata_sbe_v1_6.packet.dissect(buffer, packet, protocol)
 end
 

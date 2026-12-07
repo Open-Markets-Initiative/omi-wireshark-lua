@@ -132,6 +132,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -158,7 +172,9 @@ end
 -- Gpw BondSpot OrderBook Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- Action Type
+-- ***********************************************************************
+-- Action Type: This field identifies the type of operation on order book
+
 gpw_bondspot_orderbook_xdp_v6_8.action_type = {}
 
 -- Size: Action Type
@@ -187,12 +203,14 @@ gpw_bondspot_orderbook_xdp_v6_8.action_type.dissect = function(buffer, offset, p
   local value = gpw_bondspot_orderbook_xdp_v6_8.action_type.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.action_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.action_type, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.action_type, range, value, display)
 
   return offset + length, value
 end
 
--- Aggregated Volume
+-- ***********************************************************************
+-- Aggregated Volume: Total quantity of orders at the given price level BondSpot: Not applicable
+
 gpw_bondspot_orderbook_xdp_v6_8.aggregated_volume = {}
 
 -- Size: Aggregated Volume
@@ -213,12 +231,15 @@ gpw_bondspot_orderbook_xdp_v6_8.aggregated_volume.dissect = function(buffer, off
   local value = gpw_bondspot_orderbook_xdp_v6_8.aggregated_volume.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.aggregated_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.aggregated_volume, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.aggregated_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
+-- is ZliB compressed
+
 gpw_bondspot_orderbook_xdp_v6_8.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -247,12 +268,14 @@ gpw_bondspot_orderbook_xdp_v6_8.delivery_flag.dissect = function(buffer, offset,
   local value = gpw_bondspot_orderbook_xdp_v6_8.delivery_flag.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Link Id
+-- ***********************************************************************
+-- Link Id: Not used
+
 gpw_bondspot_orderbook_xdp_v6_8.link_id = {}
 
 -- Size: Link Id
@@ -273,12 +296,14 @@ gpw_bondspot_orderbook_xdp_v6_8.link_id.dissect = function(buffer, offset, packe
   local value = gpw_bondspot_orderbook_xdp_v6_8.link_id.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.link_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.link_id, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.link_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Length of the message body, excluding the 2 byte MsgSize field
+
 gpw_bondspot_orderbook_xdp_v6_8.message_size = {}
 
 -- Size: Message Size
@@ -299,12 +324,14 @@ gpw_bondspot_orderbook_xdp_v6_8.message_size.dissect = function(buffer, offset, 
   local value = gpw_bondspot_orderbook_xdp_v6_8.message_size.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_size, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 gpw_bondspot_orderbook_xdp_v6_8.message_type = {}
 
 -- Size: Message Type
@@ -329,12 +356,14 @@ gpw_bondspot_orderbook_xdp_v6_8.message_type.dissect = function(buffer, offset, 
   local value = gpw_bondspot_orderbook_xdp_v6_8.message_type.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_type, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msg Entries
+-- ***********************************************************************
+-- Number Msg Entries: The number of messages that are contained within the packet
+
 gpw_bondspot_orderbook_xdp_v6_8.number_msg_entries = {}
 
 -- Size: Number Msg Entries
@@ -355,12 +384,15 @@ gpw_bondspot_orderbook_xdp_v6_8.number_msg_entries.dissect = function(buffer, of
   local value = gpw_bondspot_orderbook_xdp_v6_8.number_msg_entries.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.number_msg_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.number_msg_entries, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.number_msg_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Number Orders
+-- ***********************************************************************
+-- Number Orders: Number of orders in the Book at the price of the current order BondSpot: Not
+-- applicable
+
 gpw_bondspot_orderbook_xdp_v6_8.number_orders = {}
 
 -- Size: Number Orders
@@ -381,12 +413,14 @@ gpw_bondspot_orderbook_xdp_v6_8.number_orders.dissect = function(buffer, offset,
   local value = gpw_bondspot_orderbook_xdp_v6_8.number_orders.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.number_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.number_orders, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.number_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Order Date
+-- ***********************************************************************
+-- Order Date: Date of order (YYYYMMDD)
+
 gpw_bondspot_orderbook_xdp_v6_8.order_date = {}
 
 -- Size: Order Date
@@ -410,12 +444,14 @@ gpw_bondspot_orderbook_xdp_v6_8.order_date.dissect = function(buffer, offset, pa
   local value = gpw_bondspot_orderbook_xdp_v6_8.order_date.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.order_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_date, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_date, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Identifies the uniqueness of the order, when combined with OrderDate
+
 gpw_bondspot_orderbook_xdp_v6_8.order_id = {}
 
 -- Size: Order Id
@@ -436,12 +472,14 @@ gpw_bondspot_orderbook_xdp_v6_8.order_id.dissect = function(buffer, offset, pack
   local value = gpw_bondspot_orderbook_xdp_v6_8.order_id.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_id, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Origin
+-- ***********************************************************************
+-- Order Origin: Not used
+
 gpw_bondspot_orderbook_xdp_v6_8.order_origin = {}
 
 -- Size: Order Origin
@@ -462,12 +500,14 @@ gpw_bondspot_orderbook_xdp_v6_8.order_origin.dissect = function(buffer, offset, 
   local value = gpw_bondspot_orderbook_xdp_v6_8.order_origin.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.order_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_origin, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_origin, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority Date
+-- ***********************************************************************
+-- Order Priority Date: Date giving the priority of the order (YYYYMMDD)
+
 gpw_bondspot_orderbook_xdp_v6_8.order_priority_date = {}
 
 -- Size: Order Priority Date
@@ -491,12 +531,15 @@ gpw_bondspot_orderbook_xdp_v6_8.order_priority_date.dissect = function(buffer, o
   local value = gpw_bondspot_orderbook_xdp_v6_8.order_priority_date.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.order_priority_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_priority_date, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_priority_date, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority Micro Secs
+-- ***********************************************************************
+-- Order Priority Micro Secs: Number of micro seconds in the current millisecond BondSpot: Set to
+-- zero
+
 gpw_bondspot_orderbook_xdp_v6_8.order_priority_micro_secs = {}
 
 -- Size: Order Priority Micro Secs
@@ -517,12 +560,14 @@ gpw_bondspot_orderbook_xdp_v6_8.order_priority_micro_secs.dissect = function(buf
   local value = gpw_bondspot_orderbook_xdp_v6_8.order_priority_micro_secs.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.order_priority_micro_secs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_priority_micro_secs, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_priority_micro_secs, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority Time
+-- ***********************************************************************
+-- Order Priority Time: Time giving the priority of the order (HHMMSSsss)
+
 gpw_bondspot_orderbook_xdp_v6_8.order_priority_time = {}
 
 -- Size: Order Priority Time
@@ -548,12 +593,14 @@ gpw_bondspot_orderbook_xdp_v6_8.order_priority_time.dissect = function(buffer, o
   local value = gpw_bondspot_orderbook_xdp_v6_8.order_priority_time.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.order_priority_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_priority_time, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_priority_time, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Type of Order
+
 gpw_bondspot_orderbook_xdp_v6_8.order_type = {}
 
 -- Size: Order Type
@@ -600,12 +647,14 @@ gpw_bondspot_orderbook_xdp_v6_8.order_type.dissect = function(buffer, offset, pa
     display = "Order Type: Not Provided Case Of Order Deletion Independently Of Reason"
   end
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_type, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet including the 16 byte packet header
+
 gpw_bondspot_orderbook_xdp_v6_8.packet_length = {}
 
 -- Size: Packet Length
@@ -626,12 +675,17 @@ gpw_bondspot_orderbook_xdp_v6_8.packet_length.dissect = function(buffer, offset,
   local value = gpw_bondspot_orderbook_xdp_v6_8.packet_length.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.packet_length, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Sequence Number
+-- ***********************************************************************
+-- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
+-- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
+-- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
+-- the last market data packet or packet sequence number reset packet
+
 gpw_bondspot_orderbook_xdp_v6_8.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -652,12 +706,15 @@ gpw_bondspot_orderbook_xdp_v6_8.packet_sequence_number.dissect = function(buffer
   local value = gpw_bondspot_orderbook_xdp_v6_8.packet_sequence_number.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
+-- value, 501 for Market Data messages, for every feed the document specifies
+
 gpw_bondspot_orderbook_xdp_v6_8.packet_type = {}
 
 -- Size: Packet Type
@@ -682,12 +739,14 @@ gpw_bondspot_orderbook_xdp_v6_8.packet_type.dissect = function(buffer, offset, p
   local value = gpw_bondspot_orderbook_xdp_v6_8.packet_type.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.packet_type, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price (Tto be calculated with the PriceScaleCode
+
 gpw_bondspot_orderbook_xdp_v6_8.price = {}
 
 -- Size: Price
@@ -708,12 +767,14 @@ gpw_bondspot_orderbook_xdp_v6_8.price.dissect = function(buffer, offset, packet,
   local value = gpw_bondspot_orderbook_xdp_v6_8.price.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.price, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: Applicable to all prices in the message
+
 gpw_bondspot_orderbook_xdp_v6_8.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -734,12 +795,14 @@ gpw_bondspot_orderbook_xdp_v6_8.price_scale_code.dissect = function(buffer, offs
   local value = gpw_bondspot_orderbook_xdp_v6_8.price_scale_code.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: For future use
+
 gpw_bondspot_orderbook_xdp_v6_8.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -760,12 +823,17 @@ gpw_bondspot_orderbook_xdp_v6_8.reserved_1.dissect = function(buffer, offset, pa
   local value = gpw_bondspot_orderbook_xdp_v6_8.reserved_1.parse(range):tohex(false, " ")
   local display = gpw_bondspot_orderbook_xdp_v6_8.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
+-- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
+-- trait represents, so the field carries no epoch and a reader resolves the absolute time against
+-- the Sunday preceding the capture
+
 gpw_bondspot_orderbook_xdp_v6_8.send_time = {}
 
 -- Size: Send Time
@@ -786,12 +854,16 @@ gpw_bondspot_orderbook_xdp_v6_8.send_time.dissect = function(buffer, offset, pac
   local value = gpw_bondspot_orderbook_xdp_v6_8.send_time.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.send_time, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.send_time, range, value, display)
 
   return offset + length, value
 end
 
--- Service Id
+-- ***********************************************************************
+-- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
+-- values are described in the XDP CDE Configuration document, a companion this specification does
+-- not reproduce, so no value set is declared here
+
 gpw_bondspot_orderbook_xdp_v6_8.service_id = {}
 
 -- Size: Service Id
@@ -812,12 +884,14 @@ gpw_bondspot_orderbook_xdp_v6_8.service_id.dissect = function(buffer, offset, pa
   local value = gpw_bondspot_orderbook_xdp_v6_8.service_id.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.service_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.service_id, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.service_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Indicates the side of the order
+
 gpw_bondspot_orderbook_xdp_v6_8.side = {}
 
 -- Size: Side
@@ -854,12 +928,15 @@ gpw_bondspot_orderbook_xdp_v6_8.side.dissect = function(buffer, offset, packet, 
     display = "Side: No Value"
   end
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.side, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Seq Num
+-- ***********************************************************************
+-- Source Seq Num: This field specifies the sequence number assigned by the source system to this
+-- message
+
 gpw_bondspot_orderbook_xdp_v6_8.source_seq_num = {}
 
 -- Size: Source Seq Num
@@ -880,12 +957,14 @@ gpw_bondspot_orderbook_xdp_v6_8.source_seq_num.dissect = function(buffer, offset
   local value = gpw_bondspot_orderbook_xdp_v6_8.source_seq_num.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.source_seq_num, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: This field specifies the time when the Order Update is generated
+
 gpw_bondspot_orderbook_xdp_v6_8.source_time = {}
 
 -- Size: Source Time
@@ -930,12 +1009,14 @@ gpw_bondspot_orderbook_xdp_v6_8.source_time.dissect = function(buffer, offset, p
   local value = gpw_bondspot_orderbook_xdp_v6_8.source_time.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.source_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.source_time, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.source_time, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time Micro Secs
+-- ***********************************************************************
+-- Source Time Micro Secs: Number of micro seconds
+
 gpw_bondspot_orderbook_xdp_v6_8.source_time_micro_secs = {}
 
 -- Size: Source Time Micro Secs
@@ -956,12 +1037,14 @@ gpw_bondspot_orderbook_xdp_v6_8.source_time_micro_secs.dissect = function(buffer
   local value = gpw_bondspot_orderbook_xdp_v6_8.source_time_micro_secs.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: UTP-MD proprietary identification of the instrument
+
 gpw_bondspot_orderbook_xdp_v6_8.symbol_index = {}
 
 -- Size: Symbol Index
@@ -982,12 +1065,14 @@ gpw_bondspot_orderbook_xdp_v6_8.symbol_index.dissect = function(buffer, offset, 
   local value = gpw_bondspot_orderbook_xdp_v6_8.symbol_index.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: The ID of the originating Exchange/System of the message
+
 gpw_bondspot_orderbook_xdp_v6_8.system_id = {}
 
 -- Size: System Id
@@ -1014,12 +1099,14 @@ gpw_bondspot_orderbook_xdp_v6_8.system_id.dissect = function(buffer, offset, pac
   local value = gpw_bondspot_orderbook_xdp_v6_8.system_id.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.system_id, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Displayed quantity of the order
+
 gpw_bondspot_orderbook_xdp_v6_8.volume = {}
 
 -- Size: Volume
@@ -1040,7 +1127,7 @@ gpw_bondspot_orderbook_xdp_v6_8.volume.dissect = function(buffer, offset, packet
   local value = gpw_bondspot_orderbook_xdp_v6_8.volume.parse(range)
   local display = gpw_bondspot_orderbook_xdp_v6_8.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.volume, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -1050,7 +1137,10 @@ end
 -- Dissect Gpw BondSpot OrderBook Xdp 6.8
 -----------------------------------------------------------------------
 
--- Order Update Market Sheet Message
+-- ***********************************************************************
+-- Order Update Market Sheet Message: The Order update message generated by the trading engine UTP
+-- indicates the creation or modification of a line in the "market sheet" (a.k.a
+
 gpw_bondspot_orderbook_xdp_v6_8.order_update_market_sheet_message = {}
 
 -- Size: Order Update Market Sheet Message
@@ -1160,12 +1250,12 @@ end
 gpw_bondspot_orderbook_xdp_v6_8.order_update_market_sheet_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_update_market_sheet_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_update_market_sheet_message, buffer(offset, 0))
     local index = gpw_bondspot_orderbook_xdp_v6_8.order_update_market_sheet_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_orderbook_xdp_v6_8.order_update_market_sheet_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1174,7 +1264,9 @@ gpw_bondspot_orderbook_xdp_v6_8.order_update_market_sheet_message.dissect = func
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 gpw_bondspot_orderbook_xdp_v6_8.payload = {}
 
 -- Dispatch: Payload
@@ -1192,7 +1284,9 @@ gpw_bondspot_orderbook_xdp_v6_8.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 gpw_bondspot_orderbook_xdp_v6_8.message_header = {}
 
 -- Size: Message Header
@@ -1222,12 +1316,12 @@ end
 gpw_bondspot_orderbook_xdp_v6_8.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_header, buffer(offset, 0))
     local index = gpw_bondspot_orderbook_xdp_v6_8.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_orderbook_xdp_v6_8.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1236,7 +1330,9 @@ gpw_bondspot_orderbook_xdp_v6_8.message_header.dissect = function(buffer, offset
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 gpw_bondspot_orderbook_xdp_v6_8.message = {}
 
 -- Display: Message
@@ -1250,8 +1346,8 @@ gpw_bondspot_orderbook_xdp_v6_8.message.fields = function(buffer, offset, packet
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1275,16 +1371,16 @@ gpw_bondspot_orderbook_xdp_v6_8.message.dissect = function(buffer, offset, packe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(gpw_bondspot_orderbook_xdp_v6_8.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_gpw_bondspot_orderbook_xdp_v6_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_gpw_bondspot_orderbook_xdp_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = gpw_bondspot_orderbook_xdp_v6_8.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1300,7 +1396,9 @@ gpw_bondspot_orderbook_xdp_v6_8.message.dissect = function(buffer, offset, packe
   end
 end
 
--- Message Buffer
+-- ***********************************************************************
+-- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
+
 gpw_bondspot_orderbook_xdp_v6_8.message_buffer = {}
 
 -- Size: Message Buffer
@@ -1365,12 +1463,12 @@ end
 gpw_bondspot_orderbook_xdp_v6_8.message_buffer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_buffer, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.message_buffer, buffer(offset, 0))
     local index = gpw_bondspot_orderbook_xdp_v6_8.message_buffer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_orderbook_xdp_v6_8.message_buffer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1379,7 +1477,10 @@ gpw_bondspot_orderbook_xdp_v6_8.message_buffer.dissect = function(buffer, offset
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: All messages are preceded by a common packet header format, which section 1.1
+-- states for every Market Information message
+
 gpw_bondspot_orderbook_xdp_v6_8.packet_header = {}
 
 -- Size: Packet Header
@@ -1429,12 +1530,12 @@ end
 gpw_bondspot_orderbook_xdp_v6_8.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8.fields.packet_header, buffer(offset, 0))
     local index = gpw_bondspot_orderbook_xdp_v6_8.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_orderbook_xdp_v6_8.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1443,7 +1544,9 @@ gpw_bondspot_orderbook_xdp_v6_8.packet_header.dissect = function(buffer, offset,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gpw Xdp Udp Packet
+
 gpw_bondspot_orderbook_xdp_v6_8.packet = {}
 
 -- Verify required size of Udp packet
@@ -1497,7 +1600,7 @@ function omi_gpw_bondspot_orderbook_xdp_v6_8.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_gpw_bondspot_orderbook_xdp_v6_8.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8, buffer(), omi_gpw_bondspot_orderbook_xdp_v6_8.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_gpw_bondspot_orderbook_xdp_v6_8, buffer(), omi_gpw_bondspot_orderbook_xdp_v6_8.description, "("..buffer:len().." Bytes)")
   return gpw_bondspot_orderbook_xdp_v6_8.packet.dissect(buffer, packet, protocol)
 end
 

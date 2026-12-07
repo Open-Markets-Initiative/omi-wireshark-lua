@@ -238,6 +238,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -271,7 +285,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.conversation.current = nil
 -- Nyse AmexOptions ComplexFeed Pillar 1.0.h Fields
 -----------------------------------------------------------------------
 
--- Ask Customer Volume
+-- ***********************************************************************
+-- Ask Customer Volume: Total quantity of customer orders at the Ask price
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume = {}
 
 -- Size: Ask Customer Volume
@@ -292,12 +308,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.dissect = functio
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_customer_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_customer_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: The Ask price. A positive value is implicit (no sign), a negative value is indicated
+-- by a negative sign. Use the Price scale from the Series Index message.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price = {}
 
 -- Size: Ask Price
@@ -318,12 +337,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.dissect = function(buffer, 
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Volume
+-- ***********************************************************************
+-- Ask Volume: Total quantity available at the above Ask price
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume = {}
 
 -- Size: Ask Volume
@@ -344,12 +365,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.dissect = function(buffer,
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: Auction ID for CUBE/COA
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id = {}
 
 -- Size: Auction Id
@@ -370,12 +393,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.dissect = function(buffer,
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.auction_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Begin Seq Num
+-- ***********************************************************************
+-- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -396,12 +421,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.dissect = function(buff
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Customer Volume
+-- ***********************************************************************
+-- Bid Customer Volume: Total quantity of customer orders at the Bid price
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume = {}
 
 -- Size: Bid Customer Volume
@@ -422,12 +449,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.dissect = functio
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_customer_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_customer_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The Bid price. A positive value is implicit (no sign), a negative value is indicated
+-- by a negative sign. Use the Price scale from the Series Index message.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price = {}
 
 -- Size: Bid Price
@@ -448,12 +478,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.dissect = function(buffer, 
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Volume
+-- ***********************************************************************
+-- Bid Volume: Total quantity available at the above Bid price.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume = {}
 
 -- Size: Bid Volume
@@ -474,12 +506,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.dissect = function(buffer,
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: Customer or Firm capacity specified with the order. Only used for BOLD (Type = B).
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.capacity = {}
 
 -- Size: Capacity
@@ -529,12 +563,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.capacity.dissect = function(buffer, o
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.capacity, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: The ID of the multicast channel over which the packet was sent.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id = {}
 
 -- Size: Channel Id
@@ -555,12 +591,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.dissect = function(buffer,
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.channel_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Only Indicator
+-- ***********************************************************************
+-- Closing Only Indicator: Closing Only Indicator.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.closing_only_indicator = {}
 
 -- Size: Closing Only Indicator
@@ -598,12 +636,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.closing_only_indicator.dissect = func
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.closing_only_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.closing_only_indicator, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.closing_only_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Multiplier
+-- ***********************************************************************
+-- Contract Multiplier: Number of Underlying shares per option contract
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -624,12 +664,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.dissect = functio
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Current Refresh Pkt
+-- ***********************************************************************
+-- Current Refresh Pkt: The current refresh packet in the update
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt = {}
 
 -- Size: Current Refresh Pkt
@@ -650,12 +692,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.dissect = functio
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.current_refresh_pkt, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.current_refresh_pkt, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
+-- message
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -690,12 +735,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.dissect = function(buff
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq Num
+-- ***********************************************************************
+-- End Seq Num: The end sequence number of the range of messages to be retransmitted.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num = {}
 
 -- Size: End Seq Num
@@ -716,12 +763,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.dissect = function(buffer
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.end_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Eth Eligible
+-- ***********************************************************************
+-- Eth Eligible: The Outright series for the underlying symbol is eligible for Extended Trading
+-- Sessions. 0 - Not eligible, 1 - Eligible.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible = {}
 
 -- Size: Eth Eligible
@@ -747,12 +797,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.dissect = function(buffe
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.eth_eligible, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.eth_eligible, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Code
+-- ***********************************************************************
+-- Exchange Code: For listed equity markets, the market where this symbol is listed.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.exchange_code = {}
 
 -- Size: Exchange Code
@@ -814,12 +866,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.exchange_code.dissect = function(buff
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Condition
+-- ***********************************************************************
+-- Halt Condition: Halt condition.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.halt_condition = {}
 
 -- Size: Halt Condition
@@ -902,12 +956,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.halt_condition.dissect = function(buf
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.halt_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.halt_condition, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.halt_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Id
+-- ***********************************************************************
+-- Id: ID of the originating Matching Engine partition to which this message applies.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.id = {}
 
 -- Size: Id
@@ -928,12 +984,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.id.dissect = function(buffer, offset,
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.id, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
+-- state of the order book as of this sequence number.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -954,12 +1013,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.dissect = function(buffe
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Symbol Seq Num
+-- ***********************************************************************
+-- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
+-- symbol state as of this symbol sequence number.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num = {}
 
 -- Size: Last Symbol Seq Num
@@ -980,12 +1042,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.dissect = functio
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.last_symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.last_symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Late Close Eligible
+-- ***********************************************************************
+-- Late Close Eligible: The Outright series for the underlying symbol is eligible for a later Core
+-- session close. 0 - Not eligible, 1 - Eligible.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible = {}
 
 -- Size: Late Close Eligible
@@ -1011,12 +1076,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.dissect = functio
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.late_close_eligible, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.late_close_eligible, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: Leg Ratio. This field will repeat for each leg.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -1037,12 +1104,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.dissect = function(buff
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Security Type
+-- ***********************************************************************
+-- Leg Security Type: Leg Security Type. This field will repeat for each leg.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_security_type = {}
 
 -- Size: Leg Security Type
@@ -1083,12 +1152,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_security_type.dissect = function(
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.leg_security_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.leg_security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Leg side. This field will repeat for each leg.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_side = {}
 
 -- Size: Leg Side
@@ -1126,12 +1197,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_side.dissect = function(buffer, o
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.leg_side, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Round lot size in shares.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size = {}
 
 -- Size: Lot Size
@@ -1152,12 +1225,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.dissect = function(buffer, o
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.lot_size, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: ID of the Originating Market.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id = {}
 
 -- Size: Market Id
@@ -1188,12 +1263,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.dissect = function(buffer, 
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.market_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: The current Market State.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.market_state = {}
 
 -- Size: Market State
@@ -1240,12 +1317,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.market_state.dissect = function(buffe
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.market_state, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Option maturity date - YYMMDD
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date = {}
 
 -- Size: Maturity Date
@@ -1270,12 +1349,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.dissect = function(buff
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: The size of this message in bytes
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size = {}
 
 -- Size: Message Size
@@ -1296,12 +1377,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.dissect = function(buffe
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type = {}
 
 -- Size: Message Type
@@ -1343,12 +1426,16 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.dissect = function(buffe
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: The minimum trade price increment for this security on the Pillar equity markets, in 100ths
+-- of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only
+-- populated for the Top and Deep feeds, not for the Complex feed.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv = {}
 
 -- Size: Mpv
@@ -1369,12 +1456,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.dissect = function(buffer, offset
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.mpv, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1395,12 +1484,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.dissect = function(buffer
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Next Source Seq Num
+-- ***********************************************************************
+-- Next Source Seq Num: The sequence number in the next message for this symbol
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num = {}
 
 -- Size: Next Source Seq Num
@@ -1421,12 +1512,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.dissect = functio
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.next_source_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.next_source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- No Of Legs
+-- ***********************************************************************
+-- No Of Legs: Number of legs in complex symbol. 2 - 12
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs = {}
 
 -- Size: No Of Legs
@@ -1447,12 +1540,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.dissect = function(buffer,
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.no_of_legs, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.no_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msgs
+-- ***********************************************************************
+-- Number Msgs: The number of messages in this packet
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs = {}
 
 -- Size: Number Msgs
@@ -1473,12 +1568,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.dissect = function(buffer
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.number_msgs, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.number_msgs, range, value, display)
 
   return offset + length, value
 end
 
--- Option Symbol Root
+-- ***********************************************************************
+-- Option Symbol Root: Root symbol for options in OCC symbology (EX. BRKB)
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.option_symbol_root = {}
 
 -- Size: Option Symbol Root
@@ -1512,12 +1609,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.option_symbol_root.dissect = function
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.option_symbol_root.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.option_symbol_root, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.option_symbol_root, range, value, display)
 
   return offset + length, value
 end
 
--- Options Status Halt Condition
+-- ***********************************************************************
+-- Options Status Halt Condition: Halt condition for option series.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_halt_condition = {}
 
 -- Size: Options Status Halt Condition
@@ -1555,12 +1654,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_halt_condition.dissect
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_halt_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_status_halt_condition, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_status_halt_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Options Status Market State
+-- ***********************************************************************
+-- Options Status Market State: The current Market State.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_market_state = {}
 
 -- Size: Options Status Market State
@@ -1607,12 +1708,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_market_state.dissect =
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_status_market_state, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_status_market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Participant
+-- ***********************************************************************
+-- Participant: OCC number for the Clearing firm specified with the order. 0 if no OCC number was
+-- specified. Only used for BOLD (Type = B).
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.participant = {}
 
 -- Size: Participant
@@ -1633,12 +1737,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.dissect = function(buffer
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.participant, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.participant, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size = {}
 
 -- Size: Pkt Size
@@ -1659,12 +1765,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.dissect = function(buffer, o
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Price
+-- ***********************************************************************
+-- Prev Close Price: The previous day's closing price for this security.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price = {}
 
 -- Size: Prev Close Price
@@ -1685,12 +1793,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.dissect = function(b
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.prev_close_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.prev_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Volume
+-- ***********************************************************************
+-- Prev Close Volume: The previous day's closing volume for the security.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume = {}
 
 -- Size: Prev Close Volume
@@ -1711,12 +1821,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.dissect = function(
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.prev_close_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.prev_close_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Price 1
+-- ***********************************************************************
+-- Price 1: Default value is 0. SSR Triggering Trade Price or Indication Low Price depending on
+-- Security Status.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1 = {}
 
 -- Size: Price 1
@@ -1737,12 +1850,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.dissect = function(buffer, of
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_1, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_1, range, value, display)
 
   return offset + length, value
 end
 
--- Price 2
+-- ***********************************************************************
+-- Price 2: Default value is 0. Indication High Price if securityStatus = G or I.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2 = {}
 
 -- Size: Price 2
@@ -1763,12 +1878,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.dissect = function(buffer, of
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_2, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Price Resolution
+-- ***********************************************************************
+-- Price Resolution: Price resolution.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution = {}
 
 -- Size: Price Resolution
@@ -1795,12 +1912,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.dissect = function(b
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_resolution, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_resolution, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -1827,12 +1946,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.dissect = function(b
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id = {}
 
 -- Size: Product Id
@@ -1853,12 +1974,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.dissect = function(buffer,
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Put or Call indicator.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call = {}
 
 -- Size: Put Or Call
@@ -1884,12 +2007,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.dissect = function(buffer
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Condition
+-- ***********************************************************************
+-- Quote Condition: Quote condition.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.quote_condition = {}
 
 -- Size: Quote Condition
@@ -1927,12 +2052,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.quote_condition.dissect = function(bu
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Request Seq Num
+-- ***********************************************************************
+-- Request Seq Num: The sequence number of the request message sent by the client.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num = {}
 
 -- Size: Request Seq Num
@@ -1953,12 +2080,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.dissect = function(bu
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.request_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.request_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1979,12 +2108,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.dissect = function(buffer,
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2005,12 +2136,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.dissect = function(buffer,
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Retransmit Method
+-- ***********************************************************************
+-- Retransmit Method: The delivery method for the requested symbol index mapping information. 0 -
+-- deliver via UDP
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method = {}
 
 -- Size: Retransmit Method
@@ -2035,12 +2169,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.dissect = function(
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.retransmit_method, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.retransmit_method, range, value, display)
 
   return offset + length, value
 end
 
--- Rfq Status
+-- ***********************************************************************
+-- Rfq Status: Status field for CUBE/COA (Type = C).
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.rfq_status = {}
 
 -- Size: Rfq Status
@@ -2078,12 +2214,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.rfq_status.dissect = function(buffer,
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.rfq_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.rfq_status, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.rfq_status, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot
+-- ***********************************************************************
+-- Round Lot: Round Lots Accepted.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.round_lot = {}
 
 -- Size: Round Lot
@@ -2121,12 +2259,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.round_lot.dissect = function(buffer, 
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.round_lot, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved for future use
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -2147,12 +2287,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.dissect = function(
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.seconds = {}
 
 -- Size: Seconds
@@ -2173,12 +2315,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.seconds.dissect = function(buffer, of
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: The new status that this security is transitioning to.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.security_status = {}
 
 -- Size: Security Status
@@ -2255,12 +2399,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.security_status.dissect = function(bu
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.security_status, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Type of Security used by Pillar markets.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.security_type = {}
 
 -- Size: Security Type
@@ -2340,12 +2486,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.security_type.dissect = function(buff
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.security_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: The message sequence number of the first message in this packet
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num = {}
 
 -- Size: Seq Num
@@ -2366,12 +2514,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.dissect = function(buffer, of
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Series Index
+-- ***********************************************************************
+-- Series Index: The unique ID of this series within this market.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index = {}
 
 -- Size: Series Index
@@ -2389,7 +2539,7 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.lookup = function(buffer
 
   if not show.records then
     nyse_amexoptions_complexfeed_pillar_v1_0_h.outright_series_index_mapping_message.current = nil
-    parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_index, range, value, display)
+    tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_index, range, value, display)
 
     return offset + length, value
   end
@@ -2405,16 +2555,16 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.lookup = function(buffer
   -- A key with no record clears the last one, so nothing reads another key's values
   nyse_amexoptions_complexfeed_pillar_v1_0_h.outright_series_index_mapping_message.current = record
 
-  local field_tree = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_index, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_index, range, value, display)
 
   if record ~= nil then
     if record.option_symbol_root ~= nil then
-      local entry_option_symbol_root = field_tree:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.option_symbol_root, record.option_symbol_root)
-      entry_option_symbol_root:set_generated()
+      local entry_option_symbol_root = tree.add(field_tree, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.option_symbol_root, record.option_symbol_root)
+      tree.set_generated(entry_option_symbol_root)
     end
     if record.price_scale_code ~= nil then
-      local entry_price_scale_code = field_tree:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_scale_code, record.price_scale_code)
-      entry_price_scale_code:set_generated()
+      local entry_price_scale_code = tree.add(field_tree, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_scale_code, record.price_scale_code)
+      tree.set_generated(entry_price_scale_code)
     end
   end
 
@@ -2433,12 +2583,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.dissect = function(buffe
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_index, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_index, range, value, display)
 
   return offset + length, value
 end
 
--- Series Seq Num
+-- ***********************************************************************
+-- Series Seq Num: The series sequence number.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num = {}
 
 -- Size: Series Seq Num
@@ -2459,12 +2611,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.dissect = function(buf
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Series Status
+-- ***********************************************************************
+-- Series Status: The new status that this series is transitioning to.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_status = {}
 
 -- Size: Series Status
@@ -2526,12 +2680,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_status.dissect = function(buff
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_status, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_status, range, value, display)
 
   return offset + length, value
 end
 
--- Series Type
+-- ***********************************************************************
+-- Series Type: Identifies series type.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type = {}
 
 -- Size: Series Type
@@ -2559,12 +2715,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.dissect = function(buffer
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session State
+-- ***********************************************************************
+-- Session State: Unused. Defaulted to 0x20.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.session_state = {}
 
 -- Size: Session State
@@ -2595,12 +2753,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.session_state.dissect = function(buff
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.session_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.session_state, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.session_state, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the RFQ.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.side = {}
 
 -- Size: Side
@@ -2638,12 +2798,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.side.dissect = function(buffer, offse
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.side, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Id
+-- ***********************************************************************
+-- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
+-- NULL.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_id = {}
 
 -- Size: Source Id
@@ -2677,12 +2840,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.source_id.dissect = function(buffer, 
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_id, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
+-- 00:00:00 UTC.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time = {}
 
 -- Size: Source Time
@@ -2699,8 +2865,8 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time.generated = function(valu
   -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time
   if nyse_amexoptions_complexfeed_pillar_v1_0_h.timestamp_format == 3 then field = omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time_utc end
-  local source_time = parent:add(field, range, NSTime.new(value, 0))
-  source_time:set_generated()
+  local source_time = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(source_time)
 end
 
 -- Dissect: Source Time
@@ -2715,12 +2881,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time.dissect = function(buffer
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Source Time Ns
+-- ***********************************************************************
+-- Source Time Ns: The nanosecond offset (UTC Time) from the Time Reference message.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns = {}
 
 -- Size: Source Time Ns
@@ -2741,12 +2909,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.dissect = function(buf
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr State
+-- ***********************************************************************
+-- Ssr State: The current SSR state.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_state = {}
 
 -- Size: Ssr State
@@ -2784,12 +2954,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_state.dissect = function(buffer, 
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ssr_state, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ssr_state, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Exchange Id
+-- ***********************************************************************
+-- Ssr Triggering Exchange Id: Only populated when securityStatus = A and this security is listed on
+-- this exchange. Otherwise defaulted to space (0x20).
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_exchange_id = {}
 
 -- Size: Ssr Triggering Exchange Id
@@ -2893,12 +3066,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_exchange_id.dissect = 
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ssr_triggering_exchange_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ssr_triggering_exchange_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Volume
+-- ***********************************************************************
+-- Ssr Triggering Volume: Default value is 0. Only populated when securityStatus = A and this
+-- security is listed on this exchange.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume = {}
 
 -- Size: Ssr Triggering Volume
@@ -2919,12 +3095,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.dissect = funct
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ssr_triggering_volume, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ssr_triggering_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: The reason why the request was rejected.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.status = {}
 
 -- Size: Status
@@ -2983,12 +3161,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.status.dissect = function(buffer, off
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.status, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price. ASCII 0-9 with optional decimal point. EG:51.75, 123 (Option only)
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.strike_price = {}
 
 -- Size: Strike Price
@@ -3022,12 +3202,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.strike_price.dissect = function(buffe
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol = {}
 
 -- Size: Symbol
@@ -3061,12 +3243,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol.dissect = function(buffer, off
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: The unique ID of this symbol for all products within this market.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index = {}
 
 -- Size: Symbol Index
@@ -3087,12 +3271,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.dissect = function(buffe
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: Reserved for future use. Ignore any content.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -3113,12 +3299,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.dissect = function(buf
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: ID of the Originating matching engine server.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id = {}
 
 -- Size: System Id
@@ -3139,12 +3327,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.dissect = function(buffer, 
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.system_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 1
+-- ***********************************************************************
+-- Third Reserved 1: Reserved for future use
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1 = {}
 
 -- Size: Third Reserved 1
@@ -3165,12 +3355,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.dissect = function(b
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.third_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.third_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Default value is 0. Format: HHMMSSmmm. SSR Trigger Time if securityStatus = A.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.time = {}
 
 -- Size: Time
@@ -3201,12 +3393,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.time.dissect = function(buffer, offse
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.time.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.time, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Quantity
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity = {}
 
 -- Size: Total Quantity
@@ -3227,12 +3421,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.dissect = function(buf
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.total_quantity, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.total_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Total Refresh Pkts
+-- ***********************************************************************
+-- Total Refresh Pkts: The total number of refresh packets you should expect in the update
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts = {}
 
 -- Size: Total Refresh Pkts
@@ -3253,12 +3449,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.dissect = function
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.total_refresh_pkts, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.total_refresh_pkts, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 1
+-- ***********************************************************************
+-- Trade Cond 1: Settlement related conditions.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_cond_1 = {}
 
 -- Size: Trade Cond 1
@@ -3332,12 +3530,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_cond_1.dissect = function(buffe
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_cond_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_cond_1, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_cond_1, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier for this trade.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id = {}
 
 -- Size: Trade Id
@@ -3358,12 +3558,15 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.dissect = function(buffer, o
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Trade price. A positive value is implicit (no sign), a negative value is indicated
+-- by a negative sign. Use the Price scale from the series index mapping.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price = {}
 
 -- Size: Trade Price
@@ -3384,12 +3587,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.dissect = function(buffer
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Type
+-- ***********************************************************************
+-- Type: Order Type of CUBE/COA/BOLD
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.type = {}
 
 -- Size: Type
@@ -3439,12 +3644,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.type.dissect = function(buffer, offse
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.type, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Index
+-- ***********************************************************************
+-- Underlying Index: Underlying stock mapping index
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index = {}
 
 -- Size: Underlying Index
@@ -3465,12 +3672,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.dissect = function(b
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.underlying_index, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.underlying_index, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Underlying symbol for options in NYSE symbology (EX. BRK B)
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -3504,12 +3713,16 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_symbol.dissect = function(
 
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Trade
+-- ***********************************************************************
+-- Unit Of Trade: The Unit of Trade in shares for this security on the Pillar equity markets. Valid
+-- values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex
+-- feed.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade = {}
 
 -- Size: Unit Of Trade
@@ -3530,12 +3743,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.dissect = function(buff
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.unit_of_trade, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.unit_of_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The volume of the trade in contracts.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.volume = {}
 
 -- Size: Volume
@@ -3556,12 +3771,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.dissect = function(buffer, off
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.volume, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Working Price
+-- ***********************************************************************
+-- Working Price: RFQ Price for CUBE/COA
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price = {}
 
 -- Size: Working Price
@@ -3582,12 +3799,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.dissect = function(buff
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.working_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.working_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price Calculate
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price_calculate = {}
 
 -- Display: Ask Price Calculate
@@ -3602,13 +3821,13 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price_calculate.composite = funct
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_price_calculate, range, value, display)
   local mantissa_display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.display(mantissa)
 
-  field_tree:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -3625,7 +3844,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price_calculate.dissect = functio
   return nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Bid Price Calculate
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price_calculate = {}
 
 -- Display: Bid Price Calculate
@@ -3640,13 +3861,13 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price_calculate.composite = funct
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_price_calculate, range, value, display)
   local mantissa_display = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.display(mantissa)
 
-  field_tree:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -3663,7 +3884,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price_calculate.dissect = functio
   return nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.timestamp = {}
 
 -- Translate: Timestamp
@@ -3688,12 +3911,12 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.timestamp.composite = function(buffer
   local source_time_ns = range:le_uint()
   local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.timestamp.translate(source_time_ns, stored_source_time)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.timestamp.display(source_time_ns, stored_source_time, packet)
-  parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.timestamp, range, value, display)
 
   nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time.generated(stored_source_time, range, packet, parent)
 
   display = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.display(source_time_ns)
-  parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time_ns, range, source_time_ns, display)
+  tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time_ns, range, source_time_ns, display)
 
   return offset + length, value
 end
@@ -3711,7 +3934,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.timestamp.dissect = function(buffer, 
   return nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Trade Price Calculate
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price_calculate = {}
 
 -- Display: Trade Price Calculate
@@ -3726,13 +3951,13 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price_calculate.composite = fun
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_price_calculate, range, value, display)
   local mantissa_display = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.display(mantissa)
 
-  field_tree:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -3749,7 +3974,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price_calculate.dissect = funct
   return nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Working Price Calculate
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price_calculate = {}
 
 -- Display: Working Price Calculate
@@ -3764,13 +3991,13 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price_calculate.composite = f
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.working_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.working_price_calculate, range, value, display)
   local mantissa_display = nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.display(mantissa)
 
-  field_tree:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.working_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.working_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -3792,7 +4019,10 @@ end
 -- Dissect Nyse AmexOptions ComplexFeed Pillar 1.0.h
 -----------------------------------------------------------------------
 
--- Series Rfq Message
+-- ***********************************************************************
+-- Series Rfq Message: Pass-through message from the matching engine published for both Outright and
+-- Complex series in the event of a COA auction or a CUBE auction on complex orders.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_rfq_message = {}
 
 -- Size: Series Rfq Message
@@ -3869,12 +4099,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_rfq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_rfq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_rfq_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_rfq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_rfq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3883,7 +4113,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_rfq_message.dissect = function
   end
 end
 
--- Options Trade Message
+-- ***********************************************************************
+-- Options Trade Message: Used to publish the complex Last Sales.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.options_trade_message = {}
 
 -- Size: Options Trade Message
@@ -3968,12 +4200,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.options_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_trade_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.options_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.options_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3982,7 +4214,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.options_trade_message.dissect = funct
   end
 end
 
--- Options Quote Message
+-- ***********************************************************************
+-- Options Quote Message: Two-sided message providing best bid and offer limits of orders on complex
+-- symbols with aggregated volumes at each limit.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.options_quote_message = {}
 
 -- Size: Options Quote Message
@@ -4052,12 +4287,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.options_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_quote_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.options_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.options_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4066,7 +4301,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.options_quote_message.dissect = funct
   end
 end
 
--- Heartbeat Response Message
+-- ***********************************************************************
+-- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
+-- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.heartbeat_response_message = {}
 
 -- Size: Heartbeat Response Message
@@ -4092,12 +4330,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.heartbeat_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.heartbeat_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.heartbeat_response_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.heartbeat_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.heartbeat_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4106,7 +4344,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.heartbeat_response_message.dissect = 
   end
 end
 
--- Request Response Message
+-- ***********************************************************************
+-- Request Response Message: Sent immediately via TCP/IP in response to the client's request for
+-- retransmission, refresh or Symbol Mapping messages.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.request_response_message = {}
 
 -- Size: Request Response Message
@@ -4156,12 +4397,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.request_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.request_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.request_response_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.request_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.request_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4170,7 +4411,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.request_response_message.dissect = fu
   end
 end
 
--- Message Unavailable Message
+-- ***********************************************************************
+-- Message Unavailable Message: Sent over the Retransmission multicast channels to inform clients of
+-- unavailability of a range of messages.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_unavailable_message = {}
 
 -- Size: Message Unavailable Message
@@ -4208,12 +4452,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_unavailable_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_unavailable_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_unavailable_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_unavailable_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_unavailable_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4222,7 +4466,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.message_unavailable_message.dissect =
   end
 end
 
--- Symbol Index Mapping Request Message
+-- ***********************************************************************
+-- Symbol Index Mapping Request Message: Sent by clients via TCP/IP requesting the Symbol Index
+-- Mapping messages for one or all symbols in a specified channel.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_request_message = {}
 
 -- Size: Symbol Index Mapping Request Message
@@ -4264,12 +4511,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_index_mapping_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_index_mapping_request_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4278,7 +4525,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_request_message.
   end
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Sent by clients via TCP/IP to request a refresh of the state of one or
+-- all symbols in a specific channel.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -4316,12 +4566,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.refresh_request_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4330,7 +4580,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_request_message.dissect = fun
   end
 end
 
--- Full Refresh Header
+-- ***********************************************************************
+-- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.full_refresh_header = {}
 
 -- Size: Full Refresh Header
@@ -4360,12 +4612,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.full_refresh_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.full_refresh_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.full_refresh_header, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.full_refresh_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.full_refresh_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4374,7 +4626,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.full_refresh_header.dissect = functio
   end
 end
 
--- Refresh Header Message
+-- ***********************************************************************
+-- Refresh Header Message: The first message in each packet of refresh messages published over the
+-- Refresh multicast channels.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_header_message = {}
 
 -- Calculate size of: Refresh Header Message
@@ -4426,12 +4681,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.refresh_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.refresh_header_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4440,7 +4695,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.refresh_header_message.dissect = func
   end
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: Sent by clients via TCP/IP to request retransmission of missed
+-- messages.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -4482,12 +4740,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.retransmission_request_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4496,7 +4754,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmission_request_message.dissec
   end
 end
 
+-- ***********************************************************************
 -- Complex Series Index Mapping Leg
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_leg = {}
 
 -- Size: Complex Series Index Mapping Leg
@@ -4517,8 +4777,8 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_leg.fiel
 
   -- Implicit Complex Series Index Mapping Leg Index
   if complex_series_index_mapping_leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.complex_series_index_mapping_leg_index, complex_series_index_mapping_leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.complex_series_index_mapping_leg_index, complex_series_index_mapping_leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol Index: Binary
@@ -4540,12 +4800,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_leg.dissect = function(buffer, offset, packet, parent, complex_series_index_mapping_leg_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.complex_series_index_mapping_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.complex_series_index_mapping_leg, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_leg.fields(buffer, offset, packet, parent, complex_series_index_mapping_leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4554,7 +4814,11 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_leg.diss
   end
 end
 
--- Complex Series Index Mapping Message
+-- ***********************************************************************
+-- Complex Series Index Mapping Message: Published over the real-time data channels at system
+-- startup or in the context of a refresh sequence. Provides referential data for a single specified
+-- options complex series.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_message = {}
 
 -- Calculate size of: Complex Series Index Mapping Message
@@ -4609,12 +4873,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.complex_series_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.complex_series_index_mapping_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4623,7 +4887,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.complex_series_index_mapping_message.
   end
 end
 
--- Options Status Message
+-- ***********************************************************************
+-- Options Status Message: Informs clients of changes in the status of a specific option outright
+-- series and complex series, such as Trading Halts.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_message = {}
 
 -- Size: Options Status Message
@@ -4680,12 +4947,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.options_status_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4694,7 +4961,11 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.options_status_message.dissect = func
   end
 end
 
--- Outright Series Index Mapping Message
+-- ***********************************************************************
+-- Outright Series Index Mapping Message: Published over the real-time data channels at system
+-- startup or in the context of a refresh sequence. Provides referential data for a single specified
+-- options outright series.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.outright_series_index_mapping_message = {}
 
 -- Size: Outright Series Index Mapping Message
@@ -4787,12 +5058,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.outright_series_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.outright_series_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.outright_series_index_mapping_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.outright_series_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.outright_series_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4801,7 +5072,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.outright_series_index_mapping_message
   end
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: Informs clients of changes in the status of a specific security or
+-- underlying symbol, such as Trading Halts, Short Sale Restriction state changes, etc.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.security_status_message = {}
 
 -- Size: Security Status Message
@@ -4894,12 +5168,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.security_status_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4908,7 +5182,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.security_status_message.dissect = fun
   end
 end
 
--- Symbol Clear Message
+-- ***********************************************************************
+-- Symbol Clear Message: In case of a failure and recovery, the publisher may send a full state
+-- refresh for every symbol or series affected, preceded by a Symbol Clear message.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_clear_message = {}
 
 -- Size: Symbol Clear Message
@@ -4953,12 +5230,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_clear_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4967,7 +5244,11 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_clear_message.dissect = functi
   end
 end
 
--- Symbol Index Mapping Message
+-- ***********************************************************************
+-- Symbol Index Mapping Message: Published over the real-time data channels at system startup or in
+-- the context of a refresh sequence. Provides referential data for a single specified symbol or
+-- underlying symbol.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_message = {}
 
 -- Size: Symbol Index Mapping Message
@@ -5061,12 +5342,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_index_mapping_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5075,7 +5356,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index_mapping_message.dissect 
   end
 end
 
--- Source Time Reference Message
+-- ***********************************************************************
+-- Source Time Reference Message: Sent at the start of every second during periods of active data
+-- publication.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_reference_message = {}
 
 -- Size: Source Time Reference Message
@@ -5116,12 +5400,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time_reference_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5130,7 +5414,10 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_reference_message.dissect
   end
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: Sent to reset the Message Sequence Number at start of day, or in
+-- response to failure recoveries.
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -5175,12 +5462,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5189,7 +5476,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.sequence_number_reset_message.dissect
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.payload = {}
 
 -- Dispatch: Payload
@@ -5224,7 +5513,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.payload.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Pillar message header
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_header = {}
 
 -- Size: Message Header
@@ -5254,12 +5545,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_header, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5268,7 +5559,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.message_header.dissect = function(buf
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Pillar message
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message = {}
 
 -- Read runtime size of: Message
@@ -5292,14 +5585,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nyse_amexoptions_complexfeed_pillar_v1_0_h.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_sequence_number, UInt64.new(nyse_amexoptions_complexfeed_pillar_v1_0_h.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_sequence_number, UInt64.new(nyse_amexoptions_complexfeed_pillar_v1_0_h.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -5321,11 +5614,11 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message, buffer(offset, 0))
     local current = nyse_amexoptions_complexfeed_pillar_v1_0_h.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5336,7 +5629,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.message.dissect = function(buffer, of
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.heartbeat = {}
 
 -- Display: Heartbeat
@@ -5353,7 +5648,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.messages = {}
 
 -- Dispatch: Messages
@@ -5379,7 +5676,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.messages.dissect = function(buffer, o
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was published to the multicast channel
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.send_time = {}
 
 -- Size: Send Time
@@ -5430,7 +5729,7 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.send_time.dissect = function(buffer, 
     -- The preference picks the field declared in its time base
     local field = omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.send_time_utc
     if nyse_amexoptions_complexfeed_pillar_v1_0_h.timestamp_format == 2 then field = omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -5440,7 +5739,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.send_time.dissect = function(buffer, 
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Pillar common client udp packet header
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.packet_header = {}
 
 -- Size: Packet Header
@@ -5485,12 +5786,12 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.packet_header, buffer(offset, 0))
     local index = nyse_amexoptions_complexfeed_pillar_v1_0_h.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5499,7 +5800,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.packet_header.dissect = function(buff
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pillar common client udp packet
+
 nyse_amexoptions_complexfeed_pillar_v1_0_h.packet = {}
 
 -- Verify required size of Udp packet
@@ -5561,7 +5864,7 @@ function omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.dissector(buffer, packet
   packet.cols.protocol = omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h, buffer(), omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_amexoptions_complexfeed_pillar_v1_0_h, buffer(), omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.description, "("..buffer:len().." Bytes)")
   return nyse_amexoptions_complexfeed_pillar_v1_0_h.packet.dissect(buffer, packet, protocol)
 end
 

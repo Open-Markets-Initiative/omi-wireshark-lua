@@ -289,6 +289,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -346,7 +360,10 @@ end
 -- Box BoxOptions BinaryRetransmission BoxBinary 1.0 Fields
 -----------------------------------------------------------------------
 
--- Ask Price Long
+-- ***********************************************************************
+-- Ask Price Long: Ask price for option (or complex order instrument) – represents the Top of Book
+-- Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long = {}
 
 -- Size: Ask Price Long
@@ -373,12 +390,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_price_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Short
+-- ***********************************************************************
+-- Ask Price Short: Best Ask price for the option instrument (including Legging Price)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short = {}
 
 -- Size: Ask Price Short
@@ -405,12 +424,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.dissect = fun
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_price_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Public Customer Size Long
+-- ***********************************************************************
+-- Ask Public Customer Size Long: Aggregate size of Public Customer contracts at this Ask Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long = {}
 
 -- Size: Ask Public Customer Size Long
@@ -431,12 +452,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_public_customer_size_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_public_customer_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Public Customer Size Short
+-- ***********************************************************************
+-- Ask Public Customer Size Short: Aggregate size of Public Customer contracts at this Ask Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short = {}
 
 -- Size: Ask Public Customer Size Short
@@ -457,12 +480,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_shor
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_public_customer_size_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_public_customer_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size Long
+-- ***********************************************************************
+-- Ask Size Long: Total Ask Size eligible to trade at the Opening Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long = {}
 
 -- Size: Ask Size Long
@@ -483,12 +508,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.dissect = funct
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size Short
+-- ***********************************************************************
+-- Ask Size Short: Aggregate size of contracts available at this Ask Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short = {}
 
 -- Size: Ask Size Short
@@ -509,12 +536,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: Used with ProductId to uniquely identify trades which results from an Auction (PIP,
+-- Solicitation, Facilitation)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id = {}
 
 -- Size: Auction Id
@@ -535,12 +565,16 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.dissect = function
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id Or Order Id
+-- ***********************************************************************
+-- Auction Id Or Order Id: Auction ID: Auction unique sequential number unique per ProductID and per
+-- trading day. Order ID: Exposed order unique sequential number unique per ProductID and per
+-- trading day.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id = {}
 
 -- Size: Auction Id Or Order Id
@@ -561,12 +595,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.dissec
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_id_or_order_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_id_or_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Status
+-- ***********************************************************************
+-- Auction Status: Defines the Trading state of the Instrument (refer to Section 5.4 for status
+-- definitions)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status = {}
 
 -- Size: Auction Status
@@ -592,12 +629,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_status, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_status, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Long
+-- ***********************************************************************
+-- Bid Price Long: Bid price for option (or complex order instrument) – represents the Top of Book
+-- Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long = {}
 
 -- Size: Bid Price Long
@@ -624,12 +664,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_price_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Short
+-- ***********************************************************************
+-- Bid Price Short: Best Bid price for the option instrument (including Legging Price)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short = {}
 
 -- Size: Bid Price Short
@@ -656,12 +698,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.dissect = fun
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_price_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Public Customer Size Long
+-- ***********************************************************************
+-- Bid Public Customer Size Long: Aggregate size of Public Customer contracts at this Bid Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long = {}
 
 -- Size: Bid Public Customer Size Long
@@ -682,12 +726,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_public_customer_size_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_public_customer_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Public Customer Size Short
+-- ***********************************************************************
+-- Bid Public Customer Size Short: Aggregate size of Public Customer contracts at this Bid Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short = {}
 
 -- Size: Bid Public Customer Size Short
@@ -708,12 +754,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_shor
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_public_customer_size_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_public_customer_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Long
+-- ***********************************************************************
+-- Bid Size Long: Total Bid Size eligible to trade at the Opening Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long = {}
 
 -- Size: Bid Size Long
@@ -734,12 +782,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.dissect = funct
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Short
+-- ***********************************************************************
+-- Bid Size Short: Aggregate size of contracts available at this Bid Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short = {}
 
 -- Size: Bid Size Short
@@ -760,12 +810,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Block Header Filler
+-- ***********************************************************************
+-- Block Header Filler: Zero-filled (0x00)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler = {}
 
 -- Size: Block Header Filler
@@ -786,12 +838,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.dissect =
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block_header_filler, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block_header_filler, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Block Size
+-- ***********************************************************************
+-- Block Size: Size in bytes of entire transmission block including the Block Header
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size = {}
 
 -- Size: Block Size
@@ -812,12 +866,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.dissect = function
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Call Put Code
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code = {}
 
 -- Size: Call Put Code
@@ -843,12 +899,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.dissect = funct
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.call_put_code, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.call_put_code, range, value, display)
 
   return offset + length, value
 end
 
--- Complex Instrument Symbol
+-- ***********************************************************************
+-- Complex Instrument Symbol: Exchange defined Complex Instrument Symbology
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_instrument_symbol = {}
 
 -- Size: Complex Instrument Symbol
@@ -866,12 +924,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_instrument_symbol.dis
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_instrument_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_instrument_symbol, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_instrument_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Current Trading Session
+-- ***********************************************************************
+-- Current Trading Session: Identifies the current trading session.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session = {}
 
 -- Size: Current Trading Session
@@ -897,12 +957,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.disse
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.current_trading_session, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.current_trading_session, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Indicator
+-- ***********************************************************************
+-- Customer Indicator: Identifies if Trade is a Public Customer
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator = {}
 
 -- Size: Customer Indicator
@@ -928,12 +990,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.dissect = 
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.customer_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.customer_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Size Long
+-- ***********************************************************************
+-- Customer Size Long: Number of option contracts (or complex order instrument) represented by
+-- Public Customer orders on this side and at that Price.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long = {}
 
 -- Size: Customer Size Long
@@ -954,12 +1019,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.dissect = 
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.customer_size_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.customer_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Size Short
+-- ***********************************************************************
+-- Customer Size Short: Number of option contracts represented by Public Customer orders on this
+-- side and at that Price.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short = {}
 
 -- Size: Customer Size Short
@@ -980,12 +1048,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.dissect =
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.customer_size_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.customer_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- End Message Sequence Number
+-- ***********************************************************************
+-- End Message Sequence Number: Ending Message Sequence number
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number = {}
 
 -- Size: End Message Sequence Number
@@ -1006,12 +1076,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.d
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.end_message_sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.end_message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- End Time
+-- ***********************************************************************
+-- End Time: Auction or Exposition End time in nanoseconds. Contains the number of nanoseconds from
+-- Epoch 1/1/1970, 00:00:00 UTC
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time = {}
 
 -- Size: End Time
@@ -1032,12 +1105,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Error Code
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code = {}
 
 -- Size: Error Code
@@ -1069,12 +1144,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.dissect = function
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.error_code, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Error Text
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text = {}
 
 -- Size: Error Text
@@ -1095,12 +1172,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.dissect = function
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.error_text, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.error_text, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Day
+-- ***********************************************************************
+-- Expiration Day: Day of instrument expiration from 01 to 31.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day = {}
 
 -- Size: Expiration Day
@@ -1121,12 +1200,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.expiration_day, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.expiration_day, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Month
+-- ***********************************************************************
+-- Expiration Month: Month of instrument expiration from 01 to 12.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month = {}
 
 -- Size: Expiration Month
@@ -1147,12 +1228,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.dissect = fu
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.expiration_month, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.expiration_month, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Year
+-- ***********************************************************************
+-- Expiration Year: Year of instrument expiration
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year = {}
 
 -- Size: Expiration Year
@@ -1173,12 +1256,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.dissect = fun
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.expiration_year, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.expiration_year, range, value, display)
 
   return offset + length, value
 end
 
--- Filler 1
+-- ***********************************************************************
+-- Filler 1: Zero-filled 0x00
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1 = {}
 
 -- Size: Filler 1
@@ -1199,12 +1284,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.dissect = function(b
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_1, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 11
+-- ***********************************************************************
+-- Filler 11: Zero filled (0x00)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11 = {}
 
 -- Size: Filler 11
@@ -1225,12 +1312,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.dissect = function(
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_11, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_11, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 12
+-- ***********************************************************************
+-- Filler 12: Zero-filled (0x00)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12 = {}
 
 -- Size: Filler 12
@@ -1251,12 +1340,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.dissect = function(
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_12, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 2
+-- ***********************************************************************
+-- Filler 2: Zero filled (0x00)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2 = {}
 
 -- Size: Filler 2
@@ -1277,12 +1368,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.dissect = function(b
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_2, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 4
+-- ***********************************************************************
+-- Filler 4: Zero-filled (0x00)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4 = {}
 
 -- Size: Filler 4
@@ -1303,12 +1396,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.dissect = function(b
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_4, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 5
+-- ***********************************************************************
+-- Filler 5: Zero-filled 0x00
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5 = {}
 
 -- Size: Filler 5
@@ -1329,12 +1424,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.dissect = function(b
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_5, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 6
+-- ***********************************************************************
+-- Filler 6: Zero filled 0x00
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6 = {}
 
 -- Size: Filler 6
@@ -1355,12 +1452,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.dissect = function(b
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_6, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 7
+-- ***********************************************************************
+-- Filler 7: Zero filled 0x00
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7 = {}
 
 -- Size: Filler 7
@@ -1381,12 +1480,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.dissect = function(b
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_7, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 9
+-- ***********************************************************************
+-- Filler 9: Zero-filled 0x00
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9 = {}
 
 -- Size: Filler 9
@@ -1407,12 +1508,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.dissect = function(b
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_9, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_9, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: May optionally contains the Identification of the Firm whose order is being exposed;
+-- zero-filled for Messages (100 and 105)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id = {}
 
 -- Size: Firm Id
@@ -1433,12 +1537,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.dissect = function(bu
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.firm_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Group identification within the Trading Slice
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group = {}
 
 -- Size: Group
@@ -1459,12 +1565,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.group.dissect = function(buff
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.group.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.group, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Exchange code Identifying the instrument
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1485,12 +1593,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.dissect = funct
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Last Message Sequence Number
+-- ***********************************************************************
+-- Last Message Sequence Number: Sequence Number of the last Message transmitted so far for the
+-- above Line
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number = {}
 
 -- Size: Last Message Sequence Number
@@ -1511,12 +1622,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.last_message_sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.last_message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Product Id
+-- ***********************************************************************
+-- Leg Product Id: Unique Identifier for the Leg: Non-FLEX Option [Message Type 20] or FLEX Option
+-- [Message Type 21]
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id = {}
 
 -- Size: Leg Product Id
@@ -1537,12 +1651,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg_product_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg_product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Leg Ratio of the Complex Instrument
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -1563,12 +1679,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.dissect = function(
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Line Name
+-- ***********************************************************************
+-- Line Name: Specific line name for which market data retransmission is being requested
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name = {}
 
 -- Size: Line Name
@@ -1599,12 +1717,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.dissect = function(
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.line_name, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.line_name, range, value, display)
 
   return offset + length, value
 end
 
--- Market Level
+-- ***********************************************************************
+-- Market Level: Market Depth Levels
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level = {}
 
 -- Size: Market Level
@@ -1635,12 +1755,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.dissect = functi
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_level, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_level, range, value, display)
 
   return offset + length, value
 end
 
--- Market On Opening Ask Size
+-- ***********************************************************************
+-- Market On Opening Ask Size: Total MOO (Market on Opening) Ask Size eligible to trade at the
+-- Opening Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size = {}
 
 -- Size: Market On Opening Ask Size
@@ -1661,12 +1784,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.di
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_on_opening_ask_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_on_opening_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Market On Opening Bid Size
+-- ***********************************************************************
+-- Market On Opening Bid Size: Total MOO (Market on Opening) Bid Size eligible to trade at the
+-- Opening Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size = {}
 
 -- Size: Market On Opening Bid Size
@@ -1687,12 +1813,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.di
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_on_opening_bid_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_on_opening_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Unique Identifier to link all trades resulting from a Complex Order match
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number = {}
 
 -- Size: Match Number
@@ -1713,12 +1841,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.dissect = functi
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.match_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Price Limit
+-- ***********************************************************************
+-- Maximum Price Limit: Maximum price authorized for the complex order instrument
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit = {}
 
 -- Size: Maximum Price Limit
@@ -1745,12 +1875,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.dissect =
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.maximum_price_limit, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.maximum_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Message Header Filler
+-- ***********************************************************************
+-- Message Header Filler: Zero-filled (0x00)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler = {}
 
 -- Size: Message Header Filler
@@ -1771,12 +1903,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.dissect
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_header_filler, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_header_filler, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Size in bytes of the entire message including the Header
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -1797,12 +1931,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: The sequence number of the first message within the Block; sequencing is
+-- per Multicast Line and Trading Slice
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -1823,12 +1960,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.disse
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Message Type (Refer to Section 3.1)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -1887,12 +2026,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.dissect = functi
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type In Error
+-- ***********************************************************************
+-- Message Type In Error: Message Type which caused the Error
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error = {}
 
 -- Size: Message Type In Error
@@ -1913,12 +2054,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.dissect
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_type_in_error, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_type_in_error, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Price Limit
+-- ***********************************************************************
+-- Minimum Price Limit: Minimum price authorized for the complex order instrument
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit = {}
 
 -- Size: Minimum Price Limit
@@ -1945,12 +2088,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.dissect =
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.minimum_price_limit, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.minimum_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Ask Orders Long
+-- ***********************************************************************
+-- Number Of Ask Orders Long: Number of Ask orders at this Ask Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long = {}
 
 -- Size: Number Of Ask Orders Long
@@ -1971,12 +2116,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.dis
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_ask_orders_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_ask_orders_long, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Ask Orders Short
+-- ***********************************************************************
+-- Number Of Ask Orders Short: Number of Ask orders at this Ask Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short = {}
 
 -- Size: Number Of Ask Orders Short
@@ -1997,12 +2144,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.di
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_ask_orders_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_ask_orders_short, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Bid Orders Long
+-- ***********************************************************************
+-- Number Of Bid Orders Long: Number of Bid orders at this Bid Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long = {}
 
 -- Size: Number Of Bid Orders Long
@@ -2023,12 +2172,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.dis
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_bid_orders_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_bid_orders_long, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Bid Orders Short
+-- ***********************************************************************
+-- Number Of Bid Orders Short: Number of Bid orders at this Bid Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short = {}
 
 -- Size: Number Of Bid Orders Short
@@ -2049,12 +2200,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.di
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_bid_orders_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_bid_orders_short, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of legs of complex order instrument. Range from 2 to 16
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -2075,12 +2228,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Levels
+-- ***********************************************************************
+-- Number Of Levels: Up to 7 levels. This is a repeating Block of 40 bytes for each Level.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels = {}
 
 -- Size: Number Of Levels
@@ -2101,12 +2256,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.dissect = fu
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_levels, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_levels, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Lines
+-- ***********************************************************************
+-- Number Of Lines: Number of lines (1 to 9)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines = {}
 
 -- Size: Number Of Lines
@@ -2127,12 +2284,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.dissect = fun
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_lines, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_lines, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Messages In Block
+-- ***********************************************************************
+-- Number Of Messages In Block: Number of messages contained in this transmission block
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block = {}
 
 -- Size: Number Of Messages In Block
@@ -2153,12 +2312,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.d
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_messages_in_block, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_messages_in_block, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Orders Long
+-- ***********************************************************************
+-- Number Of Orders Long: Number of orders present at that Price for the above Side.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long = {}
 
 -- Size: Number Of Orders Long
@@ -2179,12 +2340,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.dissect
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_orders_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_orders_long, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Orders Short
+-- ***********************************************************************
+-- Number Of Orders Short: Number of orders present at that Price for the above Side.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short = {}
 
 -- Size: Number Of Orders Short
@@ -2205,12 +2368,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.dissec
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_orders_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_orders_short, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: Opening Price for the above Option Instrument
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price = {}
 
 -- Size: Opening Price
@@ -2237,12 +2402,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.dissect = funct
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Opening Type
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type = {}
 
 -- Size: Opening Type
@@ -2268,12 +2435,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.dissect = functi
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Type
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type = {}
 
 -- Size: Option Type
@@ -2302,12 +2471,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.dissect = functio
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: As provided by BOX (for future use)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.password = {}
 
 -- Size: Password
@@ -2328,12 +2499,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.password.dissect = function(b
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.password.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.password, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Posting Action
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action = {}
 
 -- Size: Posting Action
@@ -2359,12 +2532,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.dissect = func
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.posting_action, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.posting_action, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: Best Price of the option or complex order instrument – including Implied or Legging.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long = {}
 
 -- Size: Price Long
@@ -2391,12 +2566,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.dissect = function
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.price_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: Best Price of the option (including Legging Price if any).
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short = {}
 
 -- Size: Price Short
@@ -2423,12 +2600,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.dissect = functio
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.price_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: System-wide unique identifier for the instrument
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id = {}
 
 -- Size: Product Id
@@ -2449,12 +2628,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.dissect = function
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.product_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Public Customer Ask Size
+-- ***********************************************************************
+-- Public Customer Ask Size: Total Public Customer Ask Size eligible to trade at the Opening Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size = {}
 
 -- Size: Public Customer Ask Size
@@ -2475,12 +2656,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.diss
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_ask_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Public Customer Bid Size
+-- ***********************************************************************
+-- Public Customer Bid Size: Total Public Customer Bid Size eligible to trade at the Opening Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size = {}
 
 -- Size: Public Customer Bid Size
@@ -2501,12 +2684,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.diss
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_bid_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Quoting Width
+-- ***********************************************************************
+-- Quoting Width: Maximum Quote Width (in $) allowed for this Group.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width = {}
 
 -- Size: Quoting Width
@@ -2533,12 +2718,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.dissect = funct
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.quoting_width, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.quoting_width, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quoting Width Type
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type = {}
 
 -- Size: Quoting Width Type
@@ -2564,12 +2751,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.dissect = 
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.quoting_width_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.quoting_width_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Timestamp
+-- ***********************************************************************
+-- Reference Timestamp: The number of nano seconds from epoch 1/1/1970, 00:00:00 UTC, the Reference
+-- Timestamp for all messages within that Binary Block
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp = {}
 
 -- Size: Reference Timestamp
@@ -2586,8 +2776,8 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.generated
   -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reference_timestamp
   if box_boxoptions_binaryretransmission_boxbinary_v1_0.timestamp_format == 3 then field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reference_timestamp_utc end
-  local reference_timestamp = parent:add(field, range, NSTime.new((value / UInt64(1000000000)):tonumber(), (value % UInt64(1000000000)):tonumber()))
-  reference_timestamp:set_generated()
+  local reference_timestamp = tree.add(parent, field, range, NSTime.new((value / UInt64(1000000000)):tonumber(), (value % UInt64(1000000000)):tonumber()))
+  tree.set_generated(reference_timestamp)
 end
 
 -- Dissect: Reference Timestamp
@@ -2602,12 +2792,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.dissect =
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Root Symbol
+-- ***********************************************************************
+-- Root Symbol: Root symbol of the Standard or Adjusted series Option / FLEX Option
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.root_symbol = {}
 
 -- Size: Root Symbol
@@ -2625,12 +2817,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.root_symbol.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.root_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.root_symbol, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.root_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Scheduled Opening Time
+-- ***********************************************************************
+-- Scheduled Opening Time: Opening Time in Nanoseconds (if Opening Type is 1:Scheduled) otherwise
+-- will be zero-filled. Time is number of nano seconds from epoch 1/1/1970, 00:00:00 UTC.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time = {}
 
 -- Size: Scheduled Opening Time
@@ -2651,19 +2846,21 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time.dissec
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Scheduled Opening Time: Not Scheduled")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Second Filler 4
+-- ***********************************************************************
+-- Second Filler 4: Zero-filled (0x00)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4 = {}
 
 -- Size: Second Filler 4
@@ -2684,12 +2881,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.dissect = fun
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.second_filler_4, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.second_filler_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.side = {}
 
 -- Size: Side
@@ -2715,12 +2914,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.side.dissect = function(buffe
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.side.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.side, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size Long
+-- ***********************************************************************
+-- Size Long: Number of option (or complex order instrument) contracts represented at that Price.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long = {}
 
 -- Size: Size Long
@@ -2741,12 +2942,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.dissect = function(
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.size_long, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Size Short
+-- ***********************************************************************
+-- Size Short: Number of option contracts represented at that Price.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short = {}
 
 -- Size: Size Short
@@ -2767,12 +2970,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.dissect = function
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.size_short, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Start Message Sequence Number
+-- ***********************************************************************
+-- Start Message Sequence Number: Starting Message Sequence number
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number = {}
 
 -- Size: Start Message Sequence Number
@@ -2793,12 +2998,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.start_message_sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.start_message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Defines the Trading state of the Instrument (refer to Section 5.4 for status definitions)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.status = {}
 
 -- Size: Status
@@ -2832,12 +3039,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.status.dissect = function(buf
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.status.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.status, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike Price of the Option
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price = {}
 
 -- Size: Strike Price
@@ -2864,12 +3073,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.dissect = functi
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.strike_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Increment Indicator
+-- ***********************************************************************
+-- Tick Increment Indicator: Defined in Tick Table (refer to Section 5.1)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator = {}
 
 -- Size: Tick Increment Indicator
@@ -2896,12 +3107,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.diss
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.tick_increment_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.tick_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Time in nanoseconds of the Heartbeat. Time is number of nano seconds from epoch 1/1/1970,
+-- 00:00:00 UTC
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.time = {}
 
 -- Size: Time
@@ -2922,12 +3136,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.time.dissect = function(buffe
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Time Offset From Reference Time
+-- ***********************************************************************
+-- Time Offset From Reference Time: The number of nanoseconds from the Reference Timestamp of the
+-- Block Header
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time = {}
 
 -- Size: Time Offset From Reference Time
@@ -2948,12 +3165,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_ti
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.time_offset_from_reference_time, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.time_offset_from_reference_time, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Ask Orders
+-- ***********************************************************************
+-- Total Number Of Ask Orders: Total Number of orders on the Ask side eligible to trade at the
+-- Opening Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders = {}
 
 -- Size: Total Number Of Ask Orders
@@ -2974,12 +3194,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.di
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.total_number_of_ask_orders, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.total_number_of_ask_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Bid Orders
+-- ***********************************************************************
+-- Total Number Of Bid Orders: Total Number of orders on the Bid side eligible to trade at the
+-- Opening Price
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders = {}
 
 -- Size: Total Number Of Bid Orders
@@ -3000,12 +3223,15 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.di
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.total_number_of_bid_orders, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.total_number_of_bid_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Indicator Opra Code
+-- ***********************************************************************
+-- Trade Indicator Opra Code: Trade indicators use the OPRA Code. Refer to Section 5.2 for
+-- description of Trade Indicator
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code = {}
 
 -- Size: Trade Indicator Opra Code
@@ -3043,12 +3269,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.dis
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_indicator_opra_code, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_indicator_opra_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Number
+-- ***********************************************************************
+-- Trade Number: Unique Trade Identifier for this Product ID
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number = {}
 
 -- Size: Trade Number
@@ -3069,12 +3297,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.dissect = functi
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Price at which the trade took place (or trade cancel)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price = {}
 
 -- Size: Trade Price
@@ -3101,12 +3331,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.dissect = functio
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Volume
+-- ***********************************************************************
+-- Trade Volume: Number of contracts of the trade (or trade cancel)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume = {}
 
 -- Size: Trade Volume
@@ -3127,12 +3359,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.dissect = functi
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_volume, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Type
+-- ***********************************************************************
+-- Type: Defined the type of auction or exposition.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.type = {}
 
 -- Size: Type
@@ -3160,12 +3394,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.type.dissect = function(buffe
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.type, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Underlying symbol represented by the Root Symbol of the option
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -3183,12 +3419,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.underlying_symbol.dissect = f
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unique Group Id
+-- ***********************************************************************
+-- Unique Group Id: System-wide unique identifier of an Option Group related to an Underlying
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id = {}
 
 -- Size: Unique Group Id
@@ -3209,12 +3447,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.dissect = fun
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.unique_group_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.unique_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- User
+-- ***********************************************************************
+-- User: As provided by BOX (for future use)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.user = {}
 
 -- Size: User
@@ -3235,12 +3475,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.user.dissect = function(buffe
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.user.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.user.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.user, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.user, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Time
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_time = {}
 
 -- Translate: Message Time
@@ -3265,12 +3507,12 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_time.composite = func
   local time_offset_from_reference_time = range:le_uint()
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_time.translate(time_offset_from_reference_time, stored_reference_timestamp)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_time.display(time_offset_from_reference_time, stored_reference_timestamp, packet)
-  parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_time, range, value, display)
+  parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_time, range, value, display)
 
   box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.generated(stored_reference_timestamp, range, packet, parent)
 
   display = box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.display(time_offset_from_reference_time)
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.time_offset_from_reference_time, range, time_offset_from_reference_time, display)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.time_offset_from_reference_time, range, time_offset_from_reference_time, display)
 
   return offset + length, value
 end
@@ -3293,7 +3535,9 @@ end
 -- Dissect Box BoxOptions BinaryRetransmission BoxBinary 1.0
 -----------------------------------------------------------------------
 
--- Group Trading Eligibility
+-- ***********************************************************************
+-- Group Trading Eligibility: Group Trading Eligibility, Bit 0 first
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility = {}
 
 -- Size: Group Trading Eligibility
@@ -3318,10 +3562,10 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.bits = function(range, value, packet, parent)
 
   -- Rth: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.rth, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.rth, range, value)
 
   -- Reserved 7: 7 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reserved_7, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reserved_7, range, value)
 end
 
 -- Dissect: Group Trading Eligibility
@@ -3330,7 +3574,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.dis
   local range = buffer(offset, size)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.display(range, value, packet, parent)
-  local element = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.group_trading_eligibility, range, display)
+  local element = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.group_trading_eligibility, range, display)
 
   if show.structs then
     box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.bits(range, value, packet, element)
@@ -3339,7 +3583,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.dis
   return offset + size, value
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The trading status of Options on a given Underlying.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -3417,12 +3663,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trading_status_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3431,7 +3677,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trading_status_message.dissec
   end
 end
 
--- Complex Order Exposition Message
+-- ***********************************************************************
+-- Complex Order Exposition Message: Complex Order Exposition
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_exposition_message = {}
 
 -- Size: Complex Order Exposition Message
@@ -3509,12 +3757,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_exposition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_exposition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_exposition_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_exposition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_exposition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3523,7 +3771,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_exposition_mess
   end
 end
 
--- Complex Order Auction Message
+-- ***********************************************************************
+-- Complex Order Auction Message: Complex Order Auction
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_auction_message = {}
 
 -- Size: Complex Order Auction Message
@@ -3601,12 +3851,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_auction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_auction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_auction_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_auction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_auction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3615,7 +3865,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_auction_message
   end
 end
 
--- Option Exposition Message
+-- ***********************************************************************
+-- Option Exposition Message: Option Exposition
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_exposition_message = {}
 
 -- Size: Option Exposition Message
@@ -3693,12 +3945,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_exposition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_exposition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_exposition_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_exposition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_exposition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3707,7 +3959,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_exposition_message.dis
   end
 end
 
--- Option Auction Message
+-- ***********************************************************************
+-- Option Auction Message: Option Auction
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_auction_message = {}
 
 -- Size: Option Auction Message
@@ -3785,12 +4039,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_auction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_auction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_auction_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_auction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_auction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3799,7 +4053,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_auction_message.dissec
   end
 end
 
--- Complex Order Trade Cancel Message
+-- ***********************************************************************
+-- Complex Order Trade Cancel Message: Complex Order Trade Cancel
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_cancel_message = {}
 
 -- Size: Complex Order Trade Cancel Message
@@ -3869,12 +4125,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_trade_cancel_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3883,7 +4139,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_cancel_me
   end
 end
 
--- Complex Order Trade Message
+-- ***********************************************************************
+-- Complex Order Trade Message: Complex Order Trade
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_message = {}
 
 -- Size: Complex Order Trade Message
@@ -3953,12 +4211,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_trade_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3967,7 +4225,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_message.d
   end
 end
 
--- Option Trade Cancel Message
+-- ***********************************************************************
+-- Option Trade Cancel Message: Option Trade Cancel
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_cancel_message = {}
 
 -- Size: Option Trade Cancel Message
@@ -4037,12 +4297,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_trade_cancel_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4051,7 +4311,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_cancel_message.d
   end
 end
 
--- Option Trade Message
+-- ***********************************************************************
+-- Option Trade Message: Option Trade
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_message = {}
 
 -- Size: Option Trade Message
@@ -4121,12 +4383,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_trade_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4135,7 +4397,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_message.dissect 
   end
 end
 
--- Option Request For Quote Message
+-- ***********************************************************************
+-- Option Request For Quote Message: This message is sent out to Data Recipients to request a quote
+-- on a given Product ID.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_request_for_quote_message = {}
 
 -- Size: Option Request For Quote Message
@@ -4165,12 +4430,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_request_for_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_request_for_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_request_for_quote_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_request_for_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_request_for_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4179,7 +4444,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_request_for_quote_mess
   end
 end
 
--- Quote Indicator Bitfield
+-- ***********************************************************************
+-- Quote Indicator Bitfield: Quote Indicator Bitfield, Bit 0 first
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield = {}
 
 -- Size: Quote Indicator Bitfield
@@ -4232,28 +4499,28 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.bits = function(range, value, packet, parent)
 
   -- Bid Price Changed: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_price_changed, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_price_changed, range, value)
 
   -- Bid Size Changed: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_changed, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_changed, range, value)
 
   -- Ask Price Changed: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_price_changed, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_price_changed, range, value)
 
   -- Ask Size Changed: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_changed, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_changed, range, value)
 
   -- Pc Presence At Bid Price: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.pc_presence_at_bid_price, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.pc_presence_at_bid_price, range, value)
 
   -- Pc Presence At Ask Price: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.pc_presence_at_ask_price, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.pc_presence_at_ask_price, range, value)
 
   -- Implied Bid On Top Of Book: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.implied_bid_on_top_of_book, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.implied_bid_on_top_of_book, range, value)
 
   -- Implied Ask On Top Of Book: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.implied_ask_on_top_of_book, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.implied_ask_on_top_of_book, range, value)
 end
 
 -- Dissect: Quote Indicator Bitfield
@@ -4262,7 +4529,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.diss
   local range = buffer(offset, size)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.display(range, value, packet, parent)
-  local element = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.quote_indicator_bitfield, range, display)
+  local element = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.quote_indicator_bitfield, range, display)
 
   if show.structs then
     box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.bits(range, value, packet, element)
@@ -4271,7 +4538,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.diss
   return offset + size, value
 end
 
--- Option 1 Sided Quote Short Message
+-- ***********************************************************************
+-- Option 1 Sided Quote Short Message: Option 1-Sided Quote Short
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_short_message = {}
 
 -- Size: Option 1 Sided Quote Short Message
@@ -4333,12 +4602,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_1_sided_quote_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_1_sided_quote_short_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4347,7 +4616,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_short_me
   end
 end
 
--- Complex 1 Sided Quote Long Message
+-- ***********************************************************************
+-- Complex 1 Sided Quote Long Message: Complex 1-Sided Quote Long
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_1_sided_quote_long_message = {}
 
 -- Size: Complex 1 Sided Quote Long Message
@@ -4417,12 +4688,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_1_sided_quote_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_1_sided_quote_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_1_sided_quote_long_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_1_sided_quote_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_1_sided_quote_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4431,7 +4702,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_1_sided_quote_long_me
   end
 end
 
--- Option 1 Sided Quote Long Message
+-- ***********************************************************************
+-- Option 1 Sided Quote Long Message: Option 1-Sided Quote Long
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_long_message = {}
 
 -- Size: Option 1 Sided Quote Long Message
@@ -4501,12 +4774,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_1_sided_quote_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_1_sided_quote_long_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4515,7 +4788,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_long_mes
   end
 end
 
--- Option 2 Sided Quote Short Message
+-- ***********************************************************************
+-- Option 2 Sided Quote Short Message: Option 2-Sided Quote - Short
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_short_message = {}
 
 -- Size: Option 2 Sided Quote Short Message
@@ -4589,12 +4864,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_2_sided_quote_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_2_sided_quote_short_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4603,7 +4878,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_short_me
   end
 end
 
--- Complex 2 Sided Quote Long Message
+-- ***********************************************************************
+-- Complex 2 Sided Quote Long Message: Complex 2-Sided Quote - Long
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_2_sided_quote_long_message = {}
 
 -- Size: Complex 2 Sided Quote Long Message
@@ -4693,12 +4970,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_2_sided_quote_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_2_sided_quote_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_2_sided_quote_long_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_2_sided_quote_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_2_sided_quote_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4707,7 +4984,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_2_sided_quote_long_me
   end
 end
 
--- Option 2 Sided Quote Long Message
+-- ***********************************************************************
+-- Option 2 Sided Quote Long Message: Option 2-Sided Quote - Long
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_long_message = {}
 
 -- Size: Option 2 Sided Quote Long Message
@@ -4797,12 +5076,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_2_sided_quote_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_2_sided_quote_long_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4811,7 +5090,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_long_mes
   end
 end
 
--- Market Level Bitfield
+-- ***********************************************************************
+-- Market Level Bitfield: Market Level Bitfield, Bit 0 first
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield = {}
 
 -- Size: Market Level Bitfield
@@ -4864,28 +5145,28 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.bits = function(range, value, packet, parent)
 
   -- Bid Price Changed: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_price_changed, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_price_changed, range, value)
 
   -- Bid Size Changed: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_changed, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_changed, range, value)
 
   -- Ask Price Changed: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_price_changed, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_price_changed, range, value)
 
   -- Ask Size Changed: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_changed, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_changed, range, value)
 
   -- Pc Presence On Bid: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.pc_presence_on_bid, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.pc_presence_on_bid, range, value)
 
   -- Pc Presence On Ask: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.pc_presence_on_ask, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.pc_presence_on_ask, range, value)
 
   -- Implied On Bid Side: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.implied_on_bid_side, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.implied_on_bid_side, range, value)
 
   -- Implied On Ask Side: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.implied_on_ask_side, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.implied_on_ask_side, range, value)
 end
 
 -- Dissect: Market Level Bitfield
@@ -4894,7 +5175,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.dissect
   local range = buffer(offset, size)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.display(range, value, packet, parent)
-  local element = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_level_bitfield, range, display)
+  local element = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_level_bitfield, range, display)
 
   if show.structs then
     box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.bits(range, value, packet, element)
@@ -4903,7 +5184,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.dissect
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Market Depth Short Level
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_short_level = {}
 
 -- Size: Market Depth Short Level
@@ -4929,8 +5212,8 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_short_level.fiel
 
   -- Implicit Market Depth Short Level Index
   if market_depth_short_level_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_short_level_index, market_depth_short_level_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_short_level_index, market_depth_short_level_index)
+    tree.set_generated(iteration)
   end
 
   -- Market Level: B(1)
@@ -4971,12 +5254,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_short_level.dissect = function(buffer, offset, packet, parent, market_depth_short_level_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_short_level, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_short_level, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_short_level.fields(buffer, offset, packet, parent, market_depth_short_level_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_short_level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4985,7 +5268,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_short_level.diss
   end
 end
 
--- Option Market Depth Short Message
+-- ***********************************************************************
+-- Option Market Depth Short Message: Market Depth (MD) Short message is applicable to Options only
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_short_message = {}
 
 -- Calculate size of: Option Market Depth Short Message
@@ -5044,12 +5329,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_market_depth_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_market_depth_short_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5058,7 +5343,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_short_mes
   end
 end
 
+-- ***********************************************************************
 -- Market Depth Long Level
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_long_level = {}
 
 -- Size: Market Depth Long Level
@@ -5084,8 +5371,8 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_long_level.field
 
   -- Implicit Market Depth Long Level Index
   if market_depth_long_level_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_long_level_index, market_depth_long_level_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_long_level_index, market_depth_long_level_index)
+    tree.set_generated(iteration)
   end
 
   -- Market Level: B(1)
@@ -5126,12 +5413,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_long_level.dissect = function(buffer, offset, packet, parent, market_depth_long_level_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_long_level, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_long_level, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_long_level.fields(buffer, offset, packet, parent, market_depth_long_level_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_long_level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5140,7 +5427,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_long_level.disse
   end
 end
 
--- Complex Market Depth Long Message
+-- ***********************************************************************
+-- Complex Market Depth Long Message: Complex Market Depth Long
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_market_depth_long_message = {}
 
 -- Calculate size of: Complex Market Depth Long Message
@@ -5199,12 +5488,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_market_depth_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_market_depth_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_market_depth_long_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_market_depth_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_market_depth_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5213,7 +5502,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_market_depth_long_mes
   end
 end
 
--- Option Market Depth Long Message
+-- ***********************************************************************
+-- Option Market Depth Long Message: Option Market Depth Long
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_long_message = {}
 
 -- Calculate size of: Option Market Depth Long Message
@@ -5272,12 +5563,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_market_depth_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_market_depth_long_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5286,7 +5577,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_long_mess
   end
 end
 
--- Opening Price Bit Field
+-- ***********************************************************************
+-- Opening Price Bit Field: Opening Price Bit field (58), Bit 0 first
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field = {}
 
 -- Size: Opening Price Bit Field
@@ -5323,19 +5616,19 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.bits = function(range, value, packet, parent)
 
   -- Moo Orders On Bid Side: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.moo_orders_on_bid_side, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.moo_orders_on_bid_side, range, value)
 
   -- Moo Orders On Ask Side: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.moo_orders_on_ask_side, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.moo_orders_on_ask_side, range, value)
 
   -- Public Customer On Bid Side: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_on_bid_side, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_on_bid_side, range, value)
 
   -- Public Customer On Ask Side: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_on_ask_side, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_on_ask_side, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reserved_4, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reserved_4, range, value)
 end
 
 -- Dissect: Opening Price Bit Field
@@ -5344,7 +5637,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.disse
   local range = buffer(offset, size)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.display(range, value, packet, parent)
-  local element = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_price_bit_field, range, display)
+  local element = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_price_bit_field, range, display)
 
   if show.structs then
     box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.bits(range, value, packet, element)
@@ -5353,7 +5646,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.disse
   return offset + size, value
 end
 
--- Option Opening Price Message
+-- ***********************************************************************
+-- Option Opening Price Message: This message is used to disseminate the Opening Price on an Option
+-- instrument.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_opening_price_message = {}
 
 -- Size: Option Opening Price Message
@@ -5431,12 +5727,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_opening_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_opening_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_opening_price_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_opening_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_opening_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5445,7 +5741,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_opening_price_message.
   end
 end
 
+-- ***********************************************************************
 -- Leg
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg = {}
 
 -- Size: Leg
@@ -5464,8 +5762,8 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.leg.fields = function(buffer,
 
   -- Implicit Leg Index
   if leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg_index, leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg_index, leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Product Id: B(4)
@@ -5481,12 +5779,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg.dissect = function(buffer, offset, packet, parent, leg_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg.fields(buffer, offset, packet, parent, leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5495,7 +5793,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.leg.dissect = function(buffer
   end
 end
 
--- Complex Flex Instrument Message
+-- ***********************************************************************
+-- Complex Flex Instrument Message: Complex Instrument with FLEX Legs
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_flex_instrument_message = {}
 
 -- Calculate size of: Complex Flex Instrument Message
@@ -5579,12 +5879,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_flex_instrument_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_flex_instrument_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_flex_instrument_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_flex_instrument_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_flex_instrument_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5593,7 +5893,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_flex_instrument_messa
   end
 end
 
--- Complex Non Flex Instrument Message
+-- ***********************************************************************
+-- Complex Non Flex Instrument Message: Complex Instrument with Non-FLEX Legs
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_non_flex_instrument_message = {}
 
 -- Calculate size of: Complex Non Flex Instrument Message
@@ -5677,12 +5979,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_non_flex_instrument_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_non_flex_instrument_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_non_flex_instrument_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_non_flex_instrument_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_non_flex_instrument_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5691,7 +5993,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_non_flex_instrument_m
   end
 end
 
--- Flex Option Instrument Message
+-- ***********************************************************************
+-- Flex Option Instrument Message: FLEX Option Instrument
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.flex_option_instrument_message = {}
 
 -- Size: Flex Option Instrument Message
@@ -5777,12 +6081,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.flex_option_instrument_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.flex_option_instrument_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.flex_option_instrument_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.flex_option_instrument_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.flex_option_instrument_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5791,7 +6095,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.flex_option_instrument_messag
   end
 end
 
--- Non Flex Option Instrument Message
+-- ***********************************************************************
+-- Non Flex Option Instrument Message: Non-FLEX Option Instrument
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.non_flex_option_instrument_message = {}
 
 -- Size: Non Flex Option Instrument Message
@@ -5877,12 +6183,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.non_flex_option_instrument_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.non_flex_option_instrument_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.non_flex_option_instrument_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.non_flex_option_instrument_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.non_flex_option_instrument_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5891,7 +6197,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.non_flex_option_instrument_me
   end
 end
 
--- Error Message
+-- ***********************************************************************
+-- Error Message: This message will be sent to indicate an error.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message = {}
 
 -- Size: Error Message
@@ -5933,12 +6241,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.error_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5947,7 +6255,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message.dissect = funct
   end
 end
 
--- End Of Transmission Message
+-- ***********************************************************************
+-- End Of Transmission Message: This message will be sent to indicate that the day's transmission is
+-- complete.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.end_of_transmission_message = {}
 
 -- Display: End Of Transmission Message
@@ -5964,7 +6275,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.end_of_transmission_message.d
   return offset
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: The Heartbeat message is sent out if no messages are sent by BOX for more than
+-- one second after the broadcast has started.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -5990,12 +6304,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.heartbeat_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6004,7 +6318,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.heartbeat_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Line
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.line = {}
 
 -- Size: Line
@@ -6024,8 +6340,8 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.line.fields = function(buffer
 
   -- Implicit Line Index
   if line_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.line_index, line_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.line_index, line_index)
+    tree.set_generated(iteration)
   end
 
   -- Line Name: X(1)
@@ -6048,12 +6364,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.line.dissect = function(buffer, offset, packet, parent, line_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.line, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.line, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.line.fields(buffer, offset, packet, parent, line_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.line.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6062,7 +6378,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.line.dissect = function(buffe
   end
 end
 
--- Retransmission Line Status Message
+-- ***********************************************************************
+-- Retransmission Line Status Message: Indicates the last message number sent for each line of that
+-- trading slice.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_line_status_message = {}
 
 -- Calculate size of: Retransmission Line Status Message
@@ -6111,12 +6430,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_line_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_line_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_line_status_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_line_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_line_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6125,7 +6444,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_line_status_me
   end
 end
 
--- Retransmission End Message
+-- ***********************************************************************
+-- Retransmission End Message: This message is to inform Data Recipients about the End of a
+-- Retransmission.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_end_message = {}
 
 -- Display: Retransmission End Message
@@ -6142,7 +6464,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_end_message.di
   return offset
 end
 
--- Retransmission Begin Message
+-- ***********************************************************************
+-- Retransmission Begin Message: This message is to inform Data Recipients about the beginning of a
+-- Retransmission.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_begin_message = {}
 
 -- Display: Retransmission Begin Message
@@ -6159,7 +6484,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_begin_message.
   return offset
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: This message is used by Data Recipient to request retransmission
+-- of messages by Retransmission Request Types.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -6201,12 +6529,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_request_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6215,7 +6543,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_messag
   end
 end
 
--- Logout Acknowledgement Message
+-- ***********************************************************************
+-- Logout Acknowledgement Message: This message acknowledges the successful logout of Data Recipient
+-- from the TCP Retransmission Service.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_acknowledgement_message = {}
 
 -- Display: Logout Acknowledgement Message
@@ -6232,7 +6563,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_acknowledgement_messag
   return offset
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: This message is used by Data Recipients to logout from the TCP Retransmission
+-- Service.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_message = {}
 
 -- Display: Logout Message
@@ -6249,7 +6583,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_message.dissect = func
   return offset
 end
 
--- Login Acknowledgement Message
+-- ***********************************************************************
+-- Login Acknowledgement Message: On successful login, BOX returns an acknowledgement to the Data
+-- Recipient.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.login_acknowledgement_message = {}
 
 -- Display: Login Acknowledgement Message
@@ -6266,7 +6603,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.login_acknowledgement_message
   return offset
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: This message is used by Data Recipients to login to the TCP Retransmission
+-- Service.
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.login_message = {}
 
 -- Size: Login Message
@@ -6296,12 +6636,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.login_message, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6310,7 +6650,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.login_message.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -6362,7 +6704,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.payload.dissect = function(bu
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Message Header of every Technical and Business message (3.1.3)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -6404,12 +6748,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_header, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6418,7 +6762,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header.dissect = func
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: A binary message: its 8 byte header and a payload the message type selects
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message = {}
 
 -- Display: Message
@@ -6451,16 +6797,16 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(box_boxoptions_binaryretransmission_boxbinary_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6476,7 +6822,10 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message.dissect = function(bu
   end
 end
 
--- Block Content Bit Field
+-- ***********************************************************************
+-- Block Content Bit Field: Bit field which indicates the type of business messages contained within
+-- this transmission Block (2.4.2), Bit 0 first
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field = {}
 
 -- Size: Block Content Bit Field
@@ -6557,52 +6906,52 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.bits = function(range, value, packet, parent)
 
   -- Retransmission Request: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_request, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_request, range, value)
 
   -- Different Sequence: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.different_sequence, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.different_sequence, range, value)
 
   -- Administrative Messages: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.administrative_messages, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.administrative_messages, range, value)
 
   -- Option Instrument Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_instrument_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_instrument_present, range, value)
 
   -- Complex Instrument Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_instrument_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_instrument_present, range, value)
 
   -- Opening Price Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_price_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_price_present, range, value)
 
   -- Market Depth Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_present, range, value)
 
   -- Market Depth With Customer: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_with_customer, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_with_customer, range, value)
 
   -- Top Of Book Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.top_of_book_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.top_of_book_present, range, value)
 
   -- Top Of Book With Customer: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.top_of_book_with_customer, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.top_of_book_with_customer, range, value)
 
   -- Auction Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_present, range, value)
 
   -- Exposition Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.exposition_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.exposition_present, range, value)
 
   -- Trade Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_present, range, value)
 
   -- Trading Status Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trading_status_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trading_status_present, range, value)
 
   -- Retransmission Delimiter Present: 1 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_delimiter_present, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_delimiter_present, range, value)
 
   -- Reserved Bits: 17 Bit
-  parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reserved_bits, range, value)
+  tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reserved_bits, range, value)
 end
 
 -- Dissect: Block Content Bit Field
@@ -6611,7 +6960,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.disse
   local range = buffer(offset, size)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.display(range, value, packet, parent)
-  local element = parent:add_le(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block_content_bit_field, range, display)
+  local element = tree.add_le(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block_content_bit_field, range, display)
 
   if show.structs then
     box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.bits(range, value, packet, element)
@@ -6620,7 +6969,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.disse
   return offset + size, value
 end
 
--- Binary Block Header
+-- ***********************************************************************
+-- Binary Block Header: Binary Messages Block Header: 32 bytes (2.4.1)
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.binary_block_header = {}
 
 -- Size: Binary Block Header
@@ -6681,12 +7032,12 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.binary_block_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.binary_block_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.binary_block_header, buffer(offset, 0))
     local index = box_boxoptions_binaryretransmission_boxbinary_v1_0.binary_block_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.binary_block_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6695,7 +7046,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.binary_block_header.dissect =
   end
 end
 
--- Block
+-- ***********************************************************************
+-- Block: A Binary Block Header followed by its messages
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block = {}
 
 -- Display: Block
@@ -6755,16 +7108,16 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block, buffer(offset, 0))
     local decoded, failure = pcall(box_boxoptions_binaryretransmission_boxbinary_v1_0.block.fields, bounded, offset, packet, parent, size_of_block)
     if not decoded then
       undecoded(failure, parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Block does not decode within its "..size_of_block.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Block reads "..(failure - offset).." of its "..size_of_block.." bytes")
     end
-    parent:set_len(size_of_block)
+    tree.set_len(parent, size_of_block)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.block.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6801,7 +7154,9 @@ local block_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Box Binary Market Data Tcp Packet
+
 box_boxoptions_binaryretransmission_boxbinary_v1_0.packet = {}
 
 -- Verify required size of Tcp packet
@@ -6871,7 +7226,7 @@ function omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.dissector(buffer
   packet.cols.protocol = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0, buffer(), omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0, buffer(), omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.description, "("..buffer:len().." Bytes)")
   return box_boxoptions_binaryretransmission_boxbinary_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

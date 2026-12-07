@@ -257,6 +257,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -276,7 +290,9 @@ end
 -- Nasdaq Uqdf Output Utp 4.1.a Fields
 -----------------------------------------------------------------------
 
--- Action Time
+-- ***********************************************************************
+-- Action Time: Timestamp of when the action occurred
+
 nasdaq_uqdf_output_utp_v4_1_a.action_time = {}
 
 -- Size: Action Time
@@ -297,12 +313,14 @@ nasdaq_uqdf_output_utp_v4_1_a.action_time.dissect = function(buffer, offset, pac
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Adf Market Participant Identifier
+
 nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier = {}
 
 -- Size: Adf Market Participant Identifier
@@ -330,12 +348,14 @@ nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.dissect = functi
     display = "Adf Market Participant Identifier: No Value"
   end
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.adf_market_participant_identifier, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.adf_market_participant_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Adf Timestamp
+-- ***********************************************************************
+-- Adf Timestamp: ADF Timestamp, nanoseconds since Epoch
+
 nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp = {}
 
 -- Size: Adf Timestamp
@@ -356,12 +376,14 @@ nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp.dissect = function(buffer, offset, p
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Administrative Message Type
+
 nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type = {}
 
 -- Size: Administrative Message Type
@@ -382,12 +404,14 @@ nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.dissect = function(buf
   local value = nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.administrative_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.administrative_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Adf Mpid
+-- ***********************************************************************
+-- Ask Adf Mpid: Ask ADF Market Participant Identifier
+
 nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid = {}
 
 -- Size: Ask Adf Mpid
@@ -405,12 +429,14 @@ nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_adf_mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_adf_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Ask Price, 6 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.ask_price = {}
 
 -- Size: Ask Price
@@ -437,12 +463,14 @@ nasdaq_uqdf_output_utp_v4_1_a.ask_price.dissect = function(buffer, offset, packe
   local value = nasdaq_uqdf_output_utp_v4_1_a.ask_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Size
+
 nasdaq_uqdf_output_utp_v4_1_a.ask_size = {}
 
 -- Size: Ask Size
@@ -463,12 +491,14 @@ nasdaq_uqdf_output_utp_v4_1_a.ask_size.dissect = function(buffer, offset, packet
   local value = nasdaq_uqdf_output_utp_v4_1_a.ask_size.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Authenticity
+
 nasdaq_uqdf_output_utp_v4_1_a.authenticity = {}
 
 -- Size: Authenticity
@@ -496,12 +526,14 @@ nasdaq_uqdf_output_utp_v4_1_a.authenticity.dissect = function(buffer, offset, pa
   local value = nasdaq_uqdf_output_utp_v4_1_a.authenticity.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.authenticity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.authenticity, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.authenticity, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Adf Mpid
+-- ***********************************************************************
+-- Bid Adf Mpid: Bid ADF Market Participant Identifier
+
 nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid = {}
 
 -- Size: Bid Adf Mpid
@@ -519,12 +551,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_adf_mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_adf_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Bid Price, 6 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.bid_price = {}
 
 -- Size: Bid Price
@@ -551,12 +585,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bid_price.dissect = function(buffer, offset, packe
   local value = nasdaq_uqdf_output_utp_v4_1_a.bid_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Size
+
 nasdaq_uqdf_output_utp_v4_1_a.bid_size = {}
 
 -- Size: Bid Size
@@ -577,12 +613,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bid_size.dissect = function(buffer, offset, packet
   local value = nasdaq_uqdf_output_utp_v4_1_a.bid_size.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bolo Appendage Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator = {}
 
 -- Size: Bolo Appendage Indicator
@@ -611,12 +649,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.dissect = function(buffer
   local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Bolo Ask Price Long
+-- ***********************************************************************
+-- Bolo Ask Price Long: BOLO Ask Price, 6 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long = {}
 
 -- Size: Bolo Ask Price Long
@@ -643,12 +683,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.dissect = function(buffer, off
   local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bolo Ask Price Short
+-- ***********************************************************************
+-- Bolo Ask Price Short: BOLO Ask Price, 2 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short = {}
 
 -- Size: Bolo Ask Price Short
@@ -675,12 +717,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.dissect = function(buffer, of
   local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bolo Ask Size
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size = {}
 
 -- Size: Bolo Ask Size
@@ -701,12 +745,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.dissect = function(buffer, offset, p
   local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bolo Best Ask Market Center
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center = {}
 
 -- Size: Bolo Best Ask Market Center
@@ -727,12 +773,15 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.dissect = function(buf
   local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_ask_market_center, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_ask_market_center, range, value, display)
 
   return offset + length, value
 end
 
--- Bolo Best Ask Market Participant Identifier
+-- ***********************************************************************
+-- Bolo Best Ask Market Participant Identifier: BOLO Best Ask Market Participant Identifier (ADF
+-- MPID)
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier = {}
 
 -- Size: Bolo Best Ask Market Participant Identifier
@@ -750,12 +799,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier.dissec
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_ask_market_participant_identifier, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_ask_market_participant_identifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bolo Best Bid Market Center
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center = {}
 
 -- Size: Bolo Best Bid Market Center
@@ -776,12 +827,15 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.dissect = function(buf
   local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_bid_market_center, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_bid_market_center, range, value, display)
 
   return offset + length, value
 end
 
--- Bolo Best Bid Market Participant Identifier
+-- ***********************************************************************
+-- Bolo Best Bid Market Participant Identifier: BOLO Best Bid Market Participant Identifier (ADF
+-- MPID)
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier = {}
 
 -- Size: Bolo Best Bid Market Participant Identifier
@@ -799,12 +853,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier.dissec
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_bid_market_participant_identifier, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_bid_market_participant_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Bolo Bid Price Long
+-- ***********************************************************************
+-- Bolo Bid Price Long: BOLO Bid Price, 6 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long = {}
 
 -- Size: Bolo Bid Price Long
@@ -831,12 +887,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.dissect = function(buffer, off
   local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bolo Bid Price Short
+-- ***********************************************************************
+-- Bolo Bid Price Short: BOLO Bid Price, 2 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short = {}
 
 -- Size: Bolo Bid Price Short
@@ -863,12 +921,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.dissect = function(buffer, of
   local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bolo Bid Size
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size = {}
 
 -- Size: Bolo Bid Size
@@ -889,12 +949,14 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.dissect = function(buffer, offset, p
   local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Down Price
+
 nasdaq_uqdf_output_utp_v4_1_a.collar_down_price = {}
 
 -- Size: Collar Down Price
@@ -921,12 +983,15 @@ nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.dissect = function(buffer, offse
   local value = nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_down_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_down_price, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Extension Indicator
+-- ***********************************************************************
+-- Collar Extension Indicator: Collar Extension Indicator (0-255). Resets to 0 on each new pause
+-- event
+
 nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator = {}
 
 -- Size: Collar Extension Indicator
@@ -947,12 +1012,14 @@ nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.dissect = function(buff
   local value = nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_extension_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_extension_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Reference Price
+-- ***********************************************************************
+-- Collar Reference Price: Reference price used to set collar
+
 nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price = {}
 
 -- Size: Collar Reference Price
@@ -979,12 +1046,14 @@ nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.dissect = function(buffer, 
   local value = nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_reference_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_reference_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Up Price
+
 nasdaq_uqdf_output_utp_v4_1_a.collar_up_price = {}
 
 -- Size: Collar Up Price
@@ -1011,12 +1080,14 @@ nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.dissect = function(buffer, offset,
   local value = nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_up_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_up_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Prior Day Close Price
+-- ***********************************************************************
+-- Consolidated Prior Day Close Price: RESERVED Consolidated Prior Day Close Price
+
 nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price = {}
 
 -- Size: Consolidated Prior Day Close Price
@@ -1043,12 +1114,14 @@ nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.dissect = funct
   local value = nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.consolidated_prior_day_close_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.consolidated_prior_day_close_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Control Message Type
+
 nasdaq_uqdf_output_utp_v4_1_a.control_message_type = {}
 
 -- Size: Control Message Type
@@ -1069,12 +1142,14 @@ nasdaq_uqdf_output_utp_v4_1_a.control_message_type.dissect = function(buffer, of
   local value = nasdaq_uqdf_output_utp_v4_1_a.control_message_type.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.control_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.control_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.control_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Traded Product Flag
+-- ***********************************************************************
+-- Exchange Traded Product Flag: Exchange Traded Product (ETP) Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag = {}
 
 -- Size: Exchange Traded Product Flag
@@ -1105,12 +1180,14 @@ nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.dissect = function(bu
   local value = nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.exchange_traded_product_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.exchange_traded_product_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Financial Status Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
@@ -1143,12 +1220,14 @@ nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.dissect = function(buff
   local value = nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.financial_status_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.financial_status_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Finra Adf Mpid Appendage Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator = {}
 
 -- Size: Finra Adf Mpid Appendage Indicator
@@ -1182,12 +1261,14 @@ nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.dissect = funct
   local value = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_mpid_appendage_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_mpid_appendage_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Market Participant
+-- ***********************************************************************
+-- Finra Market Participant: FINRA Market Participant identifier
+
 nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant = {}
 
 -- Size: Finra Market Participant
@@ -1205,12 +1286,14 @@ nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_market_participant, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_market_participant, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issue Name
+
 nasdaq_uqdf_output_utp_v4_1_a.issue_name = {}
 
 -- Size: Issue Name
@@ -1228,12 +1311,14 @@ nasdaq_uqdf_output_utp_v4_1_a.issue_name.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.issue_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_name, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issue Subtype
+
 nasdaq_uqdf_output_utp_v4_1_a.issue_subtype = {}
 
 -- Size: Issue Subtype
@@ -1312,12 +1397,14 @@ nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_subtype, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_subtype, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issue Type
+
 nasdaq_uqdf_output_utp_v4_1_a.issue_type = {}
 
 -- Size: Issue Type
@@ -1357,12 +1444,14 @@ nasdaq_uqdf_output_utp_v4_1_a.issue_type.dissect = function(buffer, offset, pack
   local value = nasdaq_uqdf_output_utp_v4_1_a.issue_type.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.issue_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_type, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_type, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Down Price
+-- ***********************************************************************
+-- Limit Down Price: Limit Down Price, 6 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.limit_down_price = {}
 
 -- Size: Limit Down Price
@@ -1389,12 +1478,14 @@ nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.dissect = function(buffer, offset
   local value = nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_down_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_down_price, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Up Price
+-- ***********************************************************************
+-- Limit Up Price: Limit Up Price, 6 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.limit_up_price = {}
 
 -- Size: Limit Up Price
@@ -1421,12 +1512,15 @@ nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.dissect = function(buffer, offset, 
   local value = nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_up_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_up_price, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market Official Prior Day Close Price
+-- ***********************************************************************
+-- Listing Market Official Prior Day Close Price: RESERVED Listing Market Official Prior Day Close
+-- Price
+
 nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price = {}
 
 -- Size: Listing Market Official Prior Day Close Price
@@ -1453,12 +1547,14 @@ nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.diss
   local value = nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.listing_market_official_prior_day_close_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.listing_market_official_prior_day_close_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Luld Bbo Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator = {}
 
 -- Size: Luld Bbo Indicator
@@ -1492,12 +1588,14 @@ nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.dissect = function(buffer, offs
   local value = nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_bbo_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_bbo_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Luld National Bbo Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator = {}
 
 -- Size: Luld National Bbo Indicator
@@ -1549,12 +1647,14 @@ nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.dissect = function(buf
   local value = nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_national_bbo_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_national_bbo_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Luld Price Band Effective Time
+
 nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_effective_time = {}
 
 -- Size: Luld Price Band Effective Time
@@ -1575,12 +1675,14 @@ nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_effective_time.dissect = function(
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Luld Price Band Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator = {}
 
 -- Size: Luld Price Band Indicator
@@ -1629,12 +1731,14 @@ nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.dissect = function(buffe
   local value = nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_price_band_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_price_band_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Center Ask Price
+
 nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price = {}
 
 -- Size: Market Center Ask Price
@@ -1661,12 +1765,14 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.dissect = function(buffer,
   local value = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_ask_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Center Ask Size
+
 nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size = {}
 
 -- Size: Market Center Ask Size
@@ -1687,12 +1793,14 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.dissect = function(buffer, 
   local value = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_ask_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Center Bid Price
+
 nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price = {}
 
 -- Size: Market Center Bid Price
@@ -1719,12 +1827,14 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.dissect = function(buffer,
   local value = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_bid_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Center Bid Size
+
 nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size = {}
 
 -- Size: Market Center Bid Size
@@ -1745,12 +1855,14 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.dissect = function(buffer, 
   local value = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_bid_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Center Id
+
 nasdaq_uqdf_output_utp_v4_1_a.market_center_id = {}
 
 -- Size: Market Center Id
@@ -1771,12 +1883,14 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_id.dissect = function(buffer, offset
   local value = nasdaq_uqdf_output_utp_v4_1_a.market_center_id.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_id, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Center Identifier
+
 nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier = {}
 
 -- Size: Market Center Identifier
@@ -1797,12 +1911,14 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.dissect = function(buffer
   local value = nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_identifier, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Market Center Originator
+-- ***********************************************************************
+-- Market Center Originator: UTP participant or system that originated the message
+
 nasdaq_uqdf_output_utp_v4_1_a.market_center_originator = {}
 
 -- Size: Market Center Originator
@@ -1848,12 +1964,14 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect = function(buffer
   local value = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_originator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_originator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Tier
+
 nasdaq_uqdf_output_utp_v4_1_a.market_tier = {}
 
 -- Size: Market Tier
@@ -1880,12 +1998,14 @@ nasdaq_uqdf_output_utp_v4_1_a.market_tier.dissect = function(buffer, offset, pac
   local value = nasdaq_uqdf_output_utp_v4_1_a.market_tier.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.market_tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_tier, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_tier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Category
+
 nasdaq_uqdf_output_utp_v4_1_a.message_category = {}
 
 -- Size: Message Category
@@ -1906,12 +2026,14 @@ nasdaq_uqdf_output_utp_v4_1_a.message_category.dissect = function(buffer, offset
   local value = nasdaq_uqdf_output_utp_v4_1_a.message_category.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.message_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_category, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_category, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_uqdf_output_utp_v4_1_a.message_count = {}
 
 -- Size: Message Count
@@ -1932,12 +2054,14 @@ nasdaq_uqdf_output_utp_v4_1_a.message_count.dissect = function(buffer, offset, p
   local value = nasdaq_uqdf_output_utp_v4_1_a.message_count.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_uqdf_output_utp_v4_1_a.message_length = {}
 
 -- Size: Message Length
@@ -1958,12 +2082,14 @@ nasdaq_uqdf_output_utp_v4_1_a.message_length.dissect = function(buffer, offset, 
   local value = nasdaq_uqdf_output_utp_v4_1_a.message_length.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Price Increment
+-- ***********************************************************************
+-- Minimum Price Increment: MPI Tick Rule
+
 nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment = {}
 
 -- Size: Minimum Price Increment
@@ -1995,12 +2121,14 @@ nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.dissect = function(buffer,
   local value = nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.minimum_price_increment, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.minimum_price_increment, range, value, display)
 
   return offset + length, value
 end
 
--- Mwcb Level 1
+-- ***********************************************************************
+-- Mwcb Level 1: MWCB Level 1 (7% decline) price
+
 nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1 = {}
 
 -- Size: Mwcb Level 1
@@ -2021,12 +2149,14 @@ nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.dissect = function(buffer, offset, pa
   local value = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_1, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_1, range, value, display)
 
   return offset + length, value
 end
 
--- Mwcb Level 2
+-- ***********************************************************************
+-- Mwcb Level 2: MWCB Level 2 (13% decline) price
+
 nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2 = {}
 
 -- Size: Mwcb Level 2
@@ -2047,12 +2177,14 @@ nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.dissect = function(buffer, offset, pa
   local value = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_2, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_2, range, value, display)
 
   return offset + length, value
 end
 
--- Mwcb Level 3
+-- ***********************************************************************
+-- Mwcb Level 3: MWCB Level 3 (20% decline) price
+
 nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3 = {}
 
 -- Size: Mwcb Level 3
@@ -2073,12 +2205,14 @@ nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.dissect = function(buffer, offset, pa
   local value = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_3, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_3, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mwcb Status Level Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator = {}
 
 -- Size: Mwcb Status Level Indicator
@@ -2105,12 +2239,14 @@ nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.dissect = function(buf
   local value = nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_status_level_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_status_level_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- National Best Ask Market Center
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center = {}
 
 -- Size: National Best Ask Market Center
@@ -2131,12 +2267,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.dissect = function
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_market_center, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_market_center, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Ask Price Long
+-- ***********************************************************************
+-- National Best Ask Price Long: National Best Ask Price
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long = {}
 
 -- Size: National Best Ask Price Long
@@ -2163,12 +2301,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.dissect = function(bu
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Ask Price Short
+-- ***********************************************************************
+-- National Best Ask Price Short: National Best Ask Price, 2 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short = {}
 
 -- Size: National Best Ask Price Short
@@ -2195,12 +2335,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.dissect = function(b
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- National Best Ask Size
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size = {}
 
 -- Size: National Best Ask Size
@@ -2221,12 +2363,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.dissect = function(buffer, 
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Ask Size Long
+-- ***********************************************************************
+-- National Best Ask Size Long: National Best Ask Size
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long = {}
 
 -- Size: National Best Ask Size Long
@@ -2247,12 +2391,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.dissect = function(buf
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Ask Size Short
+-- ***********************************************************************
+-- National Best Ask Size Short: National Best Ask Size
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short = {}
 
 -- Size: National Best Ask Size Short
@@ -2273,12 +2419,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.dissect = function(bu
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- National Best Bid Market Center
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center = {}
 
 -- Size: National Best Bid Market Center
@@ -2299,12 +2447,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.dissect = function
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_market_center, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_market_center, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Bid Price Long
+-- ***********************************************************************
+-- National Best Bid Price Long: National Best Bid Price
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long = {}
 
 -- Size: National Best Bid Price Long
@@ -2331,12 +2481,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.dissect = function(bu
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Bid Price Short
+-- ***********************************************************************
+-- National Best Bid Price Short: National Best Bid Price, 2 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short = {}
 
 -- Size: National Best Bid Price Short
@@ -2363,12 +2515,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.dissect = function(b
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- National Best Bid Size
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size = {}
 
 -- Size: National Best Bid Size
@@ -2389,12 +2543,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.dissect = function(buffer, 
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Bid Size Long
+-- ***********************************************************************
+-- National Best Bid Size Long: National Best Bid Size
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long = {}
 
 -- Size: National Best Bid Size Long
@@ -2415,12 +2571,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.dissect = function(buf
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Bid Size Short
+-- ***********************************************************************
+-- National Best Bid Size Short: National Best Bid Size
+
 nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short = {}
 
 -- Size: National Best Bid Size Short
@@ -2441,12 +2599,14 @@ nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.dissect = function(bu
   local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nbbo Appendage Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator = {}
 
 -- Size: Nbbo Appendage Indicator
@@ -2475,12 +2635,14 @@ nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.dissect = function(buffer
   local value = nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.nbbo_appendage_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.nbbo_appendage_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nbbo Quote Condition
+
 nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition = {}
 
 -- Size: Nbbo Quote Condition
@@ -2501,12 +2663,14 @@ nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.dissect = function(buffer, of
   local value = nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.nbbo_quote_condition, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.nbbo_quote_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Issue Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator = {}
 
 -- Size: New Issue Indicator
@@ -2533,12 +2697,14 @@ nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.dissect = function(buffer, off
   local value = nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.new_issue_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.new_issue_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Market Center Attachments
+
 nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments = {}
 
 -- Size: Number Of Market Center Attachments
@@ -2559,12 +2725,14 @@ nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.dissect = func
   local value = nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.number_of_market_center_attachments, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.number_of_market_center_attachments, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Attachment Count
+-- ***********************************************************************
+-- Odd Lot Attachment Count: Number of odd lot price levels included in the attachment
+
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count = {}
 
 -- Size: Odd Lot Attachment Count
@@ -2585,12 +2753,14 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.dissect = function(buffer
   local value = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_attachment_count, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_attachment_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Odd Lot Attachment Type
+
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type = {}
 
 -- Size: Odd Lot Attachment Type
@@ -2618,12 +2788,14 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.dissect = function(buffer,
   local value = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_attachment_type, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_attachment_type, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Price Long
+-- ***********************************************************************
+-- Odd Lot Price Long: Odd Lot Price
+
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long = {}
 
 -- Size: Odd Lot Price Long
@@ -2650,12 +2822,14 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.dissect = function(buffer, offs
   local value = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Price Short
+-- ***********************************************************************
+-- Odd Lot Price Short: Odd Lot Price
+
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short = {}
 
 -- Size: Odd Lot Price Short
@@ -2682,12 +2856,14 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.dissect = function(buffer, off
   local value = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Old Symbol
+
 nasdaq_uqdf_output_utp_v4_1_a.old_symbol = {}
 
 -- Size: Old Symbol
@@ -2705,12 +2881,14 @@ nasdaq_uqdf_output_utp_v4_1_a.old_symbol.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.old_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.old_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.old_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Participant Token
+
 nasdaq_uqdf_output_utp_v4_1_a.participant_token = {}
 
 -- Size: Participant Token
@@ -2731,12 +2909,14 @@ nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect = function(buffer, offse
   local value = nasdaq_uqdf_output_utp_v4_1_a.participant_token.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.participant_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.participant_token, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.participant_token, range, value, display)
 
   return offset + length, value
 end
 
--- Protected Ask Price Long
+-- ***********************************************************************
+-- Protected Ask Price Long: Protected Ask Price, 6 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long = {}
 
 -- Size: Protected Ask Price Long
@@ -2763,12 +2943,14 @@ nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.dissect = function(buffer
   local value = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Protected Ask Price Short
+-- ***********************************************************************
+-- Protected Ask Price Short: Protected Ask Price, 2 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short = {}
 
 -- Size: Protected Ask Price Short
@@ -2795,12 +2977,14 @@ nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.dissect = function(buffe
   local value = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Protected Ask Size Long
+-- ***********************************************************************
+-- Protected Ask Size Long: Protected Ask Size
+
 nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long = {}
 
 -- Size: Protected Ask Size Long
@@ -2821,12 +3005,14 @@ nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.dissect = function(buffer,
   local value = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Protected Ask Size Short
+-- ***********************************************************************
+-- Protected Ask Size Short: Protected Ask Size
+
 nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short = {}
 
 -- Size: Protected Ask Size Short
@@ -2847,12 +3033,14 @@ nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.dissect = function(buffer
   local value = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Protected Bid Price Long
+-- ***********************************************************************
+-- Protected Bid Price Long: Protected Bid Price, 6 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long = {}
 
 -- Size: Protected Bid Price Long
@@ -2879,12 +3067,14 @@ nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.dissect = function(buffer
   local value = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Protected Bid Price Short
+-- ***********************************************************************
+-- Protected Bid Price Short: Protected Bid Price, 2 implied decimal places
+
 nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short = {}
 
 -- Size: Protected Bid Price Short
@@ -2911,12 +3101,14 @@ nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.dissect = function(buffe
   local value = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.translate(raw)
   local display = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_price_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Protected Bid Size Long
+-- ***********************************************************************
+-- Protected Bid Size Long: Protected Bid Size
+
 nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long = {}
 
 -- Size: Protected Bid Size Long
@@ -2937,12 +3129,14 @@ nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.dissect = function(buffer,
   local value = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Protected Bid Size Short
+-- ***********************************************************************
+-- Protected Bid Size Short: Protected Bid Size
+
 nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short = {}
 
 -- Size: Protected Bid Size Short
@@ -2963,12 +3157,14 @@ nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.dissect = function(buffer
   local value = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_size_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Condition
+-- ***********************************************************************
+-- Quote Condition: Quote Condition Code
+
 nasdaq_uqdf_output_utp_v4_1_a.quote_condition = {}
 
 -- Size: Quote Condition
@@ -3006,12 +3202,14 @@ nasdaq_uqdf_output_utp_v4_1_a.quote_condition.dissect = function(buffer, offset,
   local value = nasdaq_uqdf_output_utp_v4_1_a.quote_condition.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Message Type
+
 nasdaq_uqdf_output_utp_v4_1_a.quote_message_type = {}
 
 -- Size: Quote Message Type
@@ -3032,12 +3230,14 @@ nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.dissect = function(buffer, offs
   local value = nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reason For Halt
+
 nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt = {}
 
 -- Size: Reason For Halt
@@ -3055,12 +3255,14 @@ nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reason_for_halt, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reason_for_halt, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reason For The Trading Action
+
 nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action = {}
 
 -- Size: Reason For The Trading Action
@@ -3078,12 +3280,14 @@ nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reason_for_the_trading_action, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reason_for_the_trading_action, range, value, display)
 
   return offset + length, value
 end
 
--- Reg Sho Action
+-- ***********************************************************************
+-- Reg Sho Action: Reg SHO Action Rule 201
+
 nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action = {}
 
 -- Size: Reg Sho Action
@@ -3110,12 +3314,14 @@ nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.dissect = function(buffer, offset, 
   local value = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reg_sho_action, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reg_sho_action, range, value, display)
 
   return offset + length, value
 end
 
--- Retail Interest Indicator
+-- ***********************************************************************
+-- Retail Interest Indicator: Retail Interest Code
+
 nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator = {}
 
 -- Size: Retail Interest Indicator
@@ -3149,12 +3355,14 @@ nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.dissect = function(buffe
   local value = nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.retail_interest_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.retail_interest_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Round Lot Size (00001 to 99999)
+
 nasdaq_uqdf_output_utp_v4_1_a.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -3175,12 +3383,14 @@ nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.dissect = function(buffer, offset, 
   local value = nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_uqdf_output_utp_v4_1_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -3201,12 +3411,14 @@ nasdaq_uqdf_output_utp_v4_1_a.sequence_number.dissect = function(buffer, offset,
   local value = nasdaq_uqdf_output_utp_v4_1_a.sequence_number.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_uqdf_output_utp_v4_1_a.session = {}
 
 -- Size: Session
@@ -3240,12 +3452,14 @@ nasdaq_uqdf_output_utp_v4_1_a.session.dissect = function(buffer, offset, packet,
 
   local display = nasdaq_uqdf_output_utp_v4_1_a.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.session, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Shares At Odd Lot Price
+
 nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price = {}
 
 -- Size: Shares At Odd Lot Price
@@ -3266,12 +3480,14 @@ nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.dissect = function(buffer,
   local value = nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.shares_at_odd_lot_price, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.shares_at_odd_lot_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Short Sale Threshold Indicator
+
 nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator = {}
 
 -- Size: Short Sale Threshold Indicator
@@ -3302,12 +3518,14 @@ nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.dissect = function(
   local value = nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.short_sale_threshold_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.short_sale_threshold_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 nasdaq_uqdf_output_utp_v4_1_a.side = {}
 
 -- Size: Side
@@ -3333,12 +3551,14 @@ nasdaq_uqdf_output_utp_v4_1_a.side.dissect = function(buffer, offset, packet, pa
   local value = nasdaq_uqdf_output_utp_v4_1_a.side.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sip Generated Update Flag
+
 nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag = {}
 
 -- Size: Sip Generated Update Flag
@@ -3366,12 +3586,14 @@ nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.dissect = function(buffe
   local value = nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sip_generated_update_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sip_generated_update_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Sip Timestamp
+-- ***********************************************************************
+-- Sip Timestamp: Time the outbound message is produced by the SIP, nanoseconds since Epoch
+
 nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp = {}
 
 -- Size: Sip Timestamp
@@ -3392,12 +3614,14 @@ nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect = function(buffer, offset, p
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Special Condition
+
 nasdaq_uqdf_output_utp_v4_1_a.special_condition = {}
 
 -- Size: Special Condition
@@ -3431,12 +3655,14 @@ nasdaq_uqdf_output_utp_v4_1_a.special_condition.dissect = function(buffer, offse
   local value = nasdaq_uqdf_output_utp_v4_1_a.special_condition.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.special_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.special_condition, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.special_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Market Center Id
+-- ***********************************************************************
+-- Sub Market Center Id: Used for reporting trades originated by FINRA ADF or a FINRA TRF
+
 nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id = {}
 
 -- Size: Sub Market Center Id
@@ -3470,12 +3696,14 @@ nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect = function(buffer, of
   local value = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sub_market_center_id, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sub_market_center_id, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Long
+-- ***********************************************************************
+-- Symbol Long: Security symbol
+
 nasdaq_uqdf_output_utp_v4_1_a.symbol_long = {}
 
 -- Size: Symbol Long
@@ -3493,12 +3721,14 @@ nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.symbol_long, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.symbol_long, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Short
+-- ***********************************************************************
+-- Symbol Short: Security symbol
+
 nasdaq_uqdf_output_utp_v4_1_a.symbol_short = {}
 
 -- Size: Symbol Short
@@ -3516,12 +3746,14 @@ nasdaq_uqdf_output_utp_v4_1_a.symbol_short.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.symbol_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.symbol_short, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.symbol_short, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Administrative text; variable-length, sized by Text Length
+
 nasdaq_uqdf_output_utp_v4_1_a.text = {}
 
 -- Display: Text
@@ -3535,12 +3767,14 @@ nasdaq_uqdf_output_utp_v4_1_a.text.dissect = function(buffer, offset, packet, pa
   local value = range:string()
   local display = nasdaq_uqdf_output_utp_v4_1_a.text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.text, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.text, range, value, display)
 
   return offset + size, value
 end
 
--- Text Length
+-- ***********************************************************************
+-- Text Length: Length of the variable Text field
+
 nasdaq_uqdf_output_utp_v4_1_a.text_length = {}
 
 -- Size: Text Length
@@ -3561,12 +3795,14 @@ nasdaq_uqdf_output_utp_v4_1_a.text_length.dissect = function(buffer, offset, pac
   local value = nasdaq_uqdf_output_utp_v4_1_a.text_length.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.text_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.text_length, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.text_length, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp 1
+-- ***********************************************************************
+-- Timestamp 1: Participant-provided timestamp
+
 nasdaq_uqdf_output_utp_v4_1_a.timestamp_1 = {}
 
 -- Size: Timestamp 1
@@ -3587,19 +3823,21 @@ nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect = function(buffer, offset, pac
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Timestamp 1: Not Applicable")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Timestamp 2
+-- ***********************************************************************
+-- Timestamp 2: FINRA Timestamp, nanoseconds since Epoch. Set to 0 if not provided
+
 nasdaq_uqdf_output_utp_v4_1_a.timestamp_2 = {}
 
 -- Size: Timestamp 2
@@ -3620,19 +3858,21 @@ nasdaq_uqdf_output_utp_v4_1_a.timestamp_2.dissect = function(buffer, offset, pac
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Timestamp 2: Not Applicable")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Action Sequence Number
+-- ***********************************************************************
+-- Trading Action Sequence Number: Trading Action Sequence Number (UTP SIP internal use only)
+
 nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number = {}
 
 -- Size: Trading Action Sequence Number
@@ -3653,12 +3893,14 @@ nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.dissect = function(
   local value = nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.trading_action_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.trading_action_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Action State Indicator
+-- ***********************************************************************
+-- Trading Action State Indicator: Trading Action Code
+
 nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator = {}
 
 -- Size: Trading Action State Indicator
@@ -3686,12 +3928,15 @@ nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.dissect = function(
   local value = nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.trading_action_state_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.trading_action_state_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Protocol Version. Allows each message format to be updated while still supporting
+-- previous versions during transition
+
 nasdaq_uqdf_output_utp_v4_1_a.version = {}
 
 -- Size: Version
@@ -3712,7 +3957,7 @@ nasdaq_uqdf_output_utp_v4_1_a.version.dissect = function(buffer, offset, packet,
   local value = nasdaq_uqdf_output_utp_v4_1_a.version.parse(range)
   local display = nasdaq_uqdf_output_utp_v4_1_a.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.version, range, value, display)
+  tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -3722,7 +3967,12 @@ end
 -- Dissect Nasdaq Uqdf Output Utp 4.1.a
 -----------------------------------------------------------------------
 
--- Quote Wipe Out Message
+-- ***********************************************************************
+-- Quote Wipe Out Message: Sent to indicate that a UTP Participant is experiencing a problem with
+-- their internal systems and is unable to update their UTP BBO quotation information. Disseminated
+-- only when a UTP participant is requesting the SIP to remove its quote from ALL NASDAQ-listed
+-- securities
+
 nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message = {}
 
 -- Size: Quote Wipe Out Message
@@ -3764,12 +4014,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_wipe_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_wipe_out_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3778,7 +4028,11 @@ nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.dissect = function(buffer, 
   end
 end
 
--- End Of Transmissions Message
+-- ***********************************************************************
+-- End Of Transmissions Message: Signals that there will be no further transmissions of data sent
+-- through the UTP SIP line. Transmitted at the end of the day and will be the last message of the
+-- day
+
 nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message = {}
 
 -- Size: End Of Transmissions Message
@@ -3820,12 +4074,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.end_of_transmissions_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.end_of_transmissions_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3834,7 +4088,10 @@ nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.dissect = function(bu
   end
 end
 
--- Market Session Close Message
+-- ***********************************************************************
+-- Market Session Close Message: Signals the closing of market systems for the session indicated in
+-- the Message Header
+
 nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message = {}
 
 -- Size: Market Session Close Message
@@ -3876,12 +4133,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_session_close_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_session_close_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3890,7 +4147,10 @@ nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.dissect = function(bu
   end
 end
 
--- Market Session Open Message
+-- ***********************************************************************
+-- Market Session Open Message: Signifies the opening of market systems for the session indicated in
+-- the Message Header
+
 nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message = {}
 
 -- Size: Market Session Open Message
@@ -3932,12 +4192,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_session_open_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_session_open_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3946,7 +4206,10 @@ nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.dissect = function(buf
   end
 end
 
--- End Of Day Message
+-- ***********************************************************************
+-- End Of Day Message: Signals the end of active message dissemination for the UTP SIP operational
+-- cycle
+
 nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message = {}
 
 -- Size: End Of Day Message
@@ -3988,12 +4251,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.end_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.end_of_day_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4002,7 +4265,9 @@ nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.dissect = function(buffer, offs
   end
 end
 
--- Start Of Day Message
+-- ***********************************************************************
+-- Start Of Day Message: Signifies the beginning of each operational cycle for SIP Processing
+
 nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message = {}
 
 -- Size: Start Of Day Message
@@ -4044,12 +4309,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.start_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.start_of_day_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4058,7 +4323,9 @@ nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.dissect = function(buffer, of
   end
 end
 
--- Control Message Payload
+-- ***********************************************************************
+-- Control Message Payload: Branch
+
 nasdaq_uqdf_output_utp_v4_1_a.control_message_payload = {}
 
 -- Dispatch: Control Message Payload
@@ -4081,7 +4348,9 @@ nasdaq_uqdf_output_utp_v4_1_a.control_message_payload.dissect = function(buffer,
   return offset
 end
 
--- Control Message
+-- ***********************************************************************
+-- Control Message: Control Messages
+
 nasdaq_uqdf_output_utp_v4_1_a.control_message = {}
 
 -- Calculate size of: Control Message
@@ -4120,12 +4389,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.control_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.control_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.control_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.control_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.control_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4134,7 +4403,11 @@ nasdaq_uqdf_output_utp_v4_1_a.control_message.dissect = function(buffer, offset,
   end
 end
 
--- Market Center Close Recap
+-- ***********************************************************************
+-- Market Center Close Recap: Market Center Close Recap attachment following the Session Close Recap
+-- Message. Reflects each UTP participant's most recent BBO quote at the market close. Repeats
+-- Number of Market Center Attachments times.
+
 nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap = {}
 
 -- Size: Market Center Close Recap
@@ -4156,8 +4429,8 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.fields = function(buffer
 
   -- Implicit Market Center Close Recap Index
   if market_center_close_recap_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_close_recap_index, market_center_close_recap_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_close_recap_index, market_center_close_recap_index)
+    tree.set_generated(iteration)
   end
 
   -- Market Center Identifier: byte
@@ -4182,12 +4455,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.dissect = function(buffer, offset, packet, parent, market_center_close_recap_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_close_recap, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_close_recap, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.fields(buffer, offset, packet, parent, market_center_close_recap_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4196,7 +4469,11 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.dissect = function(buffe
   end
 end
 
--- Session Close Recap Message
+-- ***********************************************************************
+-- Session Close Recap Message: Session Close Recap Message reflecting the National BBO quotation
+-- information at the close of the normal market session, with attachments for each UTP
+-- participant's most recent quote update
+
 nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message = {}
 
 -- Calculate size of: Session Close Recap Message
@@ -4301,12 +4578,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.session_close_recap_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.session_close_recap_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4315,7 +4592,10 @@ nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.dissect = function(buf
   end
 end
 
--- Auction Collar Message
+-- ***********************************************************************
+-- Auction Collar Message: Auction Collar Message published by primary markets using an automated
+-- reopening to communicate auction collars after a LULD Trading Pause
+
 nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message = {}
 
 -- Size: Auction Collar Message
@@ -4381,12 +4661,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.auction_collar_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.auction_collar_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4395,7 +4675,10 @@ nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.dissect = function(buffer, 
   end
 end
 
--- Market Wide Circuit Breaker Status Message
+-- ***********************************************************************
+-- Market Wide Circuit Breaker Status Message: MWCB Status Message informing participants when a
+-- MWCB has breached one of the established levels
+
 nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message = {}
 
 -- Size: Market Wide Circuit Breaker Status Message
@@ -4441,12 +4724,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_wide_circuit_breaker_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_wide_circuit_breaker_status_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4455,7 +4738,10 @@ nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.dissect
   end
 end
 
--- Market Wide Circuit Breaker Decline Level Message
+-- ***********************************************************************
+-- Market Wide Circuit Breaker Decline Level Message: MWCB Decline Message informing participants
+-- and UTP data recipients of the daily MWCB breach points
+
 nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message = {}
 
 -- Size: Market Wide Circuit Breaker Decline Level Message
@@ -4509,12 +4795,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_wide_circuit_breaker_decline_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_wide_circuit_breaker_decline_level_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4523,7 +4809,10 @@ nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.
   end
 end
 
--- Limit Up Limit Down Price Band Message
+-- ***********************************************************************
+-- Limit Up Limit Down Price Band Message: LULD Price Band Message containing the Limit Up-Limit
+-- Down price bands for a NASDAQ-listed security
+
 nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message = {}
 
 -- Size: Limit Up Limit Down Price Band Message
@@ -4585,12 +4874,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_up_limit_down_price_band_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_up_limit_down_price_band_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4599,7 +4888,10 @@ nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.dissect = f
   end
 end
 
--- Reg Sho Short Sale Price Test Restricted Indicator Message
+-- ***********************************************************************
+-- Reg Sho Short Sale Price Test Restricted Indicator Message: Reg SHO Restriction Indicator Message
+-- indicating the Rule 201 status for NASDAQ-listed securities
+
 nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message = {}
 
 -- Size: Reg Sho Short Sale Price Test Restricted Indicator Message
@@ -4649,12 +4941,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reg_sho_short_sale_price_test_restricted_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reg_sho_short_sale_price_test_restricted_indicator_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4663,7 +4955,11 @@ nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator
   end
 end
 
--- Enhanced Symbol Directory Message
+-- ***********************************************************************
+-- Enhanced Symbol Directory Message: Enhanced Symbol Directory Message, sent alongside the Current
+-- Symbol Directory Message, adding ETP, new issue, MPI tick, trading state, halt reason and Reg SHO
+-- fields
+
 nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message = {}
 
 -- Size: Enhanced Symbol Directory Message
@@ -4777,12 +5073,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.enhanced_symbol_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.enhanced_symbol_directory_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4791,7 +5087,10 @@ nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.dissect = functi
   end
 end
 
--- Current Symbol Directory Message
+-- ***********************************************************************
+-- Current Symbol Directory Message: Issue Symbol Directory Message providing reference data for
+-- NASDAQ-listed securities
+
 nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message = {}
 
 -- Size: Current Symbol Directory Message
@@ -4873,12 +5172,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.current_symbol_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.current_symbol_directory_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4887,7 +5186,10 @@ nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.dissect = functio
   end
 end
 
--- Market Center Trading Action Message
+-- ***********************************************************************
+-- Market Center Trading Action Message: Informs UTP data feed subscribers when a UTP participant
+-- invokes or releases a market center-specific trading halt for a NASDAQ-listed security
+
 nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message = {}
 
 -- Size: Market Center Trading Action Message
@@ -4945,12 +5247,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_trading_action_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4959,7 +5261,11 @@ nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.dissect = fun
   end
 end
 
--- Cross Sro Trading Action Message
+-- ***********************************************************************
+-- Cross Sro Trading Action Message: Informs subscribers of trading actions (halts, pauses,
+-- quotation resumptions and trading resumptions) impacting the trading of a NASDAQ-listed issue
+-- across all UTP participants
+
 nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message = {}
 
 -- Size: Cross Sro Trading Action Message
@@ -5021,12 +5327,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.cross_sro_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.cross_sro_trading_action_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5035,7 +5341,9 @@ nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.dissect = functio
   end
 end
 
--- General Administrative Message
+-- ***********************************************************************
+-- General Administrative Message: General Administrative Message containing free-form text
+
 nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message = {}
 
 -- Calculate size of: General Administrative Message
@@ -5097,12 +5405,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.general_administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.general_administrative_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5111,7 +5419,9 @@ nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.dissect = function(
   end
 end
 
--- Administrative Message Payload
+-- ***********************************************************************
+-- Administrative Message Payload: Branch
+
 nasdaq_uqdf_output_utp_v4_1_a.administrative_message_payload = {}
 
 -- Dispatch: Administrative Message Payload
@@ -5139,7 +5449,9 @@ nasdaq_uqdf_output_utp_v4_1_a.administrative_message_payload.dissect = function(
   return offset
 end
 
--- Administrative Message
+-- ***********************************************************************
+-- Administrative Message: Administrative Messages
+
 nasdaq_uqdf_output_utp_v4_1_a.administrative_message = {}
 
 -- Calculate size of: Administrative Message
@@ -5178,12 +5490,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.administrative_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.administrative_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.administrative_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.administrative_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5192,7 +5504,11 @@ nasdaq_uqdf_output_utp_v4_1_a.administrative_message.dissect = function(buffer, 
   end
 end
 
--- Odd Lot Price Level Attachment Adf Mpid Form
+-- ***********************************************************************
+-- Odd Lot Price Level Attachment Adf Mpid Form: Odd Lot Price Level Attachment ADF MPID Form (Odd
+-- Lot Attachment Type = 5). Adds ADF Market Participant Identifier to long form fields. Repeats Odd
+-- Lot Attachment Count times.
+
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form = {}
 
 -- Size: Odd Lot Price Level Attachment Adf Mpid Form
@@ -5214,8 +5530,8 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.field
 
   -- Implicit Odd Lot Price Level Attachment Adf Mpid Form Index
   if odd_lot_price_level_attachment_adf_mpid_form_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_adf_mpid_form_index, odd_lot_price_level_attachment_adf_mpid_form_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_adf_mpid_form_index, odd_lot_price_level_attachment_adf_mpid_form_index)
+    tree.set_generated(iteration)
   end
 
   -- Market Center Id: byte
@@ -5240,12 +5556,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.dissect = function(buffer, offset, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_adf_mpid_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_adf_mpid_form, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.fields(buffer, offset, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5254,7 +5570,10 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.disse
   end
 end
 
--- Odd Lot Price Level Attachment Long Form
+-- ***********************************************************************
+-- Odd Lot Price Level Attachment Long Form: Odd Lot Price Level Attachment Long Form (Odd Lot
+-- Attachment Type = 3). Repeats Odd Lot Attachment Count times.
+
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form = {}
 
 -- Size: Odd Lot Price Level Attachment Long Form
@@ -5275,8 +5594,8 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.fields = 
 
   -- Implicit Odd Lot Price Level Attachment Long Form Index
   if odd_lot_price_level_attachment_long_form_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_long_form_index, odd_lot_price_level_attachment_long_form_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_long_form_index, odd_lot_price_level_attachment_long_form_index)
+    tree.set_generated(iteration)
   end
 
   -- Market Center Id: byte
@@ -5298,12 +5617,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.dissect = function(buffer, offset, packet, parent, odd_lot_price_level_attachment_long_form_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_long_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_long_form, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.fields(buffer, offset, packet, parent, odd_lot_price_level_attachment_long_form_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5312,7 +5631,10 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.dissect =
   end
 end
 
--- Odd Lot Price Level Attachment Short Form
+-- ***********************************************************************
+-- Odd Lot Price Level Attachment Short Form: Odd Lot Price Level Attachment Short Form (Odd Lot
+-- Attachment Type = 2). Repeats Odd Lot Attachment Count times.
+
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form = {}
 
 -- Size: Odd Lot Price Level Attachment Short Form
@@ -5333,8 +5655,8 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.fields =
 
   -- Implicit Odd Lot Price Level Attachment Short Form Index
   if odd_lot_price_level_attachment_short_form_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_short_form_index, odd_lot_price_level_attachment_short_form_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_short_form_index, odd_lot_price_level_attachment_short_form_index)
+    tree.set_generated(iteration)
   end
 
   -- Market Center Id: byte
@@ -5356,12 +5678,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.dissect = function(buffer, offset, packet, parent, odd_lot_price_level_attachment_short_form_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_short_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_short_form, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.fields(buffer, offset, packet, parent, odd_lot_price_level_attachment_short_form_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5370,7 +5692,9 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Bolo Appendage Mpid Form
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form = {}
 
 -- Size: Bolo Appendage Mpid Form
@@ -5424,12 +5748,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_mpid_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_mpid_form, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5438,7 +5762,9 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Bolo Appendage Long Form
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form = {}
 
 -- Size: Bolo Appendage Long Form
@@ -5484,12 +5810,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_long_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_long_form, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5498,7 +5824,9 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Bolo Appendage Short Form
+
 nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form = {}
 
 -- Size: Bolo Appendage Short Form
@@ -5544,12 +5872,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_short_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_short_form, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5558,7 +5886,11 @@ nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.dissect = function(buffe
   end
 end
 
--- Odd Lot Quote Message Long Form Message
+-- ***********************************************************************
+-- Odd Lot Quote Message Long Form Message: Long Format Odd Lot Quotation Message. Contains one or
+-- more odd lots without a protected quote change. Supported since the Odd Lot Release on April 27,
+-- 2026.
+
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message = {}
 
 -- Calculate size of: Odd Lot Quote Message Long Form Message
@@ -5753,12 +6085,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_quote_message_long_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_quote_message_long_form_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5767,7 +6099,11 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.dissect = 
   end
 end
 
--- Odd Lot Quote Message Short Form Message
+-- ***********************************************************************
+-- Odd Lot Quote Message Short Form Message: Short Format Odd Lot Quotation Message. Contains one or
+-- more odd lots without a protected quote change. Supported since the Odd Lot Release on April 27,
+-- 2026.
+
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message = {}
 
 -- Calculate size of: Odd Lot Quote Message Short Form Message
@@ -5957,12 +6293,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_quote_message_short_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_quote_message_short_form_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5971,7 +6307,9 @@ nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Finra Adf Mpid Appendage
+
 nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage = {}
 
 -- Size: Finra Adf Mpid Appendage
@@ -6001,12 +6339,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_mpid_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_mpid_appendage, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6015,7 +6353,9 @@ nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.dissect = function(buffer
   end
 end
 
--- National Bbo Appendage Long Form
+-- ***********************************************************************
+-- National Bbo Appendage Long Form: National BBO Appendage Long-form
+
 nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form = {}
 
 -- Size: National Bbo Appendage Long Form
@@ -6065,12 +6405,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_bbo_appendage_long_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_bbo_appendage_long_form, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6079,7 +6419,9 @@ nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.dissect = functio
   end
 end
 
--- National Bbo Appendage Short Form
+-- ***********************************************************************
+-- National Bbo Appendage Short Form: National BBO Appendage Short-form
+
 nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form = {}
 
 -- Size: National Bbo Appendage Short Form
@@ -6129,12 +6471,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_bbo_appendage_short_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_bbo_appendage_short_form, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6143,7 +6485,11 @@ nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.dissect = functi
   end
 end
 
--- Combined Quote Message Long Form Message
+-- ***********************************************************************
+-- Combined Quote Message Long Form Message: Long-format Combined Quotation Message. Combines
+-- protected quote and one or more odd lot quotes in a single message. Supported since the Odd Lot
+-- Release on April 27, 2026.
+
 nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message = {}
 
 -- Calculate size of: Combined Quote Message Long Form Message
@@ -6436,12 +6782,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.combined_quote_message_long_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.combined_quote_message_long_form_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6450,7 +6796,11 @@ nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.dissect =
   end
 end
 
--- Combined Quote Message Short Form Message
+-- ***********************************************************************
+-- Combined Quote Message Short Form Message: Short Format Combined Quotation Message. Combines
+-- protected quote and one or more odd lot quotes in a single message. Supported since the Odd Lot
+-- Release on April 27, 2026.
+
 nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message = {}
 
 -- Calculate size of: Combined Quote Message Short Form Message
@@ -6717,12 +7067,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.combined_quote_message_short_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.combined_quote_message_short_form_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6731,7 +7081,11 @@ nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.dissect 
   end
 end
 
--- Finra Adf Market Participant Quotation Message
+-- ***********************************************************************
+-- Finra Adf Market Participant Quotation Message: FINRA ADF Quotation Message. Sent for FINRA
+-- quotes that do not affect the NBBO or FINRA BBO. May also be produced when the FINRA BBO quote
+-- impacts either the current FINRA best bid or best ask.
+
 nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message = {}
 
 -- Size: Finra Adf Market Participant Quotation Message
@@ -6805,12 +7159,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_market_participant_quotation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_market_participant_quotation_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6819,7 +7173,9 @@ nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.dis
   end
 end
 
--- Quote Message Payload
+-- ***********************************************************************
+-- Quote Message Payload: Branch
+
 nasdaq_uqdf_output_utp_v4_1_a.quote_message_payload = {}
 
 -- Dispatch: Quote Message Payload
@@ -6841,7 +7197,9 @@ nasdaq_uqdf_output_utp_v4_1_a.quote_message_payload.dissect = function(buffer, o
   return offset
 end
 
--- Quote Message
+-- ***********************************************************************
+-- Quote Message: Quote Messages Utp Quote Feed Only
+
 nasdaq_uqdf_output_utp_v4_1_a.quote_message = {}
 
 -- Calculate size of: Quote Message
@@ -6880,12 +7238,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.quote_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6894,7 +7252,9 @@ nasdaq_uqdf_output_utp_v4_1_a.quote_message.dissect = function(buffer, offset, p
   end
 end
 
--- Category Payload
+-- ***********************************************************************
+-- Category Payload: Branch
+
 nasdaq_uqdf_output_utp_v4_1_a.category_payload = {}
 
 -- Dispatch: Category Payload
@@ -6914,7 +7274,9 @@ nasdaq_uqdf_output_utp_v4_1_a.category_payload.dissect = function(buffer, offset
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Utp Mold Udp 64 Message Header
+
 nasdaq_uqdf_output_utp_v4_1_a.message_header = {}
 
 -- Size: Message Header
@@ -6948,12 +7310,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_header, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6962,7 +7324,9 @@ nasdaq_uqdf_output_utp_v4_1_a.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_uqdf_output_utp_v4_1_a.message = {}
 
 -- Calculate size of: Message
@@ -6989,14 +7353,14 @@ nasdaq_uqdf_output_utp_v4_1_a.message.fields = function(buffer, offset, packet, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_uqdf_output_utp_v4_1_a.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_sequence_number, UInt64.new(nasdaq_uqdf_output_utp_v4_1_a.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_sequence_number, UInt64.new(nasdaq_uqdf_output_utp_v4_1_a.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 3 fields
@@ -7015,12 +7379,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7029,7 +7393,9 @@ nasdaq_uqdf_output_utp_v4_1_a.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_uqdf_output_utp_v4_1_a.end_of_session = {}
 
 -- Display: End Of Session
@@ -7046,7 +7412,9 @@ nasdaq_uqdf_output_utp_v4_1_a.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_uqdf_output_utp_v4_1_a.heartbeat = {}
 
 -- Display: Heartbeat
@@ -7063,7 +7431,9 @@ nasdaq_uqdf_output_utp_v4_1_a.heartbeat.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_uqdf_output_utp_v4_1_a.messages = {}
 
 -- Dispatch: Messages
@@ -7087,7 +7457,9 @@ nasdaq_uqdf_output_utp_v4_1_a.messages.dissect = function(buffer, offset, packet
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Utp Mold Udp 64 Packet Header
+
 nasdaq_uqdf_output_utp_v4_1_a.packet_header = {}
 
 -- Size: Packet Header
@@ -7124,12 +7496,12 @@ end
 nasdaq_uqdf_output_utp_v4_1_a.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_uqdf_output_utp_v4_1_a.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_uqdf_output_utp_v4_1_a.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7138,7 +7510,9 @@ nasdaq_uqdf_output_utp_v4_1_a.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Utp Mold Udp 64 Packet
+
 nasdaq_uqdf_output_utp_v4_1_a.packet = {}
 
 -- Verify required size of Udp packet
@@ -7177,7 +7551,7 @@ function omi_nasdaq_uqdf_output_utp_v4_1_a.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_nasdaq_uqdf_output_utp_v4_1_a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a, buffer(), omi_nasdaq_uqdf_output_utp_v4_1_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_uqdf_output_utp_v4_1_a, buffer(), omi_nasdaq_uqdf_output_utp_v4_1_a.description, "("..buffer:len().." Bytes)")
   return nasdaq_uqdf_output_utp_v4_1_a.packet.dissect(buffer, packet, protocol)
 end
 

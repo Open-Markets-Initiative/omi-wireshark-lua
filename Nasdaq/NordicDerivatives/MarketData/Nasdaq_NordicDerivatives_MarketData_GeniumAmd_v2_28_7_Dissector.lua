@@ -206,6 +206,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -255,7 +269,9 @@ end
 -- Nasdaq NordicDerivatives MarketData GeniumAmd 2.28.7 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Ask Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.ask_price = {}
 
 -- Size: Ask Price
@@ -276,12 +292,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.ask_price.dissect = functi
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.ask_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Ask Volume
+-- ***********************************************************************
+-- Best Ask Volume: Total volume of orders in the market on ask bid
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_ask_volume = {}
 
 -- Size: Best Ask Volume
@@ -302,12 +320,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_ask_volume.dissect = 
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_ask_volume.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.best_ask_volume, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.best_ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Volume
+-- ***********************************************************************
+-- Best Bid Volume: Total volume of orders in the market on best bid
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_bid_volume = {}
 
 -- Size: Best Bid Volume
@@ -328,12 +348,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_bid_volume.dissect = 
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_bid_volume.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.best_bid_volume, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.best_bid_volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.bid_price = {}
 
 -- Size: Bid Price
@@ -354,12 +376,17 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.bid_price.dissect = functi
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.bid_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Block Lot Size
+-- ***********************************************************************
+-- Block Lot Size: Indicates the number of securities that represent a block lot for the order book.
+-- NOTE: A value of 0 indicates that this lot type is undefined for the order book. The document
+-- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
+-- Itch specification, which types Round Lot Size as Integer.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.block_lot_size = {}
 
 -- Size: Block Lot Size
@@ -380,12 +407,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.block_lot_size.dissect = f
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.block_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.block_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.block_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.block_lot_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.closing_price = {}
 
 -- Size: Closing Price
@@ -406,12 +435,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.closing_price.dissect = fu
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.closing_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.closing_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Combination Order Book Id
+-- ***********************************************************************
+-- Combination Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order
+-- book IDs may be reused for new instruments.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_id = {}
 
 -- Size: Combination Order Book Id
@@ -432,12 +464,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_id.
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_id.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.combination_order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.combination_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Combo Group Id
+-- ***********************************************************************
+-- Combo Group Id: Used to group combination order book executions and the trades in the constituent
+-- order books to- gether.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combo_group_id = {}
 
 -- Size: Combo Group Id
@@ -458,12 +493,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combo_group_id.dissect = f
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combo_group_id.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combo_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.combo_group_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.combo_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Country Id
+-- ***********************************************************************
+-- Country Id: Country Code
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.country_id = {}
 
 -- Size: Country Id
@@ -484,12 +521,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.country_id.dissect = funct
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.country_id.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.country_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.country_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.country_id, range, value, display)
 
   return offset + length, value
 end
 
--- Entry Type
+-- ***********************************************************************
+-- Entry Type: Valid values: B = Buy S = Sell
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.entry_type = {}
 
 -- Size: Entry Type
@@ -515,12 +554,17 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.entry_type.dissect = funct
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.entry_type.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.entry_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: The system supports the following event codes on a daily basis: “O” = Start of
+-- Messages. Outside of time stamp messages, the start of day message is the first message sent in
+-- any trading day. “C” = End of Messages. This is always the last mes- sage sent in any trading
+-- day.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code = {}
 
 -- Size: Event Code
@@ -546,12 +590,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code.dissect = funct
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Date of expiration. NOTE: Only applicable for derivative instruments.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.expiration_date = {}
 
 -- Size: Expiration Date
@@ -575,12 +621,17 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.expiration_date.dissect = 
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.expiration_date.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Product
+-- ***********************************************************************
+-- Financial Product: Values: 0 = Not applicable 1 = Option 2 = Forward 3 = Future 4 = FRA 5 = Cash
+-- 6 = Payment 7 = Exchange Rate 8 = Interest Rate Swap 9 = REPO 10 = Synthetic Box Leg/Reference 11
+-- = Standard Combination 12 = Guarantee 13 = OTC General 14 = Equity Warrant 15 = Security Lending
+-- 16 = Non deliverable rolling spot 17 = Strip
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.financial_product = {}
 
 -- Size: Financial Product
@@ -622,12 +673,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.financial_product.dissect 
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.financial_product.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.financial_product, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- First Trading Date And Time
+-- ***********************************************************************
+-- First Trading Date And Time: First Trading Date and Time.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.first_trading_date_and_time = {}
 
 -- Size: First Trading Date And Time
@@ -656,7 +709,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.first_trading_date_and_tim
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("First Trading Date And Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -671,12 +724,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.first_trading_date_and_tim
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- High Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.high_price = {}
 
 -- Size: High Price
@@ -697,12 +752,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.high_price.dissect = funct
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.high_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.high_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code identifying security.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.isin = {}
 
 -- Size: Isin
@@ -720,12 +777,17 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.isin.dissect = function(bu
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.isin, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Last Message
+-- ***********************************************************************
+-- Last Message: Indicates if the message is the final message in a Market by Level update 0 = Not
+-- Last Message 1 = Last Message Where Last Message = 0, there will be more mes- sages to follow to
+-- complete the Market by Level update. When Last Message = 1, the full Market by Level update will
+-- have been received.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_message = {}
 
 -- Size: Last Message
@@ -751,12 +813,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_message.dissect = fun
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_message.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.last_message, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.last_message, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_price = {}
 
 -- Size: Last Price
@@ -777,12 +841,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_price.dissect = funct
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.last_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trading Date And Time
+-- ***********************************************************************
+-- Last Trading Date And Time: Last Trading Date and Time.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_trading_date_and_time = {}
 
 -- Size: Last Trading Date And Time
@@ -811,7 +877,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_trading_date_and_time
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Last Trading Date And Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -826,12 +892,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_trading_date_and_time
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Leg Order Book Id
+-- ***********************************************************************
+-- Leg Order Book Id: Order book ID of Leg instrument
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_order_book_id = {}
 
 -- Size: Leg Order Book Id
@@ -852,12 +920,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_order_book_id.dissect 
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_order_book_id.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.leg_order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.leg_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -878,12 +948,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_ratio.dissect = functi
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_ratio.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Values: B = As Defined C = Opposite
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_side = {}
 
 -- Size: Leg Side
@@ -909,12 +981,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_side.dissect = functio
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.leg_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Level Update
+-- ***********************************************************************
+-- Level Update: Integer to convey the price level of the bid or offer. 1 is the highest level.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update = {}
 
 -- Size: Level Update
@@ -935,12 +1009,16 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update.dissect = fun
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.level_update, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.level_update, range, value, display)
 
   return offset + length, value
 end
 
--- Level Update Action
+-- ***********************************************************************
+-- Level Update Action: Type of market update action. 0 = New 1 = Change 2 = Delete 3 = Max Depth
+-- Where Level Update Action = 3 (Max Depth), the following fields will have a zero (0) value: •
+-- Level Update • Entry Type • Price • Quantity.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update_action = {}
 
 -- Size: Level Update Action
@@ -968,12 +1046,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update_action.dissec
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update_action.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.level_update_action, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.level_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Long Name
+-- ***********************************************************************
+-- Long Name: Human-readable long name of security.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.long_name = {}
 
 -- Size: Long Name
@@ -991,12 +1071,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.long_name.dissect = functi
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.long_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.long_name, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.long_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.low_price = {}
 
 -- Size: Low Price
@@ -1017,12 +1099,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.low_price.dissect = functi
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.low_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.low_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market by Level Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_price = {}
 
 -- Size: Market by Level Price
@@ -1043,12 +1127,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_price.diss
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_by_level_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_by_level_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Market Code.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_id = {}
 
 -- Size: Market Id
@@ -1069,12 +1155,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_id.dissect = functi
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_id.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Name
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_name = {}
 
 -- Size: Market Name
@@ -1092,12 +1180,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_name.dissect = func
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_name, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Match Id
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.match_id = {}
 
 -- Size: Match Id
@@ -1118,12 +1208,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.match_id.dissect = functio
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.match_id.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.match_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Max Depth
+-- ***********************************************************************
+-- Max Depth: Maximum number of available price levels.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.max_depth = {}
 
 -- Size: Max Depth
@@ -1144,12 +1236,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.max_depth.dissect = functi
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.max_depth.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.max_depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.max_depth, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.max_depth, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_count = {}
 
 -- Size: Message Count
@@ -1170,12 +1264,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_count.dissect = fu
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_count.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_length = {}
 
 -- Size: Message Length
@@ -1196,12 +1292,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_length.dissect = f
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_length.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_type = {}
 
 -- Size: Message Type
@@ -1222,12 +1320,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_type.dissect = fun
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_type.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nominal Value
+-- ***********************************************************************
+-- Nominal Value: Nominal value.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.nominal_value = {}
 
 -- Size: Nominal Value
@@ -1248,12 +1348,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.nominal_value.dissect = fu
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.nominal_value.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Notation Date
+-- ***********************************************************************
+-- Notation Date: Notation Date.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.notation_date = {}
 
 -- Size: Notation Date
@@ -1277,12 +1379,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.notation_date.dissect = fu
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.notation_date.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.notation_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.notation_date, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.notation_date, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Nominal Value
+-- ***********************************************************************
+-- Number Of Decimals In Nominal Value: This value defines the number of decimals in Nom- inal
+-- Value.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_nominal_value = {}
 
 -- Size: Number Of Decimals In Nominal Value
@@ -1303,12 +1408,16 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_nomi
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_nominal_value.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_nominal_value, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Price
+-- ***********************************************************************
+-- Number Of Decimals In Price: This value defines the number of decimals used in price for this
+-- order book. NOTE: A value of 256 means that the instrument is traded in fractions (each fraction
+-- is 1/256).
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_price = {}
 
 -- Size: Number Of Decimals In Price
@@ -1329,12 +1438,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_pric
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Strike Price
+-- ***********************************************************************
+-- Number Of Decimals In Strike Price: This value defines the number of decimals used in Strike
+-- Price for this order book. NOTE: Only applicable for derivative instruments.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_strike_price = {}
 
 -- Size: Number Of Decimals In Strike Price
@@ -1355,12 +1467,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_stri
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_strike_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of legs. NOTE: Only applicable for combination instruments.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1381,12 +1495,17 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_legs.dissect = f
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_legs.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Size
+-- ***********************************************************************
+-- Odd Lot Size: Indicates the number of securities that represent an odd lot for the order book.
+-- NOTE: A value of 0 indicates that this lot type is undefined for the order book. The document
+-- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
+-- Itch specification, which types Round Lot Size as Integer.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.odd_lot_size = {}
 
 -- Size: Odd Lot Size
@@ -1407,12 +1526,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.odd_lot_size.dissect = fun
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.odd_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.odd_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.odd_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.odd_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Open interest.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest = {}
 
 -- Size: Open Interest
@@ -1433,12 +1554,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest.dissect = fu
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.open_interest, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Opening Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.opening_price = {}
 
 -- Size: Opening Price
@@ -1459,12 +1582,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.opening_price.dissect = fu
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.opening_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.opening_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Option Style
+-- ***********************************************************************
+-- Option Style: Defines the style of option. 0 = Not applicable 1 = American 2 = European 3 = Asian
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.option_style = {}
 
 -- Size: Option Style
@@ -1492,12 +1617,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.option_style.dissect = fun
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.option_style.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.option_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.option_style, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.option_style, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may
+-- be reused for new instruments.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_id = {}
 
 -- Size: Order Book Id
@@ -1515,7 +1643,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_id.lookup = fun
 
   if not show.records then
     nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_directory.current = nil
-    parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.order_book_id, range, value, display)
+    tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.order_book_id, range, value, display)
 
     return offset + length, value
   end
@@ -1531,20 +1659,20 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_id.lookup = fun
   -- A key with no record clears the last one, so nothing reads another key's values
   nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_directory.current = record
 
-  local field_tree = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.order_book_id, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.order_book_id, range, value, display)
 
   if record ~= nil then
     if record.number_of_decimals_in_price ~= nil then
-      local entry_number_of_decimals_in_price = field_tree:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_price, record.number_of_decimals_in_price)
-      entry_number_of_decimals_in_price:set_generated()
+      local entry_number_of_decimals_in_price = tree.add(field_tree, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_price, record.number_of_decimals_in_price)
+      tree.set_generated(entry_number_of_decimals_in_price)
     end
     if record.number_of_decimals_in_strike_price ~= nil then
-      local entry_number_of_decimals_in_strike_price = field_tree:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_strike_price, record.number_of_decimals_in_strike_price)
-      entry_number_of_decimals_in_strike_price:set_generated()
+      local entry_number_of_decimals_in_strike_price = tree.add(field_tree, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_strike_price, record.number_of_decimals_in_strike_price)
+      tree.set_generated(entry_number_of_decimals_in_strike_price)
     end
     if record.number_of_decimals_in_nominal_value ~= nil then
-      local entry_number_of_decimals_in_nominal_value = field_tree:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_nominal_value, record.number_of_decimals_in_nominal_value)
-      entry_number_of_decimals_in_nominal_value:set_generated()
+      local entry_number_of_decimals_in_nominal_value = tree.add(field_tree, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.number_of_decimals_in_nominal_value, record.number_of_decimals_in_nominal_value)
+      tree.set_generated(entry_number_of_decimals_in_nominal_value)
     end
   end
 
@@ -1563,12 +1691,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_id.dissect = fu
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_id.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Physical Delivery
+-- ***********************************************************************
+-- Physical Delivery: Defines if the order book is physically delivered. 0 = Not applicable 1 = Yes
+-- 2 = No
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.physical_delivery = {}
 
 -- Size: Physical Delivery
@@ -1595,12 +1726,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.physical_delivery.dissect 
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.physical_delivery.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.physical_delivery.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.physical_delivery, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.physical_delivery, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Trading Date
+-- ***********************************************************************
+-- Previous Trading Date: Previous trading date (T-1).
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.previous_trading_date = {}
 
 -- Size: Previous Trading Date
@@ -1624,12 +1757,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.previous_trading_date.diss
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.previous_trading_date.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.previous_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.previous_trading_date, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.previous_trading_date, range, value, display)
 
   return offset + length, value
 end
 
--- Price From
+-- ***********************************************************************
+-- Price From: Start of price range for this entry.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_from = {}
 
 -- Size: Price From
@@ -1650,12 +1785,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_from.dissect = funct
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_from.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_from.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_from, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_from, range, value, display)
 
   return offset + length, value
 end
 
--- Price Price 4
+-- ***********************************************************************
+-- Price Price 4: If set to MIN_INT (decimal -2147483648), it means that no price is available.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_price_4 = {}
 
 -- Size: Price Price 4
@@ -1676,12 +1813,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_price_4.dissect = fu
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_price_4.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_price_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_price_4, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_price_4, range, value, display)
 
   return offset + length, value
 end
 
--- Price Source
+-- ***********************************************************************
+-- Price Source: “E” = Exchange “T” = Theoretical
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source = {}
 
 -- Size: Price Source
@@ -1707,12 +1846,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source.dissect = fun
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_source, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_source, range, value, display)
 
   return offset + length, value
 end
 
--- Price To
+-- ***********************************************************************
+-- Price To: End of price range for this entry. Zero (0) means infinity.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_to = {}
 
 -- Size: Price To
@@ -1733,12 +1874,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_to.dissect = functio
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_to.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_to, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_to, range, value, display)
 
   return offset + length, value
 end
 
--- Price Type
+-- ***********************************************************************
+-- Price Type: Type of price published. Valid values: “S” = Settlement Price “I” = Indicative “M” =
+-- Margin Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type = {}
 
 -- Size: Price Type
@@ -1765,12 +1909,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type.dissect = funct
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Option type. Values: 1 = Call 2 = Put NOTE: A value of 0 indicates that Put or Call
+-- is un- defined for the order book.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.put_or_call = {}
 
 -- Size: Put Or Call
@@ -1796,12 +1943,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.put_or_call.dissect = func
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.put_or_call.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Requested Quote quantity. Zero means any quanti- ty.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quantity = {}
 
 -- Size: Quantity
@@ -1822,12 +1971,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quantity.dissect = functio
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quantity.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reserved Alpha 1
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_1 = {}
 
 -- Size: Reserved Alpha 1
@@ -1848,12 +1999,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_1.dissect =
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_1.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.reserved_alpha_1, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.reserved_alpha_1, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reserved Alpha 5
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_5 = {}
 
 -- Size: Reserved Alpha 5
@@ -1871,12 +2024,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_5.dissect =
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.reserved_alpha_5, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.reserved_alpha_5, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reserved Alpha 7
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_7 = {}
 
 -- Size: Reserved Alpha 7
@@ -1894,12 +2049,16 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_7.dissect =
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.reserved_alpha_7, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.reserved_alpha_7, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the quantity that represent a round lot for the issue The document
+-- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
+-- Itch specification, which types Round Lot Size as Integer.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1920,12 +2079,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.round_lot_size.dissect = f
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.round_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second = {}
 
 -- Size: Second
@@ -1946,12 +2107,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second.dissect = function(
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Second Reserved
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second_reserved = {}
 
 -- Size: Second Reserved
@@ -1969,12 +2132,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second_reserved.dissect = 
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second_reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.second_reserved, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.second_reserved, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1995,12 +2160,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.sequence_number.dissect = 
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.sequence_number.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.session = {}
 
 -- Size: Session
@@ -2034,12 +2201,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.session.dissect = function
 
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The side of quote being requested. Values: “B” = buy quote requested. “S” = sell quote
+-- requested. “C” = request for cross “ ” (Space) = Double-sided quote requested
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.side = {}
 
 -- Size: Side
@@ -2073,12 +2243,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.side.dissect = function(bu
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: NOTE: Only applicable for derivative instruments.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.strike_price = {}
 
 -- Size: Strike Price
@@ -2099,12 +2271,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.strike_price.dissect = fun
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.strike_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security short name.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.symbol = {}
 
 -- Size: Symbol
@@ -2122,12 +2296,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.symbol.dissect = function(
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: Tick Size for the give price range
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size = {}
 
 -- Size: Tick Size
@@ -2148,12 +2324,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size.dissect = functi
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.tick_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time Of Trade Agreement
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_agreement = {}
 
 -- Size: Time Of Trade Agreement
@@ -2182,7 +2360,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_agreement.di
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Time Of Trade Agreement: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2197,12 +2375,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_agreement.di
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Time Of Trade Dissemination
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_dissemination = {}
 
 -- Size: Time Of Trade Dissemination
@@ -2231,7 +2411,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_disseminatio
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Time Of Trade Dissemination: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2246,12 +2426,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_disseminatio
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Time Of Trade Execution
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_execution = {}
 
 -- Size: Time Of Trade Execution
@@ -2280,7 +2462,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_execution.di
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Time Of Trade Execution: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2295,12 +2477,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_execution.di
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Timestamp Nanoseconds
+-- ***********************************************************************
+-- Timestamp Nanoseconds: Nanoseconds portion of the timestamp.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_nanoseconds = {}
 
 -- Size: Timestamp Nanoseconds
@@ -2321,12 +2505,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_nanoseconds.diss
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_nanoseconds.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.timestamp_nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.timestamp_nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_price = {}
 
 -- Size: Trade Price
@@ -2347,12 +2533,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_price.dissect = func
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_price.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Values: Trade Types as configured for the exchange.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_type = {}
 
 -- Size: Trade Type
@@ -2373,12 +2561,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_type.dissect = funct
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_type.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.trade_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Traded Quantity
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.traded_quantity = {}
 
 -- Size: Traded Quantity
@@ -2399,12 +2589,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.traded_quantity.dissect = 
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.traded_quantity.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.traded_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency
+-- ***********************************************************************
+-- Trading Currency: Trading currency.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trading_currency = {}
 
 -- Size: Trading Currency
@@ -2422,12 +2614,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trading_currency.dissect =
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: The number of traded contracts
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.turnover = {}
 
 -- Size: Turnover
@@ -2448,12 +2642,15 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.turnover.dissect = functio
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.turnover.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.turnover, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Order Book Id
+-- ***********************************************************************
+-- Underlying Order Book Id: Order book ID of underlying instrument. NOTE: Only applicable for
+-- underlying instruments.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_order_book_id = {}
 
 -- Size: Underlying Order Book Id
@@ -2474,12 +2671,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_order_book_id.d
   local value = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_order_book_id.parse(range)
   local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.underlying_order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.underlying_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Price From
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_from = {}
 
 -- Display: Scaled Price From in fractions
@@ -2511,13 +2710,13 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_from.composit
     display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_from.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_price_from, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_price_from, range, value, display)
   local mantissa_display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_from.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_from, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_from, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2534,7 +2733,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_from.dissect 
   return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_from.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price = {}
 
 -- Display: Scaled Price in fractions
@@ -2566,13 +2767,13 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price.composite = f
     display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_price, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_price, range, value, display)
   local mantissa_display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_price_4.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_price_4, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_price_4, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2589,7 +2790,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price.dissect = fun
   return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_price_4.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price To
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_to = {}
 
 -- Display: Scaled Price To in fractions
@@ -2621,13 +2824,13 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_to.composite 
     display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_to.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_price_to, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_price_to, range, value, display)
   local mantissa_display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_to.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_to, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_to, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2644,7 +2847,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_to.dissect = 
   return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_to.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Tick Size
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_tick_size = {}
 
 -- Display: Scaled Tick Size in fractions
@@ -2676,13 +2881,13 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_tick_size.composite
     display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_tick_size.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_tick_size, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_tick_size, range, value, display)
   local mantissa_display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.tick_size, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.tick_size, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2699,7 +2904,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_tick_size.dissect =
   return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Trade Price
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_trade_price = {}
 
 -- Display: Scaled Trade Price in fractions
@@ -2731,13 +2938,13 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_trade_price.composi
     display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_trade_price.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_trade_price, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.scaled_trade_price, range, value, display)
   local mantissa_display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_price.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.trade_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2759,7 +2966,9 @@ end
 -- Dissect Nasdaq NordicDerivatives MarketData GeniumAmd 2.28.7
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Underlying Price Message
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_price_message = {}
 
 -- Size: Underlying Price Message
@@ -2829,12 +3038,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.underlying_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.underlying_price_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2843,7 +3052,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_price_message.d
   end
 end
 
+-- ***********************************************************************
 -- Market By Level Message
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_message = {}
 
 -- Size: Market By Level Message
@@ -2901,12 +3112,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_by_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_by_level_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2915,7 +3126,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_message.di
   end
 end
 
+-- ***********************************************************************
 -- Price Message
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_message = {}
 
 -- Size: Price Message
@@ -2957,12 +3170,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.price_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2971,7 +3184,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_message.dissect = fu
   end
 end
 
--- Open Interest Messsage
+-- ***********************************************************************
+-- Open Interest Messsage: o - Open Interest Message.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest_messsage = {}
 
 -- Size: Open Interest Messsage
@@ -3009,12 +3224,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest_messsage.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.open_interest_messsage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.open_interest_messsage, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest_messsage.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest_messsage.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3023,7 +3238,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest_messsage.dis
   end
 end
 
+-- ***********************************************************************
 -- Quote Request Message
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quote_request_message = {}
 
 -- Size: Quote Request Message
@@ -3073,12 +3290,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quote_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.quote_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.quote_request_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quote_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quote_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3087,7 +3304,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quote_request_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Broken Trade Message
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -3117,12 +3336,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.broken_trade_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3131,7 +3350,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.broken_trade_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Reported Trade
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reported_trade = {}
 
 -- Size: Reported Trade
@@ -3201,12 +3422,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reported_trade.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.reported_trade, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.reported_trade, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reported_trade.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reported_trade.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3215,7 +3436,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reported_trade.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- System Event Message
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.system_event_message = {}
 
 -- Size: System Event Message
@@ -3245,12 +3468,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3259,7 +3482,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.system_event_message.disse
   end
 end
 
--- Tick Size Table Entry
+-- ***********************************************************************
+-- Tick Size Table Entry: L - Tick Size Message.
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size_table_entry = {}
 
 -- Size: Tick Size Table Entry
@@ -3301,12 +3526,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size_table_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.tick_size_table_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.tick_size_table_entry, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size_table_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size_table_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3315,7 +3540,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size_table_entry.diss
   end
 end
 
--- Combination Order Book Leg Directory
+-- ***********************************************************************
+-- Combination Order Book Leg Directory: Combination Order book Directory Message
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_leg_directory = {}
 
 -- Size: Combination Order Book Leg Directory
@@ -3357,12 +3584,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_leg_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.combination_order_book_leg_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.combination_order_book_leg_directory, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_leg_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_leg_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3371,7 +3598,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_leg
   end
 end
 
+-- ***********************************************************************
 -- Market Directory
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_directory = {}
 
 -- Size: Market Directory
@@ -3409,12 +3638,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.market_directory, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3423,7 +3652,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_directory.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Order Book Directory
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_directory = {}
 
 -- Size: Order Book Directory
@@ -3561,12 +3792,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.order_book_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.order_book_directory, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3575,7 +3806,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_directory.disse
   end
 end
 
+-- ***********************************************************************
 -- Seconds Message
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.seconds_message = {}
 
 -- Size: Seconds Message
@@ -3601,12 +3834,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.seconds_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3615,7 +3848,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.seconds_message.dissect = 
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.payload = {}
 
 -- Dispatch: Payload
@@ -3645,7 +3880,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.payload.dissect = function
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_header = {}
 
 -- Size: Message Header
@@ -3675,12 +3912,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3689,7 +3926,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_header.dissect = f
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message = {}
 
 -- Read runtime size of: Message
@@ -3713,14 +3952,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message.fields = function(
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_sequence_number, UInt64.new(nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message_sequence_number, UInt64.new(nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3742,11 +3981,11 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.message, buffer(offset, 0))
     local current = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3757,7 +3996,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message.dissect = function
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.end_of_session = {}
 
 -- Display: End Of Session
@@ -3774,7 +4015,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.end_of_session.dissect = f
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3791,7 +4034,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.heartbeat.dissect = functi
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.messages = {}
 
 -- Dispatch: Messages
@@ -3821,7 +4066,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.messages.dissect = functio
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_header = {}
 
 -- Size: Packet Header
@@ -3858,12 +4105,12 @@ end
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3872,7 +4119,9 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_header.dissect = fu
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet = {}
 
 -- Verify required size of Udp packet
@@ -3917,7 +4166,7 @@ function omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.dissector(buf
   packet.cols.protocol = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7, buffer(), omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7, buffer(), omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.description, "("..buffer:len().." Bytes)")
   return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet.dissect(buffer, packet, protocol)
 end
 

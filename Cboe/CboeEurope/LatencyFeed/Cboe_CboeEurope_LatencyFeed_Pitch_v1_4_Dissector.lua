@@ -117,10 +117,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Cboe CboeEurope LatencyFeed Pitch 1.4 Fields
 -----------------------------------------------------------------------
 
--- Average
+-- ***********************************************************************
+-- Average: Average order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.average = {}
 
 -- Size: Average
@@ -141,12 +157,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.average.dissect = function(buffer, offset
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.average.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.average.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.average, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.average, range, value, display)
 
   return offset + length, value
 end
 
--- Begin Time
+-- ***********************************************************************
+-- Begin Time: Number of milliseconds from midnight (London time)
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time = {}
 
 -- Size: Begin Time
@@ -198,12 +216,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.dissect = function(buffer, off
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.begin_time, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.begin_time, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Count of orders used in calculation of all other metrics from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.count = {}
 
 -- Size: Count
@@ -224,12 +244,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.count.dissect = function(buffer, offset, 
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.count.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.count, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- End Time
+-- ***********************************************************************
+-- End Time: Number of milliseconds from midnight (London time)
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time = {}
 
 -- Size: End Time
@@ -281,12 +303,15 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.dissect = function(buffer, offse
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.end_time, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.end_time, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.length = {}
 
 -- Size: Length
@@ -307,12 +332,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.length.dissect = function(buffer, offset,
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.length.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Unit
+-- ***********************************************************************
+-- Matching Unit: Refer to the Multicast PITCH specification for Matching Unit mappings
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit = {}
 
 -- Size: Matching Unit
@@ -333,12 +360,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.dissect = function(buffer, 
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.matching_unit, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.matching_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum
+-- ***********************************************************************
+-- Maximum: Maximum order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum = {}
 
 -- Size: Maximum
@@ -359,12 +388,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.dissect = function(buffer, offset
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.maximum, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.maximum, range, value, display)
 
   return offset + length, value
 end
 
--- Measurement Type
+-- ***********************************************************************
+-- Measurement Type: 0 (zero) = Order to Quote
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type = {}
 
 -- Size: Measurement Type
@@ -389,12 +420,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.dissect = function(buffe
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.measurement_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.measurement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count = {}
 
 -- Size: Message Count
@@ -415,12 +448,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.dissect = function(buffer, 
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length = {}
 
 -- Size: Message Length
@@ -441,12 +476,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.dissect = function(buffer,
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type = {}
 
 -- Size: Message Type
@@ -471,12 +508,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.dissect = function(buffer, o
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum
+-- ***********************************************************************
+-- Minimum: Minimum order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum = {}
 
 -- Size: Minimum
@@ -497,12 +536,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.dissect = function(buffer, offset
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.minimum, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.minimum, range, value, display)
 
   return offset + length, value
 end
 
--- Mode
+-- ***********************************************************************
+-- Mode: Mode of order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.mode = {}
 
 -- Size: Mode
@@ -523,12 +564,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.dissect = function(buffer, offset, p
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.mode, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.mode, range, value, display)
 
   return offset + length, value
 end
 
--- Percentile 25
+-- ***********************************************************************
+-- Percentile 25: 25 percentile of order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25 = {}
 
 -- Size: Percentile 25
@@ -549,12 +592,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.dissect = function(buffer, 
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_25, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_25, range, value, display)
 
   return offset + length, value
 end
 
--- Percentile 50
+-- ***********************************************************************
+-- Percentile 50: 50 percentile of order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50 = {}
 
 -- Size: Percentile 50
@@ -575,12 +620,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.dissect = function(buffer, 
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_50, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_50, range, value, display)
 
   return offset + length, value
 end
 
--- Percentile 75
+-- ***********************************************************************
+-- Percentile 75: 75 percentile of order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75 = {}
 
 -- Size: Percentile 75
@@ -601,12 +648,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.dissect = function(buffer, 
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_75, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_75, range, value, display)
 
   return offset + length, value
 end
 
--- Percentile 90
+-- ***********************************************************************
+-- Percentile 90: 90 percentile of order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90 = {}
 
 -- Size: Percentile 90
@@ -627,12 +676,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.dissect = function(buffer, 
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_90, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_90, range, value, display)
 
   return offset + length, value
 end
 
--- Percentile 95
+-- ***********************************************************************
+-- Percentile 95: 95 percentile of order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95 = {}
 
 -- Size: Percentile 95
@@ -653,12 +704,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.dissect = function(buffer, 
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_95, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_95, range, value, display)
 
   return offset + length, value
 end
 
--- Percentile 99
+-- ***********************************************************************
+-- Percentile 99: 99 percentile of order processing latency (seconds) from Begin Time to End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99 = {}
 
 -- Size: Percentile 99
@@ -679,12 +732,15 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.dissect = function(buffer, 
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_99, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_99, range, value, display)
 
   return offset + length, value
 end
 
--- Percentile 99 Point 9
+-- ***********************************************************************
+-- Percentile 99 Point 9: 99.9 percentile of order processing latency (seconds) from Begin Time to
+-- End Time
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9 = {}
 
 -- Size: Percentile 99 Point 9
@@ -705,12 +761,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.dissect = function(
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_99_point_9, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_99_point_9, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence = {}
 
 -- Size: Sequence
@@ -731,12 +789,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.dissect = function(buffer, offse
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Standard Deviation
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation = {}
 
 -- Size: Standard Deviation
@@ -757,12 +817,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.dissect = function(buf
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.standard_deviation, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.standard_deviation, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.unit = {}
 
 -- Size: Unit
@@ -783,7 +845,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.dissect = function(buffer, offset, p
   local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.unit, range, value, display)
 
   return offset + length, value
 end
@@ -793,7 +855,10 @@ end
 -- Dissect Cboe CboeEurope LatencyFeed Pitch 1.4
 -----------------------------------------------------------------------
 
--- Latency Stat Message
+-- ***********************************************************************
+-- Latency Stat Message: A Latency Stat Message demonstrates performance for a specific Matching
+-- Engine unit for a specific timeframe
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.latency_stat_message = {}
 
 -- Size: Latency Stat Message
@@ -883,12 +948,12 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.latency_stat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.latency_stat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.latency_stat_message, buffer(offset, 0))
     local index = cboe_cboeeurope_latencyfeed_pitch_v1_4.latency_stat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.latency_stat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -897,7 +962,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.latency_stat_message.dissect = function(b
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.payload = {}
 
 -- Dissect: Payload
@@ -910,7 +977,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.payload.dissect = function(buffer, offset
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_header = {}
 
 -- Size: Message Header
@@ -940,12 +1009,12 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_header, buffer(offset, 0))
     local index = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -954,7 +1023,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_header.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message = {}
 
 -- Read runtime size of: Message
@@ -978,14 +1049,14 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message.fields = function(buffer, offset,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_sequence_number, UInt64.new(cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_sequence_number, UInt64.new(cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1007,11 +1078,11 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message, buffer(offset, 0))
     local current = cboe_cboeeurope_latencyfeed_pitch_v1_4.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1022,7 +1093,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message.dissect = function(buffer, offset
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1039,7 +1112,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.messages = {}
 
 -- Dispatch: Messages
@@ -1065,7 +1140,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.messages.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_header = {}
 
 -- Size: Packet Header
@@ -1106,12 +1183,12 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.packet_header, buffer(offset, 0))
     local index = cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1120,7 +1197,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_header.dissect = function(buffer, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_cboeeurope_latencyfeed_pitch_v1_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -1159,7 +1238,7 @@ function omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.dissector(buffer, packet, pa
   packet.cols.protocol = omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4, buffer(), omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_cboeeurope_latencyfeed_pitch_v1_4, buffer(), omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.description, "("..buffer:len().." Bytes)")
   return cboe_cboeeurope_latencyfeed_pitch_v1_4.packet.dissect(buffer, packet, protocol)
 end
 

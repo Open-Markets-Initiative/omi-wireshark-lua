@@ -69,6 +69,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -85,7 +99,9 @@ end
 -- A2X A2XEquities UdpHeader Amd 1 Fields
 -----------------------------------------------------------------------
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: number of messages in this packet
+
 a2x_a2xequities_udpheader_amd_v1.message_count = {}
 
 -- Size: Message Count
@@ -106,12 +122,14 @@ a2x_a2xequities_udpheader_amd_v1.message_count.dissect = function(buffer, offset
   local value = a2x_a2xequities_udpheader_amd_v1.message_count.parse(range)
   local display = a2x_a2xequities_udpheader_amd_v1.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.message_count, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_udpheader_amd_v1.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of market data message, including header
+
 a2x_a2xequities_udpheader_amd_v1.msg_length = {}
 
 -- Size: Msg Length
@@ -132,12 +150,14 @@ a2x_a2xequities_udpheader_amd_v1.msg_length.dissect = function(buffer, offset, p
   local value = a2x_a2xequities_udpheader_amd_v1.msg_length.parse(range)
   local display = a2x_a2xequities_udpheader_amd_v1.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.msg_length, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_udpheader_amd_v1.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Message type identifier
+
 a2x_a2xequities_udpheader_amd_v1.msg_type = {}
 
 -- Size: Msg Type
@@ -158,12 +178,14 @@ a2x_a2xequities_udpheader_amd_v1.msg_type.dissect = function(buffer, offset, pac
   local value = a2x_a2xequities_udpheader_amd_v1.msg_type.parse(range)
   local display = a2x_a2xequities_udpheader_amd_v1.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.msg_type, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_udpheader_amd_v1.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Payload
+
 a2x_a2xequities_udpheader_amd_v1.payload = {}
 
 -- Size: Payload
@@ -184,12 +206,14 @@ a2x_a2xequities_udpheader_amd_v1.payload.dissect = function(buffer, offset, pack
   local value = a2x_a2xequities_udpheader_amd_v1.payload.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_udpheader_amd_v1.payload.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.payload, range, range:raw(), display)
+  tree.add(parent, omi_a2x_a2xequities_udpheader_amd_v1.fields.payload, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seq No
+-- ***********************************************************************
+-- Seq No: Sequence number of this message in the market data stream for the current trading day
+
 a2x_a2xequities_udpheader_amd_v1.seq_no = {}
 
 -- Size: Seq No
@@ -210,7 +234,7 @@ a2x_a2xequities_udpheader_amd_v1.seq_no.dissect = function(buffer, offset, packe
   local value = a2x_a2xequities_udpheader_amd_v1.seq_no.parse(range)
   local display = a2x_a2xequities_udpheader_amd_v1.seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.seq_no, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_udpheader_amd_v1.fields.seq_no, range, value, display)
 
   return offset + length, value
 end
@@ -220,7 +244,9 @@ end
 -- Dissect A2X A2XEquities UdpHeader Amd 1
 -----------------------------------------------------------------------
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: A2X message header
+
 a2x_a2xequities_udpheader_amd_v1.message_header = {}
 
 -- Size: Message Header
@@ -254,12 +280,12 @@ end
 a2x_a2xequities_udpheader_amd_v1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_udpheader_amd_v1.fields.message_header, buffer(offset, 0))
     local index = a2x_a2xequities_udpheader_amd_v1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_udpheader_amd_v1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -268,7 +294,9 @@ a2x_a2xequities_udpheader_amd_v1.message_header.dissect = function(buffer, offse
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: A2X Amd Message
+
 a2x_a2xequities_udpheader_amd_v1.message = {}
 
 -- Display: Message
@@ -282,8 +310,8 @@ a2x_a2xequities_udpheader_amd_v1.message.fields = function(buffer, offset, packe
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_a2x_a2xequities_udpheader_amd_v1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 3 fields
@@ -304,16 +332,16 @@ a2x_a2xequities_udpheader_amd_v1.message.dissect = function(buffer, offset, pack
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_udpheader_amd_v1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(a2x_a2xequities_udpheader_amd_v1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_a2x_a2xequities_udpheader_amd_v1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_a2x_a2xequities_udpheader_amd_v1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = a2x_a2xequities_udpheader_amd_v1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -329,7 +357,9 @@ a2x_a2xequities_udpheader_amd_v1.message.dissect = function(buffer, offset, pack
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: A2X Udp Packet
+
 a2x_a2xequities_udpheader_amd_v1.packet = {}
 
 -- Verify required size of Udp packet
@@ -372,7 +402,7 @@ function omi_a2x_a2xequities_udpheader_amd_v1.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_a2x_a2xequities_udpheader_amd_v1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_a2x_a2xequities_udpheader_amd_v1, buffer(), omi_a2x_a2xequities_udpheader_amd_v1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_a2x_a2xequities_udpheader_amd_v1, buffer(), omi_a2x_a2xequities_udpheader_amd_v1.description, "("..buffer:len().." Bytes)")
   return a2x_a2xequities_udpheader_amd_v1.packet.dissect(buffer, packet, protocol)
 end
 

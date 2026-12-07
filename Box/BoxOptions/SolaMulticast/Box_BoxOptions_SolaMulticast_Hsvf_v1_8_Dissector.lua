@@ -278,6 +278,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -360,7 +374,9 @@ end
 -- Box BoxOptions SolaMulticast Hsvf 1.8 Fields
 -----------------------------------------------------------------------
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Ask price for the option series
+
 box_boxoptions_solamulticast_hsvf_v1_8.ask_price = {}
 
 -- Size: Ask Price
@@ -380,25 +396,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.ask_price.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price, range, value, "Ask Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price, range, value, "Ask Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price, range, value, "Ask Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price, range, value, "Ask Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Fraction Indicator
+-- ***********************************************************************
+-- Ask Price Fraction Indicator: Defines number of decimal places or fraction positions.
+
 box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator = {}
 
 -- Size: Ask Price Fraction Indicator
@@ -439,12 +457,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.dissect = fu
   local value = box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Quote Numeric
+-- ***********************************************************************
+-- Ask Price Quote Numeric: Ask price for the option series
+
 box_boxoptions_solamulticast_hsvf_v1_8.ask_price_quote_numeric = {}
 
 -- Size: Ask Price Quote Numeric
@@ -464,25 +484,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.ask_price_quote_numeric.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Ask Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.ask_price_quote_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_quote_numeric, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_quote_numeric, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Sign
+-- ***********************************************************************
+-- Ask Price Sign: For Ask Price field
+
 box_boxoptions_solamulticast_hsvf_v1_8.ask_price_sign = {}
 
 -- Size: Ask Price Sign
@@ -508,12 +530,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.ask_price_sign.dissect = function(buffer,
   local value = box_boxoptions_solamulticast_hsvf_v1_8.ask_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.ask_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: Number of option contracts represented by the Ask Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.ask_size = {}
 
 -- Size: Ask Size
@@ -551,12 +575,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.ask_size.dissect = function(buffer, offse
     display = "Ask Size: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Indicating the auction type
+
 box_boxoptions_solamulticast_hsvf_v1_8.auction_type = {}
 
 -- Size: Auction Type
@@ -584,12 +610,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.auction_type.dissect = function(buffer, o
   local value = box_boxoptions_solamulticast_hsvf_v1_8.auction_type.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.auction_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Bid price for the option series
+
 box_boxoptions_solamulticast_hsvf_v1_8.bid_price = {}
 
 -- Size: Bid Price
@@ -609,25 +637,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.bid_price.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price, range, value, "Bid Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price, range, value, "Bid Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price, range, value, "Bid Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price, range, value, "Bid Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Fraction Indicator
+-- ***********************************************************************
+-- Bid Price Fraction Indicator: Defines number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator = {}
 
 -- Size: Bid Price Fraction Indicator
@@ -668,12 +698,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.dissect = fu
   local value = box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Quote Numeric
+-- ***********************************************************************
+-- Bid Price Quote Numeric: Bid price for the option series
+
 box_boxoptions_solamulticast_hsvf_v1_8.bid_price_quote_numeric = {}
 
 -- Size: Bid Price Quote Numeric
@@ -693,25 +725,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.bid_price_quote_numeric.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Bid Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.bid_price_quote_numeric.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_quote_numeric, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_quote_numeric, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Sign
+-- ***********************************************************************
+-- Bid Price Sign: For Bid Price field
+
 box_boxoptions_solamulticast_hsvf_v1_8.bid_price_sign = {}
 
 -- Size: Bid Price Sign
@@ -732,12 +766,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.bid_price_sign.dissect = function(buffer,
   local value = box_boxoptions_solamulticast_hsvf_v1_8.bid_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.bid_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Number of option contracts represented by the Bid Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.bid_size = {}
 
 -- Size: Bid Size
@@ -775,12 +811,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.bid_size.dissect = function(buffer, offse
     display = "Bid Size: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bulletin Contents
+-- ***********************************************************************
+-- Bulletin Contents: Bulletin in textual format. Left justified and blank filled
+
 box_boxoptions_solamulticast_hsvf_v1_8.bulletin_contents = {}
 
 -- Size: Bulletin Contents
@@ -798,12 +836,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.bulletin_contents.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solamulticast_hsvf_v1_8.bulletin_contents.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bulletin_contents, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bulletin_contents, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bulletin Type
+
 box_boxoptions_solamulticast_hsvf_v1_8.bulletin_type = {}
 
 -- Size: Bulletin Type
@@ -829,12 +869,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.bulletin_type.dissect = function(buffer, 
   local value = box_boxoptions_solamulticast_hsvf_v1_8.bulletin_type.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.bulletin_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bulletin_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bulletin_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cmta
+-- ***********************************************************************
+-- Cmta: Indicates the CMTA
+
 box_boxoptions_solamulticast_hsvf_v1_8.cmta = {}
 
 -- Size: Cmta
@@ -855,12 +897,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.cmta.dissect = function(buffer, offset, p
   local value = box_boxoptions_solamulticast_hsvf_v1_8.cmta.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.cmta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.cmta, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Complex Order Instrument Allow Implied
+-- ***********************************************************************
+-- Complex Order Instrument Allow Implied: Complex Order Instrument support of Implied Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_allow_implied = {}
 
 -- Size: Complex Order Instrument Allow Implied
@@ -887,12 +931,15 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_allow_implied.di
   local value = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_allow_implied.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_allow_implied.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_instrument_allow_implied, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_instrument_allow_implied, range, value, display)
 
   return offset + length, value
 end
 
--- Complex Order Instrument Symbol
+-- ***********************************************************************
+-- Complex Order Instrument Symbol: Complex Order Instrument symbol. The individual legs are defined
+-- in message type JS.
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_symbol = {}
 
 -- Size: Complex Order Instrument Symbol
@@ -910,12 +957,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_symbol.dissect =
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_instrument_symbol, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_instrument_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Continue Marker
+
 box_boxoptions_solamulticast_hsvf_v1_8.continue_marker = {}
 
 -- Size: Continue Marker
@@ -940,25 +989,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.continue_marker.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.continue_marker, range, value, "Continue Marker: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.continue_marker, range, value, "Continue Marker: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.continue_marker, range, value, "Continue Marker: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.continue_marker, range, value, "Continue Marker: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Continue Marker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.continue_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.continue_marker, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.continue_marker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Deletion Type
+
 box_boxoptions_solamulticast_hsvf_v1_8.deletion_type = {}
 
 -- Size: Deletion Type
@@ -984,25 +1035,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.deletion_type.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.deletion_type, range, value, "Deletion Type: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.deletion_type, range, value, "Deletion Type: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.deletion_type, range, value, "Deletion Type: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.deletion_type, range, value, "Deletion Type: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Deletion Type is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.deletion_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.deletion_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.deletion_type, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Month
+-- ***********************************************************************
+-- Delivery Month: Delivery month code of the leg of the Complex Order Instrument expiring first
+
 box_boxoptions_solamulticast_hsvf_v1_8.delivery_month = {}
 
 -- Size: Delivery Month
@@ -1037,12 +1090,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.delivery_month.dissect = function(buffer,
   local value = box_boxoptions_solamulticast_hsvf_v1_8.delivery_month.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.delivery_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.delivery_month, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.delivery_month, range, value, display)
 
   return offset + length, value
 end
 
--- End Of The Exposition
+-- ***********************************************************************
+-- End Of The Exposition: HHMMSSCC - '0' filled for PIP messages
+
 box_boxoptions_solamulticast_hsvf_v1_8.end_of_the_exposition = {}
 
 -- Size: End Of The Exposition
@@ -1072,12 +1127,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.end_of_the_exposition.dissect = function(
     display = "End Of The Exposition: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.end_of_the_exposition, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.end_of_the_exposition, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Id
+-- ***********************************************************************
+-- Exchange Id: Q by default
+
 box_boxoptions_solamulticast_hsvf_v1_8.exchange_id = {}
 
 -- Size: Exchange Id
@@ -1098,12 +1155,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.exchange_id.dissect = function(buffer, of
   local value = box_boxoptions_solamulticast_hsvf_v1_8.exchange_id.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.exchange_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.exchange_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Day
+-- ***********************************************************************
+-- Expiry Day: Expiry day of the leg of the Complex Order Instrument expiring first
+
 box_boxoptions_solamulticast_hsvf_v1_8.expiry_day = {}
 
 -- Size: Expiry Day
@@ -1123,25 +1182,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.expiry_day.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_day, range, value, "Expiry Day: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_day, range, value, "Expiry Day: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_day, range, value, "Expiry Day: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_day, range, value, "Expiry Day: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Expiry Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.expiry_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_day, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_day, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Month Code
+-- ***********************************************************************
+-- Expiry Month Code: Delivery month for the contract
+
 box_boxoptions_solamulticast_hsvf_v1_8.expiry_month_code = {}
 
 -- Size: Expiry Month Code
@@ -1176,12 +1237,15 @@ box_boxoptions_solamulticast_hsvf_v1_8.expiry_month_code.dissect = function(buff
   local value = box_boxoptions_solamulticast_hsvf_v1_8.expiry_month_code.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.expiry_month_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_month_code, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_month_code, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Year
+-- ***********************************************************************
+-- Expiry Year: Expiration year of the leg of the Complex Order Instrument expiring first. Format is
+-- YY.
+
 box_boxoptions_solamulticast_hsvf_v1_8.expiry_year = {}
 
 -- Size: Expiry Year
@@ -1201,25 +1265,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.expiry_year.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_year, range, value, "Expiry Year: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_year, range, value, "Expiry Year: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_year, range, value, "Expiry Year: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_year, range, value, "Expiry Year: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Expiry Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.expiry_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_year, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.expiry_year, range, value, display)
 
   return offset + length, value
 end
 
--- Filler 1
+-- ***********************************************************************
+-- Filler 1: Filler
+
 box_boxoptions_solamulticast_hsvf_v1_8.filler_1 = {}
 
 -- Size: Filler 1
@@ -1240,12 +1306,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.filler_1.dissect = function(buffer, offse
   local value = box_boxoptions_solamulticast_hsvf_v1_8.filler_1.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v1_8.filler_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.filler_1, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.filler_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler 2
+
 box_boxoptions_solamulticast_hsvf_v1_8.filler_2 = {}
 
 -- Size: Filler 2
@@ -1266,12 +1334,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.filler_2.dissect = function(buffer, offse
   local value = box_boxoptions_solamulticast_hsvf_v1_8.filler_2.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v1_8.filler_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.filler_2, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.filler_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 6
+-- ***********************************************************************
+-- Filler 6: Filler
+
 box_boxoptions_solamulticast_hsvf_v1_8.filler_6 = {}
 
 -- Size: Filler 6
@@ -1292,12 +1362,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.filler_6.dissect = function(buffer, offse
   local value = box_boxoptions_solamulticast_hsvf_v1_8.filler_6.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v1_8.filler_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.filler_6, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.filler_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: Indicates the FirmId
+
 box_boxoptions_solamulticast_hsvf_v1_8.firm_id = {}
 
 -- Size: Firm Id
@@ -1318,12 +1390,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.firm_id.dissect = function(buffer, offset
   local value = box_boxoptions_solamulticast_hsvf_v1_8.firm_id.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.firm_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Group of the instrument
+
 box_boxoptions_solamulticast_hsvf_v1_8.group = {}
 
 -- Size: Group
@@ -1344,12 +1418,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.group.dissect = function(buffer, offset, 
   local value = box_boxoptions_solamulticast_hsvf_v1_8.group.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Group Instrument
+-- ***********************************************************************
+-- Group Instrument: Group of the instrument
+
 box_boxoptions_solamulticast_hsvf_v1_8.group_instrument = {}
 
 -- Size: Group Instrument
@@ -1370,12 +1446,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.group_instrument.dissect = function(buffe
   local value = box_boxoptions_solamulticast_hsvf_v1_8.group_instrument.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.group_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_instrument, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_instrument, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Group Of The Complex Order Instrument
+
 box_boxoptions_solamulticast_hsvf_v1_8.group_of_the_complex_order_instrument = {}
 
 -- Size: Group Of The Complex Order Instrument
@@ -1396,12 +1474,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.group_of_the_complex_order_instrument.dis
   local value = box_boxoptions_solamulticast_hsvf_v1_8.group_of_the_complex_order_instrument.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.group_of_the_complex_order_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_of_the_complex_order_instrument, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_of_the_complex_order_instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Group Status
+-- ***********************************************************************
+-- Group Status: Value is O
+
 box_boxoptions_solamulticast_hsvf_v1_8.group_status = {}
 
 -- Size: Group Status
@@ -1433,12 +1513,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.group_status.dissect = function(buffer, o
   local value = box_boxoptions_solamulticast_hsvf_v1_8.group_status.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.group_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_status, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_status, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: Highest trade price of the day or current high price if sent after a cancellation
+
 box_boxoptions_solamulticast_hsvf_v1_8.high_price = {}
 
 -- Size: High Price
@@ -1458,25 +1540,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.high_price.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price, range, value, "High Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price, range, value, "High Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price, range, value, "High Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price, range, value, "High Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- High Price Fraction Indicator
+-- ***********************************************************************
+-- High Price Fraction Indicator: Defines number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.high_price_fraction_indicator = {}
 
 -- Size: High Price Fraction Indicator
@@ -1517,12 +1601,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.high_price_fraction_indicator.dissect = f
   local value = box_boxoptions_solamulticast_hsvf_v1_8.high_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.high_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- High Price Sign
+-- ***********************************************************************
+-- High Price Sign: + or - sign
+
 box_boxoptions_solamulticast_hsvf_v1_8.high_price_sign = {}
 
 -- Size: High Price Sign
@@ -1548,12 +1634,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.high_price_sign.dissect = function(buffer
   local value = box_boxoptions_solamulticast_hsvf_v1_8.high_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.high_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Improvement Order Side
+-- ***********************************************************************
+-- Improvement Order Side: Side
+
 box_boxoptions_solamulticast_hsvf_v1_8.improvement_order_side = {}
 
 -- Size: Improvement Order Side
@@ -1584,12 +1672,15 @@ box_boxoptions_solamulticast_hsvf_v1_8.improvement_order_side.dissect = function
   local value = box_boxoptions_solamulticast_hsvf_v1_8.improvement_order_side.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.improvement_order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_order_side, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_order_side, range, value, display)
 
   return offset + length, value
 end
 
--- Improvement Phase Expiry Time
+-- ***********************************************************************
+-- Improvement Phase Expiry Time: Indicates the expiry time of the Improvement Phase (value is in
+-- HHMMSSCC)
+
 box_boxoptions_solamulticast_hsvf_v1_8.improvement_phase_expiry_time = {}
 
 -- Size: Improvement Phase Expiry Time
@@ -1614,12 +1705,15 @@ box_boxoptions_solamulticast_hsvf_v1_8.improvement_phase_expiry_time.dissect = f
   local value = box_boxoptions_solamulticast_hsvf_v1_8.improvement_phase_expiry_time.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.improvement_phase_expiry_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_phase_expiry_time, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_phase_expiry_time, range, value, display)
 
   return offset + length, value
 end
 
--- Improvement Phase Sequential Number
+-- ***********************************************************************
+-- Improvement Phase Sequential Number: Indicates the number of an Improvement Phase. Sequential
+-- number unique per Instrument and per trading day
+
 box_boxoptions_solamulticast_hsvf_v1_8.improvement_phase_sequential_number = {}
 
 -- Size: Improvement Phase Sequential Number
@@ -1639,25 +1733,28 @@ box_boxoptions_solamulticast_hsvf_v1_8.improvement_phase_sequential_number.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_phase_sequential_number, range, value, "Improvement Phase Sequential Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_phase_sequential_number, range, value, "Improvement Phase Sequential Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_phase_sequential_number, range, value, "Improvement Phase Sequential Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_phase_sequential_number, range, value, "Improvement Phase Sequential Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Improvement Phase Sequential Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.improvement_phase_sequential_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_phase_sequential_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_phase_sequential_number, range, value, display)
 
   return offset + length, value
 end
 
--- Improvement Process Expiry Duration
+-- ***********************************************************************
+-- Improvement Process Expiry Duration: Indicates the expiry duration of the Improvement Phase
+-- (value is in SSCC)
+
 box_boxoptions_solamulticast_hsvf_v1_8.improvement_process_expiry_duration = {}
 
 -- Size: Improvement Process Expiry Duration
@@ -1683,13 +1780,13 @@ box_boxoptions_solamulticast_hsvf_v1_8.improvement_process_expiry_duration.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_process_expiry_duration, range, value, "Improvement Process Expiry Duration: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_process_expiry_duration, range, value, "Improvement Process Expiry Duration: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_process_expiry_duration, range, value, "Improvement Process Expiry Duration: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_process_expiry_duration, range, value, "Improvement Process Expiry Duration: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Improvement Process Expiry Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1697,12 +1794,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.improvement_process_expiry_duration.disse
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.improvement_process_expiry_duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_process_expiry_duration, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.improvement_process_expiry_duration, range, value, display)
 
   return offset + length, value
 end
 
--- Initial Order Price
+-- ***********************************************************************
+-- Initial Order Price: Indicates the price of the Initial Order
+
 box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price = {}
 
 -- Size: Initial Order Price
@@ -1722,25 +1821,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price, range, value, "Initial Order Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price, range, value, "Initial Order Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price, range, value, "Initial Order Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price, range, value, "Initial Order Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Initial Order Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Initial Order Price Fraction Indicator
+-- ***********************************************************************
+-- Initial Order Price Fraction Indicator: Fraction Indicator Code
+
 box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_fraction_indicator = {}
 
 -- Size: Initial Order Price Fraction Indicator
@@ -1781,12 +1882,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_fraction_indicator.di
   local value = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Initial Order Price Sign
+-- ***********************************************************************
+-- Initial Order Price Sign: + or - sign
+
 box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_sign = {}
 
 -- Size: Initial Order Price Sign
@@ -1812,12 +1915,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_sign.dissect = functi
   local value = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Initial Order Quantity
+-- ***********************************************************************
+-- Initial Order Quantity: Indicates the quantity of the Initial Order
+
 box_boxoptions_solamulticast_hsvf_v1_8.initial_order_quantity = {}
 
 -- Size: Initial Order Quantity
@@ -1838,12 +1943,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.initial_order_quantity.dissect = function
   local value = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_quantity.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_quantity, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Initial Order Side
+-- ***********************************************************************
+-- Initial Order Side: Indicates the dealer side of the Initial Order
+
 box_boxoptions_solamulticast_hsvf_v1_8.initial_order_side = {}
 
 -- Size: Initial Order Side
@@ -1869,12 +1976,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.initial_order_side.dissect = function(buf
   local value = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_side.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_side, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument
+
 box_boxoptions_solamulticast_hsvf_v1_8.instrument = {}
 
 -- Size: Instrument
@@ -1895,12 +2004,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.instrument.dissect = function(buffer, off
   local value = box_boxoptions_solamulticast_hsvf_v1_8.instrument.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument External Code
+-- ***********************************************************************
+-- Instrument External Code: External identifier used by traders when entering an order
+
 box_boxoptions_solamulticast_hsvf_v1_8.instrument_external_code = {}
 
 -- Size: Instrument External Code
@@ -1918,12 +2029,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.instrument_external_code.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solamulticast_hsvf_v1_8.instrument_external_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_external_code, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_external_code, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Status Marker
+-- ***********************************************************************
+-- Instrument Status Marker: Indicates instrument status
+
 box_boxoptions_solamulticast_hsvf_v1_8.instrument_status_marker = {}
 
 -- Size: Instrument Status Marker
@@ -1958,12 +2071,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.instrument_status_marker.dissect = functi
   local value = box_boxoptions_solamulticast_hsvf_v1_8.instrument_status_marker.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.instrument_status_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_status_marker, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_status_marker, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Closing or most recent trade price
+
 box_boxoptions_solamulticast_hsvf_v1_8.last_price = {}
 
 -- Size: Last Price
@@ -1983,25 +2098,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.last_price.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price, range, value, "Last Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price, range, value, "Last Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price, range, value, "Last Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price, range, value, "Last Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Last Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price Fraction Indicator
+-- ***********************************************************************
+-- Last Price Fraction Indicator: Defines number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.last_price_fraction_indicator = {}
 
 -- Size: Last Price Fraction Indicator
@@ -2042,12 +2159,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.last_price_fraction_indicator.dissect = f
   local value = box_boxoptions_solamulticast_hsvf_v1_8.last_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.last_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price Sign
+-- ***********************************************************************
+-- Last Price Sign: Sign the Last Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.last_price_sign = {}
 
 -- Size: Last Price Sign
@@ -2068,12 +2187,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.last_price_sign.dissect = function(buffer
   local value = box_boxoptions_solamulticast_hsvf_v1_8.last_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.last_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Quantity (bought or sold)
+
 box_boxoptions_solamulticast_hsvf_v1_8.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -2093,25 +2214,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.leg_ratio.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_ratio, range, value, "Leg Ratio: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_ratio, range, value, "Leg Ratio: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_ratio, range, value, "Leg Ratio: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_ratio, range, value, "Leg Ratio: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Leg Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Sign
+-- ***********************************************************************
+-- Leg Ratio Sign: + : Buy the leg
+
 box_boxoptions_solamulticast_hsvf_v1_8.leg_ratio_sign = {}
 
 -- Size: Leg Ratio Sign
@@ -2137,12 +2260,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.leg_ratio_sign.dissect = function(buffer,
   local value = box_boxoptions_solamulticast_hsvf_v1_8.leg_ratio_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.leg_ratio_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_ratio_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_ratio_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Symbol
+-- ***********************************************************************
+-- Leg Symbol: Trading symbol of the leg
+
 box_boxoptions_solamulticast_hsvf_v1_8.leg_symbol = {}
 
 -- Size: Leg Symbol
@@ -2160,12 +2285,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.leg_symbol.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solamulticast_hsvf_v1_8.leg_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_symbol, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.leg_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Level Of Market Depth
+
 box_boxoptions_solamulticast_hsvf_v1_8.level_of_market_depth = {}
 
 -- Size: Level Of Market Depth
@@ -2197,12 +2324,16 @@ box_boxoptions_solamulticast_hsvf_v1_8.level_of_market_depth.dissect = function(
   local value = box_boxoptions_solamulticast_hsvf_v1_8.level_of_market_depth.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.level_of_market_depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.level_of_market_depth, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.level_of_market_depth, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Entered For An Order
+-- ***********************************************************************
+-- Limit Entered For An Order: For a buy order, represents the highest price that the order issuer
+-- is willing to pay For a sell order, represents the lowest price at which the order issuer is
+-- willing to sell
+
 box_boxoptions_solamulticast_hsvf_v1_8.limit_entered_for_an_order = {}
 
 -- Size: Limit Entered For An Order
@@ -2222,25 +2353,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.limit_entered_for_an_order.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order, range, value, "Limit Entered For An Order: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order, range, value, "Limit Entered For An Order: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order, range, value, "Limit Entered For An Order: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order, range, value, "Limit Entered For An Order: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Limit Entered For An Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.limit_entered_for_an_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Entered For An Order Sign
+-- ***********************************************************************
+-- Limit Entered For An Order Sign: + or - sign
+
 box_boxoptions_solamulticast_hsvf_v1_8.limit_entered_for_an_order_sign = {}
 
 -- Size: Limit Entered For An Order Sign
@@ -2266,12 +2399,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.limit_entered_for_an_order_sign.dissect =
   local value = box_boxoptions_solamulticast_hsvf_v1_8.limit_entered_for_an_order_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.limit_entered_for_an_order_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Fraction Indicator
+-- ***********************************************************************
+-- Limit Fraction Indicator: Fraction Indicator Code
+
 box_boxoptions_solamulticast_hsvf_v1_8.limit_fraction_indicator = {}
 
 -- Size: Limit Fraction Indicator
@@ -2312,12 +2447,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.limit_fraction_indicator.dissect = functi
   local value = box_boxoptions_solamulticast_hsvf_v1_8.limit_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.limit_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: Lowest trade price of the day or current low price if sent after a cancellation
+
 box_boxoptions_solamulticast_hsvf_v1_8.low_price = {}
 
 -- Size: Low Price
@@ -2337,25 +2474,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.low_price.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price, range, value, "Low Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price, range, value, "Low Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price, range, value, "Low Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price, range, value, "Low Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price Fraction Indicator
+-- ***********************************************************************
+-- Low Price Fraction Indicator: Defines number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.low_price_fraction_indicator = {}
 
 -- Size: Low Price Fraction Indicator
@@ -2396,12 +2535,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.low_price_fraction_indicator.dissect = fu
   local value = box_boxoptions_solamulticast_hsvf_v1_8.low_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.low_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price Sign
+-- ***********************************************************************
+-- Low Price Sign: + or - sign
+
 box_boxoptions_solamulticast_hsvf_v1_8.low_price_sign = {}
 
 -- Size: Low Price Sign
@@ -2427,12 +2568,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.low_price_sign.dissect = function(buffer,
   local value = box_boxoptions_solamulticast_hsvf_v1_8.low_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.low_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Max Number Of Contracts Per Order
+-- ***********************************************************************
+-- Max Number Of Contracts Per Order: Maximum authorized number of contract per order
+
 box_boxoptions_solamulticast_hsvf_v1_8.max_number_of_contracts_per_order = {}
 
 -- Size: Max Number Of Contracts Per Order
@@ -2452,25 +2595,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.max_number_of_contracts_per_order.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_number_of_contracts_per_order, range, value, "Max Number Of Contracts Per Order: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_number_of_contracts_per_order, range, value, "Max Number Of Contracts Per Order: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_number_of_contracts_per_order, range, value, "Max Number Of Contracts Per Order: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_number_of_contracts_per_order, range, value, "Max Number Of Contracts Per Order: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Max Number Of Contracts Per Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.max_number_of_contracts_per_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_number_of_contracts_per_order, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_number_of_contracts_per_order, range, value, display)
 
   return offset + length, value
 end
 
--- Max Threshold Price
+-- ***********************************************************************
+-- Max Threshold Price: Maximum threshold price authorized for an option contract
+
 box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price = {}
 
 -- Size: Max Threshold Price
@@ -2490,25 +2635,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price, range, value, "Max Threshold Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price, range, value, "Max Threshold Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price, range, value, "Max Threshold Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price, range, value, "Max Threshold Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Max Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
--- Max Threshold Price Fraction Indicator
+-- ***********************************************************************
+-- Max Threshold Price Fraction Indicator: Number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_fraction_indicator = {}
 
 -- Size: Max Threshold Price Fraction Indicator
@@ -2549,12 +2696,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_fraction_indicator.di
   local value = box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Max Threshold Price Sign
+-- ***********************************************************************
+-- Max Threshold Price Sign: + or - sign
+
 box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_sign = {}
 
 -- Size: Max Threshold Price Sign
@@ -2580,12 +2729,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_sign.dissect = functi
   local value = box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Number Of Contracts Per Order
+-- ***********************************************************************
+-- Maximum Number Of Contracts Per Order: Maximum authorized number of contract per order
+
 box_boxoptions_solamulticast_hsvf_v1_8.maximum_number_of_contracts_per_order = {}
 
 -- Size: Maximum Number Of Contracts Per Order
@@ -2605,25 +2756,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.maximum_number_of_contracts_per_order.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_number_of_contracts_per_order, range, value, "Maximum Number Of Contracts Per Order: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_number_of_contracts_per_order, range, value, "Maximum Number Of Contracts Per Order: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_number_of_contracts_per_order, range, value, "Maximum Number Of Contracts Per Order: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_number_of_contracts_per_order, range, value, "Maximum Number Of Contracts Per Order: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Maximum Number Of Contracts Per Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.maximum_number_of_contracts_per_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_number_of_contracts_per_order, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_number_of_contracts_per_order, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Threshold Price
+-- ***********************************************************************
+-- Maximum Threshold Price: Maximum threshold price authorized for an option contract
+
 box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price = {}
 
 -- Size: Maximum Threshold Price
@@ -2643,25 +2796,28 @@ box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Maximum Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Threshold Price Fraction Indicator
+-- ***********************************************************************
+-- Maximum Threshold Price Fraction Indicator: Defines number of decimal places or fraction
+-- positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price_fraction_indicator = {}
 
 -- Size: Maximum Threshold Price Fraction Indicator
@@ -2702,12 +2858,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price_fraction_indicato
   local value = box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Identifies the type of message being sent
+
 box_boxoptions_solamulticast_hsvf_v1_8.message_type = {}
 
 -- Size: Message Type
@@ -2757,12 +2915,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.message_type.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solamulticast_hsvf_v1_8.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.message_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Min Number Of Contracts Per Order
+-- ***********************************************************************
+-- Min Number Of Contracts Per Order: Minimum authorized number of contract per order
+
 box_boxoptions_solamulticast_hsvf_v1_8.min_number_of_contracts_per_order = {}
 
 -- Size: Min Number Of Contracts Per Order
@@ -2782,25 +2942,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.min_number_of_contracts_per_order.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_number_of_contracts_per_order, range, value, "Min Number Of Contracts Per Order: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_number_of_contracts_per_order, range, value, "Min Number Of Contracts Per Order: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_number_of_contracts_per_order, range, value, "Min Number Of Contracts Per Order: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_number_of_contracts_per_order, range, value, "Min Number Of Contracts Per Order: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Min Number Of Contracts Per Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.min_number_of_contracts_per_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_number_of_contracts_per_order, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_number_of_contracts_per_order, range, value, display)
 
   return offset + length, value
 end
 
--- Min Threshold Price
+-- ***********************************************************************
+-- Min Threshold Price: Minimum threshold price authorized for an option contract
+
 box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price = {}
 
 -- Size: Min Threshold Price
@@ -2820,25 +2982,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price, range, value, "Min Threshold Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price, range, value, "Min Threshold Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price, range, value, "Min Threshold Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price, range, value, "Min Threshold Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Min Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
--- Min Threshold Price Fraction Indicator
+-- ***********************************************************************
+-- Min Threshold Price Fraction Indicator: Number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_fraction_indicator = {}
 
 -- Size: Min Threshold Price Fraction Indicator
@@ -2879,12 +3043,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_fraction_indicator.di
   local value = box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Min Threshold Price Sign
+-- ***********************************************************************
+-- Min Threshold Price Sign: + or - sign
+
 box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_sign = {}
 
 -- Size: Min Threshold Price Sign
@@ -2910,12 +3076,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_sign.dissect = functi
   local value = box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Number Of Contracts Per Order
+-- ***********************************************************************
+-- Minimum Number Of Contracts Per Order: Minimum authorized number of contract per order
+
 box_boxoptions_solamulticast_hsvf_v1_8.minimum_number_of_contracts_per_order = {}
 
 -- Size: Minimum Number Of Contracts Per Order
@@ -2935,25 +3103,28 @@ box_boxoptions_solamulticast_hsvf_v1_8.minimum_number_of_contracts_per_order.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_number_of_contracts_per_order, range, value, "Minimum Number Of Contracts Per Order: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_number_of_contracts_per_order, range, value, "Minimum Number Of Contracts Per Order: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_number_of_contracts_per_order, range, value, "Minimum Number Of Contracts Per Order: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_number_of_contracts_per_order, range, value, "Minimum Number Of Contracts Per Order: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Minimum Number Of Contracts Per Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.minimum_number_of_contracts_per_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_number_of_contracts_per_order, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_number_of_contracts_per_order, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Quantity For Improvement Order
+-- ***********************************************************************
+-- Minimum Quantity For Improvement Order: Enables market makers to know the minimum quantity for an
+-- Improvement Order during the Improvement Phase
+
 box_boxoptions_solamulticast_hsvf_v1_8.minimum_quantity_for_improvement_order = {}
 
 -- Size: Minimum Quantity For Improvement Order
@@ -2973,25 +3144,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.minimum_quantity_for_improvement_order.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_quantity_for_improvement_order, range, value, "Minimum Quantity For Improvement Order: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_quantity_for_improvement_order, range, value, "Minimum Quantity For Improvement Order: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_quantity_for_improvement_order, range, value, "Minimum Quantity For Improvement Order: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_quantity_for_improvement_order, range, value, "Minimum Quantity For Improvement Order: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Minimum Quantity For Improvement Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.minimum_quantity_for_improvement_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_quantity_for_improvement_order, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_quantity_for_improvement_order, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Threshold Price
+-- ***********************************************************************
+-- Minimum Threshold Price: Minimum threshold price authorized for an option contract
+
 box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price = {}
 
 -- Size: Minimum Threshold Price
@@ -3011,25 +3184,28 @@ box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Minimum Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Threshold Price Fraction Indicator
+-- ***********************************************************************
+-- Minimum Threshold Price Fraction Indicator: Defines number of decimal places or fraction
+-- positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price_fraction_indicator = {}
 
 -- Size: Minimum Threshold Price Fraction Indicator
@@ -3070,12 +3246,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price_fraction_indicato
   local value = box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change
+-- ***********************************************************************
+-- Net Change: Net change equals last trade price minus previous close
+
 box_boxoptions_solamulticast_hsvf_v1_8.net_change = {}
 
 -- Size: Net Change
@@ -3095,25 +3273,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.net_change.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change, range, value, "Net Change: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change, range, value, "Net Change: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change, range, value, "Net Change: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change, range, value, "Net Change: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.net_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change Fraction Indicator
+-- ***********************************************************************
+-- Net Change Fraction Indicator: Fraction indicator for the net change price
+
 box_boxoptions_solamulticast_hsvf_v1_8.net_change_fraction_indicator = {}
 
 -- Size: Net Change Fraction Indicator
@@ -3154,12 +3334,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.net_change_fraction_indicator.dissect = f
   local value = box_boxoptions_solamulticast_hsvf_v1_8.net_change_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.net_change_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change Sign
+-- ***********************************************************************
+-- Net Change Sign: For the net change field
+
 box_boxoptions_solamulticast_hsvf_v1_8.net_change_sign = {}
 
 -- Size: Net Change Sign
@@ -3185,12 +3367,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.net_change_sign.dissect = function(buffer
   local value = box_boxoptions_solamulticast_hsvf_v1_8.net_change_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.net_change_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Ask Orders
+-- ***********************************************************************
+-- Number Of Ask Orders: Number of Ask Orders, present at a given moment, in the order book
+
 box_boxoptions_solamulticast_hsvf_v1_8.number_of_ask_orders = {}
 
 -- Size: Number Of Ask Orders
@@ -3228,12 +3412,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.number_of_ask_orders.dissect = function(b
     display = "Number Of Ask Orders: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_ask_orders, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_ask_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Bid Orders
+-- ***********************************************************************
+-- Number Of Bid Orders: Number of bid orders, present at a given moment, in the order book
+
 box_boxoptions_solamulticast_hsvf_v1_8.number_of_bid_orders = {}
 
 -- Size: Number Of Bid Orders
@@ -3271,12 +3457,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.number_of_bid_orders.dissect = function(b
     display = "Number Of Bid Orders: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_bid_orders, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_bid_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of legs in the Complex Order Instrument
+
 box_boxoptions_solamulticast_hsvf_v1_8.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -3296,25 +3484,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.number_of_legs.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_legs, range, value, "Number Of Legs: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_legs, range, value, "Number Of Legs: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Number Of Legs is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Levels
+-- ***********************************************************************
+-- Number Of Levels: Number of level for the trading instrument
+
 box_boxoptions_solamulticast_hsvf_v1_8.number_of_levels = {}
 
 -- Size: Number Of Levels
@@ -3334,25 +3524,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.number_of_levels.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_levels, range, value, "Number Of Levels: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_levels, range, value, "Number Of Levels: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_levels, range, value, "Number Of Levels: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_levels, range, value, "Number Of Levels: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Number Of Levels is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.number_of_levels.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_levels, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.number_of_levels, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Contains the outstanding number of contracts in the series
+
 box_boxoptions_solamulticast_hsvf_v1_8.open_interest = {}
 
 -- Size: Open Interest
@@ -3390,12 +3582,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.open_interest.dissect = function(buffer, 
     display = "Open Interest: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_interest, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: Price of the first trade of the day
+
 box_boxoptions_solamulticast_hsvf_v1_8.open_price = {}
 
 -- Size: Open Price
@@ -3415,25 +3609,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.open_price.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price, range, value, "Open Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price, range, value, "Open Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price, range, value, "Open Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price, range, value, "Open Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Open Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price Fraction Indicator
+-- ***********************************************************************
+-- Open Price Fraction Indicator: Defines number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.open_price_fraction_indicator = {}
 
 -- Size: Open Price Fraction Indicator
@@ -3474,12 +3670,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.open_price_fraction_indicator.dissect = f
   local value = box_boxoptions_solamulticast_hsvf_v1_8.open_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.open_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price Sign
+-- ***********************************************************************
+-- Open Price Sign: + or - sign
+
 box_boxoptions_solamulticast_hsvf_v1_8.open_price_sign = {}
 
 -- Size: Open Price Sign
@@ -3505,12 +3703,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.open_price_sign.dissect = function(buffer
   local value = box_boxoptions_solamulticast_hsvf_v1_8.open_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.open_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Type of option
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_type = {}
 
 -- Size: Option Type
@@ -3536,12 +3736,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_type.dissect = function(buffer, of
   local value = box_boxoptions_solamulticast_hsvf_v1_8.option_type.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Quantity
+-- ***********************************************************************
+-- Order Quantity: Indicator Code
+
 box_boxoptions_solamulticast_hsvf_v1_8.order_quantity = {}
 
 -- Size: Order Quantity
@@ -3561,25 +3763,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.order_quantity.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_quantity, range, value, "Order Quantity: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_quantity, range, value, "Order Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_quantity, range, value, "Order Quantity: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_quantity, range, value, "Order Quantity: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Order Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_quantity, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Sequence Number
+-- ***********************************************************************
+-- Order Sequence Number: Allocated by the Central trading engine at each valid order entry
+
 box_boxoptions_solamulticast_hsvf_v1_8.order_sequence_number = {}
 
 -- Size: Order Sequence Number
@@ -3599,25 +3803,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.order_sequence_number.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_sequence_number, range, value, "Order Sequence Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_sequence_number, range, value, "Order Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_sequence_number, range, value, "Order Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_sequence_number, range, value, "Order Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Order Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.order_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Side
+-- ***********************************************************************
+-- Order Side: The must be filled side
+
 box_boxoptions_solamulticast_hsvf_v1_8.order_side = {}
 
 -- Size: Order Side
@@ -3643,12 +3849,16 @@ box_boxoptions_solamulticast_hsvf_v1_8.order_side.dissect = function(buffer, off
   local value = box_boxoptions_solamulticast_hsvf_v1_8.order_side.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_side, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.order_side, range, value, display)
 
   return offset + length, value
 end
 
--- Percentage Assured To Initial Order
+-- ***********************************************************************
+-- Percentage Assured To Initial Order: Indicates the quantity of the Initial Order assured to the
+-- dealer side of the IO in case of the Initial Order price is the best limit Ex: 00040.00 stands
+-- for 40.00 %
+
 box_boxoptions_solamulticast_hsvf_v1_8.percentage_assured_to_initial_order = {}
 
 -- Size: Percentage Assured To Initial Order
@@ -3669,12 +3879,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.percentage_assured_to_initial_order.disse
   local value = box_boxoptions_solamulticast_hsvf_v1_8.percentage_assured_to_initial_order.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.percentage_assured_to_initial_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.percentage_assured_to_initial_order, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.percentage_assured_to_initial_order, range, value, display)
 
   return offset + length, value
 end
 
--- Price Indicator Marker
+-- ***********************************************************************
+-- Price Indicator Marker: Identifies the type of transaction
+
 box_boxoptions_solamulticast_hsvf_v1_8.price_indicator_marker = {}
 
 -- Size: Price Indicator Marker
@@ -3729,12 +3941,15 @@ box_boxoptions_solamulticast_hsvf_v1_8.price_indicator_marker.dissect = function
   local value = box_boxoptions_solamulticast_hsvf_v1_8.price_indicator_marker.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.price_indicator_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.price_indicator_marker, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.price_indicator_marker, range, value, display)
 
   return offset + length, value
 end
 
--- Public Customer Ask Size
+-- ***********************************************************************
+-- Public Customer Ask Size: Number of option contracts represented by Public Customer orders on the
+-- ask side
+
 box_boxoptions_solamulticast_hsvf_v1_8.public_customer_ask_size = {}
 
 -- Size: Public Customer Ask Size
@@ -3772,12 +3987,15 @@ box_boxoptions_solamulticast_hsvf_v1_8.public_customer_ask_size.dissect = functi
     display = "Public Customer Ask Size: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.public_customer_ask_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.public_customer_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Public Customer Bid Size
+-- ***********************************************************************
+-- Public Customer Bid Size: Number of option contracts represented by Public Customer orders on the
+-- bid side
+
 box_boxoptions_solamulticast_hsvf_v1_8.public_customer_bid_size = {}
 
 -- Size: Public Customer Bid Size
@@ -3815,12 +4033,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.public_customer_bid_size.dissect = functi
     display = "Public Customer Bid Size: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.public_customer_bid_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.public_customer_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: Reference Price of the Option
+
 box_boxoptions_solamulticast_hsvf_v1_8.reference_price = {}
 
 -- Size: Reference Price
@@ -3840,25 +4060,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.reference_price.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price, range, value, "Reference Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price, range, value, "Reference Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price, range, value, "Reference Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price, range, value, "Reference Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price Fraction Indicator
+-- ***********************************************************************
+-- Reference Price Fraction Indicator: Number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.reference_price_fraction_indicator = {}
 
 -- Size: Reference Price Fraction Indicator
@@ -3899,12 +4121,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.reference_price_fraction_indicator.dissec
   local value = box_boxoptions_solamulticast_hsvf_v1_8.reference_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.reference_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Size
+-- ***********************************************************************
+-- Requested Size: Size of the market requested
+
 box_boxoptions_solamulticast_hsvf_v1_8.requested_size = {}
 
 -- Size: Requested Size
@@ -3942,12 +4166,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.requested_size.dissect = function(buffer,
     display = "Requested Size: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.requested_size, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.requested_size, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved for future use
+
 box_boxoptions_solamulticast_hsvf_v1_8.reserved = {}
 
 -- Size: Reserved
@@ -3968,12 +4194,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.reserved.dissect = function(buffer, offse
   local value = box_boxoptions_solamulticast_hsvf_v1_8.reserved.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v1_8.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reserved, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Root Symbol
+-- ***********************************************************************
+-- Root Symbol: Root of the instrument group
+
 box_boxoptions_solamulticast_hsvf_v1_8.root_symbol = {}
 
 -- Size: Root Symbol
@@ -3991,12 +4219,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.root_symbol.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solamulticast_hsvf_v1_8.root_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.root_symbol, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.root_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Scheduled Time
+-- ***********************************************************************
+-- Scheduled Time: Opening time of the instrument group (HHMMSS)
+
 box_boxoptions_solamulticast_hsvf_v1_8.scheduled_time = {}
 
 -- Size: Scheduled Time
@@ -4026,12 +4256,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.scheduled_time.dissect = function(buffer,
     display = "Scheduled Time: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scheduled_time, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scheduled_time, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence numbers will range from ascii decimal 000000001 to 999999999
+
 box_boxoptions_solamulticast_hsvf_v1_8.sequence_number = {}
 
 -- Size: Sequence Number
@@ -4051,25 +4283,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.sequence_number.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sequence_number, range, value, "Sequence Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sequence_number, range, value, "Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sola Message End
+-- ***********************************************************************
+-- Sola Message End: End of Hsvf message
+
 box_boxoptions_solamulticast_hsvf_v1_8.sola_message_end = {}
 
 -- Size: Sola Message End
@@ -4094,12 +4328,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.sola_message_end.dissect = function(buffe
   local value = box_boxoptions_solamulticast_hsvf_v1_8.sola_message_end.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.sola_message_end.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sola_message_end, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sola_message_end, range, value, display)
 
   return offset + length, value
 end
 
--- Sola Message Start
+-- ***********************************************************************
+-- Sola Message Start: Start of Hsvf message
+
 box_boxoptions_solamulticast_hsvf_v1_8.sola_message_start = {}
 
 -- Size: Sola Message Start
@@ -4124,12 +4360,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.sola_message_start.dissect = function(buf
   local value = box_boxoptions_solamulticast_hsvf_v1_8.sola_message_start.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.sola_message_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sola_message_start, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sola_message_start, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike Price of the option in full
+
 box_boxoptions_solamulticast_hsvf_v1_8.strike_price = {}
 
 -- Size: Strike Price
@@ -4149,25 +4387,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.strike_price.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price, range, value, "Strike Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price, range, value, "Strike Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price, range, value, "Strike Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price, range, value, "Strike Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Currency
+-- ***********************************************************************
+-- Strike Price Currency: Currency used for the Option Strike Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.strike_price_currency = {}
 
 -- Size: Strike Price Currency
@@ -4198,12 +4438,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.strike_price_currency.dissect = function(
   local value = box_boxoptions_solamulticast_hsvf_v1_8.strike_price_currency.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.strike_price_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price_currency, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Fraction Indicator
+-- ***********************************************************************
+-- Strike Price Fraction Indicator: Defines the number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.strike_price_fraction_indicator = {}
 
 -- Size: Strike Price Fraction Indicator
@@ -4244,12 +4486,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.strike_price_fraction_indicator.dissect =
   local value = box_boxoptions_solamulticast_hsvf_v1_8.strike_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.strike_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Tick
+-- ***********************************************************************
+-- Tick: Determined by the difference between last price and the previous different trade price
+
 box_boxoptions_solamulticast_hsvf_v1_8.tick = {}
 
 -- Size: Tick
@@ -4275,12 +4519,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.tick.dissect = function(buffer, offset, p
   local value = box_boxoptions_solamulticast_hsvf_v1_8.tick.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.tick.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Increment
+-- ***********************************************************************
+-- Tick Increment: Precision with which the price of an order limit can be expressed
+
 box_boxoptions_solamulticast_hsvf_v1_8.tick_increment = {}
 
 -- Size: Tick Increment
@@ -4300,25 +4546,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.tick_increment.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment, range, value, "Tick Increment: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment, range, value, "Tick Increment: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment, range, value, "Tick Increment: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment, range, value, "Tick Increment: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Tick Increment is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.tick_increment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Increment Fraction Indicator
+-- ***********************************************************************
+-- Tick Increment Fraction Indicator: Defines number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.tick_increment_fraction_indicator = {}
 
 -- Size: Tick Increment Fraction Indicator
@@ -4359,12 +4607,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.tick_increment_fraction_indicator.dissect
   local value = box_boxoptions_solamulticast_hsvf_v1_8.tick_increment_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.tick_increment_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Time at which the message is transmitted
+
 box_boxoptions_solamulticast_hsvf_v1_8.time = {}
 
 -- Size: Time
@@ -4394,12 +4644,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.time.dissect = function(buffer, offset, p
     display = "Time: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.time, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time of transaction:HHMMSS
+
 box_boxoptions_solamulticast_hsvf_v1_8.timestamp = {}
 
 -- Size: Timestamp
@@ -4429,12 +4681,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.timestamp.dissect = function(buffer, offs
     display = "Timestamp: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.timestamp, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Price at which the transaction took place
+
 box_boxoptions_solamulticast_hsvf_v1_8.trade_price = {}
 
 -- Size: Trade Price
@@ -4454,25 +4708,27 @@ box_boxoptions_solamulticast_hsvf_v1_8.trade_price.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price, range, value, "Trade Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price, range, value, "Trade Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price, range, value, "Trade Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price, range, value, "Trade Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v1_8.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solamulticast_hsvf_v1_8.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price Fraction Indicator
+-- ***********************************************************************
+-- Trade Price Fraction Indicator: Defines number of decimal places or fraction positions
+
 box_boxoptions_solamulticast_hsvf_v1_8.trade_price_fraction_indicator = {}
 
 -- Size: Trade Price Fraction Indicator
@@ -4513,12 +4769,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.trade_price_fraction_indicator.dissect = 
   local value = box_boxoptions_solamulticast_hsvf_v1_8.trade_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.trade_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price Sign
+-- ***********************************************************************
+-- Trade Price Sign: For Trade Price field (sign)
+
 box_boxoptions_solamulticast_hsvf_v1_8.trade_price_sign = {}
 
 -- Size: Trade Price Sign
@@ -4539,12 +4797,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.trade_price_sign.dissect = function(buffe
   local value = box_boxoptions_solamulticast_hsvf_v1_8.trade_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.trade_price_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Engine Timestamp
+-- ***********************************************************************
+-- Trading Engine Timestamp: Time stamp generated by the SOLA Trading Engine (HHMMSSmmm)
+
 box_boxoptions_solamulticast_hsvf_v1_8.trading_engine_timestamp = {}
 
 -- Size: Trading Engine Timestamp
@@ -4574,12 +4834,15 @@ box_boxoptions_solamulticast_hsvf_v1_8.trading_engine_timestamp.dissect = functi
     display = "Trading Engine Timestamp: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trading_engine_timestamp, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trading_engine_timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Clearing Account
+-- ***********************************************************************
+-- Type Of Clearing Account: Indicates the account type for which an order was entered using the
+-- clearing house member's account typology.
+
 box_boxoptions_solamulticast_hsvf_v1_8.type_of_clearing_account = {}
 
 -- Size: Type Of Clearing Account
@@ -4609,12 +4872,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.type_of_clearing_account.dissect = functi
   local value = box_boxoptions_solamulticast_hsvf_v1_8.type_of_clearing_account.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.type_of_clearing_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_clearing_account, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_clearing_account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Instrument
+
 box_boxoptions_solamulticast_hsvf_v1_8.type_of_instrument = {}
 
 -- Size: Type Of Instrument
@@ -4640,12 +4905,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.type_of_instrument.dissect = function(buf
   local value = box_boxoptions_solamulticast_hsvf_v1_8.type_of_instrument.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.type_of_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_instrument, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_instrument, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Market
+
 box_boxoptions_solamulticast_hsvf_v1_8.type_of_market = {}
 
 -- Size: Type Of Market
@@ -4666,12 +4933,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.type_of_market.dissect = function(buffer,
   local value = box_boxoptions_solamulticast_hsvf_v1_8.type_of_market.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.type_of_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_market, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_market, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Options
+
 box_boxoptions_solamulticast_hsvf_v1_8.type_of_options = {}
 
 -- Size: Type Of Options
@@ -4696,12 +4965,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.type_of_options.dissect = function(buffer
   local value = box_boxoptions_solamulticast_hsvf_v1_8.type_of_options.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.type_of_options.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_options, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_options, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Order
+-- ***********************************************************************
+-- Type Of Order: Type of limit entered
+
 box_boxoptions_solamulticast_hsvf_v1_8.type_of_order = {}
 
 -- Size: Type Of Order
@@ -4727,12 +4998,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.type_of_order.dissect = function(buffer, 
   local value = box_boxoptions_solamulticast_hsvf_v1_8.type_of_order.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.type_of_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_order, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_order, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Underlying
+
 box_boxoptions_solamulticast_hsvf_v1_8.type_of_underlying = {}
 
 -- Size: Type Of Underlying
@@ -4758,12 +5031,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.type_of_underlying.dissect = function(buf
   local value = box_boxoptions_solamulticast_hsvf_v1_8.type_of_underlying.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v1_8.type_of_underlying.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_underlying, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.type_of_underlying, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Symbol root for the underlying security
+
 box_boxoptions_solamulticast_hsvf_v1_8.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -4781,12 +5056,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.underlying_symbol.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solamulticast_hsvf_v1_8.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol Root
+-- ***********************************************************************
+-- Underlying Symbol Root: Symbol root for the underlying security
+
 box_boxoptions_solamulticast_hsvf_v1_8.underlying_symbol_root = {}
 
 -- Size: Underlying Symbol Root
@@ -4804,12 +5081,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.underlying_symbol_root.dissect = function
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solamulticast_hsvf_v1_8.underlying_symbol_root.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.underlying_symbol_root, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.underlying_symbol_root, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Number of contracts for the trade
+
 box_boxoptions_solamulticast_hsvf_v1_8.volume = {}
 
 -- Size: Volume
@@ -4847,12 +5126,14 @@ box_boxoptions_solamulticast_hsvf_v1_8.volume.dissect = function(buffer, offset,
     display = "Volume: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.volume, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Ask Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_ask_price = {}
 
 -- Display: Scaled Ask Price
@@ -4931,17 +5212,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_ask_price.dissect = function(buffe
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_ask_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_ask_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_ask_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.ask_price.display(mantissa)
   local ask_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.display(ask_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Ask Price Quote Numeric
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_ask_price_quote_numeric = {}
 
 -- Display: Scaled Ask Price Quote Numeric
@@ -5020,17 +5303,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_ask_price_quote_numeric.dissect = 
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_ask_price_quote_numeric.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_ask_price_quote_numeric, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_ask_price_quote_numeric, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.ask_price_quote_numeric.display(mantissa)
   local ask_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.display(ask_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_quote_numeric, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_quote_numeric, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.ask_price_fraction_indicator, ask_price_fraction_indicator_range, ask_price_fraction_indicator, ask_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.ask_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Bid Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_bid_price = {}
 
 -- Display: Scaled Bid Price
@@ -5109,17 +5394,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_bid_price.dissect = function(buffe
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_bid_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_bid_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_bid_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.bid_price.display(mantissa)
   local bid_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.display(bid_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_fraction_indicator, bid_price_fraction_indicator_range, bid_price_fraction_indicator, bid_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_fraction_indicator, bid_price_fraction_indicator_range, bid_price_fraction_indicator, bid_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Bid Price Quote Numeric
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_bid_price_quote_numeric = {}
 
 -- Display: Scaled Bid Price Quote Numeric
@@ -5198,17 +5485,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_bid_price_quote_numeric.dissect = 
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_bid_price_quote_numeric.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_bid_price_quote_numeric, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_bid_price_quote_numeric, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.bid_price_quote_numeric.display(mantissa)
   local bid_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.display(bid_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_quote_numeric, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_fraction_indicator, bid_price_fraction_indicator_range, bid_price_fraction_indicator, bid_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_quote_numeric, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bid_price_fraction_indicator, bid_price_fraction_indicator_range, bid_price_fraction_indicator, bid_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.bid_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled High Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_high_price = {}
 
 -- Display: Scaled High Price
@@ -5287,17 +5576,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_high_price.dissect = function(buff
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_high_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_high_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.high_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_high_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.high_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.high_price.display(mantissa)
   local high_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.high_price_fraction_indicator.display(high_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price_fraction_indicator, high_price_fraction_indicator_range, high_price_fraction_indicator, high_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.high_price_fraction_indicator, high_price_fraction_indicator_range, high_price_fraction_indicator, high_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.high_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Initial Order Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_initial_order_price = {}
 
 -- Display: Scaled Initial Order Price
@@ -5376,17 +5667,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_initial_order_price.dissect = func
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_initial_order_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_initial_order_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_initial_order_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price.display(mantissa)
   local initial_order_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_fraction_indicator.display(initial_order_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price_fraction_indicator, initial_order_price_fraction_indicator_range, initial_order_price_fraction_indicator, initial_order_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_order_price_fraction_indicator, initial_order_price_fraction_indicator_range, initial_order_price_fraction_indicator, initial_order_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.initial_order_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Last Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_last_price = {}
 
 -- Display: Scaled Last Price
@@ -5465,17 +5758,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_last_price.dissect = function(buff
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_last_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_last_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.last_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_last_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.last_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.last_price.display(mantissa)
   local last_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.last_price_fraction_indicator.display(last_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price_fraction_indicator, last_price_fraction_indicator_range, last_price_fraction_indicator, last_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.last_price_fraction_indicator, last_price_fraction_indicator_range, last_price_fraction_indicator, last_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.last_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Limit Entered For An Order
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_limit_entered_for_an_order = {}
 
 -- Display: Scaled Limit Entered For An Order
@@ -5554,17 +5849,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_limit_entered_for_an_order.dissect
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_limit_entered_for_an_order.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_limit_entered_for_an_order, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.limit_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_limit_entered_for_an_order, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.limit_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.limit_entered_for_an_order.display(mantissa)
   local limit_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.limit_fraction_indicator.display(limit_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_fraction_indicator, limit_fraction_indicator_range, limit_fraction_indicator, limit_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_entered_for_an_order, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.limit_fraction_indicator, limit_fraction_indicator_range, limit_fraction_indicator, limit_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.limit_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Low Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_low_price = {}
 
 -- Display: Scaled Low Price
@@ -5643,17 +5940,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_low_price.dissect = function(buffe
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_low_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_low_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.low_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_low_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.low_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.low_price.display(mantissa)
   local low_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.low_price_fraction_indicator.display(low_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price_fraction_indicator, low_price_fraction_indicator_range, low_price_fraction_indicator, low_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.low_price_fraction_indicator, low_price_fraction_indicator_range, low_price_fraction_indicator, low_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.low_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Max Threshold Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_max_threshold_price = {}
 
 -- Display: Scaled Max Threshold Price
@@ -5732,17 +6031,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_max_threshold_price.dissect = func
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_max_threshold_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_max_threshold_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_max_threshold_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price.display(mantissa)
   local max_threshold_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_fraction_indicator.display(max_threshold_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price_fraction_indicator, max_threshold_price_fraction_indicator_range, max_threshold_price_fraction_indicator, max_threshold_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.max_threshold_price_fraction_indicator, max_threshold_price_fraction_indicator_range, max_threshold_price_fraction_indicator, max_threshold_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.max_threshold_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Maximum Threshold Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_maximum_threshold_price = {}
 
 -- Display: Scaled Maximum Threshold Price
@@ -5821,17 +6122,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_maximum_threshold_price.dissect = 
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_maximum_threshold_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_maximum_threshold_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_maximum_threshold_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price.display(mantissa)
   local maximum_threshold_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price_fraction_indicator.display(maximum_threshold_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_range, maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_range, maximum_threshold_price_fraction_indicator, maximum_threshold_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.maximum_threshold_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Min Threshold Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_min_threshold_price = {}
 
 -- Display: Scaled Min Threshold Price
@@ -5910,17 +6213,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_min_threshold_price.dissect = func
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_min_threshold_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_min_threshold_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_min_threshold_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price.display(mantissa)
   local min_threshold_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_fraction_indicator.display(min_threshold_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price_fraction_indicator, min_threshold_price_fraction_indicator_range, min_threshold_price_fraction_indicator, min_threshold_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.min_threshold_price_fraction_indicator, min_threshold_price_fraction_indicator_range, min_threshold_price_fraction_indicator, min_threshold_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.min_threshold_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Minimum Threshold Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_minimum_threshold_price = {}
 
 -- Display: Scaled Minimum Threshold Price
@@ -5999,17 +6304,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_minimum_threshold_price.dissect = 
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_minimum_threshold_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_minimum_threshold_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_minimum_threshold_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price.display(mantissa)
   local minimum_threshold_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price_fraction_indicator.display(minimum_threshold_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_range, minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_range, minimum_threshold_price_fraction_indicator, minimum_threshold_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.minimum_threshold_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Net Change
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_net_change = {}
 
 -- Display: Scaled Net Change
@@ -6088,17 +6395,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_net_change.dissect = function(buff
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_net_change.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_net_change, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.net_change_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_net_change, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.net_change_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.net_change.display(mantissa)
   local net_change_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.net_change_fraction_indicator.display(net_change_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change_fraction_indicator, net_change_fraction_indicator_range, net_change_fraction_indicator, net_change_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.net_change_fraction_indicator, net_change_fraction_indicator_range, net_change_fraction_indicator, net_change_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.net_change_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Open Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_open_price = {}
 
 -- Display: Scaled Open Price
@@ -6177,17 +6486,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_open_price.dissect = function(buff
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_open_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_open_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.open_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_open_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.open_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.open_price.display(mantissa)
   local open_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.open_price_fraction_indicator.display(open_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price_fraction_indicator, open_price_fraction_indicator_range, open_price_fraction_indicator, open_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.open_price_fraction_indicator, open_price_fraction_indicator_range, open_price_fraction_indicator, open_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.open_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Reference Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_reference_price = {}
 
 -- Display: Scaled Reference Price
@@ -6266,17 +6577,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_reference_price.dissect = function
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_reference_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_reference_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.reference_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_reference_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.reference_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.reference_price.display(mantissa)
   local reference_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.reference_price_fraction_indicator.display(reference_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price_fraction_indicator, reference_price_fraction_indicator_range, reference_price_fraction_indicator, reference_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.reference_price_fraction_indicator, reference_price_fraction_indicator_range, reference_price_fraction_indicator, reference_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.reference_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Strike Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_strike_price = {}
 
 -- Display: Scaled Strike Price
@@ -6355,17 +6668,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_strike_price.dissect = function(bu
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_strike_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_strike_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.strike_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_strike_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.strike_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.strike_price.display(mantissa)
   local strike_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.strike_price_fraction_indicator.display(strike_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price_fraction_indicator, strike_price_fraction_indicator_range, strike_price_fraction_indicator, strike_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strike_price_fraction_indicator, strike_price_fraction_indicator_range, strike_price_fraction_indicator, strike_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.strike_price_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Tick Increment
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_tick_increment = {}
 
 -- Display: Scaled Tick Increment
@@ -6444,17 +6759,19 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_tick_increment.dissect = function(
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_tick_increment.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_tick_increment, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.tick_increment_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_tick_increment, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.tick_increment_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.tick_increment.display(mantissa)
   local tick_increment_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.tick_increment_fraction_indicator.display(tick_increment_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment_fraction_indicator, tick_increment_fraction_indicator_range, tick_increment_fraction_indicator, tick_increment_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.tick_increment_fraction_indicator, tick_increment_fraction_indicator_range, tick_increment_fraction_indicator, tick_increment_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.tick_increment_fraction_indicator.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Trade Price
+
 box_boxoptions_solamulticast_hsvf_v1_8.scaled_trade_price = {}
 
 -- Display: Scaled Trade Price
@@ -6533,12 +6850,12 @@ box_boxoptions_solamulticast_hsvf_v1_8.scaled_trade_price.dissect = function(buf
     display = box_boxoptions_solamulticast_hsvf_v1_8.scaled_trade_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_trade_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.trade_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.scaled_trade_price, buffer(offset, length + box_boxoptions_solamulticast_hsvf_v1_8.trade_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solamulticast_hsvf_v1_8.trade_price.display(mantissa)
   local trade_price_fraction_indicator_display = box_boxoptions_solamulticast_hsvf_v1_8.trade_price_fraction_indicator.display(trade_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price_fraction_indicator, trade_price_fraction_indicator_range, trade_price_fraction_indicator, trade_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.trade_price_fraction_indicator, trade_price_fraction_indicator_range, trade_price_fraction_indicator, trade_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_8.trade_price_fraction_indicator.size, value
 end
@@ -6548,7 +6865,10 @@ end
 -- Dissect Box BoxOptions SolaMulticast Hsvf 1.8
 -----------------------------------------------------------------------
 
--- Complex Order Initial And Improvement Order Message
+-- ***********************************************************************
+-- Complex Order Initial And Improvement Order Message: Initial and Improvement Order (Complex
+-- Order) / Exposed Order (Complex Order)
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_initial_and_improvement_order_message = {}
 
 -- Size: Complex Order Initial And Improvement Order Message
@@ -6598,12 +6918,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_initial_and_improvement_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_initial_and_improvement_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_initial_and_improvement_order_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_initial_and_improvement_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_initial_and_improvement_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6612,7 +6932,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_initial_and_improvement_ord
   end
 end
 
+-- ***********************************************************************
 -- Instrument Description
+
 box_boxoptions_solamulticast_hsvf_v1_8.instrument_description = {}
 
 -- Size: Instrument Description
@@ -6665,12 +6987,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.instrument_description.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_description, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_description, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.instrument_description.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.instrument_description.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6679,7 +7001,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.instrument_description.dissect = function
   end
 end
 
--- Initial And Improvement Order Message
+-- ***********************************************************************
+-- Initial And Improvement Order Message: Initial and Improvement Order (Options) / Exposed Order
+
 box_boxoptions_solamulticast_hsvf_v1_8.initial_and_improvement_order_message = {}
 
 -- Size: Initial And Improvement Order Message
@@ -6729,12 +7053,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.initial_and_improvement_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_and_improvement_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.initial_and_improvement_order_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.initial_and_improvement_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.initial_and_improvement_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6743,7 +7067,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.initial_and_improvement_order_message.dis
   end
 end
 
--- Complex Order Market Sheet Initial And Improvement Order Message
+-- ***********************************************************************
+-- Complex Order Market Sheet Initial And Improvement Order Message: Market Sheet Initial and
+-- Improvement Order (Complex Order) / Exposed Order (Complex Order)
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_sheet_initial_and_improvement_order_message = {}
 
 -- Size: Complex Order Market Sheet Initial And Improvement Order Message
@@ -6832,12 +7159,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_sheet_initial_and_improvement_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_market_sheet_initial_and_improvement_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_market_sheet_initial_and_improvement_order_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_sheet_initial_and_improvement_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_sheet_initial_and_improvement_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6846,7 +7173,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_sheet_initial_and_im
   end
 end
 
--- Market Sheet Initial And Improvement Order Message
+-- ***********************************************************************
+-- Market Sheet Initial And Improvement Order Message: Market Sheet Initial and Improvement Order
+
 box_boxoptions_solamulticast_hsvf_v1_8.market_sheet_initial_and_improvement_order_message = {}
 
 -- Size: Market Sheet Initial And Improvement Order Message
@@ -6931,12 +7260,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.market_sheet_initial_and_improvement_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.market_sheet_initial_and_improvement_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.market_sheet_initial_and_improvement_order_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.market_sheet_initial_and_improvement_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.market_sheet_initial_and_improvement_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6945,7 +7274,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.market_sheet_initial_and_improvement_orde
   end
 end
 
--- Complex Order Improvement Process Beginning Message Message
+-- ***********************************************************************
+-- Complex Order Improvement Process Beginning Message Message: Complex Order Improvement Process
+-- Beginning Message
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_improvement_process_beginning_message_message = {}
 
 -- Size: Complex Order Improvement Process Beginning Message Message
@@ -7018,12 +7350,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_improvement_process_beginning_message_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_improvement_process_beginning_message_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_improvement_process_beginning_message_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_improvement_process_beginning_message_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_improvement_process_beginning_message_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7032,7 +7364,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_improvement_process_beginni
   end
 end
 
--- Option Improvement Process Beginning Message
+-- ***********************************************************************
+-- Option Improvement Process Beginning Message: Start of Option Improvement Process
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_improvement_process_beginning_message = {}
 
 -- Size: Option Improvement Process Beginning Message
@@ -7109,12 +7443,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.option_improvement_process_beginning_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_improvement_process_beginning_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_improvement_process_beginning_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.option_improvement_process_beginning_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.option_improvement_process_beginning_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7123,7 +7457,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_improvement_process_beginning_mess
   end
 end
 
--- End Of Sales Message
+-- ***********************************************************************
+-- End Of Sales Message: This message is sent when there is no more trading activity to be
+-- transmitted
+
 box_boxoptions_solamulticast_hsvf_v1_8.end_of_sales_message = {}
 
 -- Size: End Of Sales Message
@@ -7157,12 +7494,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.end_of_sales_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.end_of_sales_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.end_of_sales_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.end_of_sales_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.end_of_sales_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7171,7 +7508,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.end_of_sales_message.dissect = function(b
   end
 end
 
--- Beginning Of Complex Order Summary Message
+-- ***********************************************************************
+-- Beginning Of Complex Order Summary Message: This message indicates that the beginning and the end
+-- of day Complex Order summaries
+
 box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_complex_order_summary_message = {}
 
 -- Size: Beginning Of Complex Order Summary Message
@@ -7197,12 +7537,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_complex_order_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.beginning_of_complex_order_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.beginning_of_complex_order_summary_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_complex_order_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_complex_order_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7211,7 +7551,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_complex_order_summary_messag
   end
 end
 
--- Beginning Of Options Summary Message
+-- ***********************************************************************
+-- Beginning Of Options Summary Message: This message indicates that the beginning and the end of
+-- day option summaries
+
 box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_options_summary_message = {}
 
 -- Size: Beginning Of Options Summary Message
@@ -7237,12 +7580,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_options_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.beginning_of_options_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.beginning_of_options_summary_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_options_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_options_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7251,7 +7594,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.beginning_of_options_summary_message.diss
   end
 end
 
--- Complex Order Summary Message
+-- ***********************************************************************
+-- Complex Order Summary Message: Complex Order Summary
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_summary_message = {}
 
 -- Size: Complex Order Summary Message
@@ -7370,12 +7715,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_summary_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7384,7 +7729,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_summary_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Option Marker
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_marker = {}
 
 -- Size: Option Marker
@@ -7414,12 +7761,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.option_marker.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_marker, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_marker, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.option_marker.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.option_marker.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7428,7 +7775,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_marker.dissect = function(buffer, 
   end
 end
 
--- Option Summary Message
+-- ***********************************************************************
+-- Option Summary Message: Option Summary
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_summary_message = {}
 
 -- Size: Option Summary Message
@@ -7546,12 +7895,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.option_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_summary_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.option_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.option_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7560,7 +7909,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_summary_message.dissect = function
   end
 end
 
--- Bulletins Message
+-- ***********************************************************************
+-- Bulletins Message: When a Trading instrument has been halted by BOX, a Bulletin Message
+-- explaining the reason for the halt will be transmitted.
+
 box_boxoptions_solamulticast_hsvf_v1_8.bulletins_message = {}
 
 -- Size: Bulletins Message
@@ -7602,12 +7954,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.bulletins_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bulletins_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.bulletins_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.bulletins_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.bulletins_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7616,7 +7968,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.bulletins_message.dissect = function(buff
   end
 end
 
--- Instrument Leg
+-- ***********************************************************************
+-- Instrument Leg: Instrument Leg Repeating Group
+
 box_boxoptions_solamulticast_hsvf_v1_8.instrument_leg = {}
 
 -- Size: Instrument Leg
@@ -7636,8 +7990,8 @@ box_boxoptions_solamulticast_hsvf_v1_8.instrument_leg.fields = function(buffer, 
 
   -- Implicit Instrument Leg Index
   if instrument_leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_leg_index, instrument_leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_leg_index, instrument_leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Ratio Sign: X
@@ -7656,12 +8010,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.instrument_leg.dissect = function(buffer, offset, packet, parent, instrument_leg_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.instrument_leg, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.instrument_leg.fields(buffer, offset, packet, parent, instrument_leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.instrument_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7670,7 +8024,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.instrument_leg.dissect = function(buffer,
   end
 end
 
--- Complex Order Instrument Keys Message
+-- ***********************************************************************
+-- Complex Order Instrument Keys Message: Complex Order Instrument Keys
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_keys_message = {}
 
 -- Calculate size of: Complex Order Instrument Keys Message
@@ -7811,12 +8167,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_keys_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_instrument_keys_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_instrument_keys_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_keys_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_keys_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7825,7 +8181,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_keys_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Market Flow Indicator
+
 box_boxoptions_solamulticast_hsvf_v1_8.market_flow_indicator = {}
 
 -- Size: Market Flow Indicator
@@ -7855,12 +8213,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.market_flow_indicator.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.market_flow_indicator, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.market_flow_indicator, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.market_flow_indicator.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.market_flow_indicator.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7869,7 +8227,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.market_flow_indicator.dissect = function(
   end
 end
 
--- Option Instrument Keys Message
+-- ***********************************************************************
+-- Option Instrument Keys Message: Option Instrument Keys
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_instrument_keys_message = {}
 
 -- Size: Option Instrument Keys Message
@@ -7960,12 +8320,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.option_instrument_keys_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_instrument_keys_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_instrument_keys_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.option_instrument_keys_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.option_instrument_keys_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7974,7 +8334,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_instrument_keys_message.dissect = 
   end
 end
 
--- Complex Order Trade Cancellation Message
+-- ***********************************************************************
+-- Complex Order Trade Cancellation Message: Complex Order Trade Cancellation
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_trade_cancellation_message = {}
 
 -- Size: Complex Order Trade Cancellation Message
@@ -8035,12 +8397,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_trade_cancellation_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8049,7 +8411,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_trade_cancellation_message.
   end
 end
 
--- Option Trade Cancellation Message
+-- ***********************************************************************
+-- Option Trade Cancellation Message: A cancellation will reduce the total volume, value and
+-- transactions by the amount of the cancelled trade
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_trade_cancellation_message = {}
 
 -- Size: Option Trade Cancellation Message
@@ -8118,12 +8483,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.option_trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_trade_cancellation_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.option_trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.option_trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8132,7 +8497,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_trade_cancellation_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Complex Market Depth Level
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_market_depth_level = {}
 
 -- Size: Complex Market Depth Level
@@ -8160,8 +8527,8 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_market_depth_level.fields = funct
 
   -- Implicit Complex Market Depth Level Index
   if complex_market_depth_level_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_market_depth_level_index, complex_market_depth_level_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_market_depth_level_index, complex_market_depth_level_index)
+    tree.set_generated(iteration)
   end
 
   -- Level Of Market Depth: X
@@ -8202,12 +8569,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_market_depth_level.dissect = function(buffer, offset, packet, parent, complex_market_depth_level_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_market_depth_level, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_market_depth_level, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_market_depth_level.fields(buffer, offset, packet, parent, complex_market_depth_level_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_market_depth_level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8216,7 +8583,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_market_depth_level.dissect = func
   end
 end
 
--- Complex Order Market Depth Message
+-- ***********************************************************************
+-- Complex Order Market Depth Message: Complex Order Market Depth
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_depth_message = {}
 
 -- Calculate size of: Complex Order Market Depth Message
@@ -8271,12 +8640,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_depth_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_market_depth_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_market_depth_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_depth_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_depth_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8285,7 +8654,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_market_depth_message.dissec
   end
 end
 
+-- ***********************************************************************
 -- Market Depth Level
+
 box_boxoptions_solamulticast_hsvf_v1_8.market_depth_level = {}
 
 -- Size: Market Depth Level
@@ -8311,8 +8682,8 @@ box_boxoptions_solamulticast_hsvf_v1_8.market_depth_level.fields = function(buff
 
   -- Implicit Market Depth Level Index
   if market_depth_level_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.market_depth_level_index, market_depth_level_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.market_depth_level_index, market_depth_level_index)
+    tree.set_generated(iteration)
   end
 
   -- Level Of Market Depth: X
@@ -8347,12 +8718,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.market_depth_level.dissect = function(buffer, offset, packet, parent, market_depth_level_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.market_depth_level, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.market_depth_level, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.market_depth_level.fields(buffer, offset, packet, parent, market_depth_level_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.market_depth_level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8361,7 +8732,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.market_depth_level.dissect = function(buf
   end
 end
 
--- Option Market Depth Message
+-- ***********************************************************************
+-- Option Market Depth Message: Option Market Depth
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_market_depth_message = {}
 
 -- Calculate size of: Option Market Depth Message
@@ -8416,12 +8789,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.option_market_depth_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_market_depth_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_market_depth_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.option_market_depth_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.option_market_depth_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8430,7 +8803,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_market_depth_message.dissect = fun
   end
 end
 
--- Strategies Group Status Message
+-- ***********************************************************************
+-- Strategies Group Status Message: This message will be sent when a group of complex trading
+-- instruments enters a new status
+
 box_boxoptions_solamulticast_hsvf_v1_8.strategies_group_status_message = {}
 
 -- Size: Strategies Group Status Message
@@ -8464,12 +8840,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.strategies_group_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strategies_group_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.strategies_group_status_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.strategies_group_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.strategies_group_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8478,7 +8854,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.strategies_group_status_message.dissect =
   end
 end
 
--- Group Status Message
+-- ***********************************************************************
+-- Group Status Message: This message will be sent when a group of trading instruments enters a new
+-- status
+
 box_boxoptions_solamulticast_hsvf_v1_8.group_status_message = {}
 
 -- Size: Group Status Message
@@ -8512,12 +8891,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.group_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_status_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.group_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.group_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8526,7 +8905,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.group_status_message.dissect = function(b
   end
 end
 
--- Group Opening Time Message
+-- ***********************************************************************
+-- Group Opening Time Message: Group Opening Time
+
 box_boxoptions_solamulticast_hsvf_v1_8.group_opening_time_message = {}
 
 -- Size: Group Opening Time Message
@@ -8564,12 +8945,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.group_opening_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_opening_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.group_opening_time_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.group_opening_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.group_opening_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8578,7 +8959,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.group_opening_time_message.dissect = func
   end
 end
 
--- Complex Order Quote Message
+-- ***********************************************************************
+-- Complex Order Quote Message: Option Request for Quote
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_quote_message = {}
 
 -- Size: Complex Order Quote Message
@@ -8650,12 +9033,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_quote_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8664,7 +9047,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_quote_message.dissect = fun
   end
 end
 
--- Option Quote Message
+-- ***********************************************************************
+-- Option Quote Message: Option Quote
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_quote_message = {}
 
 -- Size: Option Quote Message
@@ -8736,12 +9121,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.option_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_quote_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.option_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.option_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8750,7 +9135,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_quote_message.dissect = function(b
   end
 end
 
--- Option Request For Quote Message
+-- ***********************************************************************
+-- Option Request For Quote Message: Option Request for Quote
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_request_for_quote_message = {}
 
 -- Size: Option Request For Quote Message
@@ -8784,12 +9171,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.option_request_for_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_request_for_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_request_for_quote_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.option_request_for_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.option_request_for_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8798,7 +9185,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_request_for_quote_message.dissect 
   end
 end
 
--- Complex Order Instrument Trade Message
+-- ***********************************************************************
+-- Complex Order Instrument Trade Message: Complex Order Instrument Trade
+
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_trade_message = {}
 
 -- Size: Complex Order Instrument Trade Message
@@ -8870,12 +9259,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_instrument_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.complex_order_instrument_trade_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8884,7 +9273,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.complex_order_instrument_trade_message.di
   end
 end
 
+-- ***********************************************************************
 -- Option Trade Message
+
 box_boxoptions_solamulticast_hsvf_v1_8.option_trade_message = {}
 
 -- Size: Option Trade Message
@@ -8964,12 +9355,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.option_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.option_trade_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.option_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.option_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8978,7 +9369,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.option_trade_message.dissect = function(b
   end
 end
 
--- System Timestamp Message
+-- ***********************************************************************
+-- System Timestamp Message: This message is sent out every second and contains the time stamp when
+-- it was originally transmitted by the trading engine
+
 box_boxoptions_solamulticast_hsvf_v1_8.system_timestamp_message = {}
 
 -- Size: System Timestamp Message
@@ -9004,12 +9398,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.system_timestamp_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.system_timestamp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.system_timestamp_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.system_timestamp_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.system_timestamp_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9018,7 +9412,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.system_timestamp_message.dissect = functi
   end
 end
 
--- Circuit Assurance Message
+-- ***********************************************************************
+-- Circuit Assurance Message: This message is sent out if no messages are sent by BOX for more than
+-- one second after the broadcast has started
+
 box_boxoptions_solamulticast_hsvf_v1_8.circuit_assurance_message = {}
 
 -- Size: Circuit Assurance Message
@@ -9044,12 +9441,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.circuit_assurance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.circuit_assurance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.circuit_assurance_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.circuit_assurance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.circuit_assurance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9058,7 +9455,10 @@ box_boxoptions_solamulticast_hsvf_v1_8.circuit_assurance_message.dissect = funct
   end
 end
 
--- End Of Transmission Message
+-- ***********************************************************************
+-- End Of Transmission Message: This message will be sent to indicate that the day's transmission is
+-- complete
+
 box_boxoptions_solamulticast_hsvf_v1_8.end_of_transmission_message = {}
 
 -- Size: End Of Transmission Message
@@ -9088,12 +9488,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.end_of_transmission_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.end_of_transmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.end_of_transmission_message, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.end_of_transmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.end_of_transmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9102,7 +9502,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.end_of_transmission_message.dissect = fun
   end
 end
 
--- Message Body
+-- ***********************************************************************
+-- Message Body: Branch
+
 box_boxoptions_solamulticast_hsvf_v1_8.message_body = {}
 
 -- Dispatch: Message Body
@@ -9148,7 +9550,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.message_body.dissect = function(buffer, o
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Hsvf Udp Market Data Packet Header
+
 box_boxoptions_solamulticast_hsvf_v1_8.message_header = {}
 
 -- Size: Message Header
@@ -9178,12 +9582,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.message_header, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9192,7 +9596,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.message_header.dissect = function(buffer,
   end
 end
 
--- Sola Frame
+-- ***********************************************************************
+-- Sola Frame: One Hsvf record, from STX through ETX
+
 box_boxoptions_solamulticast_hsvf_v1_8.sola_frame = {}
 
 -- Calculate size of: Sola Frame
@@ -9252,12 +9658,12 @@ end
 box_boxoptions_solamulticast_hsvf_v1_8.sola_frame.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sola_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8.fields.sola_frame, buffer(offset, 0))
     local index = box_boxoptions_solamulticast_hsvf_v1_8.sola_frame.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solamulticast_hsvf_v1_8.sola_frame.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9266,7 +9672,9 @@ box_boxoptions_solamulticast_hsvf_v1_8.sola_frame.dissect = function(buffer, off
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Hsvf Udp Packet
+
 box_boxoptions_solamulticast_hsvf_v1_8.packet = {}
 
 -- Verify required size of Udp packet
@@ -9312,7 +9720,7 @@ function omi_box_boxoptions_solamulticast_hsvf_v1_8.dissector(buffer, packet, pa
   packet.cols.protocol = omi_box_boxoptions_solamulticast_hsvf_v1_8.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_box_boxoptions_solamulticast_hsvf_v1_8, buffer(), omi_box_boxoptions_solamulticast_hsvf_v1_8.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_box_boxoptions_solamulticast_hsvf_v1_8, buffer(), omi_box_boxoptions_solamulticast_hsvf_v1_8.description, "("..buffer:len().." Bytes)")
   return box_boxoptions_solamulticast_hsvf_v1_8.packet.dissect(buffer, packet, protocol)
 end
 

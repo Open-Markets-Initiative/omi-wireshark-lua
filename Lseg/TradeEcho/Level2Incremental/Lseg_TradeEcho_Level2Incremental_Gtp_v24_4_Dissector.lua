@@ -160,6 +160,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -208,7 +222,9 @@ end
 -- Lseg TradeEcho Level2Incremental Gtp 24.4 Fields
 -----------------------------------------------------------------------
 
--- Average Daily Turnover
+-- ***********************************************************************
+-- Average Daily Turnover: Average Daily Turnover as reported by the Source Venue.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.average_daily_turnover = {}
 
 -- Size: Average Daily Turnover
@@ -232,12 +248,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.average_daily_turnover.dissect = func
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.average_daily_turnover.translate(raw)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.average_daily_turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.average_daily_turnover, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.average_daily_turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency Code as per ISO 4217.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.currency = {}
 
 -- Size: Currency
@@ -265,12 +283,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.currency.dissect = function(buffer, o
     display = "Currency: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.currency, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Dynamic Circuit Breaker Tolerances: Not Applicable to TRADEcho
+
 lseg_tradeecho_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances = {}
 
 -- Size: Dynamic Circuit Breaker Tolerances
@@ -294,12 +314,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances.di
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.dynamic_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.dynamic_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Session transition event.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.event_code = {}
 
 -- Size: Event Code
@@ -342,12 +364,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.event_code.dissect = function(buffer,
     display = "Event Code: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.event_code, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: GTP Instrument identifier.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.instrument = {}
 
 -- Size: Instrument
@@ -368,12 +392,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.instrument.dissect = function(buffer,
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.instrument.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.instrument, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN Code of an instrument.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.isin = {}
 
 -- Size: Isin
@@ -401,12 +427,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.isin.dissect = function(buffer, offse
     display = "Isin: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.isin, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 lseg_tradeecho_level2incremental_gtp_v24_4.length = {}
 
 -- Size: Length
@@ -427,12 +455,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.length.dissect = function(buffer, off
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.length.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.length, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 lseg_tradeecho_level2incremental_gtp_v24_4.market_data_group = {}
 
 -- Size: Market Data Group
@@ -453,12 +483,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.market_data_group.dissect = function(
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.market_data_group.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 lseg_tradeecho_level2incremental_gtp_v24_4.message_count = {}
 
 -- Size: Message Count
@@ -479,12 +511,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.message_count.dissect = function(buff
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.message_count.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_count, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 lseg_tradeecho_level2incremental_gtp_v24_4.message_length = {}
 
 -- Size: Message Length
@@ -505,12 +539,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.message_length.dissect = function(buf
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.message_length.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 lseg_tradeecho_level2incremental_gtp_v24_4.message_type = {}
 
 -- Size: Message Type
@@ -550,12 +586,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.message_type.dissect = function(buffe
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.message_type.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: Not Applicable to TRADEcho
+
 lseg_tradeecho_level2incremental_gtp_v24_4.new_end_time = {}
 
 -- Size: New End Time
@@ -587,12 +625,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.new_end_time.dissect = function(buffe
     display = "New End Time: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Book Type
+
 lseg_tradeecho_level2incremental_gtp_v24_4.order_book_type = {}
 
 -- Size: Order Book Type
@@ -618,12 +658,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.order_book_type.dissect = function(bu
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.order_book_type.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier of the order.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.order_id = {}
 
 -- Size: Order Id
@@ -644,12 +686,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.order_id.dissect = function(buffer, o
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.order_id.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_id, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Order Book Type
+
 lseg_tradeecho_level2incremental_gtp_v24_4.order_type = {}
 
 -- Size: Order Type
@@ -674,12 +718,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.order_type.dissect = function(buffer,
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.order_type.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_type, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Participant
+-- ***********************************************************************
+-- Participant: Identity of trading participant that submitted the order
+
 lseg_tradeecho_level2incremental_gtp_v24_4.participant = {}
 
 -- Size: Participant
@@ -707,12 +753,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.participant.dissect = function(buffer
     display = "Participant: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.participant, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.participant, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Price
+-- ***********************************************************************
+-- Previous Price: Price of the order that was deleted from the book.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.previous_price = {}
 
 -- Size: Previous Price
@@ -736,12 +784,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.previous_price.dissect = function(buf
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.previous_price.translate(raw)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.previous_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.previous_price, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.previous_price, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Quantity
+-- ***********************************************************************
+-- Previous Quantity: Quantity of the order that was deleted from the book.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.previous_quantity = {}
 
 -- Size: Previous Quantity
@@ -768,12 +818,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.previous_quantity.dissect = function(
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.previous_quantity.translate(raw)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.previous_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.previous_quantity, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.previous_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order. Implied price if instrument trades in yield.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.price = {}
 
 -- Size: Price
@@ -797,12 +849,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.price.dissect = function(buffer, offs
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.price.translate(raw)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.price, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Band Tolerances
+-- ***********************************************************************
+-- Price Band Tolerances: Not Applicable to TRADEcho
+
 lseg_tradeecho_level2incremental_gtp_v24_4.price_band_tolerances = {}
 
 -- Size: Price Band Tolerances
@@ -826,12 +880,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.price_band_tolerances.dissect = funct
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.price_band_tolerances.translate(raw)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.price_band_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.price_band_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.price_band_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -852,12 +908,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.reserved_1.dissect = function(buffer,
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved field.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -878,12 +936,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.reserved_10.dissect = function(buffer
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_10.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 11
+-- ***********************************************************************
+-- Reserved 11: Reserved for future use.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.reserved_11 = {}
 
 -- Size: Reserved 11
@@ -904,12 +964,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.reserved_11.dissect = function(buffer
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_11.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_11.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_11, range, range:raw(), display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_11, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -930,12 +992,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.reserved_12.dissect = function(buffer
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -956,12 +1020,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.reserved_4.dissect = function(buffer,
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -982,12 +1048,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.reserved_8.dissect = function(buffer,
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved for future use.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -1008,12 +1076,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.second_reserved_1.dissect = function(
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -1034,12 +1104,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.second_reserved_8.dissect = function(
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the instrument is assigned to.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.segment = {}
 
 -- Size: Segment
@@ -1067,12 +1139,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.segment.dissect = function(buffer, of
     display = "Segment: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.segment, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first payload message
+
 lseg_tradeecho_level2incremental_gtp_v24_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1093,12 +1167,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.sequence_number.dissect = function(bu
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.sequence_number.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Change Reason
+
 lseg_tradeecho_level2incremental_gtp_v24_4.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -1123,12 +1199,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.session_change_reason.dissect = funct
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.session_change_reason.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 lseg_tradeecho_level2incremental_gtp_v24_4.side = {}
 
 -- Size: Side
@@ -1171,12 +1249,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.side.dissect = function(buffer, offse
     display = "Side: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.side, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Displayed Size of the order.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.size = {}
 
 -- Size: Size
@@ -1203,12 +1283,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.size.dissect = function(buffer, offse
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.size.translate(raw)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.size, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Source Venue
+-- ***********************************************************************
+-- Source Venue: Venue from which market data is received for the instrument
+
 lseg_tradeecho_level2incremental_gtp_v24_4.source_venue = {}
 
 -- Size: Source Venue
@@ -1233,12 +1315,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.source_venue.dissect = function(buffe
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.source_venue.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.source_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.source_venue, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.source_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Static Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Static Circuit Breaker Tolerances: Not Applicable to TRADEcho
+
 lseg_tradeecho_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances = {}
 
 -- Size: Static Circuit Breaker Tolerances
@@ -1262,12 +1346,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances.dis
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.static_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.static_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 8
+-- ***********************************************************************
+-- Third Reserved 8: Reserved for future use.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.third_reserved_8 = {}
 
 -- Size: Third Reserved 8
@@ -1288,12 +1374,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.third_reserved_8.dissect = function(b
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.third_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.third_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.third_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tick Id
+-- ***********************************************************************
+-- Tick Id: Not Applicable to TRADEcho
+
 lseg_tradeecho_level2incremental_gtp_v24_4.tick_id = {}
 
 -- Size: Tick Id
@@ -1321,12 +1409,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.tick_id.dissect = function(buffer, of
     display = "Tick Id: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.tick_id, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.tick_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time the message was generated
+
 lseg_tradeecho_level2incremental_gtp_v24_4.timestamp = {}
 
 -- Size: Timestamp
@@ -1347,12 +1437,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.timestamp.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status of Symbol
+
 lseg_tradeecho_level2incremental_gtp_v24_4.trading_status = {}
 
 -- Size: Trading Status
@@ -1401,12 +1493,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.trading_status.dissect = function(buf
     display = "Trading Status: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.trading_status, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: Not Applicable to TRADEcho
+
 lseg_tradeecho_level2incremental_gtp_v24_4.transaction_time = {}
 
 -- Size: Transaction Time
@@ -1427,12 +1521,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.transaction_time.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Venue Instrument Id
+-- ***********************************************************************
+-- Venue Instrument Id: Instrument identifier used by the source venue.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.venue_instrument_id = {}
 
 -- Size: Venue Instrument Id
@@ -1460,12 +1556,15 @@ lseg_tradeecho_level2incremental_gtp_v24_4.venue_instrument_id.dissect = functio
     display = "Venue Instrument Id: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.venue_instrument_id, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.venue_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Of Publication
+-- ***********************************************************************
+-- Venue Of Publication: Identification of the regulatory regime under which the transaction was
+-- published. The value sent by the source venue is passed on.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.venue_of_publication = {}
 
 -- Size: Venue Of Publication
@@ -1500,12 +1599,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.venue_of_publication.dissect = functi
     display = "Venue Of Publication: No Value"
   end
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.venue_of_publication, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.venue_of_publication, range, value, display)
 
   return offset + length, value
 end
 
--- Yield
+-- ***********************************************************************
+-- Yield: Yield, if the instrument trades in yield.
+
 lseg_tradeecho_level2incremental_gtp_v24_4.yield = {}
 
 -- Size: Yield
@@ -1529,7 +1630,7 @@ lseg_tradeecho_level2incremental_gtp_v24_4.yield.dissect = function(buffer, offs
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.yield.translate(raw)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.yield, range, value, display)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.yield, range, value, display)
 
   return offset + length, value
 end
@@ -1539,7 +1640,9 @@ end
 -- Dissect Lseg TradeEcho Level2Incremental Gtp 24.4
 -----------------------------------------------------------------------
 
--- Systematic Internaliser Quotes Message
+-- ***********************************************************************
+-- Systematic Internaliser Quotes Message: Publishing systematic internaliser quotes
+
 lseg_tradeecho_level2incremental_gtp_v24_4.systematic_internaliser_quotes_message = {}
 
 -- Size: Systematic Internaliser Quotes Message
@@ -1621,12 +1724,12 @@ end
 lseg_tradeecho_level2incremental_gtp_v24_4.systematic_internaliser_quotes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.systematic_internaliser_quotes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.systematic_internaliser_quotes_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incremental_gtp_v24_4.systematic_internaliser_quotes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_tradeecho_level2incremental_gtp_v24_4.systematic_internaliser_quotes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1635,7 +1738,10 @@ lseg_tradeecho_level2incremental_gtp_v24_4.systematic_internaliser_quotes_messag
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
+-- for the specified instrument
+
 lseg_tradeecho_level2incremental_gtp_v24_4.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -1673,12 +1779,12 @@ end
 lseg_tradeecho_level2incremental_gtp_v24_4.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_book_clear_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incremental_gtp_v24_4.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_tradeecho_level2incremental_gtp_v24_4.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1687,7 +1793,10 @@ lseg_tradeecho_level2incremental_gtp_v24_4.order_book_clear_message.dissect = fu
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: Sent to instruct recipients to delete an order from the retrospective order
+-- book
+
 lseg_tradeecho_level2incremental_gtp_v24_4.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -1745,12 +1854,12 @@ end
 lseg_tradeecho_level2incremental_gtp_v24_4.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.order_delete_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incremental_gtp_v24_4.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_tradeecho_level2incremental_gtp_v24_4.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1759,7 +1868,9 @@ lseg_tradeecho_level2incremental_gtp_v24_4.order_delete_message.dissect = functi
   end
 end
 
--- Instrument Status Message
+-- ***********************************************************************
+-- Instrument Status Message: A specific instrument be subject to individual status change
+
 lseg_tradeecho_level2incremental_gtp_v24_4.instrument_status_message = {}
 
 -- Size: Instrument Status Message
@@ -1809,12 +1920,12 @@ end
 lseg_tradeecho_level2incremental_gtp_v24_4.instrument_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.instrument_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.instrument_status_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incremental_gtp_v24_4.instrument_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_tradeecho_level2incremental_gtp_v24_4.instrument_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1823,7 +1934,9 @@ lseg_tradeecho_level2incremental_gtp_v24_4.instrument_status_message.dissect = f
   end
 end
 
--- Allowed Book Types
+-- ***********************************************************************
+-- Allowed Book Types: Allowed Book Type Flags
+
 lseg_tradeecho_level2incremental_gtp_v24_4.allowed_book_types = {}
 
 -- Size: Allowed Book Types
@@ -1852,16 +1965,16 @@ end
 lseg_tradeecho_level2incremental_gtp_v24_4.allowed_book_types.bits = function(range, value, packet, parent)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.unused_1, range, value)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.unused_1, range, value)
 
   -- Si Quote Book: 1 Bit
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.si_quote_book, range, value)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.si_quote_book, range, value)
 
   -- Off Book: 1 Bit
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.off_book, range, value)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.off_book, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.unused_5, range, value)
+  tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.unused_5, range, value)
 end
 
 -- Dissect: Allowed Book Types
@@ -1870,7 +1983,7 @@ lseg_tradeecho_level2incremental_gtp_v24_4.allowed_book_types.dissect = function
   local range = buffer(offset, size)
   local value = lseg_tradeecho_level2incremental_gtp_v24_4.allowed_book_types.parse(range)
   local display = lseg_tradeecho_level2incremental_gtp_v24_4.allowed_book_types.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.allowed_book_types, range, display)
+  local element = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.allowed_book_types, range, display)
 
   if show.structs then
     lseg_tradeecho_level2incremental_gtp_v24_4.allowed_book_types.bits(range, value, packet, element)
@@ -1879,7 +1992,10 @@ lseg_tradeecho_level2incremental_gtp_v24_4.allowed_book_types.dissect = function
   return offset + size, value
 end
 
--- Instrument Directory Message
+-- ***********************************************************************
+-- Instrument Directory Message: Used to disseminate a common and limited set of data for all
+-- configured instrument types (except strategy instruments) on the real time channels
+
 lseg_tradeecho_level2incremental_gtp_v24_4.instrument_directory_message = {}
 
 -- Size: Instrument Directory Message
@@ -2017,12 +2133,12 @@ end
 lseg_tradeecho_level2incremental_gtp_v24_4.instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.instrument_directory_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incremental_gtp_v24_4.instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_tradeecho_level2incremental_gtp_v24_4.instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2031,7 +2147,10 @@ lseg_tradeecho_level2incremental_gtp_v24_4.instrument_directory_message.dissect 
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Session transition is advertised via one system event message for all
+-- instruments allocated to the same multicast channel
+
 lseg_tradeecho_level2incremental_gtp_v24_4.system_event_message = {}
 
 -- Size: System Event Message
@@ -2065,12 +2184,12 @@ end
 lseg_tradeecho_level2incremental_gtp_v24_4.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.system_event_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incremental_gtp_v24_4.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_tradeecho_level2incremental_gtp_v24_4.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2079,7 +2198,9 @@ lseg_tradeecho_level2incremental_gtp_v24_4.system_event_message.dissect = functi
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_tradeecho_level2incremental_gtp_v24_4.payload = {}
 
 -- Dissect: Payload
@@ -2112,7 +2233,9 @@ lseg_tradeecho_level2incremental_gtp_v24_4.payload.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Gtp Udp Message Header
+
 lseg_tradeecho_level2incremental_gtp_v24_4.message_header = {}
 
 -- Size: Message Header
@@ -2142,12 +2265,12 @@ end
 lseg_tradeecho_level2incremental_gtp_v24_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_header, buffer(offset, 0))
     local index = lseg_tradeecho_level2incremental_gtp_v24_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_tradeecho_level2incremental_gtp_v24_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2156,7 +2279,9 @@ lseg_tradeecho_level2incremental_gtp_v24_4.message_header.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 lseg_tradeecho_level2incremental_gtp_v24_4.message = {}
 
 -- Display: Message
@@ -2170,14 +2295,14 @@ lseg_tradeecho_level2incremental_gtp_v24_4.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and lseg_tradeecho_level2incremental_gtp_v24_4.packet_sequence ~= nil then
-    local sequence = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_sequence_number, UInt64.new(lseg_tradeecho_level2incremental_gtp_v24_4.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message_sequence_number, UInt64.new(lseg_tradeecho_level2incremental_gtp_v24_4.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2201,16 +2326,16 @@ lseg_tradeecho_level2incremental_gtp_v24_4.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_tradeecho_level2incremental_gtp_v24_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_tradeecho_level2incremental_gtp_v24_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_tradeecho_level2incremental_gtp_v24_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2226,7 +2351,9 @@ lseg_tradeecho_level2incremental_gtp_v24_4.message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Unit Header
+
 lseg_tradeecho_level2incremental_gtp_v24_4.unit_header = {}
 
 -- Size: Unit Header
@@ -2267,12 +2394,12 @@ end
 lseg_tradeecho_level2incremental_gtp_v24_4.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4.fields.unit_header, buffer(offset, 0))
     local index = lseg_tradeecho_level2incremental_gtp_v24_4.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_tradeecho_level2incremental_gtp_v24_4.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2281,7 +2408,9 @@ lseg_tradeecho_level2incremental_gtp_v24_4.unit_header.dissect = function(buffer
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gtp Udp Packet
+
 lseg_tradeecho_level2incremental_gtp_v24_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -2352,7 +2481,7 @@ function omi_lseg_tradeecho_level2incremental_gtp_v24_4.dissector(buffer, packet
   packet.cols.protocol = omi_lseg_tradeecho_level2incremental_gtp_v24_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_tradeecho_level2incremental_gtp_v24_4, buffer(), omi_lseg_tradeecho_level2incremental_gtp_v24_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_tradeecho_level2incremental_gtp_v24_4, buffer(), omi_lseg_tradeecho_level2incremental_gtp_v24_4.description, "("..buffer:len().." Bytes)")
   return lseg_tradeecho_level2incremental_gtp_v24_4.packet.dissect(buffer, packet, protocol)
 end
 

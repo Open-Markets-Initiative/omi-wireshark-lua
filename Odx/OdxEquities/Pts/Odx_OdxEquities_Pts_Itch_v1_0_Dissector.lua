@@ -138,6 +138,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -187,7 +201,9 @@ end
 -- Odx OdxEquities Pts Itch 1.0 Fields
 -----------------------------------------------------------------------
 
--- Attribution
+-- ***********************************************************************
+-- Attribution: Reserved Always blank
+
 odx_odxequities_pts_itch_v1_0.attribution = {}
 
 -- Size: Attribution
@@ -205,12 +221,14 @@ odx_odxequities_pts_itch_v1_0.attribution.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = odx_odxequities_pts_itch_v1_0.attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.attribution, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.attribution, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell Indicator
+-- ***********************************************************************
+-- Buy Sell Indicator: Side of the order Ignore if reference price message
+
 odx_odxequities_pts_itch_v1_0.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
@@ -236,12 +254,14 @@ odx_odxequities_pts_itch_v1_0.buy_sell_indicator.dissect = function(buffer, offs
   local value = odx_odxequities_pts_itch_v1_0.buy_sell_indicator.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.buy_sell_indicator, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Number of shares executed
+
 odx_odxequities_pts_itch_v1_0.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -262,12 +282,14 @@ odx_odxequities_pts_itch_v1_0.executed_quantity.dissect = function(buffer, offse
   local value = odx_odxequities_pts_itch_v1_0.executed_quantity.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Orderbook group identifier Blank if system wide event
+
 odx_odxequities_pts_itch_v1_0.group = {}
 
 -- Size: Group
@@ -285,12 +307,14 @@ odx_odxequities_pts_itch_v1_0.group.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = odx_odxequities_pts_itch_v1_0.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.group, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Price Limit
+-- ***********************************************************************
+-- Lower Price Limit: Minimum tradable price
+
 odx_odxequities_pts_itch_v1_0.lower_price_limit = {}
 
 -- Size: Lower Price Limit
@@ -317,12 +341,14 @@ odx_odxequities_pts_itch_v1_0.lower_price_limit.dissect = function(buffer, offse
   local value = odx_odxequities_pts_itch_v1_0.lower_price_limit.translate(raw)
   local display = odx_odxequities_pts_itch_v1_0.lower_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.lower_price_limit, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.lower_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Reference number of the match
+
 odx_odxequities_pts_itch_v1_0.match_number = {}
 
 -- Size: Match Number
@@ -343,12 +369,14 @@ odx_odxequities_pts_itch_v1_0.match_number.dissect = function(buffer, offset, pa
   local value = odx_odxequities_pts_itch_v1_0.match_number.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.match_number, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 odx_odxequities_pts_itch_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -369,12 +397,14 @@ odx_odxequities_pts_itch_v1_0.message_count.dissect = function(buffer, offset, p
   local value = odx_odxequities_pts_itch_v1_0.message_count.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 odx_odxequities_pts_itch_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -395,12 +425,14 @@ odx_odxequities_pts_itch_v1_0.message_length.dissect = function(buffer, offset, 
   local value = odx_odxequities_pts_itch_v1_0.message_length.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 odx_odxequities_pts_itch_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -435,12 +467,14 @@ odx_odxequities_pts_itch_v1_0.message_type.dissect = function(buffer, offset, pa
   local value = odx_odxequities_pts_itch_v1_0.message_type.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Number of nanoseconds since last Timestamp Seconds Message
+
 odx_odxequities_pts_itch_v1_0.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -461,12 +495,14 @@ odx_odxequities_pts_itch_v1_0.nanoseconds.dissect = function(buffer, offset, pac
   local value = odx_odxequities_pts_itch_v1_0.nanoseconds.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Number
+-- ***********************************************************************
+-- New Order Number: Reference number of the replaced order
+
 odx_odxequities_pts_itch_v1_0.new_order_number = {}
 
 -- Size: New Order Number
@@ -487,12 +523,14 @@ odx_odxequities_pts_itch_v1_0.new_order_number.dissect = function(buffer, offset
   local value = odx_odxequities_pts_itch_v1_0.new_order_number.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.new_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.new_order_number, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.new_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: Reference number of the accepted order Zero indicates a reference price message
+
 odx_odxequities_pts_itch_v1_0.order_number = {}
 
 -- Size: Order Number
@@ -513,12 +551,14 @@ odx_odxequities_pts_itch_v1_0.order_number.dissect = function(buffer, offset, pa
   local value = odx_odxequities_pts_itch_v1_0.order_number.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.order_number, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Type of the order
+
 odx_odxequities_pts_itch_v1_0.order_type = {}
 
 -- Size: Order Type
@@ -543,12 +583,14 @@ odx_odxequities_pts_itch_v1_0.order_type.dissect = function(buffer, offset, pack
   local value = odx_odxequities_pts_itch_v1_0.order_type.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.order_type, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Code
+-- ***********************************************************************
+-- Orderbook Code: International Securities Identification Number (ISIN)
+
 odx_odxequities_pts_itch_v1_0.orderbook_code = {}
 
 -- Size: Orderbook Code
@@ -566,12 +608,14 @@ odx_odxequities_pts_itch_v1_0.orderbook_code.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = odx_odxequities_pts_itch_v1_0.orderbook_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.orderbook_code, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.orderbook_code, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Id
+-- ***********************************************************************
+-- Orderbook Id: 4 digit Quick code
+
 odx_odxequities_pts_itch_v1_0.orderbook_id = {}
 
 -- Size: Orderbook Id
@@ -592,12 +636,14 @@ odx_odxequities_pts_itch_v1_0.orderbook_id.dissect = function(buffer, offset, pa
   local value = odx_odxequities_pts_itch_v1_0.orderbook_id.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.orderbook_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.orderbook_id, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.orderbook_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Number
+-- ***********************************************************************
+-- Original Order Number: Reference number of the original order
+
 odx_odxequities_pts_itch_v1_0.original_order_number = {}
 
 -- Size: Original Order Number
@@ -618,12 +664,14 @@ odx_odxequities_pts_itch_v1_0.original_order_number.dissect = function(buffer, o
   local value = odx_odxequities_pts_itch_v1_0.original_order_number.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.original_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.original_order_number, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.original_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order
+
 odx_odxequities_pts_itch_v1_0.price = {}
 
 -- Size: Price
@@ -660,12 +708,14 @@ odx_odxequities_pts_itch_v1_0.price.dissect = function(buffer, offset, packet, p
   local value = odx_odxequities_pts_itch_v1_0.price.translate(raw)
   local display = odx_odxequities_pts_itch_v1_0.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Decimals
+-- ***********************************************************************
+-- Price Decimals: Number of decimal places in price fields Value is 1
+
 odx_odxequities_pts_itch_v1_0.price_decimals = {}
 
 -- Size: Price Decimals
@@ -686,12 +736,14 @@ odx_odxequities_pts_itch_v1_0.price_decimals.dissect = function(buffer, offset, 
   local value = odx_odxequities_pts_itch_v1_0.price_decimals.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Start
+-- ***********************************************************************
+-- Price Start: Start of price range for this price tick size
+
 odx_odxequities_pts_itch_v1_0.price_start = {}
 
 -- Size: Price Start
@@ -718,12 +770,14 @@ odx_odxequities_pts_itch_v1_0.price_start.dissect = function(buffer, offset, pac
   local value = odx_odxequities_pts_itch_v1_0.price_start.translate(raw)
   local display = odx_odxequities_pts_itch_v1_0.price_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.price_start, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.price_start, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Tick Size
+
 odx_odxequities_pts_itch_v1_0.price_tick_size = {}
 
 -- Size: Price Tick Size
@@ -750,12 +804,14 @@ odx_odxequities_pts_itch_v1_0.price_tick_size.dissect = function(buffer, offset,
   local value = odx_odxequities_pts_itch_v1_0.price_tick_size.translate(raw)
   local display = odx_odxequities_pts_itch_v1_0.price_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.price_tick_size, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.price_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size Table Id
+-- ***********************************************************************
+-- Price Tick Size Table Id: Price tick size table identifier
+
 odx_odxequities_pts_itch_v1_0.price_tick_size_table_id = {}
 
 -- Size: Price Tick Size Table Id
@@ -776,12 +832,14 @@ odx_odxequities_pts_itch_v1_0.price_tick_size_table_id.dissect = function(buffer
   local value = odx_odxequities_pts_itch_v1_0.price_tick_size_table_id.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.price_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.price_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Total number of shares added to the book Ignore if reference price message
+
 odx_odxequities_pts_itch_v1_0.quantity = {}
 
 -- Size: Quantity
@@ -802,12 +860,14 @@ odx_odxequities_pts_itch_v1_0.quantity.dissect = function(buffer, offset, packet
   local value = odx_odxequities_pts_itch_v1_0.quantity.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Number of shares that represent a round lot
+
 odx_odxequities_pts_itch_v1_0.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -828,12 +888,14 @@ odx_odxequities_pts_itch_v1_0.round_lot_size.dissect = function(buffer, offset, 
   local value = odx_odxequities_pts_itch_v1_0.round_lot_size.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number of seconds since midnight
+
 odx_odxequities_pts_itch_v1_0.seconds = {}
 
 -- Size: Seconds
@@ -848,8 +910,8 @@ odx_odxequities_pts_itch_v1_0.seconds.current = nil
 -- Generated: Seconds
 odx_odxequities_pts_itch_v1_0.seconds.generated = function(value, range, packet, parent)
   local display = odx_odxequities_pts_itch_v1_0.seconds.display(value)
-  local seconds = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.seconds, range, value, display)
-  seconds:set_generated()
+  local seconds = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.seconds, range, value, display)
+  tree.set_generated(seconds)
 end
 
 -- Display: Seconds
@@ -864,12 +926,14 @@ odx_odxequities_pts_itch_v1_0.seconds.dissect = function(buffer, offset, packet,
   local value = odx_odxequities_pts_itch_v1_0.seconds.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.seconds, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 odx_odxequities_pts_itch_v1_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -890,12 +954,14 @@ odx_odxequities_pts_itch_v1_0.sequence_number.dissect = function(buffer, offset,
   local value = odx_odxequities_pts_itch_v1_0.sequence_number.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 odx_odxequities_pts_itch_v1_0.session = {}
 
 -- Size: Session
@@ -929,12 +995,14 @@ odx_odxequities_pts_itch_v1_0.session.dissect = function(buffer, offset, packet,
 
   local display = odx_odxequities_pts_itch_v1_0.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.session, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Short Selling State
+-- ***********************************************************************
+-- Short Selling State: Current short selling price restriction state
+
 odx_odxequities_pts_itch_v1_0.short_selling_state = {}
 
 -- Size: Short Selling State
@@ -960,12 +1028,14 @@ odx_odxequities_pts_itch_v1_0.short_selling_state.dissect = function(buffer, off
   local value = odx_odxequities_pts_itch_v1_0.short_selling_state.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.short_selling_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.short_selling_state, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.short_selling_state, range, value, display)
 
   return offset + length, value
 end
 
--- System Event
+-- ***********************************************************************
+-- System Event: System event code
+
 odx_odxequities_pts_itch_v1_0.system_event = {}
 
 -- Size: System Event
@@ -995,12 +1065,14 @@ odx_odxequities_pts_itch_v1_0.system_event.dissect = function(buffer, offset, pa
   local value = odx_odxequities_pts_itch_v1_0.system_event.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.system_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.system_event, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.system_event, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Current trading state
+
 odx_odxequities_pts_itch_v1_0.trading_state = {}
 
 -- Size: Trading State
@@ -1026,12 +1098,14 @@ odx_odxequities_pts_itch_v1_0.trading_state.dissect = function(buffer, offset, p
   local value = odx_odxequities_pts_itch_v1_0.trading_state.parse(range)
   local display = odx_odxequities_pts_itch_v1_0.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.trading_state, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Price Limit
+-- ***********************************************************************
+-- Upper Price Limit: Maximum tradable price
+
 odx_odxequities_pts_itch_v1_0.upper_price_limit = {}
 
 -- Size: Upper Price Limit
@@ -1058,12 +1132,14 @@ odx_odxequities_pts_itch_v1_0.upper_price_limit.dissect = function(buffer, offse
   local value = odx_odxequities_pts_itch_v1_0.upper_price_limit.translate(raw)
   local display = odx_odxequities_pts_itch_v1_0.upper_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.upper_price_limit, range, value, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.upper_price_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 odx_odxequities_pts_itch_v1_0.timestamp = {}
 
 -- Translate: Timestamp
@@ -1107,12 +1183,12 @@ odx_odxequities_pts_itch_v1_0.timestamp.composite = function(buffer, offset, sto
   local nanoseconds = range:uint()
   local value = odx_odxequities_pts_itch_v1_0.timestamp.translate(nanoseconds, stored_seconds)
   local display = odx_odxequities_pts_itch_v1_0.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.timestamp, range, value, display)
 
   odx_odxequities_pts_itch_v1_0.seconds.generated(stored_seconds, range, packet, parent)
 
   display = odx_odxequities_pts_itch_v1_0.nanoseconds.display(nanoseconds)
-  parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1135,7 +1211,10 @@ end
 -- Dissect Odx OdxEquities Pts Itch 1.0
 -----------------------------------------------------------------------
 
--- Order Replaced Message
+-- ***********************************************************************
+-- Order Replaced Message: An Order Replaced Message is sent whenever an order on the book is
+-- replaced
+
 odx_odxequities_pts_itch_v1_0.order_replaced_message = {}
 
 -- Size: Order Replaced Message
@@ -1177,12 +1256,12 @@ end
 odx_odxequities_pts_itch_v1_0.order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.order_replaced_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1191,7 +1270,10 @@ odx_odxequities_pts_itch_v1_0.order_replaced_message.dissect = function(buffer, 
   end
 end
 
--- Order Deleted Message
+-- ***********************************************************************
+-- Order Deleted Message: An Order Deleted Message is sent whenever an order on the book is
+-- cancelled
+
 odx_odxequities_pts_itch_v1_0.order_deleted_message = {}
 
 -- Size: Order Deleted Message
@@ -1221,12 +1303,12 @@ end
 odx_odxequities_pts_itch_v1_0.order_deleted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.order_deleted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.order_deleted_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.order_deleted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.order_deleted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1235,7 +1317,10 @@ odx_odxequities_pts_itch_v1_0.order_deleted_message.dissect = function(buffer, o
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: An Order Executed Message is sent whenever an order on the book is
+-- executed in whole or in part
+
 odx_odxequities_pts_itch_v1_0.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -1273,12 +1358,12 @@ end
 odx_odxequities_pts_itch_v1_0.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.order_executed_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1287,7 +1372,10 @@ odx_odxequities_pts_itch_v1_0.order_executed_message.dissect = function(buffer, 
   end
 end
 
--- Order Added With Attributes Message
+-- ***********************************************************************
+-- Order Added With Attributes Message: An Order Added with Attributes Message is generated for
+-- orders with market specific attributes accepted by the ODX PTS execution system
+
 odx_odxequities_pts_itch_v1_0.order_added_with_attributes_message = {}
 
 -- Size: Order Added With Attributes Message
@@ -1345,12 +1433,12 @@ end
 odx_odxequities_pts_itch_v1_0.order_added_with_attributes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.order_added_with_attributes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.order_added_with_attributes_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.order_added_with_attributes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.order_added_with_attributes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1359,7 +1447,10 @@ odx_odxequities_pts_itch_v1_0.order_added_with_attributes_message.dissect = func
   end
 end
 
--- Order Added Message
+-- ***********************************************************************
+-- Order Added Message: An Order Added Message is generated each time a new order is accepted by the
+-- ODX PTS execution system
+
 odx_odxequities_pts_itch_v1_0.order_added_message = {}
 
 -- Size: Order Added Message
@@ -1409,12 +1500,12 @@ end
 odx_odxequities_pts_itch_v1_0.order_added_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.order_added_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.order_added_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.order_added_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.order_added_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1423,7 +1514,10 @@ odx_odxequities_pts_itch_v1_0.order_added_message.dissect = function(buffer, off
   end
 end
 
--- Short Selling Price Restriction State Message
+-- ***********************************************************************
+-- Short Selling Price Restriction State Message: The Short Selling Price Restriction State Message
+-- is used to indicate the current short selling price restriction state of an orderbook
+
 odx_odxequities_pts_itch_v1_0.short_selling_price_restriction_state_message = {}
 
 -- Size: Short Selling Price Restriction State Message
@@ -1461,12 +1555,12 @@ end
 odx_odxequities_pts_itch_v1_0.short_selling_price_restriction_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.short_selling_price_restriction_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.short_selling_price_restriction_state_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.short_selling_price_restriction_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.short_selling_price_restriction_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1475,7 +1569,10 @@ odx_odxequities_pts_itch_v1_0.short_selling_price_restriction_state_message.diss
   end
 end
 
--- Trading State Message
+-- ***********************************************************************
+-- Trading State Message: The Trading State Message is used to indicate the current trading state of
+-- an orderbook
+
 odx_odxequities_pts_itch_v1_0.trading_state_message = {}
 
 -- Size: Trading State Message
@@ -1513,12 +1610,12 @@ end
 odx_odxequities_pts_itch_v1_0.trading_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.trading_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.trading_state_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.trading_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.trading_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1527,7 +1624,10 @@ odx_odxequities_pts_itch_v1_0.trading_state_message.dissect = function(buffer, o
   end
 end
 
--- Orderbook Directory Message
+-- ***********************************************************************
+-- Orderbook Directory Message: The Orderbook Directory Message is used to disseminate orderbook
+-- information for all active orderbooks
+
 odx_odxequities_pts_itch_v1_0.orderbook_directory_message = {}
 
 -- Size: Orderbook Directory Message
@@ -1585,12 +1685,12 @@ end
 odx_odxequities_pts_itch_v1_0.orderbook_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.orderbook_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.orderbook_directory_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.orderbook_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.orderbook_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1599,7 +1699,10 @@ odx_odxequities_pts_itch_v1_0.orderbook_directory_message.dissect = function(buf
   end
 end
 
--- Price Tick Size Message
+-- ***********************************************************************
+-- Price Tick Size Message: The Price Tick Size Message is used to communicate tick size information
+-- for a given price range
+
 odx_odxequities_pts_itch_v1_0.price_tick_size_message = {}
 
 -- Size: Price Tick Size Message
@@ -1637,12 +1740,12 @@ end
 odx_odxequities_pts_itch_v1_0.price_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.price_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.price_tick_size_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.price_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.price_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1651,7 +1754,9 @@ odx_odxequities_pts_itch_v1_0.price_tick_size_message.dissect = function(buffer,
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: System Event Messages signal data feed, system and market events
+
 odx_odxequities_pts_itch_v1_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -1685,12 +1790,12 @@ end
 odx_odxequities_pts_itch_v1_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.system_event_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1699,7 +1804,9 @@ odx_odxequities_pts_itch_v1_0.system_event_message.dissect = function(buffer, of
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: Reflects the number of seconds past midnight
+
 odx_odxequities_pts_itch_v1_0.seconds_message = {}
 
 -- Size: Seconds Message
@@ -1732,12 +1839,12 @@ end
 odx_odxequities_pts_itch_v1_0.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.seconds_message, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1746,7 +1853,9 @@ odx_odxequities_pts_itch_v1_0.seconds_message.dissect = function(buffer, offset,
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 odx_odxequities_pts_itch_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -1774,7 +1883,9 @@ odx_odxequities_pts_itch_v1_0.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 odx_odxequities_pts_itch_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -1804,12 +1915,12 @@ end
 odx_odxequities_pts_itch_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.message_header, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1818,7 +1929,9 @@ odx_odxequities_pts_itch_v1_0.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 odx_odxequities_pts_itch_v1_0.message = {}
 
 -- Read runtime size of: Message
@@ -1842,14 +1955,14 @@ odx_odxequities_pts_itch_v1_0.message.fields = function(buffer, offset, packet, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and odx_odxequities_pts_itch_v1_0.packet_sequence ~= nil then
-    local sequence = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.message_sequence_number, UInt64.new(odx_odxequities_pts_itch_v1_0.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.message_sequence_number, UInt64.new(odx_odxequities_pts_itch_v1_0.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1871,11 +1984,11 @@ odx_odxequities_pts_itch_v1_0.message.dissect = function(buffer, offset, packet,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.message, buffer(offset, 0))
     local current = odx_odxequities_pts_itch_v1_0.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = odx_odxequities_pts_itch_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1886,7 +1999,9 @@ odx_odxequities_pts_itch_v1_0.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 odx_odxequities_pts_itch_v1_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -1903,7 +2018,9 @@ odx_odxequities_pts_itch_v1_0.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 odx_odxequities_pts_itch_v1_0.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1920,7 +2037,9 @@ odx_odxequities_pts_itch_v1_0.heartbeat.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 odx_odxequities_pts_itch_v1_0.messages = {}
 
 -- Dispatch: Messages
@@ -1950,7 +2069,9 @@ odx_odxequities_pts_itch_v1_0.messages.dissect = function(buffer, offset, packet
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 odx_odxequities_pts_itch_v1_0.packet_header = {}
 
 -- Size: Packet Header
@@ -1987,12 +2108,12 @@ end
 odx_odxequities_pts_itch_v1_0.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxequities_pts_itch_v1_0.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0.fields.packet_header, buffer(offset, 0))
     local index = odx_odxequities_pts_itch_v1_0.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxequities_pts_itch_v1_0.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2001,7 +2122,9 @@ odx_odxequities_pts_itch_v1_0.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 odx_odxequities_pts_itch_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -2051,7 +2174,7 @@ function omi_odx_odxequities_pts_itch_v1_0.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_odx_odxequities_pts_itch_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_odx_odxequities_pts_itch_v1_0, buffer(), omi_odx_odxequities_pts_itch_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_odx_odxequities_pts_itch_v1_0, buffer(), omi_odx_odxequities_pts_itch_v1_0.description, "("..buffer:len().." Bytes)")
   return odx_odxequities_pts_itch_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

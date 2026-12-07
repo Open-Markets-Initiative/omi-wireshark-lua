@@ -244,6 +244,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -301,7 +315,9 @@ end
 -- Bjse BjseSecurities MulticastMarketData BjseBinary 1.1 Fields
 -----------------------------------------------------------------------
 
--- Appl Beg Seq Num
+-- ***********************************************************************
+-- Appl Beg Seq Num: Starting sequence number, effective when ResendType = 1
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_beg_seq_num = {}
 
 -- Size: Appl Beg Seq Num
@@ -322,12 +338,15 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_beg_seq_num.dissect
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_beg_seq_num.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_beg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.appl_beg_seq_num, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.appl_beg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl End Seq Num
+-- ***********************************************************************
+-- Appl End Seq Num: Ending sequence number, effective when ResendType = 1; when 0 the gateway sets
+-- it to the highest sequence number of the channel it holds in memory
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_end_seq_num = {}
 
 -- Size: Appl End Seq Num
@@ -348,12 +367,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_end_seq_num.dissect
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_end_seq_num.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.appl_end_seq_num, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.appl_end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl Last Seq Num
+-- ***********************************************************************
+-- Appl Last Seq Num: Sequence number of the last market data message
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_last_seq_num = {}
 
 -- Size: Appl Last Seq Num
@@ -374,12 +395,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_last_seq_num.dissec
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_last_seq_num.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.appl_last_seq_num, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.appl_last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl Seq Num
+-- ***********************************************************************
+-- Appl Seq Num: Message sequence number, counting from 1
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_seq_num = {}
 
 -- Size: Appl Seq Num
@@ -400,12 +423,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_seq_num.dissect = f
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_seq_num.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.appl_seq_num, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Appl Seq Num
+-- ***********************************************************************
+-- Ask Appl Seq Num: Sell order index, counting from 1; 0 means no corresponding order
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ask_appl_seq_num = {}
 
 -- Size: Ask Appl Seq Num
@@ -426,12 +451,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ask_appl_seq_num.dissect
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ask_appl_seq_num.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ask_appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.ask_appl_seq_num, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.ask_appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Value Trade
+-- ***********************************************************************
+-- Auction Value Trade: Matching trade value
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_value_trade = {}
 
 -- Size: Auction Value Trade
@@ -458,12 +485,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_value_trade.diss
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_value_trade.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_value_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.auction_value_trade, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.auction_value_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Volume Trade
+-- ***********************************************************************
+-- Auction Volume Trade: Matching trade volume
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_volume_trade = {}
 
 -- Size: Auction Volume Trade
@@ -490,12 +519,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_volume_trade.dis
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_volume_trade.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_volume_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.auction_volume_trade, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.auction_volume_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Appl Seq Num
+-- ***********************************************************************
+-- Bid Appl Seq Num: Buy order index, counting from 1; 0 means no corresponding order
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bid_appl_seq_num = {}
 
 -- Size: Bid Appl Seq Num
@@ -516,12 +547,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bid_appl_seq_num.dissect
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bid_appl_seq_num.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bid_appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bid_appl_seq_num, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bid_appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Body Length
+-- ***********************************************************************
+-- Body Length: The length of a message body
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.body_length = {}
 
 -- Size: Body Length
@@ -542,12 +575,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.body_length.dissect = fu
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.body_length.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.body_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.body_length, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.body_length, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Reason
+-- ***********************************************************************
+-- Business Reject Reason: Reject reason
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_reason = {}
 
 -- Size: Business Reject Reason
@@ -568,12 +603,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_reason.d
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_reason.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.business_reject_reason, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.business_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Ref Id
+-- ***********************************************************************
+-- Business Reject Ref Id: Business layer ID of the rejected message
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_ref_id = {}
 
 -- Size: Business Reject Ref Id
@@ -591,12 +628,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_ref_id.d
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.business_reject_ref_id, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.business_reject_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Text
+-- ***********************************************************************
+-- Business Reject Text: Reject reason text, up to 50 bytes that may include Chinese characters
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_text = {}
 
 -- Size: Business Reject Text
@@ -614,12 +653,15 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_text.dis
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.business_reject_text, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.business_reject_text, range, value, display)
 
   return offset + length, value
 end
 
--- Channel
+-- ***********************************************************************
+-- Channel: Channel number; channels in the same market are not repeated and the data content of one
+-- channel is in order
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel = {}
 
 -- Size: Channel
@@ -640,12 +682,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel.dissect = functi
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.channel, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.channel, range, value, display)
 
   return offset + length, value
 end
 
--- Channel No
+-- ***********************************************************************
+-- Channel No: Channel code
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel_no = {}
 
 -- Size: Channel No
@@ -666,12 +710,15 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel_no.dissect = fun
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel_no.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.channel_no, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.channel_no, range, value, display)
 
   return offset + length, value
 end
 
--- Checksum
+-- ***********************************************************************
+-- Checksum: Adler32 checksum calculated from the start of the packet header to the end of the
+-- packet body
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.checksum = {}
 
 -- Size: Checksum
@@ -692,7 +739,7 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.checksum.dissect = funct
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.checksum.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.checksum, range, value, display)
+  local item = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.checksum, range, value, display)
 
   -- Verified only where the reader asks: the Adler32 of the bytes covered, its own left out
   if bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.verify_checksums then
@@ -700,21 +747,23 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.checksum.dissect = funct
     local computed = checksum_adler32(buffer(start, buffer:len() - start), offset - start, length, false)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
--- Compressed Size
+-- ***********************************************************************
+-- Compressed Size: The length of the transmitted packet body after compression
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.compressed_size = {}
 
 -- Size: Compressed Size
@@ -735,12 +784,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.compressed_size.dissect 
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.compressed_size.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.compressed_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.compressed_size, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.compressed_size, range, value, display)
 
   return offset + length, value
 end
 
--- Confirm Id
+-- ***********************************************************************
+-- Confirm Id: Trade agreement number
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.confirm_id = {}
 
 -- Size: Confirm Id
@@ -761,12 +812,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.confirm_id.dissect = fun
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.confirm_id.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.confirm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.confirm_id, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.confirm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Encrypted Size
+-- ***********************************************************************
+-- Encrypted Size: The length of the transmitted packet body after encryption
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.encrypted_size = {}
 
 -- Size: Encrypted Size
@@ -787,12 +840,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.encrypted_size.dissect =
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.encrypted_size.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.encrypted_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.encrypted_size, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.encrypted_size, range, value, display)
 
   return offset + length, value
 end
 
--- End Of Channel
+-- ***********************************************************************
+-- End Of Channel: End of channel flag
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.end_of_channel = {}
 
 -- Size: End Of Channel
@@ -818,12 +873,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.end_of_channel.dissect =
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.end_of_channel.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.end_of_channel.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.end_of_channel, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.end_of_channel, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: Execution type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.exec_type = {}
 
 -- Size: Exec Type
@@ -849,12 +906,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.exec_type.dissect = func
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.exec_type.parse(range, bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.exec_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Days
+-- ***********************************************************************
+-- Expiration Days: Term in days
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.expiration_days = {}
 
 -- Size: Expiration Days
@@ -875,12 +934,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.expiration_days.dissect 
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.expiration_days.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.expiration_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.expiration_days, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.expiration_days, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Type
+-- ***********************************************************************
+-- Expiration Type: Term type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.expiration_type = {}
 
 -- Size: Expiration Type
@@ -905,12 +966,15 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.expiration_type.dissect 
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.expiration_type.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.expiration_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.expiration_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.expiration_type, range, value, display)
 
   return offset + length, value
 end
 
--- Header Size
+-- ***********************************************************************
+-- Header Size: The length of the entire packet header, counted in 4 byte words from Protocol to the
+-- end of Padding
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.header_size = {}
 
 -- Size: Header Size
@@ -931,12 +995,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.header_size.dissect = fu
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.header_size.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.header_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.header_size, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.header_size, range, value, display)
 
   return offset + length, value
 end
 
--- Headline
+-- ***********************************************************************
+-- Headline: Announcement title, up to 128 bytes that may include Chinese characters
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.headline = {}
 
 -- Size: Headline
@@ -954,12 +1020,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.headline.dissect = funct
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.headline.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.headline, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.headline, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Px
+-- ***********************************************************************
+-- Md Entry Px: Price, N18(5)
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -986,12 +1054,16 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_px.dissect = fu
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_px.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entry_px, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entry_px, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Size
+-- ***********************************************************************
+-- Md Entry Size: Quantity. In a spot bond trading snapshot the last price entry (MDEntryType 2)
+-- uses it for the trading method that produced the price: 0.001 = matching, 0.002 = click, 0.003 =
+-- negotiated, 0.004 = inquiry, 0.005 = bidding
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -1018,12 +1090,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_size.dissect = 
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_size.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Type
+-- ***********************************************************************
+-- Md Entry Type: Market data entry type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -1066,12 +1140,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_type.dissect = 
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Md Price Level
+-- ***********************************************************************
+-- Md Price Level: Bid or offer book level
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_price_level = {}
 
 -- Size: Md Price Level
@@ -1092,12 +1168,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_price_level.dissect =
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_price_level.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_price_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_price_level, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_price_level, range, value, display)
 
   return offset + length, value
 end
 
--- Md Stream Id
+-- ***********************************************************************
+-- Md Stream Id: Market data category
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_id = {}
 
 -- Size: Md Stream Id
@@ -1127,12 +1205,16 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_id.dissect = f
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_stream_id, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mddp Market Id
+-- ***********************************************************************
+-- Mddp Market Id: Market identifier, a reserved field currently fixed as 1. Qualified with the Mddp
+-- prefix because the Bjse Binary payload declares its own MarketID, a Char[8] market code, and an
+-- unqualified name merges with it
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.mddp_market_id = {}
 
 -- Size: Mddp Market Id
@@ -1153,12 +1235,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.mddp_market_id.dissect =
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.mddp_market_id.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.mddp_market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.mddp_market_id, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.mddp_market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: The length in bytes of one application message in the packet body
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_length = {}
 
 -- Size: Message Length
@@ -1179,12 +1263,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_length.dissect =
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_length.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_length, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: The count of application messages carried in the packet body
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.msg_count = {}
 
 -- Size: Msg Count
@@ -1205,12 +1291,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.msg_count.dissect = func
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.msg_count.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.msg_count, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of a message
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.msg_type = {}
 
 -- Size: Msg Type
@@ -1249,12 +1337,15 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.msg_type.dissect = funct
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.msg_type.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.msg_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- News Id
+-- ***********************************************************************
+-- News Id: Announcement identifier, effective when ResendType = 2; an empty string requests the
+-- announcement summary
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.news_id = {}
 
 -- Size: News Id
@@ -1272,12 +1363,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.news_id.dissect = functi
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.news_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.news_id, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.news_id, range, value, display)
 
   return offset + length, value
 end
 
--- News Type
+-- ***********************************************************************
+-- News Type: Announcement type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.news_type = {}
 
 -- Size: News Type
@@ -1308,12 +1401,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.news_type.dissect = func
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.news_type.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.news_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.news_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.news_type, range, value, display)
 
   return offset + length, value
 end
 
--- No Md Entries
+-- ***********************************************************************
+-- No Md Entries: Number of market data entries
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_md_entries = {}
 
 -- Size: No Md Entries
@@ -1334,12 +1429,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_md_entries.dissect = 
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_md_entries.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_md_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_md_entries, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_md_entries, range, value, display)
 
   return offset + length, value
 end
 
--- No Md Stream Id
+-- ***********************************************************************
+-- No Md Stream Id: Number of market data categories
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_md_stream_id = {}
 
 -- Size: No Md Stream Id
@@ -1360,12 +1457,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_md_stream_id.dissect 
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_md_stream_id.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_md_stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_md_stream_id, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_md_stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- No Orders
+-- ***********************************************************************
+-- No Orders: Number of orders disclosed at the price level; 0 means not disclosed
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_orders = {}
 
 -- Size: No Orders
@@ -1386,12 +1485,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_orders.dissect = func
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_orders.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_orders, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_orders, range, value, display)
 
   return offset + length, value
 end
 
--- No Sub Trading Phase Codes
+-- ***********************************************************************
+-- No Sub Trading Phase Codes: Number of trading phase subdivisions, reserved
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes = {}
 
 -- Size: No Sub Trading Phase Codes
@@ -1412,12 +1513,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_sub_trading_phase_cod
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_sub_trading_phase_codes, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_sub_trading_phase_codes, range, value, display)
 
   return offset + length, value
 end
 
--- No Switch
+-- ***********************************************************************
+-- No Switch: Number of switches
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_switch = {}
 
 -- Size: No Switch
@@ -1438,12 +1541,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_switch.dissect = func
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_switch.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.no_switch.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_switch, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.no_switch, range, value, display)
 
   return offset + length, value
 end
 
--- Num Trades
+-- ***********************************************************************
+-- Num Trades: Number of trades
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.num_trades = {}
 
 -- Size: Num Trades
@@ -1464,12 +1569,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.num_trades.dissect = fun
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.num_trades.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.num_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.num_trades, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.num_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Orders
+-- ***********************************************************************
+-- Number Of Orders: Total number of orders at the price level; 0 means not disclosed
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.number_of_orders = {}
 
 -- Size: Number Of Orders
@@ -1490,12 +1597,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.number_of_orders.dissect
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.number_of_orders.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.number_of_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.number_of_orders, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.number_of_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type
+-- ***********************************************************************
+-- Ord Type: Order type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ord_type = {}
 
 -- Size: Ord Type
@@ -1522,12 +1631,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ord_type.dissect = funct
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ord_type.parse(range, bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.ord_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Order quantity
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.order_qty = {}
 
 -- Size: Order Qty
@@ -1554,12 +1665,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.order_qty.dissect = func
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.order_qty.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.order_qty, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Time
+-- ***********************************************************************
+-- Orig Time: Time the channel heartbeat was generated
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.orig_time = {}
 
 -- Size: Orig Time
@@ -1588,7 +1701,7 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.orig_time.dissect = func
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Orig Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -1603,12 +1716,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.orig_time.dissect = func
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Original Size
+-- ***********************************************************************
+-- Original Size: The length of the packet body before compression and encryption
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.original_size = {}
 
 -- Size: Original Size
@@ -1629,12 +1744,15 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.original_size.dissect = 
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.original_size.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.original_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.original_size, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.original_size, range, value, display)
 
   return offset + length, value
 end
 
--- Padding
+-- ***********************************************************************
+-- Padding: Byte aligned padding, meaningless, ensuring the length of the packet header is an
+-- integer multiple of 4 bytes
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.padding = {}
 
 -- Size: Padding
@@ -1655,12 +1773,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.padding.dissect = functi
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.padding.parse(range):tohex(false, " ")
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.padding.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.padding, range, range:raw(), display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.padding, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Pre Close Px
+-- ***********************************************************************
+-- Pre Close Px: Previous close price
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.pre_close_px = {}
 
 -- Size: Pre Close Px
@@ -1687,12 +1807,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.pre_close_px.dissect = f
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.pre_close_px.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.pre_close_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.pre_close_px, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.pre_close_px, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Order price
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.price = {}
 
 -- Size: Price
@@ -1719,12 +1841,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.price.dissect = function
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.price.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol
+-- ***********************************************************************
+-- Protocol: Protocol identifier, fixed as 0xFF
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.protocol = {}
 
 -- Size: Protocol
@@ -1745,12 +1869,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.protocol.dissect = funct
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.protocol.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.protocol, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Raw Data
+-- ***********************************************************************
+-- Raw Data: Binary data, its length given by the leading RawDataLength
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data = {}
 
 -- Display: Raw Data
@@ -1764,12 +1890,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data.dissect = funct
   local value = range:bytes():tohex(false, " ")
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data.display(value, packet, parent, size)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.raw_data, range, range:raw(), display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.raw_data, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Raw Data Format
+-- ***********************************************************************
+-- Raw Data Format: Binary data format, such as TXT, PDF or DOC
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_format = {}
 
 -- Size: Raw Data Format
@@ -1787,12 +1915,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_format.dissect 
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_format.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.raw_data_format, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.raw_data_format, range, value, display)
 
   return offset + length, value
 end
 
--- Raw Data Length
+-- ***********************************************************************
+-- Raw Data Length: Binary data length
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_length = {}
 
 -- Size: Raw Data Length
@@ -1813,12 +1943,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_length.dissect 
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_length.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.raw_data_length, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.raw_data_length, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Msg Type
+-- ***********************************************************************
+-- Ref Msg Type: Message type of the rejected message
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ref_msg_type = {}
 
 -- Size: Ref Msg Type
@@ -1839,12 +1971,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ref_msg_type.dissect = f
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ref_msg_type.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ref_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.ref_msg_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.ref_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Seq Num
+-- ***********************************************************************
+-- Ref Seq Num: Sequence number of the rejected message
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ref_seq_num = {}
 
 -- Size: Ref Seq Num
@@ -1865,12 +1999,15 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ref_seq_num.dissect = fu
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ref_seq_num.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.ref_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.ref_seq_num, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.ref_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Text
+-- ***********************************************************************
+-- Reject Text: Effective only on the gateway reply; when the request is rejected, the error code is
+-- returned here
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.reject_text = {}
 
 -- Size: Reject Text
@@ -1888,12 +2025,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.reject_text.dissect = fu
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.reject_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.reject_text, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.reject_text, range, value, display)
 
   return offset + length, value
 end
 
--- Resend Status
+-- ***********************************************************************
+-- Resend Status: Retransmission status, effective only on the gateway reply
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.resend_status = {}
 
 -- Size: Resend Status
@@ -1921,12 +2060,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.resend_status.dissect = 
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.resend_status.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.resend_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.resend_status, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.resend_status, range, value, display)
 
   return offset + length, value
 end
 
--- Resend Type
+-- ***********************************************************************
+-- Resend Type: Retransmission type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.resend_type = {}
 
 -- Size: Resend Type
@@ -1952,12 +2093,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.resend_type.dissect = fu
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.resend_type.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.resend_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.resend_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.resend_type, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Security code, six digits behind two leading spaces
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_id = {}
 
 -- Size: Security Id
@@ -1975,12 +2118,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_id.dissect = fu
   local value = trim_left_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_id, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Source
+-- ***********************************************************************
+-- Security Id Source: Security code source, behind one leading space
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_id_source = {}
 
 -- Size: Security Id Source
@@ -2002,12 +2147,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_id_source.disse
   local value = trim_left_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_id_source, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Security Switch Status
+-- ***********************************************************************
+-- Security Switch Status: Switch status
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_status = {}
 
 -- Size: Security Switch Status
@@ -2033,12 +2180,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_status.d
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_status.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_switch_status, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_switch_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Switch Type
+-- ***********************************************************************
+-- Security Switch Type: Switch type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_type = {}
 
 -- Size: Security Switch Type
@@ -2073,12 +2222,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_type.dis
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_type.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_switch_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_switch_type, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Security short name
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2096,12 +2247,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_symbol.dissect 
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Id
+-- ***********************************************************************
+-- Sender Id: Identifies different senders on the same multicast address and port
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sender_id = {}
 
 -- Size: Sender Id
@@ -2122,12 +2275,15 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sender_id.dissect = func
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sender_id.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sender_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.sender_id, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.sender_id, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the packet, maintained per sender per channel and advancing by one
+-- for each message carried
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.seq_num = {}
 
 -- Size: Seq Num
@@ -2148,12 +2304,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.seq_num.dissect = functi
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.seq_num.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.seq_num, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Period
+-- ***********************************************************************
+-- Settl Period: Settlement period
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.settl_period = {}
 
 -- Size: Settl Period
@@ -2181,12 +2339,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.settl_period.dissect = f
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.settl_period.parse(range, bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.settl_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.settl_period, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.settl_period, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Type
+-- ***********************************************************************
+-- Settl Type: Settlement method
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.settl_type = {}
 
 -- Size: Settl Type
@@ -2212,12 +2372,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.settl_type.dissect = fun
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.settl_type.parse(range, bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.settl_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.settl_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.settl_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.side = {}
 
 -- Size: Side
@@ -2245,12 +2407,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.side.dissect = function(
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.side.parse(range, bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.side, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Num
+-- ***********************************************************************
+-- Stock Num: Number of securities
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.stock_num = {}
 
 -- Size: Stock Num
@@ -2271,12 +2435,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.stock_num.dissect = func
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.stock_num.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.stock_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.stock_num, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.stock_num, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Trading Phase Code
+-- ***********************************************************************
+-- Sub Trading Phase Code: Trading phase code of the trading type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_code = {}
 
 -- Size: Sub Trading Phase Code
@@ -2294,12 +2460,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_code.d
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_code, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_code, range, value, display)
 
   return offset + length, value
 end
 
--- Total Value Trade
+-- ***********************************************************************
+-- Total Value Trade: Total trade value
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.total_value_trade = {}
 
 -- Size: Total Value Trade
@@ -2326,12 +2494,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.total_value_trade.dissec
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.total_value_trade.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.total_value_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.total_value_trade, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.total_value_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Trade
+-- ***********************************************************************
+-- Total Volume Trade: Total trade volume
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.total_volume_trade = {}
 
 -- Size: Total Volume Trade
@@ -2358,12 +2528,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.total_volume_trade.disse
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.total_volume_trade.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.total_volume_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.total_volume_trade, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.total_volume_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Money
+-- ***********************************************************************
+-- Trade Money: Trade value in yuan
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_money = {}
 
 -- Size: Trade Money
@@ -2390,12 +2562,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_money.dissect = fu
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_money.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_money.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trade_money, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trade_money, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_price = {}
 
 -- Size: Trade Price
@@ -2422,12 +2596,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_price.dissect = fu
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_price.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trade_price, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Qty
+-- ***********************************************************************
+-- Trade Qty: Trade quantity
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_qty = {}
 
 -- Size: Trade Qty
@@ -2454,12 +2630,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_qty.dissect = func
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_qty.translate(raw)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trade_qty, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trade_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Time
+-- ***********************************************************************
+-- Trade Time: Time of the most recent trade
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_time = {}
 
 -- Size: Trade Time
@@ -2488,7 +2666,7 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_time.dissect = fun
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trade Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2503,12 +2681,17 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trade_time.dissect = fun
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Trading Phase Code
+-- ***********************************************************************
+-- Trading Phase Code: Trading phase code of the product. Only the first two characters are used:
+-- character 0 is the phase, S = start before the open, O = opening call auction, T = continuous
+-- trading, E = closed, H = temporary halt, V = volatility interruption; character 1 is 0 = cannot
+-- trade normally (before the open, suspended all day or after the close) or 1 = can trade normally
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trading_phase_code = {}
 
 -- Size: Trading Phase Code
@@ -2526,12 +2709,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trading_phase_code.disse
   local value = trim_right_spaces(range:string(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.text_encoding))
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trading_phase_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trading_phase_code, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trading_phase_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trading_type = {}
 
 -- Size: Trading Type
@@ -2560,12 +2745,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trading_type.dissect = f
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trading_type.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.trading_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trading_type, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.trading_type, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Order time
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.transact_time = {}
 
 -- Size: Transact Time
@@ -2594,7 +2781,7 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.transact_time.dissect = 
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2609,12 +2796,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.transact_time.dissect = 
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Protocol version number, currently 0x01
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.version = {}
 
 -- Size: Version
@@ -2635,7 +2824,7 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.version.dissect = functi
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.version.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.version, range, value, display)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -2645,7 +2834,9 @@ end
 -- Dissect Bjse BjseSecurities MulticastMarketData BjseBinary 1.1
 -----------------------------------------------------------------------
 
--- Packet Trailer
+-- ***********************************************************************
+-- Packet Trailer: Bjse Mddp Packet Trailer, transmitted without encryption
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_trailer = {}
 
 -- Size: Packet Trailer
@@ -2671,12 +2862,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_trailer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.packet_trailer, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.packet_trailer, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_trailer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_trailer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2685,7 +2876,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_trailer.dissect =
   end
 end
 
--- Securities Lending Trade Tick Message
+-- ***********************************************************************
+-- Securities Lending Trade Tick Message: Trade tick of refinancing securities lending, market data
+-- category 023, published in real time; it has no extension fields and is not yet enabled.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_message = {}
 
 -- Size: Securities Lending Trade Tick Message
@@ -2755,12 +2949,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.securities_lending_trade_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.securities_lending_trade_tick_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2769,7 +2963,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_trade
   end
 end
 
--- Bond Spot Negotiated Trade Tick Message
+-- ***********************************************************************
+-- Bond Spot Negotiated Trade Tick Message: Trade tick of negotiated trading in spot bond trading,
+-- market data category 012, published in real time.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tick_message = {}
 
 -- Size: Bond Spot Negotiated Trade Tick Message
@@ -2847,12 +3044,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_tick_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2861,7 +3058,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_negotiated_tra
   end
 end
 
--- Bond Spot Matching Large Trade Tick Message
+-- ***********************************************************************
+-- Bond Spot Matching Large Trade Tick Message: Trade tick of large lot matching in spot bond
+-- trading, market data category 011, published in real time.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade_tick_message = {}
 
 -- Size: Bond Spot Matching Large Trade Tick Message
@@ -2939,12 +3139,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bond_spot_matching_large_trade_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bond_spot_matching_large_trade_tick_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2953,7 +3153,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large
   end
 end
 
--- Securities Lending Order Tick Message
+-- ***********************************************************************
+-- Securities Lending Order Tick Message: Order tick of refinancing securities lending, market data
+-- category 023, published in real time; not yet enabled.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_order_tick_message = {}
 
 -- Size: Securities Lending Order Tick Message
@@ -3019,12 +3222,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_order_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.securities_lending_order_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.securities_lending_order_tick_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_order_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_order_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3033,7 +3236,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_order
   end
 end
 
--- Agreement Trading Order Tick Message
+-- ***********************************************************************
+-- Agreement Trading Order Tick Message: Order tick of agreement trading on the trading support
+-- platform, market data category 021, published in real time; not yet enabled.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_message = {}
 
 -- Size: Agreement Trading Order Tick Message
@@ -3095,12 +3301,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.agreement_trading_order_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.agreement_trading_order_tick_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3109,7 +3315,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.agreement_trading_order_
   end
 end
 
--- Bond Spot Matching Large Order Tick Message
+-- ***********************************************************************
+-- Bond Spot Matching Large Order Tick Message: Order tick of large lot matching in spot bond
+-- trading, market data category 011, published in real time.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order_tick_message = {}
 
 -- Size: Bond Spot Matching Large Order Tick Message
@@ -3179,12 +3388,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order_tick_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bond_spot_matching_large_order_tick_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bond_spot_matching_large_order_tick_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order_tick_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order_tick_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3193,7 +3402,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large
   end
 end
 
--- Index Md Entries
+-- ***********************************************************************
+-- Index Md Entries: Market data entries giving the index points
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_md_entries = {}
 
 -- Size: Index Md Entries
@@ -3212,8 +3423,8 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_md_entries.fields 
 
   -- Implicit Index Md Entries Index
   if index_md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.index_md_entries_index, index_md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.index_md_entries_index, index_md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: char[2]
@@ -3229,12 +3440,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_md_entries.dissect = function(buffer, offset, packet, parent, index_md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.index_md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.index_md_entries, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_md_entries.fields(buffer, offset, packet, parent, index_md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3243,7 +3454,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_md_entries.dissect
   end
 end
 
--- Index Snapshot Message
+-- ***********************************************************************
+-- Index Snapshot Message: Snapshot of Beijing Stock Exchange indices and volume statistics, market
+-- data category 030, published every 3 seconds; not yet enabled.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_snapshot_message = {}
 
 -- Calculate size of: Index Snapshot Message
@@ -3333,12 +3547,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.index_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.index_snapshot_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3347,7 +3561,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.index_snapshot_message.d
   end
 end
 
--- Orders
+-- ***********************************************************************
+-- Orders: The individual order quantities disclosed at this price level
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.orders = {}
 
 -- Size: Orders
@@ -3365,8 +3581,8 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.orders.fields = function
 
   -- Implicit Orders Index
   if orders_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.orders_index, orders_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.orders_index, orders_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Qty: Qty
@@ -3379,12 +3595,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.orders.dissect = function(buffer, offset, packet, parent, orders_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.orders, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.orders, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.orders.fields(buffer, offset, packet, parent, orders_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.orders.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3393,7 +3609,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.orders.dissect = functio
   end
 end
 
--- Md Entries
+-- ***********************************************************************
+-- Md Entries: Market data entries disclosing the order book, with the orders at each price level
+-- nested inside
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entries = {}
 
 -- Calculate size of: Md Entries
@@ -3430,8 +3649,8 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entries.fields = func
 
   -- Implicit Md Entries Index
   if md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entries_index, md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entries_index, md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: char[2]
@@ -3464,12 +3683,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entries.dissect = function(buffer, offset, packet, parent, md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_entries, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entries.fields(buffer, offset, packet, parent, md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3478,7 +3697,11 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_entries.dissect = fun
   end
 end
 
--- Auction Trading Snapshot Message
+-- ***********************************************************************
+-- Auction Trading Snapshot Message: Snapshot of centralized auction trading of stocks, convertible
+-- bonds and other cash products, market data category 020, published every 3 seconds; not yet
+-- enabled.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_trading_snapshot_message = {}
 
 -- Calculate size of: Auction Trading Snapshot Message
@@ -3569,12 +3792,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_trading_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.auction_trading_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.auction_trading_snapshot_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_trading_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_trading_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3583,7 +3806,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.auction_trading_snapshot
   end
 end
 
--- Sub Trading Phase Codes
+-- ***********************************************************************
+-- Sub Trading Phase Codes: One entry per trading phase subdivision, giving its code and trading
+-- type
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_codes = {}
 
 -- Size: Sub Trading Phase Codes
@@ -3602,8 +3828,8 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.
 
   -- Implicit Sub Trading Phase Codes Index
   if sub_trading_phase_codes_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_codes_index, sub_trading_phase_codes_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_codes_index, sub_trading_phase_codes_index)
+    tree.set_generated(iteration)
   end
 
   -- Sub Trading Phase Code: char[8]
@@ -3619,12 +3845,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.dissect = function(buffer, offset, packet, parent, sub_trading_phase_codes_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_codes, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_codes, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.fields(buffer, offset, packet, parent, sub_trading_phase_codes_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3633,7 +3859,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.
   end
 end
 
--- Bond Spot Trading Snapshot Message
+-- ***********************************************************************
+-- Bond Spot Trading Snapshot Message: Snapshot of spot bond trading, market data category 010,
+-- published every 3 seconds.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_message = {}
 
 -- Calculate size of: Bond Spot Trading Snapshot Message
@@ -3753,12 +3982,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bond_spot_trading_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.bond_spot_trading_snapshot_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3767,7 +3996,13 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_trading_snapsh
   end
 end
 
--- Announcement Message
+-- ***********************************************************************
+-- Announcement Message: Carries an announcement file; an empty NewsID marks the announcement
+-- summary, a text list of NewsNo, NewsID, Headline, RawDataLength, OrigTime and NewsType for every
+-- announcement issued. Under the multicast distribution protocol with announcement landing enabled,
+-- each announcement is sent as a summary that carries no content and has RawDataLength fixed to 0,
+-- its content being stored as a file.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.announcement_message = {}
 
 -- Calculate size of: Announcement Message
@@ -3834,12 +4069,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.announcement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.announcement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.announcement_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.announcement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.announcement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3848,7 +4083,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.announcement_message.dis
   end
 end
 
--- Switch
+-- ***********************************************************************
+-- Switch: One entry per security switch, giving its type and status
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.switch = {}
 
 -- Size: Switch
@@ -3867,8 +4104,8 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.switch.fields = function
 
   -- Implicit Switch Index
   if switch_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.switch_index, switch_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.switch_index, switch_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Switch Type: uInt16
@@ -3884,12 +4121,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.switch.dissect = function(buffer, offset, packet, parent, switch_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.switch, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.switch, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.switch.fields(buffer, offset, packet, parent, switch_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.switch.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3898,7 +4135,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.switch.dissect = functio
   end
 end
 
--- Security Real Time Status Message
+-- ***********************************************************************
+-- Security Real Time Status Message: Real time status of a security, published every 10 minutes;
+-- the switch types are not yet enabled.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_real_time_status_message = {}
 
 -- Calculate size of: Security Real Time Status Message
@@ -3963,12 +4203,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_real_time_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_real_time_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.security_real_time_status_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_real_time_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_real_time_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3977,7 +4217,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.security_real_time_statu
   end
 end
 
--- Business Reject Message
+-- ***********************************************************************
+-- Business Reject Message: Rejects an application message that satisfies the session layer rules
+-- but not the business layer rules, mainly an invalid retransmission request.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_message = {}
 
 -- Size: Business Reject Message
@@ -4019,12 +4262,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.business_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.business_reject_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4033,7 +4276,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_message.
   end
 end
 
--- Md Stream I Ds
+-- ***********************************************************************
+-- Md Stream I Ds: One entry per market data category carried on the channel
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_i_ds = {}
 
 -- Size: Md Stream I Ds
@@ -4053,8 +4298,8 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_i_ds.fields = 
 
   -- Implicit Md Stream I Ds Index
   if md_stream_i_ds_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_stream_i_ds_index, md_stream_i_ds_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_stream_i_ds_index, md_stream_i_ds_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Stream Id: char[3]
@@ -4073,12 +4318,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_i_ds.dissect = function(buffer, offset, packet, parent, md_stream_i_ds_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_stream_i_ds, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.md_stream_i_ds, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_i_ds.fields(buffer, offset, packet, parent, md_stream_i_ds_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_i_ds.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4087,7 +4332,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_i_ds.dissect =
   end
 end
 
--- Snapshot Channel Statistics Message
+-- ***********************************************************************
+-- Snapshot Channel Statistics Message: Sent by each snapshot channel every 15 seconds.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message = {}
 
 -- Calculate size of: Snapshot Channel Statistics Message
@@ -4137,12 +4384,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.snapshot_channel_statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.snapshot_channel_statistics_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4151,7 +4398,11 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.snapshot_channel_statist
   end
 end
 
--- Retransmission Message
+-- ***********************************************************************
+-- Retransmission Message: Sent by the Vendor Supplied System to request tick data or announcements
+-- again; the gateway returns the data and then the same message type to mark the retransmission
+-- complete or report why it failed, so both sides transmit this message type.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.retransmission_message = {}
 
 -- Size: Retransmission Message
@@ -4201,12 +4452,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.retransmission_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.retransmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.retransmission_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.retransmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.retransmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4215,7 +4466,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.retransmission_message.d
   end
 end
 
--- Channel Heartbeat Message
+-- ***********************************************************************
+-- Channel Heartbeat Message: Sent on a market data channel every 3 seconds, carrying the sequence
+-- number of the last tick message on the channel.
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel_heartbeat_message = {}
 
 -- Size: Channel Heartbeat Message
@@ -4253,12 +4507,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel_heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.channel_heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.channel_heartbeat_message, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel_heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel_heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4267,7 +4521,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.channel_heartbeat_messag
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.payload = {}
 
 -- Dispatch: Payload
@@ -4299,7 +4555,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.payload.dissect = functi
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Bjse Binary message header, defining the type and body length of a message
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_header = {}
 
 -- Size: Message Header
@@ -4329,12 +4587,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_header, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4343,7 +4601,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_header.dissect =
   end
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Bjse Binary application messages carried by this packet; messages are never transmitted
+-- across packets
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.messages = {}
 
 -- Calculate size of: Messages
@@ -4369,14 +4630,14 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.messages.fields = functi
 
   -- Implicit Messages Index
   if messages_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.messages_index, messages_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.messages_index, messages_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Messages Sequence Number
   if messages_index ~= nil and show.sequences and bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_sequence ~= nil then
-    local sequence = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.messages_sequence_number, UInt64.new(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_sequence + messages_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.messages_sequence_number, UInt64.new(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_sequence + messages_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -4395,12 +4656,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.messages.dissect = function(buffer, offset, packet, parent, messages_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.messages, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.messages, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.messages.fields(buffer, offset, packet, parent, messages_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.messages.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4409,7 +4670,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.messages.dissect = funct
   end
 end
 
--- Message Lengths
+-- ***********************************************************************
+-- Message Lengths: Table giving the length of each application message in the packet, letting a
+-- receiver split messages without parsing them
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_lengths = {}
 
 -- Size: Message Lengths
@@ -4427,8 +4691,8 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_lengths.fields =
 
   -- Implicit Message Lengths Index
   if message_lengths_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_lengths_index, message_lengths_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_lengths_index, message_lengths_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Length: uInt32
@@ -4441,12 +4705,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_lengths.dissect = function(buffer, offset, packet, parent, message_lengths_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_lengths, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_lengths, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_lengths.fields(buffer, offset, packet, parent, message_lengths_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_lengths.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4455,7 +4719,11 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_lengths.dissect 
   end
 end
 
--- Message Block
+-- ***********************************************************************
+-- Message Block: Bjse Mddp message block, an optional table of message lengths followed by the
+-- application messages; this is the packet body proper, named apart from the Packet Body branch
+-- that selects it
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_block = {}
 
 -- Size of Message Block: not written, it needs Flag, Msg Count passed down from Packet
@@ -4494,12 +4762,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_block.dissect = function(buffer, offset, packet, parent, flag, msg_count)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.message_block, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_block.fields(buffer, offset, packet, parent, flag, msg_count)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4508,7 +4776,11 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_block.dissect = 
   end
 end
 
--- Data Flow Heartbeat
+-- ***********************************************************************
+-- Data Flow Heartbeat: Sent periodically on a data flow whose Resend By Seq Num flag is set, to
+-- inform the receiver of the sequence number of the last data message sent on the flow; the Seq Num
+-- is 0 when no application message has been sent. It has no packet body
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.data_flow_heartbeat = {}
 
 -- Display: Data Flow Heartbeat
@@ -4525,7 +4797,10 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.data_flow_heartbeat.diss
   return offset
 end
 
--- Data Flow End
+-- ***********************************************************************
+-- Data Flow End: A special data flow heartbeat packet informing the receiver that all service data
+-- on the current data flow has been sent, marked by a Msg Count of 0xFFFF on a non zero Channel
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.data_flow_end = {}
 
 -- Display: Data Flow End
@@ -4542,7 +4817,12 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.data_flow_end.dissect = 
   return offset
 end
 
--- Multicast Heartbeat
+-- ***********************************************************************
+-- Multicast Heartbeat: Sent every 5 seconds on a multicast flow carrying no application data so a
+-- receiver can detect the status of the multicast channel; it has no packet body and can be
+-- discarded on receipt. Failure to receive any data within 3 heartbeat periods indicates the
+-- multicast source is faulty
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.multicast_heartbeat = {}
 
 -- Display: Multicast Heartbeat
@@ -4559,7 +4839,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.multicast_heartbeat.diss
   return offset
 end
 
--- Packet Body
+-- ***********************************************************************
+-- Packet Body: Branch
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_body = {}
 
 -- Dissect: Packet Body
@@ -4581,7 +4863,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_body.dissect = fu
   return bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_block.dissect(buffer, offset, packet, parent, flag, msg_count)
 end
 
--- Flag
+-- ***********************************************************************
+-- Flag: Flag bits identifying packet attributes, most significant bit first
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.flag = {}
 
 -- Size: Flag
@@ -4614,25 +4898,25 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.flag.bits = function(range, value, packet, parent)
 
   -- Poss Dup Flag: 1 Bit Enum with 2 values
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.poss_dup_flag, range, value)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.poss_dup_flag, range, value)
 
   -- Packet Type: 2 Bit Enum with 2 values
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.packet_type, range, value)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.packet_type, range, value)
 
   -- Resend By Seq Num: 1 Bit Enum with 2 values
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.resend_by_seq_num, range, value)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.resend_by_seq_num, range, value)
 
   -- Compress: 2 Bit Enum with 4 values
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.compress, range, value)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.compress, range, value)
 
   -- Encryption: 2 Bit Enum with 4 values
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.encryption, range, value)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.encryption, range, value)
 
   -- Msg Header: 1 Bit Enum with 2 values
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.msg_header, range, value)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.msg_header, range, value)
 
   -- Reserved 06: 7 Bit
-  parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.reserved_06, range, value)
+  tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.reserved_06, range, value)
 end
 
 -- Dissect: Flag
@@ -4641,7 +4925,7 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.flag.dissect = function(
   local range = buffer(offset, size)
   local value = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.flag.parse(range)
   local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.flag.display(range, value, packet, parent)
-  local element = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.flag, range, display)
+  local element = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.flag, range, display)
 
   if show.structs then
     bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.flag.bits(range, value, packet, element)
@@ -4650,7 +4934,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.flag.dissect = function(
   return offset + size, value
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Bjse Mddp Packet Header, transmitted without encryption
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_header = {}
 
 -- Calculate size of: Packet Header
@@ -4783,12 +5069,12 @@ end
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.packet_header, buffer(offset, 0))
     local index = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4797,7 +5083,9 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.dissect = 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Bjse Mddp Multicast Packet
+
 bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -4845,7 +5133,7 @@ function omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.dissector(b
   packet.cols.protocol = omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1, buffer(), omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1, buffer(), omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.description, "("..buffer:len().." Bytes)")
   return bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

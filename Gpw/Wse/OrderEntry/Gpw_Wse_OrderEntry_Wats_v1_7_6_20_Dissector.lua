@@ -243,10 +243,27 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Gpw Wse OrderEntry Wats 1.7.6.20 Fields
 -----------------------------------------------------------------------
 
--- Account
+-- ***********************************************************************
+-- Account: Account number. Optional: Required for AccountType different than Missing, otherwise
+-- filled with 0x0
+
 gpw_wse_orderentry_wats_v1_7_6_20.account = {}
 
 -- Size: Account
@@ -272,12 +289,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.account.dissect = function(buffer, offset, pac
     display = "Account: No Value"
   end
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.account, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Account Type
+-- ***********************************************************************
+-- Account Type: Type of account associated with the order
+
 gpw_wse_orderentry_wats_v1_7_6_20.account_type = {}
 
 -- Size: Account Type
@@ -304,12 +323,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.account_type.dissect = function(buffer, offset
   local value = gpw_wse_orderentry_wats_v1_7_6_20.account_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.account_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.account_type, range, value, display)
 
   return offset + length, value
 end
 
--- Action
+-- ***********************************************************************
+-- Action: The action for the Market Maker command request
+
 gpw_wse_orderentry_wats_v1_7_6_20.action = {}
 
 -- Size: Action
@@ -336,12 +357,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.action.dissect = function(buffer, offset, pack
   local value = gpw_wse_orderentry_wats_v1_7_6_20.action.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.action, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Algorithmic Trade Indicator
+-- ***********************************************************************
+-- Algorithmic Trade Indicator: Indicates algorithmic trader
+
 gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator = {}
 
 -- Size: Algorithmic Trade Indicator
@@ -368,12 +391,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.dissect = function
   local value = gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.algorithmic_trade_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.algorithmic_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Orders
+-- ***********************************************************************
+-- Bid Orders: Number of bid orders
+
 gpw_wse_orderentry_wats_v1_7_6_20.bid_orders = {}
 
 -- Size: Bid Orders
@@ -394,12 +419,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.dissect = function(buffer, offset, 
   local value = gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid_orders, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: Capacity of the party making the order (either principal or agency)
+
 gpw_wse_orderentry_wats_v1_7_6_20.capacity = {}
 
 -- Size: Capacity
@@ -426,12 +453,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.capacity.dissect = function(buffer, offset, pa
   local value = gpw_wse_orderentry_wats_v1_7_6_20.capacity.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.capacity, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Member Clearing Identifier
+-- ***********************************************************************
+-- Clearing Member Clearing Identifier: Clearing member's clearing identifier
+
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier = {}
 
 -- Size: Clearing Member Clearing Identifier
@@ -458,12 +487,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.dissect = 
   local value = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.clearing_member_clearing_identifier, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.clearing_member_clearing_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Member Code
+-- ***********************************************************************
+-- Clearing Member Code: Clearing member code. Optional: Never required, if unused filled with 0x0
+
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code = {}
 
 -- Size: Clearing Member Code
@@ -484,12 +515,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.dissect = function(buffer
   local value = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.clearing_member_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.clearing_member_code, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id
+-- ***********************************************************************
+-- Client Order Id: Arbitrary user provided value associated with the order. Optional: Never
+-- required, if unused filled with 0x0
+
 gpw_wse_orderentry_wats_v1_7_6_20.client_order_id = {}
 
 -- Size: Client Order Id
@@ -510,12 +544,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.dissect = function(buffer, off
   local value = gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Command Result
+-- ***********************************************************************
+-- Command Result: Confirmation of achieving the intended action. If the action (e.g., Buy Only
+-- state) has already been achieved before the command, the result will be positive
+
 gpw_wse_orderentry_wats_v1_7_6_20.command_result = {}
 
 -- Size: Command Result
@@ -541,12 +578,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.command_result.dissect = function(buffer, offs
   local value = gpw_wse_orderentry_wats_v1_7_6_20.command_result.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.command_result.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.command_result, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.command_result, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Connection Close Reason
+
 gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason = {}
 
 -- Size: Connection Close Reason
@@ -578,12 +617,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.dissect = function(buf
   local value = gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_close_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_close_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Connection Id
+-- ***********************************************************************
+-- Connection Id: ID of the connection
+
 gpw_wse_orderentry_wats_v1_7_6_20.connection_id = {}
 
 -- Size: Connection Id
@@ -604,12 +645,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.connection_id.dissect = function(buffer, offse
   local value = gpw_wse_orderentry_wats_v1_7_6_20.connection_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.connection_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: How many quotes this message contains
+
 gpw_wse_orderentry_wats_v1_7_6_20.count = {}
 
 -- Size: Count
@@ -630,12 +673,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.count.dissect = function(buffer, offset, packe
   local value = gpw_wse_orderentry_wats_v1_7_6_20.count.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.count, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty Code
+-- ***********************************************************************
+-- Counterparty Code: Participant code of the counterparty
+
 gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code = {}
 
 -- Size: Counterparty Code
@@ -656,12 +701,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.dissect = function(buffer, o
   local value = gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.counterparty_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.counterparty_code, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency (e.g. USD)
+
 gpw_wse_orderentry_wats_v1_7_6_20.currency = {}
 
 -- Size: Currency
@@ -865,12 +912,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.currency.dissect = function(buffer, offset, pa
   local value = gpw_wse_orderentry_wats_v1_7_6_20.currency.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Date
+-- ***********************************************************************
+-- Date: Date of the business session when provided and 0 for StartOfTechnicalSession and
+-- EndOfTechnicalSession events
+
 gpw_wse_orderentry_wats_v1_7_6_20.date = {}
 
 -- Size: Date
@@ -894,12 +944,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.date.dissect = function(buffer, offset, packet
   local value = gpw_wse_orderentry_wats_v1_7_6_20.date.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.date, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.date, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: Used only for iceberg order. The quantity to be displayed. Optional: Required for
+-- OrderType::Iceberg, otherwise 0
+
 gpw_wse_orderentry_wats_v1_7_6_20.display_qty = {}
 
 -- Size: Display Qty
@@ -920,12 +973,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.display_qty.dissect = function(buffer, offset,
   local value = gpw_wse_orderentry_wats_v1_7_6_20.display_qty.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.display_qty, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Event Type
+-- ***********************************************************************
+-- Event Type: Test event type
+
 gpw_wse_orderentry_wats_v1_7_6_20.event_type = {}
 
 -- Size: Event Type
@@ -952,12 +1007,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.event_type.dissect = function(buffer, offset, 
   local value = gpw_wse_orderentry_wats_v1_7_6_20.event_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.event_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.event_type, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: Type of execution being reported. Uses subset of ExecType for trade capture reports
+
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type = {}
 
 -- Size: Exec Type
@@ -987,12 +1044,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_type.dissect = function(buffer, offset, p
   local value = gpw_wse_orderentry_wats_v1_7_6_20.exec_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.exec_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type Reason
+-- ***********************************************************************
+-- Exec Type Reason: Describes why an order was executed and the events related to its lifecycle
+
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason = {}
 
 -- Size: Exec Type Reason
@@ -1037,12 +1096,16 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.dissect = function(buffer, of
   local value = gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.exec_type_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.exec_type_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Expire
+-- ***********************************************************************
+-- Expire: Expiration time indicating the validity of the order - relevant only when TimeInForce is
+-- set to GTD (Good Till Date) or GTT (Good Till Time). Optional: Required for TimeInForce::GTD or
+-- TimeInForce::GTT, otherwise 0
+
 gpw_wse_orderentry_wats_v1_7_6_20.expire = {}
 
 -- Size: Expire
@@ -1063,12 +1126,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.expire.dissect = function(buffer, offset, pack
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Fee Structure Id
+-- ***********************************************************************
+-- Fee Structure Id: Optional identifier of a fee scheme for billing purposes. Optional: Never
+-- required, if unused 0
+
 gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id = {}
 
 -- Size: Fee Structure Id
@@ -1089,12 +1155,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.dissect = function(buffer, of
   local value = gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.fee_structure_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.fee_structure_id, range, value, display)
 
   return offset + length, value
 end
 
--- Filled
+-- ***********************************************************************
+-- Filled: Indicates the quantity of the order which has already been filled
+
 gpw_wse_orderentry_wats_v1_7_6_20.filled = {}
 
 -- Size: Filled
@@ -1115,12 +1183,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.filled.dissect = function(buffer, offset, pack
   local value = gpw_wse_orderentry_wats_v1_7_6_20.filled.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.filled.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.filled, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.filled, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: ID of the instrument being traded
+
 gpw_wse_orderentry_wats_v1_7_6_20.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1141,12 +1211,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.dissect = function(buffer, offse
   local value = gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Interested Party
+-- ***********************************************************************
+-- Interested Party: 3rd party interested in this order or trade. Optional: Never required, if
+-- unused filled with 0x0
+
 gpw_wse_orderentry_wats_v1_7_6_20.interested_party = {}
 
 -- Size: Interested Party
@@ -1167,12 +1240,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.interested_party.dissect = function(buffer, of
   local value = gpw_wse_orderentry_wats_v1_7_6_20.interested_party.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.interested_party.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.interested_party, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.interested_party, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Price of this (last) fill
+
 gpw_wse_orderentry_wats_v1_7_6_20.last_px = {}
 
 -- Size: Last Px
@@ -1199,12 +1274,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_px.dissect = function(buffer, offset, pac
   local value = gpw_wse_orderentry_wats_v1_7_6_20.last_px.translate(raw)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_px, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Quantity (e.g. shares) bought/sold on this (last) fill
+
 gpw_wse_orderentry_wats_v1_7_6_20.last_qty = {}
 
 -- Size: Last Qty
@@ -1225,12 +1302,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_qty.dissect = function(buffer, offset, pa
   local value = gpw_wse_orderentry_wats_v1_7_6_20.last_qty.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_qty, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Last Replay Seq Num
+-- ***********************************************************************
+-- Last Replay Seq Num: Last replay sequence number
+
 gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num = {}
 
 -- Size: Last Replay Seq Num
@@ -1251,12 +1330,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.dissect = function(buffer,
   local value = gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_replay_seq_num, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_replay_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sent Seq Num
+-- ***********************************************************************
+-- Last Sent Seq Num: Last sent sequence number
+
 gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num = {}
 
 -- Size: Last Sent Seq Num
@@ -1277,12 +1358,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.dissect = function(buffer, o
   local value = gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_sent_seq_num, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_sent_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: How much of the given security is left on the market after the trade is concluded
+
 gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1303,12 +1386,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.dissect = function(buffer, offset, 
   local value = gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquidity Indicator
+
 gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -1336,12 +1421,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.dissect = function(buffer,
   local value = gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Login Result
+-- ***********************************************************************
+-- Login Result: Login response status code
+
 gpw_wse_orderentry_wats_v1_7_6_20.login_result = {}
 
 -- Size: Login Result
@@ -1374,12 +1461,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.login_result.dissect = function(buffer, offset
   local value = gpw_wse_orderentry_wats_v1_7_6_20.login_result.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.login_result.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.login_result, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.login_result, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Market structure's Market Identifier Code (MIC) as specified in ISO 10383
+
 gpw_wse_orderentry_wats_v1_7_6_20.market_id = {}
 
 -- Size: Market Id
@@ -1400,12 +1489,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_id.dissect = function(buffer, offset, p
   local value = gpw_wse_orderentry_wats_v1_7_6_20.market_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Id
+-- ***********************************************************************
+-- Market Segment Id: Identifies the market segment for request type CancelOrdersForMarketSegment.
+-- Optional: Required for MassCancelRequestType::CancelOrdersForMarketSegment, otherwise 0
+
 gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -1426,12 +1518,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.dissect = function(buffer, o
   local value = gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Rejection Reason
+-- ***********************************************************************
+-- Mass Cancel Rejection Reason: Reason for rejecting the given mass order cancel request
+
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason = {}
 
 -- Size: Mass Cancel Rejection Reason
@@ -1465,12 +1559,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.dissect = functio
   local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_cancel_rejection_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_cancel_rejection_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mass Cancel Request Type
+
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type = {}
 
 -- Size: Mass Cancel Request Type
@@ -1497,12 +1593,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.dissect = function(bu
   local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_cancel_request_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_cancel_request_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Quote Rejection Reason
+-- ***********************************************************************
+-- Mass Quote Rejection Reason: Reason for rejecting the given mass quote order
+
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason = {}
 
 -- Size: Mass Quote Rejection Reason
@@ -1551,12 +1649,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.dissect = function
   local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_rejection_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_rejection_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Quote Status
+-- ***********************************************************************
+-- Mass Quote Status: Status of the given mass quote order
+
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status = {}
 
 -- Size: Mass Quote Status
@@ -1582,12 +1682,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.dissect = function(buffer, o
   local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_status, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_status, range, value, display)
 
   return offset + length, value
 end
 
--- Memo
+-- ***********************************************************************
+-- Memo: Free text. Optional: Never required, if unused filled with 0x0
+
 gpw_wse_orderentry_wats_v1_7_6_20.memo = {}
 
 -- Size: Memo
@@ -1608,12 +1710,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.memo.dissect = function(buffer, offset, packet
   local value = gpw_wse_orderentry_wats_v1_7_6_20.memo.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.memo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.memo, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.memo, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total length of the message, which the message index of section 7 shows includes
+-- the 24 byte header: Heartbeat and Logout carry no body and state length 24
+
 gpw_wse_orderentry_wats_v1_7_6_20.message_length = {}
 
 -- Size: Message Length
@@ -1634,12 +1739,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.message_length.dissect = function(buffer, offs
   local value = gpw_wse_orderentry_wats_v1_7_6_20.message_length.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message_length, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Type of the message, for example Login
+
 gpw_wse_orderentry_wats_v1_7_6_20.message_type = {}
 
 -- Size: Message Type
@@ -1693,12 +1800,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.message_type.dissect = function(buffer, offset
   local value = gpw_wse_orderentry_wats_v1_7_6_20.message_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Expected Seq Num
+-- ***********************************************************************
+-- Next Expected Seq Num: Next expected message sequence number value to be received
+
 gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num = {}
 
 -- Size: Next Expected Seq Num
@@ -1719,12 +1828,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.dissect = function(buffe
   local value = gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.next_expected_seq_num, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.next_expected_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Orders
+-- ***********************************************************************
+-- Offer Orders: Number of offer orders
+
 gpw_wse_orderentry_wats_v1_7_6_20.offer_orders = {}
 
 -- Size: Offer Orders
@@ -1745,12 +1856,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.dissect = function(buffer, offset
   local value = gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.offer_orders, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.offer_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Order Capacity
+-- ***********************************************************************
+-- Order Capacity: Designates the capacity of the firm placing the order
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_capacity = {}
 
 -- Size: Order Capacity
@@ -1777,12 +1890,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.dissect = function(buffer, offs
   local value = gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Rejection Reason
+-- ***********************************************************************
+-- Order Rejection Reason: Reason for rejecting the given order
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason = {}
 
 -- Size: Order Rejection Reason
@@ -1910,12 +2025,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.dissect = function(buff
   local value = gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_rejection_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_rejection_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Order Status
+-- ***********************************************************************
+-- Order Status: Status of the given order
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_status = {}
 
 -- Size: Order Status
@@ -1945,12 +2062,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_status.dissect = function(buffer, offset
   local value = gpw_wse_orderentry_wats_v1_7_6_20.order_status.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_status, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_status, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Indicates the order type
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_type = {}
 
 -- Size: Order Type
@@ -1980,12 +2099,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_type.dissect = function(buffer, offset, 
   local value = gpw_wse_orderentry_wats_v1_7_6_20.order_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Indicates the price of the order
+
 gpw_wse_orderentry_wats_v1_7_6_20.price = {}
 
 -- Size: Price
@@ -2012,12 +2133,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.price.dissect = function(buffer, offset, packe
   local value = gpw_wse_orderentry_wats_v1_7_6_20.price.translate(raw)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.price, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Flag
+-- ***********************************************************************
+-- Priority Flag: Indicates whether the priority flag is lost or retained after modification
+
 gpw_wse_orderentry_wats_v1_7_6_20.priority_flag = {}
 
 -- Size: Priority Flag
@@ -2043,12 +2166,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.dissect = function(buffer, offse
   local value = gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.priority_flag, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.priority_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Public Order Id
+-- ***********************************************************************
+-- Public Order Id: Unique for single trading day order identifier assigned by the trading system
+-- and shared publicly in market data (public information)
+
 gpw_wse_orderentry_wats_v1_7_6_20.public_order_id = {}
 
 -- Size: Public Order Id
@@ -2069,12 +2195,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.dissect = function(buffer, off
   local value = gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.public_order_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.public_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Qualifier
+-- ***********************************************************************
+-- Qualifier: Qualifier of MiFID participant
+
 gpw_wse_orderentry_wats_v1_7_6_20.qualifier = {}
 
 -- Size: Qualifier
@@ -2102,12 +2230,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.qualifier.dissect = function(buffer, offset, p
   local value = gpw_wse_orderentry_wats_v1_7_6_20.qualifier.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.qualifier, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.qualifier, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Indicates the quantity of the instrument included in the order
+
 gpw_wse_orderentry_wats_v1_7_6_20.quantity = {}
 
 -- Size: Quantity
@@ -2128,12 +2258,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.quantity.dissect = function(buffer, offset, pa
   local value = gpw_wse_orderentry_wats_v1_7_6_20.quantity.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quantity, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Id
+-- ***********************************************************************
+-- Quote Id: Arbitrary user provided value associated with the mass quote. Optional: Never required,
+-- if unused filled with 0x0
+
 gpw_wse_orderentry_wats_v1_7_6_20.quote_id = {}
 
 -- Size: Quote Id
@@ -2154,12 +2287,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.quote_id.dissect = function(buffer, offset, pa
   local value = gpw_wse_orderentry_wats_v1_7_6_20.quote_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quote_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Id
+-- ***********************************************************************
+-- Ref Id: A reference id to the Market Maker command request message
+
 gpw_wse_orderentry_wats_v1_7_6_20.ref_id = {}
 
 -- Size: Ref Id
@@ -2180,12 +2315,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.ref_id.dissect = function(buffer, offset, pack
   local value = gpw_wse_orderentry_wats_v1_7_6_20.ref_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ref_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Seq Num
+-- ***********************************************************************
+-- Ref Seq Num: Sequence number of the rejected message
+
 gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num = {}
 
 -- Size: Ref Seq Num
@@ -2206,12 +2343,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.dissect = function(buffer, offset,
   local value = gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ref_seq_num, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ref_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reject Reason
+
 gpw_wse_orderentry_wats_v1_7_6_20.reject_reason = {}
 
 -- Size: Reject Reason
@@ -2247,12 +2386,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.dissect = function(buffer, offse
   local value = gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Rejection Code
+-- ***********************************************************************
+-- Rejection Code: Reason for rejecting the Market Maker command
+
 gpw_wse_orderentry_wats_v1_7_6_20.rejection_code = {}
 
 -- Size: Rejection Code
@@ -2291,12 +2432,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.dissect = function(buffer, offs
   local value = gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.rejection_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.rejection_code, range, value, display)
 
   return offset + length, value
 end
 
--- Request For Execution Reason
+-- ***********************************************************************
+-- Request For Execution Reason: The reason for this RFE
+
 gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason = {}
 
 -- Size: Request For Execution Reason
@@ -2322,12 +2465,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.dissect = functio
   local value = gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.request_for_execution_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.request_for_execution_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Scenario Name
+-- ***********************************************************************
+-- Scenario Name: Test scenario name
+
 gpw_wse_orderentry_wats_v1_7_6_20.scenario_name = {}
 
 -- Size: Scenario Name
@@ -2348,12 +2493,16 @@ gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.dissect = function(buffer, offse
   local value = gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.scenario_name, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.scenario_name, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the message added by the sender. Section 6.2.1 reserves zero
+-- for the session messages, Login, LoginResponse, Logout, LogoutResponse, ConnectionClose and
+-- Heartbeat, and numbers the business messages from one
+
 gpw_wse_orderentry_wats_v1_7_6_20.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2374,12 +2523,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.dissect = function(buffer, off
   local value = gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: ID of the session
+
 gpw_wse_orderentry_wats_v1_7_6_20.session_id = {}
 
 -- Size: Session Id
@@ -2400,12 +2551,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.session_id.dissect = function(buffer, offset, 
   local value = gpw_wse_orderentry_wats_v1_7_6_20.session_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Date
+-- ***********************************************************************
+-- Settlement Date: Settlement date of the trade is equal to current date plus actual settlement
+-- offset calendar days
+
 gpw_wse_orderentry_wats_v1_7_6_20.settlement_date = {}
 
 -- Size: Settlement Date
@@ -2429,12 +2583,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.dissect = function(buffer, off
   local value = gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.settlement_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- Short Code
+-- ***********************************************************************
+-- Short Code: Short code of MiFID participant
+
 gpw_wse_orderentry_wats_v1_7_6_20.short_code = {}
 
 -- Size: Short Code
@@ -2455,12 +2611,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.short_code.dissect = function(buffer, offset, 
   local value = gpw_wse_orderentry_wats_v1_7_6_20.short_code.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.short_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.short_code, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Indicates the order's side (buy or sell)
+
 gpw_wse_orderentry_wats_v1_7_6_20.side = {}
 
 -- Size: Side
@@ -2486,12 +2644,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.side.dissect = function(buffer, offset, packet
   local value = gpw_wse_orderentry_wats_v1_7_6_20.side.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.side, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Timestamp
+-- ***********************************************************************
+-- Source Timestamp: Time of the business event that triggered or generated the message, in
+-- nanoseconds since the Unix epoch
+
 gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp = {}
 
 -- Size: Source Timestamp
@@ -2512,12 +2673,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Stp Id
+-- ***********************************************************************
+-- Stp Id: ID assigned by the client used in the Self Trade Prevention mechanism. Optional: Never
+-- required, can be 0 to disable stp
+
 gpw_wse_orderentry_wats_v1_7_6_20.stp_id = {}
 
 -- Size: Stp Id
@@ -2538,12 +2702,16 @@ gpw_wse_orderentry_wats_v1_7_6_20.stp_id.dissect = function(buffer, offset, pack
   local value = gpw_wse_orderentry_wats_v1_7_6_20.stp_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.stp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.stp_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.stp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Target Party Id
+-- ***********************************************************************
+-- Target Party Id: Used to identify the party targeted for the action specified in the message.
+-- Optional: Required for
+-- TargetPartyRole::SenderLocation/ClientID/ExecutingTrader/InvestmentDecisionMaker, otherwise 0
+
 gpw_wse_orderentry_wats_v1_7_6_20.target_party_id = {}
 
 -- Size: Target Party Id
@@ -2564,12 +2732,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.dissect = function(buffer, off
   local value = gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.target_party_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.target_party_id, range, value, display)
 
   return offset + length, value
 end
 
--- Target Party Role
+-- ***********************************************************************
+-- Target Party Role: Target party role filter selection field
+
 gpw_wse_orderentry_wats_v1_7_6_20.target_party_role = {}
 
 -- Size: Target Party Role
@@ -2600,12 +2770,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.dissect = function(buffer, o
   local value = gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.target_party_role, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.target_party_role, range, value, display)
 
   return offset + length, value
 end
 
--- Target Timestamp
+-- ***********************************************************************
+-- Target Timestamp: Test timestamp (e.g. the send time of a message)
+
 gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp = {}
 
 -- Size: Target Timestamp
@@ -2626,12 +2798,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Tcr Rejection Reason
+-- ***********************************************************************
+-- Tcr Rejection Reason: Reason for rejecting the given TCR
+
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason = {}
 
 -- Size: Tcr Rejection Reason
@@ -2711,12 +2885,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.dissect = function(buffer
   local value = gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_rejection_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_rejection_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Tcr Status
+-- ***********************************************************************
+-- Tcr Status: Status of the given order
+
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_status = {}
 
 -- Size: Tcr Status
@@ -2744,12 +2920,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.dissect = function(buffer, offset, 
   local value = gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_status, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_status, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: Indicates the order's time in force (e.g. GTC)
+
 gpw_wse_orderentry_wats_v1_7_6_20.time_in_force = {}
 
 -- Size: Time In Force
@@ -2781,12 +2959,16 @@ gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.dissect = function(buffer, offse
   local value = gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Sending time, in nanoseconds since the Unix epoch. Section 4.12 states the type and
+-- the unit, a 64 bit unsigned integer given within nanosecond accuracy, and section 4.6.3.4 the
+-- zone, an expiry time being a UTC timestamp
+
 gpw_wse_orderentry_wats_v1_7_6_20.timestamp = {}
 
 -- Size: Timestamp
@@ -2807,12 +2989,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.timestamp.dissect = function(buffer, offset, p
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: The security data required for authentication, which is a token received by the exchange
+-- member during the registration process
+
 gpw_wse_orderentry_wats_v1_7_6_20.token = {}
 
 -- Size: Token
@@ -2833,12 +3018,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.token.dissect = function(buffer, offset, packe
   local value = gpw_wse_orderentry_wats_v1_7_6_20.token.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.token, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Total Affected Orders
+-- ***********************************************************************
+-- Total Affected Orders: Total number of orders affected by the mass cancel request
+
 gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders = {}
 
 -- Size: Total Affected Orders
@@ -2859,12 +3046,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.dissect = function(buffe
   local value = gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.total_affected_orders, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.total_affected_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Total Bid Size
+-- ***********************************************************************
+-- Total Bid Size: Specifies the total bid size
+
 gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size = {}
 
 -- Size: Total Bid Size
@@ -2885,12 +3074,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.dissect = function(buffer, offs
   local value = gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.total_bid_size, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.total_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Total Offer Size
+-- ***********************************************************************
+-- Total Offer Size: Specifies the total offer size
+
 gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size = {}
 
 -- Size: Total Offer Size
@@ -2911,12 +3102,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.dissect = function(buffer, of
   local value = gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.total_offer_size, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.total_offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: ID of the trade
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_id = {}
 
 -- Size: Trade Id
@@ -2937,12 +3130,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_id.dissect = function(buffer, offset, pa
   local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Id
+-- ***********************************************************************
+-- Trade Report Id: Unique identifier of the trade capture report
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id = {}
 
 -- Size: Trade Report Id
@@ -2963,12 +3158,15 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.dissect = function(buffer, off
   local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Ref Id
+-- ***********************************************************************
+-- Trade Report Ref Id: Reference identifier used with Cancel and Replace transaction types. The
+-- TradeReportID that is being referenced for trade correction or cancelation
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id = {}
 
 -- Size: Trade Report Ref Id
@@ -2989,12 +3187,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.dissect = function(buffer,
   local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_ref_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Trans Type
+-- ***********************************************************************
+-- Trade Report Trans Type: Identifies Trade Report message transaction type
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type = {}
 
 -- Size: Trade Report Trans Type
@@ -3021,12 +3221,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.dissect = function(buf
   local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_trans_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_trans_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Type
+-- ***********************************************************************
+-- Trade Report Type: Type of Trade Report
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type = {}
 
 -- Size: Trade Report Type
@@ -3056,12 +3258,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.dissect = function(buffer, o
   local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Type of trade
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_type = {}
 
 -- Size: Trade Type
@@ -3087,12 +3291,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_type.dissect = function(buffer, offset, 
   local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Event
+-- ***********************************************************************
+-- Trading Session Event: Identifies an event related to the trading status of a trading session
+
 gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event = {}
 
 -- Size: Trading Session Event
@@ -3120,12 +3326,16 @@ gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.dissect = function(buffe
   local value = gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trading_session_event, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trading_session_event, range, value, display)
 
   return offset + length, value
 end
 
--- Trigger Price
+-- ***********************************************************************
+-- Trigger Price: Indicates the trigger price (Last Trade Price - LTP) after which the order should
+-- be added to the order book. Optional: Required for OrderType::StopLimit and OrderType::StopLoss,
+-- otherwise 0
+
 gpw_wse_orderentry_wats_v1_7_6_20.trigger_price = {}
 
 -- Size: Trigger Price
@@ -3152,12 +3362,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.dissect = function(buffer, offse
   local value = gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.translate(raw)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trigger_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trigger_price, range, value, display)
 
   return offset + length, value
 end
 
--- Update Type
+-- ***********************************************************************
+-- Update Type: Indicates a type of the BidOfferUpdate message
+
 gpw_wse_orderentry_wats_v1_7_6_20.update_type = {}
 
 -- Size: Update Type
@@ -3183,12 +3395,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.update_type.dissect = function(buffer, offset,
   local value = gpw_wse_orderentry_wats_v1_7_6_20.update_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.update_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.update_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.update_type, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Indicates the version of the protocol in which the message is defined
+
 gpw_wse_orderentry_wats_v1_7_6_20.version = {}
 
 -- Size: Version
@@ -3209,7 +3423,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.version.dissect = function(buffer, offset, pac
   local value = gpw_wse_orderentry_wats_v1_7_6_20.version.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.version, range, value, display)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -3219,7 +3433,9 @@ end
 -- Dissect Gpw Wse OrderEntry Wats 1.7.6.20
 -----------------------------------------------------------------------
 
--- Trade Bust
+-- ***********************************************************************
+-- Trade Bust: Message used to inform about cancellation of previously accepted Trade
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_bust = {}
 
 -- Size: Trade Bust
@@ -3245,12 +3461,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_bust.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_bust, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_bust, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.trade_bust.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_bust.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3259,7 +3475,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_bust.dissect = function(buffer, offset, 
   end
 end
 
--- Secondary Trade Report Id
+-- ***********************************************************************
+-- Secondary Trade Report Id: Unique for each trading day order identifier based on the sequence
+-- number of order message, bulk sequence number, session ID and connection ID
+
 gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id = {}
 
 -- Size: Secondary Trade Report Id
@@ -3288,16 +3507,16 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.bits = function(range, value, packet, parent)
 
   -- Seq Num: 28 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
 
   -- Bulk Seq Num: 8 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
 
   -- Session Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
 
   -- Connection Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
 end
 
 -- Dissect: Secondary Trade Report Id
@@ -3306,7 +3525,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.dissect = function(b
   local range = buffer(offset, size)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.display(range, value, packet, parent)
-  local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.secondary_trade_report_id, range, display)
+  local element = tree.add_le(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.secondary_trade_report_id, range, display)
 
   if show.structs then
     gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.bits(range, value, packet, element)
@@ -3315,7 +3534,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.dissect = function(b
   return offset + size, value
 end
 
--- Trade Capture Report Response
+-- ***********************************************************************
+-- Trade Capture Report Response: The message is a response to an Trade Capture Report message,
+-- containing the state of TCR execution
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_response = {}
 
 -- Size: Trade Capture Report Response
@@ -3361,12 +3583,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_capture_report_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_capture_report_response, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3375,7 +3597,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_response.dissect = functi
   end
 end
 
--- Investment Decision Maker
+-- ***********************************************************************
+-- Investment Decision Maker: MifidField
+
 gpw_wse_orderentry_wats_v1_7_6_20.investment_decision_maker = {}
 
 -- Size: Investment Decision Maker
@@ -3405,12 +3629,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.investment_decision_maker.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.investment_decision_maker, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.investment_decision_maker, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.investment_decision_maker.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.investment_decision_maker.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3419,7 +3643,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.investment_decision_maker.dissect = function(b
   end
 end
 
--- Executing Trader
+-- ***********************************************************************
+-- Executing Trader: MifidField
+
 gpw_wse_orderentry_wats_v1_7_6_20.executing_trader = {}
 
 -- Size: Executing Trader
@@ -3449,12 +3675,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.executing_trader.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.executing_trader, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.executing_trader, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.executing_trader.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.executing_trader.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3463,7 +3689,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.executing_trader.dissect = function(buffer, of
   end
 end
 
--- Client
+-- ***********************************************************************
+-- Client: MifidField
+
 gpw_wse_orderentry_wats_v1_7_6_20.client = {}
 
 -- Size: Client
@@ -3493,12 +3721,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.client.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.client, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.client, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.client.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.client.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3507,7 +3735,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.client.dissect = function(buffer, offset, pack
   end
 end
 
+-- ***********************************************************************
 -- Mifid Fields
+
 gpw_wse_orderentry_wats_v1_7_6_20.mifid_fields = {}
 
 -- Size: Mifid Fields
@@ -3541,12 +3771,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mifid_fields.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mifid_fields, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mifid_fields, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.mifid_fields.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.mifid_fields.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3555,7 +3785,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mifid_fields.dissect = function(buffer, offset
   end
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: Order related flags
+
 gpw_wse_orderentry_wats_v1_7_6_20.flags = {}
 
 -- Size: Flags
@@ -3588,16 +3820,16 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.flags.bits = function(range, value, packet, parent)
 
   -- Liquidity Provision Activity: 1 Bit
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.liquidity_provision_activity, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.liquidity_provision_activity, range, value)
 
   -- Direct Or Sponsored Access: 1 Bit
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.direct_or_sponsored_access, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.direct_or_sponsored_access, range, value)
 
   -- Market Maker Or Specialist: 1 Bit
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_maker_or_specialist, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_maker_or_specialist, range, value)
 
   -- Reserved 3 To 7: 5 Bit
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.reserved_3_to_7, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.reserved_3_to_7, range, value)
 end
 
 -- Dissect: Flags
@@ -3606,7 +3838,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.flags.dissect = function(buffer, offset, packe
   local range = buffer(offset, size)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.flags.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.flags.display(range, value, packet, parent)
-  local element = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.flags, range, display)
+  local element = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.flags, range, display)
 
   if show.structs then
     gpw_wse_orderentry_wats_v1_7_6_20.flags.bits(range, value, packet, element)
@@ -3615,7 +3847,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.flags.dissect = function(buffer, offset, packe
   return offset + size, value
 end
 
--- Tcr Party Sell
+-- ***********************************************************************
+-- Tcr Party Sell: TcrParty
+
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_sell = {}
 
 -- Size: Tcr Party Sell
@@ -3677,12 +3911,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_sell.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_party_sell, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_party_sell, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_sell.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_sell.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3691,7 +3925,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_sell.dissect = function(buffer, offs
   end
 end
 
--- Tcr Party Buy
+-- ***********************************************************************
+-- Tcr Party Buy: TcrParty
+
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_buy = {}
 
 -- Size: Tcr Party Buy
@@ -3753,12 +3989,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_buy.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_party_buy, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_party_buy, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_buy.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_buy.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3767,7 +4003,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_buy.dissect = function(buffer, offse
   end
 end
 
--- Trade Capture Report Dual
+-- ***********************************************************************
+-- Trade Capture Report Dual: Trade Capture Report - dual sided
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_dual = {}
 
 -- Size: Trade Capture Report Dual
@@ -3849,12 +4087,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_dual.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_capture_report_dual, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_capture_report_dual, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_dual.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_dual.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3863,7 +4101,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_dual.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Tcr Party
+
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_party = {}
 
 -- Size: Tcr Party
@@ -3925,12 +4165,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_party.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_party, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_party, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.tcr_party.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.tcr_party.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3939,7 +4179,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_party.dissect = function(buffer, offset, p
   end
 end
 
--- Trade Capture Report Single
+-- ***********************************************************************
+-- Trade Capture Report Single: Trade Capture Report - single side
+
 gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_single = {}
 
 -- Size: Trade Capture Report Single
@@ -4025,12 +4267,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_single.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_capture_report_single, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_capture_report_single, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_single.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_single.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4039,7 +4281,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_single.dissect = function
   end
 end
 
--- Bid Offer Update
+-- ***********************************************************************
+-- Bid Offer Update: Message send during the IPO to the sell side or during the Tender Offer to the
+-- buy side
+
 gpw_wse_orderentry_wats_v1_7_6_20.bid_offer_update = {}
 
 -- Size: Bid Offer Update
@@ -4085,12 +4330,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.bid_offer_update.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid_offer_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid_offer_update, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.bid_offer_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.bid_offer_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4099,7 +4344,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid_offer_update.dissect = function(buffer, of
   end
 end
 
--- Request For Execution
+-- ***********************************************************************
+-- Request For Execution: The information for the MM that one of the quotes has been crossed
+
 gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution = {}
 
 -- Size: Request For Execution
@@ -4129,12 +4376,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.request_for_execution, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.request_for_execution, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4143,7 +4390,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution.dissect = function(buffe
   end
 end
 
--- Market Maker Command Response
+-- ***********************************************************************
+-- Market Maker Command Response: The response to the Market Maker command
+
 gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command_response = {}
 
 -- Size: Market Maker Command Response
@@ -4177,12 +4426,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_maker_command_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_maker_command_response, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4191,7 +4440,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command_response.dissect = functi
   end
 end
 
--- Market Maker Command
+-- ***********************************************************************
+-- Market Maker Command: Market Maker command request
+
 gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command = {}
 
 -- Size: Market Maker Command
@@ -4221,12 +4472,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_maker_command, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_maker_command, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4235,7 +4486,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command.dissect = function(buffer
   end
 end
 
--- Ask Order Id
+-- ***********************************************************************
+-- Ask Order Id: Unique for each trading day order identifier based on the sequence number of order
+-- message, bulk sequence number, session ID and connection ID
+
 gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id = {}
 
 -- Size: Ask Order Id
@@ -4264,16 +4518,16 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.bits = function(range, value, packet, parent)
 
   -- Seq Num: 28 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
 
   -- Bulk Seq Num: 8 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
 
   -- Session Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
 
   -- Connection Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
 end
 
 -- Dissect: Ask Order Id
@@ -4282,7 +4536,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.dissect = function(buffer, offset
   local range = buffer(offset, size)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.display(range, value, packet, parent)
-  local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ask_order_id, range, display)
+  local element = tree.add_le(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ask_order_id, range, display)
 
   if show.structs then
     gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.bits(range, value, packet, element)
@@ -4291,7 +4545,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- Bid Order Id
+-- ***********************************************************************
+-- Bid Order Id: Unique for each trading day order identifier based on the sequence number of order
+-- message, bulk sequence number, session ID and connection ID
+
 gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id = {}
 
 -- Size: Bid Order Id
@@ -4320,16 +4577,16 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.bits = function(range, value, packet, parent)
 
   -- Seq Num: 28 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
 
   -- Bulk Seq Num: 8 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
 
   -- Session Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
 
   -- Connection Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
 end
 
 -- Dissect: Bid Order Id
@@ -4338,7 +4595,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.dissect = function(buffer, offset
   local range = buffer(offset, size)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.display(range, value, packet, parent)
-  local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid_order_id, range, display)
+  local element = tree.add_le(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid_order_id, range, display)
 
   if show.structs then
     gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.bits(range, value, packet, element)
@@ -4347,7 +4604,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.dissect = function(buffer, offset
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Quote Order Response
+
 gpw_wse_orderentry_wats_v1_7_6_20.quote_order_response = {}
 
 -- Size: Quote Order Response
@@ -4389,12 +4648,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.quote_order_response.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quote_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quote_order_response, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.quote_order_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.quote_order_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4403,7 +4662,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.quote_order_response.dissect = function(buffer
   end
 end
 
--- Items Quote Order Response Array
+-- ***********************************************************************
+-- Items Quote Order Response Array: An array of QuoteOrderResponse
+
 gpw_wse_orderentry_wats_v1_7_6_20.items_quote_order_response_array = {}
 
 -- Size: Items Quote Order Response Array
@@ -4421,8 +4682,8 @@ gpw_wse_orderentry_wats_v1_7_6_20.items_quote_order_response_array.fields = func
 
   -- Implicit Items Quote Order Response Array Index
   if items_quote_order_response_array_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.items_quote_order_response_array_index, items_quote_order_response_array_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.items_quote_order_response_array_index, items_quote_order_response_array_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Order Response: Struct of 5 fields
@@ -4435,12 +4696,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.items_quote_order_response_array.dissect = function(buffer, offset, packet, parent, items_quote_order_response_array_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.items_quote_order_response_array, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.items_quote_order_response_array, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.items_quote_order_response_array.fields(buffer, offset, packet, parent, items_quote_order_response_array_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.items_quote_order_response_array.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4449,7 +4710,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.items_quote_order_response_array.dissect = fun
   end
 end
 
--- Responses
+-- ***********************************************************************
+-- Responses: QuoteOrderResponses
+
 gpw_wse_orderentry_wats_v1_7_6_20.responses = {}
 
 -- Size: Responses
@@ -4481,12 +4744,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.responses.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.responses, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.responses, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.responses.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.responses.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4495,7 +4758,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.responses.dissect = function(buffer, offset, p
   end
 end
 
--- Mass Quote Id
+-- ***********************************************************************
+-- Mass Quote Id: Unique for each trading day order identifier based on the sequence number of order
+-- message, bulk sequence number, session ID and connection ID
+
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id = {}
 
 -- Size: Mass Quote Id
@@ -4524,16 +4790,16 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.bits = function(range, value, packet, parent)
 
   -- Seq Num: 28 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
 
   -- Bulk Seq Num: 8 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
 
   -- Session Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
 
   -- Connection Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
 end
 
 -- Dissect: Mass Quote Id
@@ -4542,7 +4808,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.dissect = function(buffer, offse
   local range = buffer(offset, size)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.display(range, value, packet, parent)
-  local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_id, range, display)
+  local element = tree.add_le(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_id, range, display)
 
   if show.structs then
     gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.bits(range, value, packet, element)
@@ -4551,7 +4817,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- Mass Quote Response
+-- ***********************************************************************
+-- Mass Quote Response: The response to a MassQuote message
+
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_response = {}
 
 -- Size: Mass Quote Response
@@ -4593,12 +4861,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_response, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4607,7 +4875,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_response.dissect = function(buffer,
   end
 end
 
--- Ask
+-- ***********************************************************************
+-- Ask: QuoteOrder
+
 gpw_wse_orderentry_wats_v1_7_6_20.ask = {}
 
 -- Size: Ask
@@ -4637,12 +4907,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.ask.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ask, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ask, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.ask.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.ask.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4651,7 +4921,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.ask.dissect = function(buffer, offset, packet,
   end
 end
 
--- Bid
+-- ***********************************************************************
+-- Bid: QuoteOrder
+
 gpw_wse_orderentry_wats_v1_7_6_20.bid = {}
 
 -- Size: Bid
@@ -4681,12 +4953,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.bid.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.bid.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.bid.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4695,7 +4967,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid.dissect = function(buffer, offset, packet,
   end
 end
 
+-- ***********************************************************************
 -- Quote
+
 gpw_wse_orderentry_wats_v1_7_6_20.quote = {}
 
 -- Size: Quote
@@ -4729,12 +5003,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.quote.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quote, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quote, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.quote.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.quote.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4743,7 +5017,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.quote.dissect = function(buffer, offset, packe
   end
 end
 
--- Items Quotes Array
+-- ***********************************************************************
+-- Items Quotes Array: The Array of quotes
+
 gpw_wse_orderentry_wats_v1_7_6_20.items_quotes_array = {}
 
 -- Size: Items Quotes Array
@@ -4761,8 +5037,8 @@ gpw_wse_orderentry_wats_v1_7_6_20.items_quotes_array.fields = function(buffer, o
 
   -- Implicit Items Quotes Array Index
   if items_quotes_array_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.items_quotes_array_index, items_quotes_array_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.items_quotes_array_index, items_quotes_array_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote: Struct of 3 fields
@@ -4775,12 +5051,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.items_quotes_array.dissect = function(buffer, offset, packet, parent, items_quotes_array_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.items_quotes_array, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.items_quotes_array, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.items_quotes_array.fields(buffer, offset, packet, parent, items_quotes_array_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.items_quotes_array.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4789,7 +5065,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.items_quotes_array.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Quotes
+
 gpw_wse_orderentry_wats_v1_7_6_20.quotes = {}
 
 -- Size: Quotes
@@ -4821,12 +5099,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.quotes.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quotes, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quotes, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.quotes.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.quotes.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4835,7 +5113,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.quotes.dissect = function(buffer, offset, pack
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote
+
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote = {}
 
 -- Size: Mass Quote
@@ -4909,12 +5189,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4923,7 +5203,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote.dissect = function(buffer, offset, 
   end
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique for each trading day order identifier based on the sequence number of order
+-- message, bulk sequence number, session ID and connection ID
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_id = {}
 
 -- Size: Order Id
@@ -4952,16 +5235,16 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_id.bits = function(range, value, packet, parent)
 
   -- Seq Num: 28 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
 
   -- Bulk Seq Num: 8 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
 
   -- Session Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
 
   -- Connection Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
 end
 
 -- Dissect: Order Id
@@ -4970,7 +5253,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_id.dissect = function(buffer, offset, pa
   local range = buffer(offset, size)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_id.display(range, value, packet, parent)
-  local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_id, range, display)
+  local element = tree.add_le(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_id, range, display)
 
   if show.structs then
     gpw_wse_orderentry_wats_v1_7_6_20.order_id.bits(range, value, packet, element)
@@ -4979,7 +5262,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_id.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- Order Execute
+-- ***********************************************************************
+-- Order Execute: The message used to report trades between counterparties (i.e. generated when two
+-- or more orders are matched)
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_execute = {}
 
 -- Size: Order Execute
@@ -5041,12 +5327,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_execute.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_execute, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_execute, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.order_execute.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.order_execute.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5055,7 +5341,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_execute.dissect = function(buffer, offse
   end
 end
 
--- Mass Cancel Id
+-- ***********************************************************************
+-- Mass Cancel Id: Unique for each trading day order identifier based on the sequence number of
+-- order message, bulk sequence number, session ID and connection ID
+
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id = {}
 
 -- Size: Mass Cancel Id
@@ -5084,16 +5373,16 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.bits = function(range, value, packet, parent)
 
   -- Seq Num: 28 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.seq_num, range, value)
 
   -- Bulk Seq Num: 8 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bulk_seq_num, range, value)
 
   -- Session Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id_order_id, range, value)
 
   -- Connection Id Order Id: 14 Bit Unsigned Fixed Width Integer
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id_order_id, range, value)
 end
 
 -- Dissect: Mass Cancel Id
@@ -5102,7 +5391,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.dissect = function(buffer, offs
   local range = buffer(offset, size)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.display(range, value, packet, parent)
-  local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_cancel_id, range, display)
+  local element = tree.add_le(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_cancel_id, range, display)
 
   if show.structs then
     gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.bits(range, value, packet, element)
@@ -5111,7 +5400,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- Order Mass Cancel Response
+-- ***********************************************************************
+-- Order Mass Cancel Response: Response to message used to cancel multiple existing orders
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel_response = {}
 
 -- Size: Order Mass Cancel Response
@@ -5165,12 +5456,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_mass_cancel_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_mass_cancel_response, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5179,7 +5470,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel_response.dissect = function(
   end
 end
 
--- Order Mass Cancel
+-- ***********************************************************************
+-- Order Mass Cancel: Message used to cancel multiple existing orders
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel = {}
 
 -- Size: Order Mass Cancel
@@ -5229,12 +5522,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_mass_cancel, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_mass_cancel, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5243,7 +5536,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel.dissect = function(buffer, o
   end
 end
 
--- Order Modify Response
+-- ***********************************************************************
+-- Order Modify Response: The response message for an OrderModify
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_modify_response = {}
 
 -- Size: Order Modify Response
@@ -5289,12 +5584,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_modify_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_modify_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_modify_response, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.order_modify_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.order_modify_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5303,7 +5598,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_modify_response.dissect = function(buffe
   end
 end
 
--- Order Modify
+-- ***********************************************************************
+-- Order Modify: Message used to modify the submitted order
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_modify = {}
 
 -- Size: Order Modify
@@ -5357,12 +5654,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_modify.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_modify, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_modify, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.order_modify.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.order_modify.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5371,7 +5668,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_modify.dissect = function(buffer, offset
   end
 end
 
--- Order Cancel Response
+-- ***********************************************************************
+-- Order Cancel Response: The message is a response to an order cancel request and contains
+-- information about its execution, in particular whether the order to cancel was found or not
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_cancel_response = {}
 
 -- Size: Order Cancel Response
@@ -5413,12 +5713,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_cancel_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_cancel_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_cancel_response, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.order_cancel_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.order_cancel_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5427,7 +5727,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_cancel_response.dissect = function(buffe
   end
 end
 
--- Order Cancel
+-- ***********************************************************************
+-- Order Cancel: Message used to cancel the previously submitted order
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_cancel = {}
 
 -- Size: Order Cancel
@@ -5461,12 +5763,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_cancel.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_cancel, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_cancel, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.order_cancel.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.order_cancel.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5475,7 +5777,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_cancel.dissect = function(buffer, offset
   end
 end
 
--- Order Add Response
+-- ***********************************************************************
+-- Order Add Response: The message is a response to an OrderAdd message and includes the order
+-- execution status
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_add_response = {}
 
 -- Size: Order Add Response
@@ -5529,12 +5834,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_add_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_add_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_add_response, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.order_add_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.order_add_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5543,7 +5848,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_add_response.dissect = function(buffer, 
   end
 end
 
--- Exec Inst
+-- ***********************************************************************
+-- Exec Inst: Instructions for order handling on exchange trading floor
+
 gpw_wse_orderentry_wats_v1_7_6_20.exec_inst = {}
 
 -- Size: Exec Inst
@@ -5568,10 +5875,10 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.bits = function(range, value, packet, parent)
 
   -- Cancel On Connection Loss: 1 Bit
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.cancel_on_connection_loss, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.cancel_on_connection_loss, range, value)
 
   -- Reserved 1 To 7: 7 Bit
-  parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.reserved_1_to_7, range, value)
+  tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.reserved_1_to_7, range, value)
 end
 
 -- Dissect: Exec Inst
@@ -5580,7 +5887,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.dissect = function(buffer, offset, p
   local range = buffer(offset, size)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.display(range, value, packet, parent)
-  local element = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.exec_inst, range, display)
+  local element = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.exec_inst, range, display)
 
   if show.structs then
     gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.bits(range, value, packet, element)
@@ -5589,7 +5896,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- Order Add
+-- ***********************************************************************
+-- Order Add: Message used to add new orders to the system
+
 gpw_wse_orderentry_wats_v1_7_6_20.order_add = {}
 
 -- Size: Order Add
@@ -5699,12 +6008,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_add.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_add, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_add, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.order_add.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.order_add.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5713,7 +6022,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_add.dissect = function(buffer, offset, p
   end
 end
 
--- Trading Session Status
+-- ***********************************************************************
+-- Trading Session Status: The Trading Session Status provides information on the status of a
+-- trading session
+
 gpw_wse_orderentry_wats_v1_7_6_20.trading_session_status = {}
 
 -- Size: Trading Session Status
@@ -5747,12 +6059,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trading_session_status.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trading_session_status, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trading_session_status, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.trading_session_status.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.trading_session_status.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5761,7 +6073,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trading_session_status.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Test Event
+
 gpw_wse_orderentry_wats_v1_7_6_20.test_event = {}
 
 -- Size: Test Event
@@ -5791,12 +6105,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.test_event.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.test_event, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.test_event, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.test_event.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.test_event.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5805,7 +6119,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.test_event.dissect = function(buffer, offset, 
   end
 end
 
--- Test
+-- ***********************************************************************
+-- Test: The internal message for a test purpose
+
 gpw_wse_orderentry_wats_v1_7_6_20.test = {}
 
 -- Size: Test
@@ -5831,12 +6147,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.test.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.test, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.test, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.test.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.test.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5845,7 +6161,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.test.dissect = function(buffer, offset, packet
   end
 end
 
--- Gap Fill
+-- ***********************************************************************
+-- Gap Fill: Create a SeqNum gap bettwen current SeqNum and header::seqNum
+
 gpw_wse_orderentry_wats_v1_7_6_20.gap_fill = {}
 
 -- Display: Gap Fill
@@ -5862,7 +6180,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.gap_fill.dissect = function(buffer, offset, pa
   return offset
 end
 
--- Reject
+-- ***********************************************************************
+-- Reject: The reject message is sent by the trading port service when receiving an erroneous
+-- message that cannot be further processed
+
 gpw_wse_orderentry_wats_v1_7_6_20.reject = {}
 
 -- Size: Reject
@@ -5892,12 +6213,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.reject, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5906,7 +6227,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.reject.dissect = function(buffer, offset, pack
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Heartbeat message
+
 gpw_wse_orderentry_wats_v1_7_6_20.heartbeat = {}
 
 -- Display: Heartbeat
@@ -5923,7 +6246,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- Connection Close
+-- ***********************************************************************
+-- Connection Close: The ConnectionClose message confirms the termination of a session through the
+-- trading port service
+
 gpw_wse_orderentry_wats_v1_7_6_20.connection_close = {}
 
 -- Size: Connection Close
@@ -5949,12 +6275,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.connection_close.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_close, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_close, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.connection_close.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.connection_close.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5963,7 +6289,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.connection_close.dissect = function(buffer, of
   end
 end
 
--- Logout Response
+-- ***********************************************************************
+-- Logout Response: The logout response message confirms the client logout message
+
 gpw_wse_orderentry_wats_v1_7_6_20.logout_response = {}
 
 -- Display: Logout Response
@@ -5980,7 +6308,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.logout_response.dissect = function(buffer, off
   return offset
 end
 
--- Logout
+-- ***********************************************************************
+-- Logout: The logout message is sent from the client application to terminate the communication
+-- session with the trading port
+
 gpw_wse_orderentry_wats_v1_7_6_20.logout = {}
 
 -- Display: Logout
@@ -5997,7 +6328,10 @@ gpw_wse_orderentry_wats_v1_7_6_20.logout.dissect = function(buffer, offset, pack
   return offset
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The login response message. The result field describes the login status,
+-- indicating whether the login was successful or not (i.e. successful login)
+
 gpw_wse_orderentry_wats_v1_7_6_20.login_response = {}
 
 -- Size: Login Response
@@ -6035,12 +6369,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.login_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.login_response, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6049,7 +6383,11 @@ gpw_wse_orderentry_wats_v1_7_6_20.login_response.dissect = function(buffer, offs
   end
 end
 
--- Login
+-- ***********************************************************************
+-- Login: The login message authenticates a user establishing a connection to the trading port
+-- service. The login message must be the first message sent by the client application to request
+-- the initiation of a trading port session
+
 gpw_wse_orderentry_wats_v1_7_6_20.login = {}
 
 -- Size: Login
@@ -6091,12 +6429,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.login.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.login, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.login, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.login.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.login.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6105,7 +6443,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.login.dissect = function(buffer, offset, packe
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 gpw_wse_orderentry_wats_v1_7_6_20.payload = {}
 
 -- Dispatch: Payload
@@ -6152,7 +6492,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Every order gateway message opens with the same 24 byte header
+
 gpw_wse_orderentry_wats_v1_7_6_20.message_header = {}
 
 -- Size: Message Header
@@ -6194,12 +6536,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message_header, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6208,7 +6550,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.message_header.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 gpw_wse_orderentry_wats_v1_7_6_20.message = {}
 
 -- Calculate size of: Message
@@ -6249,12 +6593,12 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message, buffer(offset, 0))
     local index = gpw_wse_orderentry_wats_v1_7_6_20.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_orderentry_wats_v1_7_6_20.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6263,7 +6607,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.message.dissect = function(buffer, offset, pac
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gpw Wats Native Order Gateway Packet
+
 gpw_wse_orderentry_wats_v1_7_6_20.packet = {}
 
 -- Verify required size of Tcp packet
@@ -6309,7 +6655,7 @@ function omi_gpw_wse_orderentry_wats_v1_7_6_20.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_gpw_wse_orderentry_wats_v1_7_6_20.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20, buffer(), omi_gpw_wse_orderentry_wats_v1_7_6_20.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_gpw_wse_orderentry_wats_v1_7_6_20, buffer(), omi_gpw_wse_orderentry_wats_v1_7_6_20.description, "("..buffer:len().." Bytes)")
   return gpw_wse_orderentry_wats_v1_7_6_20.packet.dissect(buffer, packet, protocol)
 end
 

@@ -162,6 +162,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -208,7 +222,9 @@ end
 -- Nyse ArcaOptions ComplexFeed Xdp 1.3.a Fields
 -----------------------------------------------------------------------
 
--- Ask Customer Volume
+-- ***********************************************************************
+-- Ask Customer Volume: Total quantity of ‘Customer’ orders available at the above Ask price.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_customer_volume = {}
 
 -- Size: Ask Customer Volume
@@ -229,12 +245,15 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_customer_volume.dissect = function(b
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_customer_volume.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_customer_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.ask_customer_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.ask_customer_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Best Ask price*. Should be used with the Price Scale Code from the Underlying Index
+-- Mapping message.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_price = {}
 
 -- Size: Ask Price
@@ -255,12 +274,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_price.dissect = function(buffer, off
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_price.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.ask_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Volume
+-- ***********************************************************************
+-- Ask Volume: Total quantity available at the above Ask price.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_volume = {}
 
 -- Size: Ask Volume
@@ -281,12 +302,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_volume.dissect = function(buffer, of
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_volume.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.ask_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Customer Volume
+-- ***********************************************************************
+-- Bid Customer Volume: Total quantity of ‘Customer’ orders available at the above Bid price.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_customer_volume = {}
 
 -- Size: Bid Customer Volume
@@ -307,12 +330,15 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_customer_volume.dissect = function(b
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_customer_volume.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_customer_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.bid_customer_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.bid_customer_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Best Bid price*. Should be used with the Price Scale Code from the Underlying Index
+-- Mapping message.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_price = {}
 
 -- Size: Bid Price
@@ -333,12 +359,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_price.dissect = function(buffer, off
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_price.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.bid_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Volume
+-- ***********************************************************************
+-- Bid Volume: Total quantity available at the above Bid price.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_volume = {}
 
 -- Size: Bid Volume
@@ -359,12 +387,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_volume.dissect = function(buffer, of
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_volume.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.bid_volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Multicast channel ID of the symbols being provided.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.channel_id = {}
 
 -- Size: Channel Id
@@ -385,12 +415,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.channel_id.dissect = function(buffer, of
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.channel_id.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.channel_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Complex Index
+-- ***********************************************************************
+-- Complex Index: The unique ID of the symbol in the Complex Index msg
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_index = {}
 
 -- Size: Complex Index
@@ -411,12 +443,15 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_index.dissect = function(buffer,
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_index.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_index, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_index, range, value, display)
 
   return offset + length, value
 end
 
--- Complex Symbol
+-- ***********************************************************************
+-- Complex Symbol: Complex Symbol. This is an alpha numeric symbol which can be used for a unique
+-- strategy until one of the legs expire.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_symbol = {}
 
 -- Size: Complex Symbol
@@ -450,12 +485,15 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_symbol.dissect = function(buffer
 
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_symbol, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
+-- message.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -485,12 +523,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.delivery_flag.dissect = function(buffer,
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.delivery_flag.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Condition
+-- ***********************************************************************
+-- Halt Condition: Not applicable
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.halt_condition = {}
 
 -- Size: Halt Condition
@@ -521,12 +561,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.halt_condition.dissect = function(buffer
 
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.halt_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.halt_condition, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.halt_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: Leg ratio
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -547,12 +589,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_ratio_qty.dissect = function(buffer,
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_ratio_qty.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Security Type
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_security_type = {}
 
 -- Size: Leg Security Type
@@ -590,12 +634,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_security_type.dissect = function(buf
 
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.leg_security_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.leg_security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Identifies originating market
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.market_id = {}
 
 -- Size: Market Id
@@ -628,12 +674,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.market_id.dissect = function(buffer, off
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.market_id.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.market_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages in this packet
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_count = {}
 
 -- Size: Message Count
@@ -654,12 +702,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_count.dissect = function(buffer,
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_count.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_count, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Size of the message body in bytes including this field.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_size = {}
 
 -- Size: Message Size
@@ -680,12 +730,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_size.dissect = function(buffer, 
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_size.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_type = {}
 
 -- Size: Message Type
@@ -719,12 +771,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_type.dissect = function(buffer, 
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_type.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -745,12 +799,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.nanoseconds.dissect = function(buffer, o
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.nanoseconds.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- No Of Legs
+-- ***********************************************************************
+-- No Of Legs: Number of legs in complex symbol: 1 – 5
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.no_of_legs = {}
 
 -- Size: No Of Legs
@@ -771,12 +827,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.no_of_legs.dissect = function(buffer, of
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.no_of_legs.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.no_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.no_of_legs, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.no_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Size
+-- ***********************************************************************
+-- Packet Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet_size = {}
 
 -- Size: Packet Size
@@ -797,12 +855,15 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet_size.dissect = function(buffer, o
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet_size.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.packet_size, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.packet_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The net amount of money made by the Seller* (the price of the Sell legs minus the price of
+-- the Buy legs).
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.price = {}
 
 -- Size: Price
@@ -823,12 +884,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.price.dissect = function(buffer, offset,
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.price.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: The unique ID for this NYSE feed listed in the feed’s client specification.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.product_id = {}
 
 -- Size: Product Id
@@ -849,12 +912,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.product_id.dissect = function(buffer, of
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.product_id.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Condition
+-- ***********************************************************************
+-- Quote Condition: QuoteCondition value
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.quote_condition = {}
 
 -- Size: Quote Condition
@@ -898,12 +963,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.quote_condition.dissect = function(buffe
 
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Filler
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -924,12 +991,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.reserved_1.dissect = function(buffer, of
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Filler
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -950,12 +1019,15 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.reserved_2.dissect = function(buffer, of
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
+-- 1, 1970 00:00:00 UTC.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.seconds = {}
 
 -- Size: Seconds
@@ -976,12 +1048,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.seconds.dissect = function(buffer, offse
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: SecurityStatus value
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.security_status = {}
 
 -- Size: Security Status
@@ -1025,12 +1099,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.security_status.dissect = function(buffe
 
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.security_status, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The message sequence number of the first message in this packet
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1051,12 +1127,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.sequence_number.dissect = function(buffe
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.sequence_number.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the RFQ
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.side = {}
 
 -- Size: Side
@@ -1094,12 +1172,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.side.dissect = function(buffer, offset, 
 
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.side, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Ns
+-- ***********************************************************************
+-- Source Ns: The nanosecond offset from the SourceTime.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_ns = {}
 
 -- Size: Source Ns
@@ -1120,12 +1200,15 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_ns.dissect = function(buffer, off
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_ns.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.source_ns, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.source_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
+-- 00:00:00 UTC.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_time = {}
 
 -- Size: Source Time
@@ -1142,8 +1225,8 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_time.generated = function(value, 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.source_time
   if nyse_arcaoptions_complexfeed_xdp_v1_3_a.timestamp_format == 3 then field = omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.source_time_utc end
-  local source_time = parent:add(field, range, NSTime.new(value, 0))
-  source_time:set_generated()
+  local source_time = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(source_time)
 end
 
 -- Dissect: Source Time
@@ -1158,12 +1241,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_time.dissect = function(buffer, o
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Source Time Ns
+-- ***********************************************************************
+-- Source Time Ns: The nanosecond offset from the SourceTime.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_time_ns = {}
 
 -- Size: Source Time Ns
@@ -1184,12 +1269,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_time_ns.dissect = function(buffer
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_time_ns.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.source_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.source_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Identifies Stream on which this symbol will be updated
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.stream_id = {}
 
 -- Size: Stream Id
@@ -1210,12 +1297,15 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.stream_id.dissect = function(buffer, off
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.stream_id.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.stream_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: Series index if Security type is Option. Underlying index if Security type is
+-- Equity
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.symbol_index = {}
 
 -- Size: Symbol Index
@@ -1236,12 +1326,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.symbol_index.dissect = function(buffer, 
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.symbol_index.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: Sequence number of messages for the complex symbol.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -1262,12 +1354,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.symbol_seq_num.dissect = function(buffer
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.symbol_seq_num.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: Identifies Trading unit (TU)
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.system_id = {}
 
 -- Size: System Id
@@ -1288,12 +1382,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.system_id.dissect = function(buffer, off
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.system_id.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.system_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 1
+-- ***********************************************************************
+-- Trade Cond 1: TradeCond1 value
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_cond_1 = {}
 
 -- Size: Trade Cond 1
@@ -1337,12 +1433,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_cond_1.dissect = function(buffer, 
 
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_cond_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.trade_cond_1, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.trade_cond_1, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cond 2
+-- ***********************************************************************
+-- Trade Cond 2: (blank) n/a for complex symbols
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_cond_2 = {}
 
 -- Size: Trade Cond 2
@@ -1373,12 +1471,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_cond_2.dissect = function(buffer, 
 
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_cond_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.trade_cond_2, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.trade_cond_2, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: n/a for complex symbols
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_id = {}
 
 -- Size: Trade Id
@@ -1399,12 +1499,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_id.dissect = function(buffer, offs
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_id.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.trade_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Volume 2
+-- ***********************************************************************
+-- Volume 2: Total quantity
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.volume_2 = {}
 
 -- Size: Volume 2
@@ -1425,12 +1527,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.volume_2.dissect = function(buffer, offs
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.volume_2.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.volume_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.volume_2, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.volume_2, range, value, display)
 
   return offset + length, value
 end
 
--- Volume 4
+-- ***********************************************************************
+-- Volume 4: Volume of the trade in actual number of contracts
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.volume_4 = {}
 
 -- Size: Volume 4
@@ -1451,12 +1555,14 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.volume_4.dissect = function(buffer, offs
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.volume_4.parse(range)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.volume_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.volume_4, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.volume_4, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.timestamp = {}
 
 -- Translate: Timestamp
@@ -1481,12 +1587,12 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.timestamp.composite = function(buffer, o
   local source_time_ns = range:le_uint()
   local value = nyse_arcaoptions_complexfeed_xdp_v1_3_a.timestamp.translate(source_time_ns, stored_source_time)
   local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.timestamp.display(source_time_ns, stored_source_time, packet)
-  parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.timestamp, range, value, display)
 
   nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_time.generated(stored_source_time, range, packet, parent)
 
   display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.source_time_ns.display(source_time_ns)
-  parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.source_time_ns, range, source_time_ns, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.source_time_ns, range, source_time_ns, display)
 
   return offset + length, value
 end
@@ -1509,7 +1615,10 @@ end
 -- Dissect Nyse ArcaOptions ComplexFeed Xdp 1.3.a
 -----------------------------------------------------------------------
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
+-- of day, or in response to failures.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -1562,12 +1671,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1576,7 +1685,10 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.sequence_number_reset_message.dissect = 
   end
 end
 
--- Stream Id Message
+-- ***********************************************************************
+-- Stream Id Message: In all multicast channels, a Stream ID Message is sent immediately after each
+-- packet header to uniquely identify the source or Stream ID of the data in the packet.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.stream_id_message = {}
 
 -- Size: Stream Id Message
@@ -1610,12 +1722,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.stream_id_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.stream_id_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.stream_id_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.stream_id_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.stream_id_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1624,7 +1736,9 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.stream_id_message.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Leg Definition
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_definition = {}
 
 -- Size: Leg Definition
@@ -1645,8 +1759,8 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_definition.fields = function(buffer,
 
   -- Implicit Leg Definition Index
   if leg_definition_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.leg_definition_index, leg_definition_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.leg_definition_index, leg_definition_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol Index: Binary
@@ -1668,12 +1782,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_definition.dissect = function(buffer, offset, packet, parent, leg_definition_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.leg_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.leg_definition, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_definition.fields(buffer, offset, packet, parent, leg_definition_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1682,7 +1796,12 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.leg_definition.dissect = function(buffer
   end
 end
 
--- Complex Symbol Definition Message
+-- ***********************************************************************
+-- Complex Symbol Definition Message: The Complex Symbol Definition message provides a description
+-- of the legs in a Complex symbol, and specifies its Complex symbol ID, which is unique for its
+-- stream. If the same symbol ID appears in a different stream, it represents a different Complex
+-- symbol.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_symbol_definition_message = {}
 
 -- Calculate size of: Complex Symbol Definition Message
@@ -1770,12 +1889,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_symbol_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_symbol_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_symbol_definition_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_symbol_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_symbol_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1784,7 +1903,10 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_symbol_definition_message.dissec
   end
 end
 
--- Refresh Complex Trade Message
+-- ***********************************************************************
+-- Refresh Complex Trade Message: The Refresh Complex Trade message is sent in the event no Complex
+-- Trade messages are published for the symbol for 2 consecutive minutes.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_trade_message = {}
 
 -- Size: Refresh Complex Trade Message
@@ -1857,12 +1979,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.refresh_complex_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.refresh_complex_trade_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1871,7 +1993,10 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_trade_message.dissect = 
   end
 end
 
--- Refresh Complex Quote Message
+-- ***********************************************************************
+-- Refresh Complex Quote Message: The Refresh Complex Quote message is sent in the event no quote
+-- messages are published for the symbol for 2 consecutive minutes.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_quote_message = {}
 
 -- Size: Refresh Complex Quote Message
@@ -1960,12 +2085,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.refresh_complex_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.refresh_complex_quote_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1974,7 +2099,10 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.refresh_complex_quote_message.dissect = 
   end
 end
 
--- Complex Status Message
+-- ***********************************************************************
+-- Complex Status Message: The Complex Status message is used to inform the subscribers of changes
+-- in symbol status of a complex symbol.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_status_message = {}
 
 -- Size: Complex Status Message
@@ -2035,12 +2163,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_status_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2049,7 +2177,9 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_status_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Complex Cube Rfq Message
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_cube_rfq_message = {}
 
 -- Size: Complex Cube Rfq Message
@@ -2114,12 +2244,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_cube_rfq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_cube_rfq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_cube_rfq_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_cube_rfq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_cube_rfq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2128,7 +2258,10 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_cube_rfq_message.dissect = funct
   end
 end
 
--- Complex Crossing Rfq Message
+-- ***********************************************************************
+-- Complex Crossing Rfq Message: The Complex Crossing RFQ (Request for Quote) message is sent out in
+-- the event of a COA auction on a complex order.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_crossing_rfq_message = {}
 
 -- Size: Complex Crossing Rfq Message
@@ -2193,12 +2326,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_crossing_rfq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_crossing_rfq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_crossing_rfq_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_crossing_rfq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_crossing_rfq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2207,7 +2340,9 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_crossing_rfq_message.dissect = f
   end
 end
 
--- Complex Trade Message
+-- ***********************************************************************
+-- Complex Trade Message: The Complex Trade message is used to publish all complex Last Sales.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_trade_message = {}
 
 -- Size: Complex Trade Message
@@ -2280,12 +2415,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_trade_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2294,7 +2429,10 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_trade_message.dissect = function
   end
 end
 
--- Complex Quote Message
+-- ***********************************************************************
+-- Complex Quote Message: The Complex Quote message is a two-sided message providing best bid and
+-- offer limits of orders on complex symbols with aggregated volumes at each limit.
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_quote_message = {}
 
 -- Size: Complex Quote Message
@@ -2383,12 +2521,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.complex_quote_message, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2397,7 +2535,9 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.complex_quote_message.dissect = function
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.payload = {}
 
 -- Dispatch: Payload
@@ -2424,7 +2564,9 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.payload.dissect = function(buffer, offse
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_header = {}
 
 -- Size: Message Header
@@ -2454,12 +2596,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_header, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2468,7 +2610,9 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.message_header.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.message = {}
 
 -- Display: Message
@@ -2482,8 +2626,8 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.message.fields = function(buffer, offset
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2507,16 +2651,16 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.message.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_arcaoptions_complexfeed_xdp_v1_3_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2532,7 +2676,9 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.message.dissect = function(buffer, offse
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was published to the multicast channel
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.send_time = {}
 
 -- Size: Send Time
@@ -2583,7 +2729,7 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.send_time.dissect = function(buffer, off
     -- The preference picks the field declared in its time base
     local field = omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.send_time_utc
     if nyse_arcaoptions_complexfeed_xdp_v1_3_a.timestamp_format == 2 then field = omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -2593,7 +2739,9 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.send_time.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet_header = {}
 
 -- Size: Packet Header
@@ -2635,12 +2783,12 @@ end
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.fields.packet_header, buffer(offset, 0))
     local index = nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2649,7 +2797,9 @@ nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet_header.dissect = function(buffer,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Xdp Udp Packet
+
 nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet = {}
 
 -- Verify required size of Udp packet
@@ -2745,7 +2895,7 @@ function omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.dissector(buffer, packet, p
   packet.cols.protocol = omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a, buffer(), omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a, buffer(), omi_nyse_arcaoptions_complexfeed_xdp_v1_3_a.description, "("..buffer:len().." Bytes)")
   return nyse_arcaoptions_complexfeed_xdp_v1_3_a.packet.dissect(buffer, packet, protocol)
 end
 

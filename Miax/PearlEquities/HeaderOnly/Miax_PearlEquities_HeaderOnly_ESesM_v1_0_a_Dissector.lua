@@ -111,6 +111,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -138,7 +152,9 @@ end
 -- Miax PearlEquities HeaderOnly ESesM 1.0.a Fields
 -----------------------------------------------------------------------
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Miax Application Protocol
+
 miax_pearlequities_headeronly_esesm_v1_0_a.application_protocol = {}
 
 -- Size: Application Protocol
@@ -156,12 +172,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.application_protocol.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: ID issued by MIAX during initial setup
+
 miax_pearlequities_headeronly_esesm_v1_0_a.computer_id = {}
 
 -- Size: Computer Id
@@ -179,12 +197,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.computer_id.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -205,12 +225,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.dissect = functio
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Esesm Packet Length
+-- ***********************************************************************
+-- Esesm Packet Length: The length of rest of the packet
+
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length = {}
 
 -- Size: Esesm Packet Length
@@ -231,12 +253,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.dissect = functio
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Esesm Packet Type
+-- ***********************************************************************
+-- Esesm Packet Type: ESesM protocol packet type
+
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type = {}
 
 -- Size: Esesm Packet Type
@@ -272,12 +296,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.dissect = function(
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Esesm Version
+-- ***********************************************************************
+-- Esesm Version: Protocol version
+
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_version = {}
 
 -- Size: Esesm Version
@@ -295,12 +321,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.esesm_version.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_version, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Goodbye Reason
+-- ***********************************************************************
+-- Goodbye Reason: GoodBye Packet Reason
+
 miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason = {}
 
 -- Size: Goodbye Reason
@@ -327,12 +355,15 @@ miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.dissect = function(buf
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.goodbye_reason, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.goodbye_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: The highest sequence number the server currently has for the client from
+-- the Matching Engine
+
 miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -353,12 +384,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.dissect = fun
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_pearlequities_headeronly_esesm_v1_0_a.login_status = {}
 
 -- Size: Login Status
@@ -407,12 +440,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.login_status.dissect = function(buffe
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.login_status.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Logout Request Reason
+
 miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason = {}
 
 -- Size: Logout Reason
@@ -446,12 +481,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.dissect = function(buff
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text
+
 miax_pearlequities_headeronly_esesm_v1_0_a.logout_text = {}
 
 -- Display: Logout Text
@@ -465,12 +502,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.logout_text.dissect = function(buffer
   local value = range:string()
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
--- Matching Engine Id
+-- ***********************************************************************
+-- Matching Engine Id: Matching Engine that originated the packet
+
 miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id = {}
 
 -- Size: Matching Engine Id
@@ -491,12 +530,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.dissect = function
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.matching_engine_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Matching Engines
+-- ***********************************************************************
+-- Number Of Matching Engines: Count of all Matching Engines for the exchange
+
 miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines = {}
 
 -- Size: Number Of Matching Engines
@@ -517,12 +558,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.dissect = 
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.number_of_matching_engines, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number for the Matching Engine
+
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -543,12 +586,15 @@ miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.dissect = f
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Trading Session Id
+-- ***********************************************************************
+-- Requested Trading Session Id: Specifies the Matching Engine trading session the client would like
+-- to log into, or zero to log into the currently active trading session
+
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id = {}
 
 -- Size: Requested Trading Session Id
@@ -569,12 +615,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.dissect 
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this sequenced data packet
+
 miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -595,12 +643,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.dissect = function(bu
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Raw sequenced message bytes
+
 miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message = {}
 
 -- Size: Sequenced Message
@@ -621,12 +671,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.dissect = function(
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.parse(range):tohex(false, " ")
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequenced_message, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: ESesM sequenced message type
+
 miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -647,12 +699,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.dissect = func
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -673,12 +727,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.dissect = funct
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_pearlequities_headeronly_esesm_v1_0_a.test_text = {}
 
 -- Display: Test Text
@@ -692,12 +748,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.test_text.dissect = function(buffer, 
   local value = range:string()
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: The current trading session ID of the corresponding Matching Engine
+
 miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -718,12 +776,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.dissect = function
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Raw unsequenced message bytes
+
 miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message = {}
 
 -- Size: Unsequenced Message
@@ -744,12 +804,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.dissect = functio
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.parse(range):tohex(false, " ")
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: ESesM unsequenced message type
+
 miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -770,12 +832,14 @@ miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.dissect = fu
   local value = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: issued by MIAX during initial setup
+
 miax_pearlequities_headeronly_esesm_v1_0_a.username = {}
 
 -- Size: Username
@@ -793,7 +857,7 @@ miax_pearlequities_headeronly_esesm_v1_0_a.username.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.username, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -803,7 +867,10 @@ end
 -- Dissect Miax PearlEquities HeaderOnly ESesM 1.0.a
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 miax_pearlequities_headeronly_esesm_v1_0_a.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -842,12 +909,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.test_packet, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -856,7 +923,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.test_packet.dissect = function(buffer
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The ESesM client sends a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
+
 miax_pearlequities_headeronly_esesm_v1_0_a.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -873,7 +943,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.client_heartbeat.dissect = function(b
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The ESesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_pearlequities_headeronly_esesm_v1_0_a.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -890,7 +963,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.server_heartbeat.dissect = function(b
   return offset
 end
 
--- Trading Session Update
+-- ***********************************************************************
+-- Trading Session Update: The ESesM server sends a Trading Session Update packet to inform the
+-- client that a new trading session is starting on the specified Matching Engine
+
 miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_update = {}
 
 -- Size: Trading Session Update
@@ -920,12 +996,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_update.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.trading_session_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.trading_session_update, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -934,7 +1010,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_update.dissect = func
   end
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -978,12 +1057,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -992,7 +1071,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_packet.dissect = function(buf
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_pearlequities_headeronly_esesm_v1_0_a.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -1036,12 +1118,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.logout_request, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1050,7 +1132,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.logout_request.dissect = function(buf
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The ESesM client uses this packet to request a retransmission server to
+-- retransmit a range of packets
+
 miax_pearlequities_headeronly_esesm_v1_0_a.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -1080,12 +1165,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.retransmission_request, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1094,7 +1179,11 @@ miax_pearlequities_headeronly_esesm_v1_0_a.retransmission_request.dissect = func
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The ESesM server sends a Synchronization complete packet when it is
+-- done replaying all the old packets and is ready to start sending new packets from the Matching
+-- Engine
+
 miax_pearlequities_headeronly_esesm_v1_0_a.synchronization_complete = {}
 
 -- Size: Synchronization Complete
@@ -1120,12 +1209,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.synchronization_complete.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.synchronization_complete, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.synchronization_complete, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.synchronization_complete.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.synchronization_complete.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1134,7 +1223,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.synchronization_complete.dissect = fu
   end
 end
 
--- Login Matching Engine
+-- ***********************************************************************
+-- Login Matching Engine: The login status, trading session and highest sequence number of one
+-- matching engine, repeated once for each the login response counts
+
 miax_pearlequities_headeronly_esesm_v1_0_a.login_matching_engine = {}
 
 -- Size: Login Matching Engine
@@ -1154,8 +1246,8 @@ miax_pearlequities_headeronly_esesm_v1_0_a.login_matching_engine.fields = functi
 
   -- Implicit Login Matching Engine Index
   if login_matching_engine_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_matching_engine_index, login_matching_engine_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_matching_engine_index, login_matching_engine_index)
+    tree.set_generated(iteration)
   end
 
   -- Login Status: 1 Byte Ascii String Enum with 9 values
@@ -1174,12 +1266,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.login_matching_engine.dissect = function(buffer, offset, packet, parent, login_matching_engine_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_matching_engine, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_matching_engine, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.login_matching_engine.fields(buffer, offset, packet, parent, login_matching_engine_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.login_matching_engine.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1188,7 +1280,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.login_matching_engine.dissect = funct
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The ESesM server sends a Login response packet in response to a Login request
+-- packet from the client
+
 miax_pearlequities_headeronly_esesm_v1_0_a.login_response = {}
 
 -- Calculate size of: Login Response
@@ -1228,12 +1323,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.login_response.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_response, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1242,7 +1337,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.login_response.dissect = function(buf
   end
 end
 
--- Requested Matching Engine
+-- ***********************************************************************
+-- Requested Matching Engine: The trading session and sequence number the client asks of one
+-- matching engine, repeated once for each the login request counts
+
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_matching_engine = {}
 
 -- Size: Requested Matching Engine
@@ -1261,8 +1359,8 @@ miax_pearlequities_headeronly_esesm_v1_0_a.requested_matching_engine.fields = fu
 
   -- Implicit Requested Matching Engine Index
   if requested_matching_engine_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_matching_engine_index, requested_matching_engine_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_matching_engine_index, requested_matching_engine_index)
+    tree.set_generated(iteration)
   end
 
   -- Requested Trading Session Id: 1 Byte Unsigned Fixed Width Integer
@@ -1278,12 +1376,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_matching_engine.dissect = function(buffer, offset, packet, parent, requested_matching_engine_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_matching_engine, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_matching_engine, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.requested_matching_engine.fields(buffer, offset, packet, parent, requested_matching_engine_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.requested_matching_engine.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1292,7 +1390,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.requested_matching_engine.dissect = f
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The ESesM client must send a Login request packet immediately upon establishing a
+-- new TCP/IP socket connection to the server
+
 miax_pearlequities_headeronly_esesm_v1_0_a.login_request = {}
 
 -- Calculate size of: Login Request
@@ -1352,12 +1453,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.login_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_request, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1366,7 +1467,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.login_request.dissect = function(buff
   end
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-lever protocol
+
 miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -1404,11 +1508,11 @@ miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_data_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1419,7 +1523,10 @@ miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_data_packet.dissect = fun
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The ESesM server uses Sequenced data packets to send all messages that
+-- must be recoverable by the client in case of a connection loss
+
 miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -1463,11 +1570,11 @@ miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_data_packet.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1478,7 +1585,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_data_packet.dissect = funct
   end
 end
 
--- Esesm Payload
+-- ***********************************************************************
+-- Esesm Payload: Branch
+
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_payload = {}
 
 -- Dispatch: Esesm Payload
@@ -1507,7 +1616,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.esesm_payload.dissect = function(buff
   return offset
 end
 
+-- ***********************************************************************
 -- Esesm Packet Header
+
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_header = {}
 
 -- Size: Esesm Packet Header
@@ -1537,12 +1648,12 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_packet_header, buffer(offset, 0))
     local index = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1551,7 +1662,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_header.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Esesm Tcp Packet
+
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_tcp_packet = {}
 
 -- Display: Esesm Tcp Packet
@@ -1584,16 +1697,16 @@ miax_pearlequities_headeronly_esesm_v1_0_a.esesm_tcp_packet.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_pearlequities_headeronly_esesm_v1_0_a.esesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_esesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_pearlequities_headeronly_esesm_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_esesm_tcp_packet)
+    tree.set_len(parent, size_of_esesm_tcp_packet)
     local display = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1630,7 +1743,9 @@ local esesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: ESesM Packet
+
 miax_pearlequities_headeronly_esesm_v1_0_a.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1689,7 +1804,7 @@ function omi_miax_pearlequities_headeronly_esesm_v1_0_a.dissector(buffer, packet
   packet.cols.protocol = omi_miax_pearlequities_headeronly_esesm_v1_0_a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a, buffer(), omi_miax_pearlequities_headeronly_esesm_v1_0_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_pearlequities_headeronly_esesm_v1_0_a, buffer(), omi_miax_pearlequities_headeronly_esesm_v1_0_a.description, "("..buffer:len().." Bytes)")
   return miax_pearlequities_headeronly_esesm_v1_0_a.packet.dissect(buffer, packet, protocol)
 end
 

@@ -114,6 +114,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -196,7 +210,11 @@ end
 -- Nasdaq NsmEquities MatchView AsciiItch 1.0 Fields
 -----------------------------------------------------------------------
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: The price on the ask with 6 whole number places followed by 4 decimal digits. The
+-- decimal point is implied by position; it does not appear inside the price field. The price is
+-- padded with spaces on the left.
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.ask_price = {}
 
 -- Size: Ask Price
@@ -222,13 +240,13 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.ask_price.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.ask_price, range, value, "Ask Price: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.ask_price, range, value, "Ask Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.ask_price, range, value, "Ask Price: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.ask_price, range, value, "Ask Price: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -236,12 +254,16 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.ask_price.dissect = function(buffer,
 
   local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The price on the bid with 6 whole number places followed by 4 decimal digits. The
+-- decimal point is implied by position; it does not appear inside the price field. The price is
+-- padded with spaces on the left.
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.bid_price = {}
 
 -- Size: Bid Price
@@ -267,13 +289,13 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.bid_price.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.bid_price, range, value, "Bid Price: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.bid_price, range, value, "Bid Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.bid_price, range, value, "Bid Price: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.bid_price, range, value, "Bid Price: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -281,12 +303,14 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.bid_price.dissect = function(buffer,
 
   local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -307,12 +331,14 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.message_count.dissect = function(buf
   local value = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_count.parse(range)
   local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -333,12 +359,14 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.message_length.dissect = function(bu
   local value = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_length.parse(range)
   local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -363,12 +391,14 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.message_type.dissect = function(buff
   local value = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_type.parse(range)
   local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence Number of the first message to follow this header
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -389,12 +419,14 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.sequence_number.dissect = function(b
   local value = nasdaq_nsmequities_matchview_asciiitch_v1_0.sequence_number.parse(range)
   local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session the payload relates to
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.session = {}
 
 -- Size: Session
@@ -412,12 +444,14 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.session.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: The Stock Symbol
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.symbol = {}
 
 -- Size: Symbol
@@ -435,12 +469,14 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.symbol.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Milliseconds past midnight Eastern the message was generated
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.timestamp = {}
 
 -- Size: Timestamp
@@ -491,20 +527,20 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.timestamp.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.timestamp, range, value, "Timestamp: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.timestamp, range, value, "Timestamp: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.timestamp, range, value, "Timestamp: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.timestamp, range, value, "Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
@@ -514,7 +550,10 @@ end
 -- Dissect Nasdaq NsmEquities MatchView AsciiItch 1.0
 -----------------------------------------------------------------------
 
--- Best Bid And Offer Message
+-- ***********************************************************************
+-- Best Bid And Offer Message: Nasdaq's internal view of the National Best Bid and Offer, used with
+-- OUCH to prevent trade-throughs and quote-throughs. For this feed, the only message type is "U".
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.best_bid_and_offer_message = {}
 
 -- Size: Best Bid And Offer Message
@@ -548,12 +587,12 @@ end
 nasdaq_nsmequities_matchview_asciiitch_v1_0.best_bid_and_offer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.best_bid_and_offer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.best_bid_and_offer_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_matchview_asciiitch_v1_0.best_bid_and_offer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.best_bid_and_offer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -562,7 +601,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.best_bid_and_offer_message.dissect =
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -580,7 +621,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.payload.dissect = function(buffer, o
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -610,12 +653,12 @@ end
 nasdaq_nsmequities_matchview_asciiitch_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -624,7 +667,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.message_header.dissect = function(bu
   end
 end
 
--- Message Data
+-- ***********************************************************************
+-- Message Data: Mold Udp message data
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.message_data = {}
 
 -- Calculate size of: Message Data
@@ -665,12 +710,12 @@ end
 nasdaq_nsmequities_matchview_asciiitch_v1_0.message_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_data, buffer(offset, 0))
     local index = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.message_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -679,7 +724,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.message_data.dissect = function(buff
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp end of session
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -696,7 +743,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.end_of_session.dissect = function(bu
   return offset
 end
 
--- Message Body
+-- ***********************************************************************
+-- Message Body: Branch
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.message_body = {}
 
 -- Dispatch: Message Body
@@ -715,7 +764,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.message_body.dissect = function(buff
   return nasdaq_nsmequities_matchview_asciiitch_v1_0.message_data.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Message
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.message = {}
 
 -- Read runtime size of: Message
@@ -739,14 +790,14 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.message.fields = function(buffer, of
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nsmequities_matchview_asciiitch_v1_0.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_matchview_asciiitch_v1_0.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_matchview_asciiitch_v1_0.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Length: 2 Byte Unsigned Fixed Width Integer
@@ -765,11 +816,11 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.message.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.message, buffer(offset, 0))
     local current = nasdaq_nsmequities_matchview_asciiitch_v1_0.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -780,7 +831,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.message.dissect = function(buffer, o
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp heartbeat
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.heartbeat = {}
 
 -- Display: Heartbeat
@@ -797,7 +850,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.messages = {}
 
 -- Dispatch: Messages
@@ -836,7 +891,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.messages.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.packet_header = {}
 
 -- Size: Packet Header
@@ -873,12 +930,12 @@ end
 nasdaq_nsmequities_matchview_asciiitch_v1_0.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_matchview_asciiitch_v1_0.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_matchview_asciiitch_v1_0.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -887,7 +944,9 @@ nasdaq_nsmequities_matchview_asciiitch_v1_0.packet_header.dissect = function(buf
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Udp Packet
+
 nasdaq_nsmequities_matchview_asciiitch_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -926,7 +985,7 @@ function omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.dissector(buffer, packe
   packet.cols.protocol = omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_0, buffer(), omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nsmequities_matchview_asciiitch_v1_0, buffer(), omi_nasdaq_nsmequities_matchview_asciiitch_v1_0.description, "("..buffer:len().." Bytes)")
   return nasdaq_nsmequities_matchview_asciiitch_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

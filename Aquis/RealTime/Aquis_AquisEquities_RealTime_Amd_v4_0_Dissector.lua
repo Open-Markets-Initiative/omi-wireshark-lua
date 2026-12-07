@@ -173,6 +173,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -189,7 +203,9 @@ end
 -- Aquis AquisEquities RealTime Amd 4.0 Fields
 -----------------------------------------------------------------------
 
--- Closing Buy Qty
+-- ***********************************************************************
+-- Closing Buy Qty: Total order quantity on the buy side during the closing market
+
 aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty = {}
 
 -- Size: Closing Buy Qty
@@ -215,12 +231,14 @@ aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.dissect = function(buffer,
   local value = aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.closing_buy_qty, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.closing_buy_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Sell Qty
+-- ***********************************************************************
+-- Closing Sell Qty: Total order quantity on the sell side during the closing market
+
 aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty = {}
 
 -- Size: Closing Sell Qty
@@ -246,12 +264,14 @@ aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.dissect = function(buffer
   local value = aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.closing_sell_qty, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.closing_sell_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency for the security
+
 aquis_aquisequities_realtime_amd_v4_0.currency = {}
 
 -- Size: Currency
@@ -285,12 +305,14 @@ aquis_aquisequities_realtime_amd_v4_0.currency.dissect = function(buffer, offset
 
   local display = aquis_aquisequities_realtime_amd_v4_0.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.currency, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Price
+-- ***********************************************************************
+-- Execution Price: The execution price
+
 aquis_aquisequities_realtime_amd_v4_0.execution_price = {}
 
 -- Size: Execution Price
@@ -317,12 +339,14 @@ aquis_aquisequities_realtime_amd_v4_0.execution_price.dissect = function(buffer,
   local value = aquis_aquisequities_realtime_amd_v4_0.execution_price.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.execution_price, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Indicative auction price
+
 aquis_aquisequities_realtime_amd_v4_0.indicative_price = {}
 
 -- Size: Indicative Price
@@ -349,12 +373,14 @@ aquis_aquisequities_realtime_amd_v4_0.indicative_price.dissect = function(buffer
   local value = aquis_aquisequities_realtime_amd_v4_0.indicative_price.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN for the security
+
 aquis_aquisequities_realtime_amd_v4_0.isin = {}
 
 -- Size: Isin
@@ -388,12 +414,15 @@ aquis_aquisequities_realtime_amd_v4_0.isin.dissect = function(buffer, offset, pa
 
   local display = aquis_aquisequities_realtime_amd_v4_0.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.isin, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Lot size for the security. This will always be set to 1,000,000,000 to represent a lot
+-- size of 1
+
 aquis_aquisequities_realtime_amd_v4_0.lot_size = {}
 
 -- Size: Lot Size
@@ -414,12 +443,14 @@ aquis_aquisequities_realtime_amd_v4_0.lot_size.dissect = function(buffer, offset
   local value = aquis_aquisequities_realtime_amd_v4_0.lot_size.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.lot_size, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size Decimal
+-- ***********************************************************************
+-- Lot Size Decimal: Number of decimals implied in lotSize Will always be set to 9
+
 aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal = {}
 
 -- Size: Lot Size Decimal
@@ -440,12 +471,14 @@ aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.dissect = function(buffer
   local value = aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.lot_size_decimal, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.lot_size_decimal, range, value, display)
 
   return offset + length, value
 end
 
--- Match Vol
+-- ***********************************************************************
+-- Match Vol: Indicative matched volume
+
 aquis_aquisequities_realtime_amd_v4_0.match_vol = {}
 
 -- Size: Match Vol
@@ -466,12 +499,14 @@ aquis_aquisequities_realtime_amd_v4_0.match_vol.dissect = function(buffer, offse
   local value = aquis_aquisequities_realtime_amd_v4_0.match_vol.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.match_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.match_vol, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.match_vol, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: number of messages (n) in this packet
+
 aquis_aquisequities_realtime_amd_v4_0.message_count = {}
 
 -- Size: Message Count
@@ -492,12 +527,14 @@ aquis_aquisequities_realtime_amd_v4_0.message_count.dissect = function(buffer, o
   local value = aquis_aquisequities_realtime_amd_v4_0.message_count.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: MIC for the security's market of listing
+
 aquis_aquisequities_realtime_amd_v4_0.mic = {}
 
 -- Size: Mic
@@ -531,12 +568,14 @@ aquis_aquisequities_realtime_amd_v4_0.mic.dissect = function(buffer, offset, pac
 
   local display = aquis_aquisequities_realtime_amd_v4_0.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.mic, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of market data message, including header
+
 aquis_aquisequities_realtime_amd_v4_0.msg_length = {}
 
 -- Size: Msg Length
@@ -557,12 +596,14 @@ aquis_aquisequities_realtime_amd_v4_0.msg_length.dissect = function(buffer, offs
   local value = aquis_aquisequities_realtime_amd_v4_0.msg_length.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.msg_length, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Message type identifier
+
 aquis_aquisequities_realtime_amd_v4_0.msg_type = {}
 
 -- Size: Msg Type
@@ -597,12 +638,14 @@ aquis_aquisequities_realtime_amd_v4_0.msg_type.dissect = function(buffer, offset
   local value = aquis_aquisequities_realtime_amd_v4_0.msg_type.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.msg_type, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Name
+-- ***********************************************************************
+-- Name: Short name
+
 aquis_aquisequities_realtime_amd_v4_0.name = {}
 
 -- Size: Name
@@ -636,12 +679,14 @@ aquis_aquisequities_realtime_amd_v4_0.name.dissect = function(buffer, offset, pa
 
   local display = aquis_aquisequities_realtime_amd_v4_0.name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.name, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.name, range, value, display)
 
   return offset + length, value
 end
 
--- Order Ref
+-- ***********************************************************************
+-- Order Ref: Unique order reference number for the day
+
 aquis_aquisequities_realtime_amd_v4_0.order_ref = {}
 
 -- Size: Order Ref
@@ -667,12 +712,14 @@ aquis_aquisequities_realtime_amd_v4_0.order_ref.dissect = function(buffer, offse
   local value = aquis_aquisequities_realtime_amd_v4_0.order_ref.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.order_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.order_ref, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.order_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the order
+
 aquis_aquisequities_realtime_amd_v4_0.price = {}
 
 -- Size: Price
@@ -699,12 +746,14 @@ aquis_aquisequities_realtime_amd_v4_0.price.dissect = function(buffer, offset, p
   local value = aquis_aquisequities_realtime_amd_v4_0.price.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.price, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of shares being added to the book
+
 aquis_aquisequities_realtime_amd_v4_0.quantity = {}
 
 -- Size: Quantity
@@ -725,12 +774,14 @@ aquis_aquisequities_realtime_amd_v4_0.quantity.dissect = function(buffer, offset
   local value = aquis_aquisequities_realtime_amd_v4_0.quantity.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Quantity
+-- ***********************************************************************
+-- Remaining Quantity: Number of shares remaining in the book
+
 aquis_aquisequities_realtime_amd_v4_0.remaining_quantity = {}
 
 -- Size: Remaining Quantity
@@ -751,12 +802,14 @@ aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.dissect = function(buff
   local value = aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.remaining_quantity, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.remaining_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 20
+-- ***********************************************************************
+-- Reserved 20: Reserved
+
 aquis_aquisequities_realtime_amd_v4_0.reserved_20 = {}
 
 -- Size: Reserved 20
@@ -777,12 +830,14 @@ aquis_aquisequities_realtime_amd_v4_0.reserved_20.dissect = function(buffer, off
   local value = aquis_aquisequities_realtime_amd_v4_0.reserved_20.parse(range):tohex(false, " ")
   local display = aquis_aquisequities_realtime_amd_v4_0.reserved_20.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.reserved_20, range, range:raw(), display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.reserved_20, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Numeric identifier of the relevant security
+
 aquis_aquisequities_realtime_amd_v4_0.security_id = {}
 
 -- Size: Security Id
@@ -803,12 +858,14 @@ aquis_aquisequities_realtime_amd_v4_0.security_id.dissect = function(buffer, off
   local value = aquis_aquisequities_realtime_amd_v4_0.security_id.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.security_id, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Seq No
+-- ***********************************************************************
+-- Seq No: Sequence number of this message in the market data stream for the current trading day
+
 aquis_aquisequities_realtime_amd_v4_0.seq_no = {}
 
 -- Size: Seq No
@@ -829,12 +886,14 @@ aquis_aquisequities_realtime_amd_v4_0.seq_no.dissect = function(buffer, offset, 
   local value = aquis_aquisequities_realtime_amd_v4_0.seq_no.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.seq_no, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order
+
 aquis_aquisequities_realtime_amd_v4_0.side = {}
 
 -- Size: Side
@@ -860,12 +919,14 @@ aquis_aquisequities_realtime_amd_v4_0.side.dissect = function(buffer, offset, pa
   local value = aquis_aquisequities_realtime_amd_v4_0.side.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.side, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Threshold
+-- ***********************************************************************
+-- Threshold: The price threshold at which this tick data applies
+
 aquis_aquisequities_realtime_amd_v4_0.threshold = {}
 
 -- Size: Threshold
@@ -892,12 +953,14 @@ aquis_aquisequities_realtime_amd_v4_0.threshold.dissect = function(buffer, offse
   local value = aquis_aquisequities_realtime_amd_v4_0.threshold.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.threshold.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.threshold, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.threshold, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: The tick size (price increment)
+
 aquis_aquisequities_realtime_amd_v4_0.tick_size = {}
 
 -- Size: Tick Size
@@ -924,12 +987,14 @@ aquis_aquisequities_realtime_amd_v4_0.tick_size.dissect = function(buffer, offse
   local value = aquis_aquisequities_realtime_amd_v4_0.tick_size.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.tick_size, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Table Id
+-- ***********************************************************************
+-- Tick Table Id: Numeric identifier for this tick table or static tick
+
 aquis_aquisequities_realtime_amd_v4_0.tick_table_id = {}
 
 -- Size: Tick Table Id
@@ -950,12 +1015,14 @@ aquis_aquisequities_realtime_amd_v4_0.tick_table_id.dissect = function(buffer, o
   local value = aquis_aquisequities_realtime_amd_v4_0.tick_table_id.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.tick_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.tick_table_id, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.tick_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Timestamp of this market data event
+
 aquis_aquisequities_realtime_amd_v4_0.timestamp = {}
 
 -- Size: Timestamp
@@ -976,12 +1043,14 @@ aquis_aquisequities_realtime_amd_v4_0.timestamp.dissect = function(buffer, offse
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Ref
+-- ***********************************************************************
+-- Trade Ref: Trade reference number
+
 aquis_aquisequities_realtime_amd_v4_0.trade_ref = {}
 
 -- Size: Trade Ref
@@ -1002,12 +1071,14 @@ aquis_aquisequities_realtime_amd_v4_0.trade_ref.dissect = function(buffer, offse
   local value = aquis_aquisequities_realtime_amd_v4_0.trade_ref.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.trade_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_ref, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Code identifying type of trade (see below)
+
 aquis_aquisequities_realtime_amd_v4_0.trade_type = {}
 
 -- Size: Trade Type
@@ -1038,12 +1109,14 @@ aquis_aquisequities_realtime_amd_v4_0.trade_type.dissect = function(buffer, offs
   local value = aquis_aquisequities_realtime_amd_v4_0.trade_type.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_type, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Traded Quantity
+-- ***********************************************************************
+-- Traded Quantity: Number of shares traded
+
 aquis_aquisequities_realtime_amd_v4_0.traded_quantity = {}
 
 -- Size: Traded Quantity
@@ -1064,12 +1137,14 @@ aquis_aquisequities_realtime_amd_v4_0.traded_quantity.dissect = function(buffer,
   local value = aquis_aquisequities_realtime_amd_v4_0.traded_quantity.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.traded_quantity, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Phase
+-- ***********************************************************************
+-- Trading Phase: Trading phase of the security
+
 aquis_aquisequities_realtime_amd_v4_0.trading_phase = {}
 
 -- Size: Trading Phase
@@ -1095,12 +1170,14 @@ aquis_aquisequities_realtime_amd_v4_0.trading_phase.dissect = function(buffer, o
   local value = aquis_aquisequities_realtime_amd_v4_0.trading_phase.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.trading_phase.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading_phase, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading_phase, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading status of the security
+
 aquis_aquisequities_realtime_amd_v4_0.trading_status = {}
 
 -- Size: Trading Status
@@ -1129,12 +1206,14 @@ aquis_aquisequities_realtime_amd_v4_0.trading_status.dissect = function(buffer, 
   local value = aquis_aquisequities_realtime_amd_v4_0.trading_status.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading_status, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Umtf
+-- ***********************************************************************
+-- Umtf: Uniform UMTF code for the security
+
 aquis_aquisequities_realtime_amd_v4_0.umtf = {}
 
 -- Size: Umtf
@@ -1168,7 +1247,7 @@ aquis_aquisequities_realtime_amd_v4_0.umtf.dissect = function(buffer, offset, pa
 
   local display = aquis_aquisequities_realtime_amd_v4_0.umtf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.umtf, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.umtf, range, value, display)
 
   return offset + length, value
 end
@@ -1178,7 +1257,10 @@ end
 -- Dissect Aquis AquisEquities RealTime Amd 4.0
 -----------------------------------------------------------------------
 
--- Mac Update Message
+-- ***********************************************************************
+-- Mac Update Message: During the MaC this message is used to publish the indicative price from the
+-- buy and sell order totals.
+
 aquis_aquisequities_realtime_amd_v4_0.mac_update_message = {}
 
 -- Size: Mac Update Message
@@ -1220,12 +1302,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.mac_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.mac_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.mac_update_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.mac_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.mac_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1234,7 +1316,10 @@ aquis_aquisequities_realtime_amd_v4_0.mac_update_message.dissect = function(buff
   end
 end
 
--- Aod Update Message
+-- ***********************************************************************
+-- Aod Update Message: During the AoD this message is used to publish the indicative price and
+-- indicative matched volume.
+
 aquis_aquisequities_realtime_amd_v4_0.aod_update_message = {}
 
 -- Size: Aod Update Message
@@ -1272,12 +1357,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.aod_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.aod_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.aod_update_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.aod_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.aod_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1286,7 +1371,9 @@ aquis_aquisequities_realtime_amd_v4_0.aod_update_message.dissect = function(buff
   end
 end
 
--- Market Flags
+-- ***********************************************************************
+-- Market Flags: Market status flags
+
 aquis_aquisequities_realtime_amd_v4_0.market_flags = {}
 
 -- Size: Market Flags
@@ -1319,16 +1406,16 @@ end
 aquis_aquisequities_realtime_amd_v4_0.market_flags.bits = function(range, value, packet, parent)
 
   -- Trading: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading, range, value)
 
   -- Mac Open: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.mac_open, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.mac_open, range, value)
 
   -- Mac Run: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.mac_run, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.mac_run, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_5, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_5, range, value)
 end
 
 -- Dissect: Market Flags
@@ -1337,7 +1424,7 @@ aquis_aquisequities_realtime_amd_v4_0.market_flags.dissect = function(buffer, of
   local range = buffer(offset, size)
   local value = aquis_aquisequities_realtime_amd_v4_0.market_flags.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.market_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.market_flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.market_flags, range, display)
 
   if show.structs then
     aquis_aquisequities_realtime_amd_v4_0.market_flags.bits(range, value, packet, element)
@@ -1346,7 +1433,11 @@ aquis_aquisequities_realtime_amd_v4_0.market_flags.dissect = function(buffer, of
   return offset + size, value
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: The Security Status message is published when the trading status of a
+-- security changes or when there is a change to the status of the market on Aquis to which the
+-- security belongs.
+
 aquis_aquisequities_realtime_amd_v4_0.security_status_message = {}
 
 -- Size: Security Status Message
@@ -1388,12 +1479,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.security_status_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1402,7 +1493,9 @@ aquis_aquisequities_realtime_amd_v4_0.security_status_message.dissect = function
   end
 end
 
--- Lot Size Composite
+-- ***********************************************************************
+-- Lot Size Composite: Lot size scaled at runtime by lotSizeDecimal
+
 aquis_aquisequities_realtime_amd_v4_0.lot_size_composite = {}
 
 -- Size: Lot Size Composite
@@ -1439,12 +1532,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.lot_size_composite.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.lot_size_composite, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.lot_size_composite, buffer(offset, 0))
     local index, value = aquis_aquisequities_realtime_amd_v4_0.lot_size_composite.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.lot_size_composite.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1453,7 +1546,9 @@ aquis_aquisequities_realtime_amd_v4_0.lot_size_composite.dissect = function(buff
   end
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: Security flags
+
 aquis_aquisequities_realtime_amd_v4_0.flags = {}
 
 -- Size: Flags
@@ -1494,28 +1589,28 @@ end
 aquis_aquisequities_realtime_amd_v4_0.flags.bits = function(range, value, packet, parent)
 
   -- Mac Enabled: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.mac_enabled, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.mac_enabled, range, value)
 
   -- Test Stock: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.test_stock, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.test_stock, range, value)
 
   -- Illiquid: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.illiquid, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.illiquid, range, value)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_1, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_1, range, value)
 
   -- Aod Enabled: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.aod_enabled, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.aod_enabled, range, value)
 
   -- Unused 2: 2 Bit
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_2, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_2, range, value)
 
   -- Avx Enabled: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.avx_enabled, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.avx_enabled, range, value)
 
   -- Unused 8: 8 Bit
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_8, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_8, range, value)
 end
 
 -- Dissect: Flags
@@ -1524,7 +1619,7 @@ aquis_aquisequities_realtime_amd_v4_0.flags.dissect = function(buffer, offset, p
   local range = buffer(offset, size)
   local value = aquis_aquisequities_realtime_amd_v4_0.flags.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_aquis_aquisequities_realtime_amd_v4_0.fields.flags, range, display)
+  local element = tree.add_le(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.flags, range, display)
 
   if show.structs then
     aquis_aquisequities_realtime_amd_v4_0.flags.bits(range, value, packet, element)
@@ -1533,7 +1628,11 @@ aquis_aquisequities_realtime_amd_v4_0.flags.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- Security Definition Message
+-- ***********************************************************************
+-- Security Definition Message: A series of Security Definition messages are published pre-market to
+-- identify the securities traded on Aquis (those relevant to the particular feed e.g. Euronext
+-- securities).
+
 aquis_aquisequities_realtime_amd_v4_0.security_definition_message = {}
 
 -- Size: Security Definition Message
@@ -1595,12 +1694,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.security_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.security_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.security_definition_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.security_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.security_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1609,7 +1708,10 @@ aquis_aquisequities_realtime_amd_v4_0.security_definition_message.dissect = func
   end
 end
 
--- Tick Table Data Message
+-- ***********************************************************************
+-- Tick Table Data Message: A series of Tick Table Data messages are published pre-market to specify
+-- the dynamic tick tables and static ticks that apply to the securities traded on Aquis.
+
 aquis_aquisequities_realtime_amd_v4_0.tick_table_data_message = {}
 
 -- Size: Tick Table Data Message
@@ -1647,12 +1749,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.tick_table_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.tick_table_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.tick_table_data_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.tick_table_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.tick_table_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1661,7 +1763,9 @@ aquis_aquisequities_realtime_amd_v4_0.tick_table_data_message.dissect = function
   end
 end
 
--- Binary Mmt
+-- ***********************************************************************
+-- Binary Mmt: Post-trade regulatory flags (MMT)
+
 aquis_aquisequities_realtime_amd_v4_0.binary_mmt = {}
 
 -- Size: Binary Mmt
@@ -1702,49 +1806,49 @@ end
 aquis_aquisequities_realtime_amd_v4_0.binary_mmt.bits = function(range, value, packet, parent)
 
   -- Market Mechanism: 3 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.market_mechanism, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.market_mechanism, range, value)
 
   -- Trading Mode: 4 Bit Unsigned Fixed Width Integer Enum with 11 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading_mode, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading_mode, range, value)
 
   -- Transaction Category: 3 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.transaction_category, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.transaction_category, range, value)
 
   -- Negotiation Indicator Or Pre Trade Transparency Waiver: 3 Bit Unsigned Fixed Width Integer Enum with 8 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.negotiation_indicator_or_pre_trade_transparency_waiver, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.negotiation_indicator_or_pre_trade_transparency_waiver, range, value)
 
   -- Crossing Trade: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.crossing_trade, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.crossing_trade, range, value)
 
   -- Modification Indicator: 2 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.modification_indicator, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.modification_indicator, range, value)
 
   -- Benchmark Reference Price Indicator: 2 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.benchmark_reference_price_indicator, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.benchmark_reference_price_indicator, range, value)
 
   -- Dividend: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.dividend, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.dividend, range, value)
 
   -- Off Book Automation: 2 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.off_book_automation, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.off_book_automation, range, value)
 
   -- Price Formation Discovery Process: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.price_formation_discovery_process, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.price_formation_discovery_process, range, value)
 
   -- Algorithmic Indicator: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.algorithmic_indicator, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.algorithmic_indicator, range, value)
 
   -- Publication Mode Post Trade Deferral: 3 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.publication_mode_post_trade_deferral, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.publication_mode_post_trade_deferral, range, value)
 
   -- Deferral Type: 1 Bit Enum with 1 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.deferral_type, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.deferral_type, range, value)
 
   -- Duplicative Indicator: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.duplicative_indicator, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.duplicative_indicator, range, value)
 
   -- Unused 2: 2 Bit
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_2, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_2, range, value)
 end
 
 -- Dissect: Binary Mmt
@@ -1753,7 +1857,7 @@ aquis_aquisequities_realtime_amd_v4_0.binary_mmt.dissect = function(buffer, offs
   local range = buffer(offset, size)
   local value = aquis_aquisequities_realtime_amd_v4_0.binary_mmt.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.binary_mmt.display(range, value, packet, parent)
-  local element = parent:add_le(omi_aquis_aquisequities_realtime_amd_v4_0.fields.binary_mmt, range, display)
+  local element = tree.add_le(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.binary_mmt, range, display)
 
   if show.structs then
     aquis_aquisequities_realtime_amd_v4_0.binary_mmt.bits(range, value, packet, element)
@@ -1762,7 +1866,10 @@ aquis_aquisequities_realtime_amd_v4_0.binary_mmt.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- Trade Bust Message
+-- ***********************************************************************
+-- Trade Bust Message: If a trade has been declared erroneous by Aquis then a Trade Bust message is
+-- published.
+
 aquis_aquisequities_realtime_amd_v4_0.trade_bust_message = {}
 
 -- Size: Trade Bust Message
@@ -1808,12 +1915,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.trade_bust_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_bust_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_bust_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.trade_bust_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.trade_bust_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1822,7 +1929,9 @@ aquis_aquisequities_realtime_amd_v4_0.trade_bust_message.dissect = function(buff
   end
 end
 
--- Md Flags
+-- ***********************************************************************
+-- Md Flags: Market data flags
+
 aquis_aquisequities_realtime_amd_v4_0.md_flags = {}
 
 -- Size: Md Flags
@@ -1847,10 +1956,10 @@ end
 aquis_aquisequities_realtime_amd_v4_0.md_flags.bits = function(range, value, packet, parent)
 
   -- Unrestricted Liquidity: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.unrestricted_liquidity, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.unrestricted_liquidity, range, value)
 
   -- Unused 7: 7 Bit
-  parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_7, range, value)
+  tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.unused_7, range, value)
 end
 
 -- Dissect: Md Flags
@@ -1859,7 +1968,7 @@ aquis_aquisequities_realtime_amd_v4_0.md_flags.dissect = function(buffer, offset
   local range = buffer(offset, size)
   local value = aquis_aquisequities_realtime_amd_v4_0.md_flags.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.md_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.md_flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.md_flags, range, display)
 
   if show.structs then
     aquis_aquisequities_realtime_amd_v4_0.md_flags.bits(range, value, packet, element)
@@ -1868,7 +1977,9 @@ aquis_aquisequities_realtime_amd_v4_0.md_flags.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Whenever an order trades, partially or fully, a Trade message is published.
+
 aquis_aquisequities_realtime_amd_v4_0.trade_message = {}
 
 -- Size: Trade Message
@@ -1926,12 +2037,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1940,7 +2051,10 @@ aquis_aquisequities_realtime_amd_v4_0.trade_message.dissect = function(buffer, o
   end
 end
 
--- Order Modify Message
+-- ***********************************************************************
+-- Order Modify Message: The Order Modify message is published when a visible order is modified by
+-- the client (change of price and/or quantity).
+
 aquis_aquisequities_realtime_amd_v4_0.order_modify_message = {}
 
 -- Size: Order Modify Message
@@ -1986,12 +2100,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.order_modify_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.order_modify_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.order_modify_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.order_modify_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.order_modify_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2000,7 +2114,10 @@ aquis_aquisequities_realtime_amd_v4_0.order_modify_message.dissect = function(bu
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: The Order Cancel message is published when a visible order is removed from
+-- the book.
+
 aquis_aquisequities_realtime_amd_v4_0.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -2038,12 +2155,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.order_cancel_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2052,7 +2169,10 @@ aquis_aquisequities_realtime_amd_v4_0.order_cancel_message.dissect = function(bu
   end
 end
 
--- Order Add Message
+-- ***********************************************************************
+-- Order Add Message: The Order Add message is published when order quantity is posted to the order
+-- book for a particular security.
+
 aquis_aquisequities_realtime_amd_v4_0.order_add_message = {}
 
 -- Size: Order Add Message
@@ -2102,12 +2222,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.order_add_message, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2116,7 +2236,10 @@ aquis_aquisequities_realtime_amd_v4_0.order_add_message.dissect = function(buffe
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: The Heartbeat message carries no data; it is simply a message header with
+-- msgType of 1.
+
 aquis_aquisequities_realtime_amd_v4_0.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -2133,7 +2256,9 @@ aquis_aquisequities_realtime_amd_v4_0.heartbeat_message.dissect = function(buffe
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 aquis_aquisequities_realtime_amd_v4_0.payload = {}
 
 -- Dispatch: Payload
@@ -2161,7 +2286,9 @@ aquis_aquisequities_realtime_amd_v4_0.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Aquis market data message header
+
 aquis_aquisequities_realtime_amd_v4_0.message_header = {}
 
 -- Size: Message Header
@@ -2195,12 +2322,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.message_header, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2209,7 +2336,9 @@ aquis_aquisequities_realtime_amd_v4_0.message_header.dissect = function(buffer, 
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Aquis Amd Message
+
 aquis_aquisequities_realtime_amd_v4_0.message = {}
 
 -- Display: Message
@@ -2223,8 +2352,8 @@ aquis_aquisequities_realtime_amd_v4_0.message.fields = function(buffer, offset, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 3 fields
@@ -2248,16 +2377,16 @@ aquis_aquisequities_realtime_amd_v4_0.message.dissect = function(buffer, offset,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(aquis_aquisequities_realtime_amd_v4_0.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_aquis_aquisequities_realtime_amd_v4_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_aquis_aquisequities_realtime_amd_v4_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = aquis_aquisequities_realtime_amd_v4_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2273,7 +2402,9 @@ aquis_aquisequities_realtime_amd_v4_0.message.dissect = function(buffer, offset,
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Aquis udp packet header
+
 aquis_aquisequities_realtime_amd_v4_0.packet_header = {}
 
 -- Size: Packet Header
@@ -2299,12 +2430,12 @@ end
 aquis_aquisequities_realtime_amd_v4_0.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0.fields.packet_header, buffer(offset, 0))
     local index = aquis_aquisequities_realtime_amd_v4_0.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_realtime_amd_v4_0.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2313,7 +2444,9 @@ aquis_aquisequities_realtime_amd_v4_0.packet_header.dissect = function(buffer, o
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Aquis Udp Packet
+
 aquis_aquisequities_realtime_amd_v4_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -2359,7 +2492,7 @@ function omi_aquis_aquisequities_realtime_amd_v4_0.dissector(buffer, packet, par
   packet.cols.protocol = omi_aquis_aquisequities_realtime_amd_v4_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0, buffer(), omi_aquis_aquisequities_realtime_amd_v4_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_aquis_aquisequities_realtime_amd_v4_0, buffer(), omi_aquis_aquisequities_realtime_amd_v4_0.description, "("..buffer:len().." Bytes)")
   return aquis_aquisequities_realtime_amd_v4_0.packet.dissect(buffer, packet, protocol)
 end
 

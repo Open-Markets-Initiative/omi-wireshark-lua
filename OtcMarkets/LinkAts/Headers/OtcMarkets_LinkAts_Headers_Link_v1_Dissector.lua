@@ -96,10 +96,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- OtcMarkets LinkAts Headers Link 1 Fields
 -----------------------------------------------------------------------
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in packet
+
 otcmarkets_linkats_headers_link_v1.message_count = {}
 
 -- Size: Message Count
@@ -120,12 +136,14 @@ otcmarkets_linkats_headers_link_v1.message_count.dissect = function(buffer, offs
   local value = otcmarkets_linkats_headers_link_v1.message_count.parse(range)
   local display = otcmarkets_linkats_headers_link_v1.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.message_count, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Size of message in bytes
+
 otcmarkets_linkats_headers_link_v1.message_size = {}
 
 -- Size: Message Size
@@ -146,12 +164,14 @@ otcmarkets_linkats_headers_link_v1.message_size.dissect = function(buffer, offse
   local value = otcmarkets_linkats_headers_link_v1.message_size.parse(range)
   local display = otcmarkets_linkats_headers_link_v1.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.message_size, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 otcmarkets_linkats_headers_link_v1.message_type = {}
 
 -- Size: Message Type
@@ -172,12 +192,14 @@ otcmarkets_linkats_headers_link_v1.message_type.dissect = function(buffer, offse
   local value = otcmarkets_linkats_headers_link_v1.message_type.parse(range)
   local display = otcmarkets_linkats_headers_link_v1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.message_type, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Milli
+-- ***********************************************************************
+-- Packet Milli: Milliseconds since local time midnight (EST/EDT)
+
 otcmarkets_linkats_headers_link_v1.packet_milli = {}
 
 -- Size: Packet Milli
@@ -229,12 +251,14 @@ otcmarkets_linkats_headers_link_v1.packet_milli.dissect = function(buffer, offse
   local value = otcmarkets_linkats_headers_link_v1.packet_milli.parse(range)
   local display = otcmarkets_linkats_headers_link_v1.packet_milli.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.packet_milli, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.packet_milli, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Size
+-- ***********************************************************************
+-- Packet Size: Size of packet in bytes
+
 otcmarkets_linkats_headers_link_v1.packet_size = {}
 
 -- Size: Packet Size
@@ -255,12 +279,14 @@ otcmarkets_linkats_headers_link_v1.packet_size.dissect = function(buffer, offset
   local value = otcmarkets_linkats_headers_link_v1.packet_size.parse(range)
   local display = otcmarkets_linkats_headers_link_v1.packet_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.packet_size, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.packet_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Payload
+
 otcmarkets_linkats_headers_link_v1.payload = {}
 
 -- Size: Payload
@@ -281,12 +307,14 @@ otcmarkets_linkats_headers_link_v1.payload.dissect = function(buffer, offset, pa
   local value = otcmarkets_linkats_headers_link_v1.payload.parse(range):tohex(false, " ")
   local display = otcmarkets_linkats_headers_link_v1.payload.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.payload, range, range:raw(), display)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.payload, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Channel specific Sequence number of packet
+
 otcmarkets_linkats_headers_link_v1.seq_num = {}
 
 -- Size: Seq Num
@@ -307,7 +335,7 @@ otcmarkets_linkats_headers_link_v1.seq_num.dissect = function(buffer, offset, pa
   local value = otcmarkets_linkats_headers_link_v1.seq_num.parse(range)
   local display = otcmarkets_linkats_headers_link_v1.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.seq_num, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
@@ -317,7 +345,9 @@ end
 -- Dissect OtcMarkets LinkAts Headers Link 1
 -----------------------------------------------------------------------
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Otc Udp Message Header
+
 otcmarkets_linkats_headers_link_v1.message_header = {}
 
 -- Size: Message Header
@@ -347,12 +377,12 @@ end
 otcmarkets_linkats_headers_link_v1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.message_header, buffer(offset, 0))
     local index = otcmarkets_linkats_headers_link_v1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_headers_link_v1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -361,7 +391,9 @@ otcmarkets_linkats_headers_link_v1.message_header.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 otcmarkets_linkats_headers_link_v1.message = {}
 
 -- Read runtime size of: Message
@@ -385,8 +417,8 @@ otcmarkets_linkats_headers_link_v1.message.fields = function(buffer, offset, pac
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -405,11 +437,11 @@ otcmarkets_linkats_headers_link_v1.message.dissect = function(buffer, offset, pa
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.message, buffer(offset, 0))
     local current = otcmarkets_linkats_headers_link_v1.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = otcmarkets_linkats_headers_link_v1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -420,7 +452,9 @@ otcmarkets_linkats_headers_link_v1.message.dissect = function(buffer, offset, pa
   end
 end
 
--- Heartbeat Packet
+-- ***********************************************************************
+-- Heartbeat Packet: Otc Markets heartbeat, a packet header with no messages behind it
+
 otcmarkets_linkats_headers_link_v1.heartbeat_packet = {}
 
 -- Display: Heartbeat Packet
@@ -437,7 +471,9 @@ otcmarkets_linkats_headers_link_v1.heartbeat_packet.dissect = function(buffer, o
   return offset
 end
 
--- Message Block
+-- ***********************************************************************
+-- Message Block: Branch
+
 otcmarkets_linkats_headers_link_v1.message_block = {}
 
 -- Dispatch: Message Block
@@ -463,7 +499,9 @@ otcmarkets_linkats_headers_link_v1.message_block.dissect = function(buffer, offs
   end
 end
 
--- Packet Flag
+-- ***********************************************************************
+-- Packet Flag: Packet Flags
+
 otcmarkets_linkats_headers_link_v1.packet_flag = {}
 
 -- Size: Packet Flag
@@ -500,19 +538,19 @@ end
 otcmarkets_linkats_headers_link_v1.packet_flag.bits = function(range, value, packet, parent)
 
   -- Heartbeat: 1 Bit
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.heartbeat, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.heartbeat, range, value)
 
   -- Seq Num Reset: 1 Bit
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.seq_num_reset, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.seq_num_reset, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.reserved_4, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.reserved_4, range, value)
 
   -- Replay: 1 Bit
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.replay, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.replay, range, value)
 
   -- Test: 1 Bit
-  parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.test, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.test, range, value)
 end
 
 -- Dissect: Packet Flag
@@ -521,7 +559,7 @@ otcmarkets_linkats_headers_link_v1.packet_flag.dissect = function(buffer, offset
   local range = buffer(offset, size)
   local value = otcmarkets_linkats_headers_link_v1.packet_flag.parse(range)
   local display = otcmarkets_linkats_headers_link_v1.packet_flag.display(range, value, packet, parent)
-  local element = parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.packet_flag, range, display)
+  local element = tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.packet_flag, range, display)
 
   if show.structs then
     otcmarkets_linkats_headers_link_v1.packet_flag.bits(range, value, packet, element)
@@ -530,7 +568,9 @@ otcmarkets_linkats_headers_link_v1.packet_flag.dissect = function(buffer, offset
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 otcmarkets_linkats_headers_link_v1.packet_header = {}
 
 -- Size: Packet Header
@@ -572,12 +612,12 @@ end
 otcmarkets_linkats_headers_link_v1.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_headers_link_v1.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_headers_link_v1.fields.packet_header, buffer(offset, 0))
     local index = otcmarkets_linkats_headers_link_v1.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_headers_link_v1.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -586,7 +626,9 @@ otcmarkets_linkats_headers_link_v1.packet_header.dissect = function(buffer, offs
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Otc Udp Packet
+
 otcmarkets_linkats_headers_link_v1.packet = {}
 
 -- Verify required size of Udp packet
@@ -622,7 +664,7 @@ function omi_otcmarkets_linkats_headers_link_v1.dissector(buffer, packet, parent
   packet.cols.protocol = omi_otcmarkets_linkats_headers_link_v1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_otcmarkets_linkats_headers_link_v1, buffer(), omi_otcmarkets_linkats_headers_link_v1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_otcmarkets_linkats_headers_link_v1, buffer(), omi_otcmarkets_linkats_headers_link_v1.description, "("..buffer:len().." Bytes)")
   return otcmarkets_linkats_headers_link_v1.packet.dissect(buffer, packet, protocol)
 end
 

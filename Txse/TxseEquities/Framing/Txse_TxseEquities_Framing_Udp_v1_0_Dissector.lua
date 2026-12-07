@@ -72,6 +72,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -88,7 +102,9 @@ end
 -- Txse TxseEquities Framing Udp 1.0 Fields
 -----------------------------------------------------------------------
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages in the payload.
+
 txse_txseequities_framing_udp_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -109,12 +125,15 @@ txse_txseequities_framing_udp_v1_0.message_count.dissect = function(buffer, offs
   local value = txse_txseequities_framing_udp_v1_0.message_count.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message, exclusive of the length field itself. Note: inclusive of
+-- the streamId byte.
+
 txse_txseequities_framing_udp_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -135,12 +154,15 @@ txse_txseequities_framing_udp_v1_0.message_length.dissect = function(buffer, off
   local value = txse_txseequities_framing_udp_v1_0.message_length.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Higher-level protocol message type code identifying the payload that follows.
+-- Interpretation is protocol-specific.
+
 txse_txseequities_framing_udp_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -161,12 +183,14 @@ txse_txseequities_framing_udp_v1_0.message_type.dissect = function(buffer, offse
   local value = txse_txseequities_framing_udp_v1_0.message_type.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Enum RakeUdpPacketType. Identifies the Rake Udp packet variant. Informational only.
+
 txse_txseequities_framing_udp_v1_0.packet_type = {}
 
 -- Size: Packet Type
@@ -196,12 +220,14 @@ txse_txseequities_framing_udp_v1_0.packet_type.dissect = function(buffer, offset
   local value = txse_txseequities_framing_udp_v1_0.packet_type.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.packet_type, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Raw application payload bytes carried by a Udp Sequenced Message.
+
 txse_txseequities_framing_udp_v1_0.payload = {}
 
 -- Display: Payload
@@ -215,12 +241,15 @@ txse_txseequities_framing_udp_v1_0.payload.dissect = function(buffer, offset, pa
   local value = range:bytes():tohex(false, " ")
   local display = txse_txseequities_framing_udp_v1_0.payload.display(value, packet, parent, size)
 
-  parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.payload, range, range:raw(), display)
+  tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.payload, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: The message sequence number of the first message in the payload. Members should
+-- increment their message sequence based on the number of messages in the payload.
+
 txse_txseequities_framing_udp_v1_0.sequence = {}
 
 -- Size: Sequence
@@ -241,12 +270,15 @@ txse_txseequities_framing_udp_v1_0.sequence.dissect = function(buffer, offset, p
   local value = txse_txseequities_framing_udp_v1_0.sequence.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.sequence, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: The currently active trading session. Changes daily and matches the trading session
+-- fields on other protocols.
+
 txse_txseequities_framing_udp_v1_0.session = {}
 
 -- Size: Session
@@ -267,12 +299,14 @@ txse_txseequities_framing_udp_v1_0.session.dissect = function(buffer, offset, pa
   local value = txse_txseequities_framing_udp_v1_0.session.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.session, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: The internal Exchange StreamID that created this message.
+
 txse_txseequities_framing_udp_v1_0.stream_id = {}
 
 -- Size: Stream Id
@@ -293,7 +327,7 @@ txse_txseequities_framing_udp_v1_0.stream_id.dissect = function(buffer, offset, 
   local value = txse_txseequities_framing_udp_v1_0.stream_id.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.stream_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
@@ -303,7 +337,10 @@ end
 -- Dissect Txse TxseEquities Framing Udp 1.0
 -----------------------------------------------------------------------
 
--- Udp Sequenced Message
+-- ***********************************************************************
+-- Udp Sequenced Message: Each individual message has a length, a stream id, a message type, and an
+-- application payload.
+
 txse_txseequities_framing_udp_v1_0.udp_sequenced_message = {}
 
 -- Display: Udp Sequenced Message
@@ -317,8 +354,8 @@ txse_txseequities_framing_udp_v1_0.udp_sequenced_message.fields = function(buffe
 
   -- Implicit Udp Sequenced Message Index
   if udp_sequenced_message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.udp_sequenced_message_index, udp_sequenced_message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.udp_sequenced_message_index, udp_sequenced_message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Length: Short
@@ -348,16 +385,16 @@ txse_txseequities_framing_udp_v1_0.udp_sequenced_message.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.udp_sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.udp_sequenced_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_framing_udp_v1_0.udp_sequenced_message.fields, bounded, offset, packet, parent, size_of_udp_sequenced_message, udp_sequenced_message_index)
     if not decoded then
       undecoded(failure, parent, omi_txse_txseequities_framing_udp_v1_0.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_txse_txseequities_framing_udp_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
     end
-    parent:set_len(size_of_udp_sequenced_message)
+    tree.set_len(parent, size_of_udp_sequenced_message)
     local display = txse_txseequities_framing_udp_v1_0.udp_sequenced_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -373,7 +410,9 @@ txse_txseequities_framing_udp_v1_0.udp_sequenced_message.dissect = function(buff
   end
 end
 
--- Udp Header
+-- ***********************************************************************
+-- Udp Header: Rake Udp packet header
+
 txse_txseequities_framing_udp_v1_0.udp_header = {}
 
 -- Size: Udp Header
@@ -411,12 +450,12 @@ end
 txse_txseequities_framing_udp_v1_0.udp_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.udp_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_udp_v1_0.fields.udp_header, buffer(offset, 0))
     local index = txse_txseequities_framing_udp_v1_0.udp_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_framing_udp_v1_0.udp_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -425,7 +464,9 @@ txse_txseequities_framing_udp_v1_0.udp_header.dissect = function(buffer, offset,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Rake Udp Packet: UdpHeader followed by MessageCount UdpSequencedMessage(s)
+
 txse_txseequities_framing_udp_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -474,7 +515,7 @@ function omi_txse_txseequities_framing_udp_v1_0.dissector(buffer, packet, parent
   packet.cols.protocol = omi_txse_txseequities_framing_udp_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_txse_txseequities_framing_udp_v1_0, buffer(), omi_txse_txseequities_framing_udp_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_txse_txseequities_framing_udp_v1_0, buffer(), omi_txse_txseequities_framing_udp_v1_0.description, "("..buffer:len().." Bytes)")
   return txse_txseequities_framing_udp_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

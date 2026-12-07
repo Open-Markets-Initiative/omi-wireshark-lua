@@ -247,6 +247,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -339,7 +353,10 @@ end
 -- Nasdaq NomOptions Itto Itch 3.2 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_nomoptions_itto_itch_v3_2.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -359,25 +376,27 @@ nasdaq_nomoptions_itto_itch_v3_2.accepted_sequence_number.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nomoptions_itto_itch_v3_2.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nomoptions_itto_itch_v3_2.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_nomoptions_itto_itch_v3_2.accepted_session = {}
 
 -- Size: Accepted Session
@@ -395,12 +414,14 @@ nasdaq_nomoptions_itto_itch_v3_2.accepted_session.dissect = function(buffer, off
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nomoptions_itto_itch_v3_2.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Ask
+-- ***********************************************************************
+-- Ask: The display ask price of the new quote.
+
 nasdaq_nomoptions_itto_itch_v3_2.ask = {}
 
 -- Size: Ask
@@ -427,12 +448,15 @@ nasdaq_nomoptions_itto_itch_v3_2.ask.dissect = function(buffer, offset, packet, 
   local value = nasdaq_nomoptions_itto_itch_v3_2.ask.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: The display ask price of the new quote. NOTE: When converted to a decimal format, this
+-- price is in fixed point format with 3 whole number places followed by 2 decimal digits.
+
 nasdaq_nomoptions_itto_itch_v3_2.ask_price = {}
 
 -- Size: Ask Price
@@ -459,12 +483,14 @@ nasdaq_nomoptions_itto_itch_v3_2.ask_price.dissect = function(buffer, offset, pa
   local value = nasdaq_nomoptions_itto_itch_v3_2.ask_price.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Long
+-- ***********************************************************************
+-- Ask Price Long: The display ask price of the replaced quote.
+
 nasdaq_nomoptions_itto_itch_v3_2.ask_price_long = {}
 
 -- Size: Ask Price Long
@@ -491,12 +517,14 @@ nasdaq_nomoptions_itto_itch_v3_2.ask_price_long.dissect = function(buffer, offse
   local value = nasdaq_nomoptions_itto_itch_v3_2.ask_price_long.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Reference Delta Number
+-- ***********************************************************************
+-- Ask Reference Delta Number: The ask reference number delta associated with the replaced quote
+
 nasdaq_nomoptions_itto_itch_v3_2.ask_reference_delta_number = {}
 
 -- Size: Ask Reference Delta Number
@@ -517,12 +545,14 @@ nasdaq_nomoptions_itto_itch_v3_2.ask_reference_delta_number.dissect = function(b
   local value = nasdaq_nomoptions_itto_itch_v3_2.ask_reference_delta_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.ask_reference_delta_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_reference_delta_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_reference_delta_number, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Reference Number Delta
+-- ***********************************************************************
+-- Ask Reference Number Delta: The ask reference number delta associated with the new quote
+
 nasdaq_nomoptions_itto_itch_v3_2.ask_reference_number_delta = {}
 
 -- Size: Ask Reference Number Delta
@@ -543,12 +573,14 @@ nasdaq_nomoptions_itto_itch_v3_2.ask_reference_number_delta.dissect = function(b
   local value = nasdaq_nomoptions_itto_itch_v3_2.ask_reference_number_delta.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.ask_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: The ask contracts of the new quote.
+
 nasdaq_nomoptions_itto_itch_v3_2.ask_size = {}
 
 -- Size: Ask Size
@@ -569,12 +601,14 @@ nasdaq_nomoptions_itto_itch_v3_2.ask_size.dissect = function(buffer, offset, pac
   local value = nasdaq_nomoptions_itto_itch_v3_2.ask_size.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size Long
+-- ***********************************************************************
+-- Ask Size Long: The ask contracts of the new quote.
+
 nasdaq_nomoptions_itto_itch_v3_2.ask_size_long = {}
 
 -- Size: Ask Size Long
@@ -595,12 +629,14 @@ nasdaq_nomoptions_itto_itch_v3_2.ask_size_long.dissect = function(buffer, offset
   local value = nasdaq_nomoptions_itto_itch_v3_2.ask_size_long.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.ask_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.ask_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: Uniquely identifies the Auction for the trading day.
+
 nasdaq_nomoptions_itto_itch_v3_2.auction_id = {}
 
 -- Size: Auction Id
@@ -621,12 +657,14 @@ nasdaq_nomoptions_itto_itch_v3_2.auction_id.dissect = function(buffer, offset, p
   local value = nasdaq_nomoptions_itto_itch_v3_2.auction_id.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.auction_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Type of Auction:
+
 nasdaq_nomoptions_itto_itch_v3_2.auction_type = {}
 
 -- Size: Auction Type
@@ -654,12 +692,14 @@ nasdaq_nomoptions_itto_itch_v3_2.auction_type.dissect = function(buffer, offset,
   local value = nasdaq_nomoptions_itto_itch_v3_2.auction_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Base Reference Number
+-- ***********************************************************************
+-- Base Reference Number: The base reference number.
+
 nasdaq_nomoptions_itto_itch_v3_2.base_reference_number = {}
 
 -- Size: Base Reference Number
@@ -680,12 +720,14 @@ nasdaq_nomoptions_itto_itch_v3_2.base_reference_number.dissect = function(buffer
   local value = nasdaq_nomoptions_itto_itch_v3_2.base_reference_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.base_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.base_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.base_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Bid
+-- ***********************************************************************
+-- Bid: The display bid price of the new quote.
+
 nasdaq_nomoptions_itto_itch_v3_2.bid = {}
 
 -- Size: Bid
@@ -712,12 +754,15 @@ nasdaq_nomoptions_itto_itch_v3_2.bid.dissect = function(buffer, offset, packet, 
   local value = nasdaq_nomoptions_itto_itch_v3_2.bid.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The display bid price of the new quote. NOTE: When converted to a decimal format, this
+-- price is in fixed point format with 3 whole number places followed by 2 decimal digits.
+
 nasdaq_nomoptions_itto_itch_v3_2.bid_price = {}
 
 -- Size: Bid Price
@@ -744,12 +789,14 @@ nasdaq_nomoptions_itto_itch_v3_2.bid_price.dissect = function(buffer, offset, pa
   local value = nasdaq_nomoptions_itto_itch_v3_2.bid_price.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Long
+-- ***********************************************************************
+-- Bid Price Long: The display bid price of the replaced quote.
+
 nasdaq_nomoptions_itto_itch_v3_2.bid_price_long = {}
 
 -- Size: Bid Price Long
@@ -776,12 +823,14 @@ nasdaq_nomoptions_itto_itch_v3_2.bid_price_long.dissect = function(buffer, offse
   local value = nasdaq_nomoptions_itto_itch_v3_2.bid_price_long.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Reference Number Delta
+-- ***********************************************************************
+-- Bid Reference Number Delta: The bid reference number delta associated with the new quote.
+
 nasdaq_nomoptions_itto_itch_v3_2.bid_reference_number_delta = {}
 
 -- Size: Bid Reference Number Delta
@@ -802,12 +851,14 @@ nasdaq_nomoptions_itto_itch_v3_2.bid_reference_number_delta.dissect = function(b
   local value = nasdaq_nomoptions_itto_itch_v3_2.bid_reference_number_delta.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.bid_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: The bid contracts of the new quote.
+
 nasdaq_nomoptions_itto_itch_v3_2.bid_size = {}
 
 -- Size: Bid Size
@@ -828,12 +879,14 @@ nasdaq_nomoptions_itto_itch_v3_2.bid_size.dissect = function(buffer, offset, pac
   local value = nasdaq_nomoptions_itto_itch_v3_2.bid_size.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Long
+-- ***********************************************************************
+-- Bid Size Long: The bid contracts of the new quote.
+
 nasdaq_nomoptions_itto_itch_v3_2.bid_size_long = {}
 
 -- Size: Bid Size Long
@@ -854,12 +907,14 @@ nasdaq_nomoptions_itto_itch_v3_2.bid_size_long.dissect = function(buffer, offset
   local value = nasdaq_nomoptions_itto_itch_v3_2.bid_size_long.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.bid_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_size_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.bid_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell Indicator
+-- ***********************************************************************
+-- Buy Sell Indicator: The type of non-display order on the book being matched.
+
 nasdaq_nomoptions_itto_itch_v3_2.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
@@ -885,12 +940,15 @@ nasdaq_nomoptions_itto_itch_v3_2.buy_sell_indicator.dissect = function(buffer, o
   local value = nasdaq_nomoptions_itto_itch_v3_2.buy_sell_indicator.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.buy_sell_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Contracts
+-- ***********************************************************************
+-- Cancelled Contracts: The number of contracts to be removed from the display size of the order as
+-- the result of a cancellation.
+
 nasdaq_nomoptions_itto_itch_v3_2.cancelled_contracts = {}
 
 -- Size: Cancelled Contracts
@@ -911,12 +969,14 @@ nasdaq_nomoptions_itto_itch_v3_2.cancelled_contracts.dissect = function(buffer, 
   local value = nasdaq_nomoptions_itto_itch_v3_2.cancelled_contracts.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.cancelled_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.cancelled_contracts, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.cancelled_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Change Reason
+-- ***********************************************************************
+-- Change Reason: `U' - USER `R' REPRICE `S' - SUSPEND
+
 nasdaq_nomoptions_itto_itch_v3_2.change_reason = {}
 
 -- Size: Change Reason
@@ -943,12 +1003,14 @@ nasdaq_nomoptions_itto_itch_v3_2.change_reason.dissect = function(buffer, offset
   local value = nasdaq_nomoptions_itto_itch_v3_2.change_reason.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.change_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_nomoptions_itto_itch_v3_2.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -977,12 +1039,15 @@ nasdaq_nomoptions_itto_itch_v3_2.client_packet_type.dissect = function(buffer, o
   local value = nasdaq_nomoptions_itto_itch_v3_2.client_packet_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Number
+-- ***********************************************************************
+-- Cross Number: Trade Group Id. Ties together all trades of a given atomic transaction in the
+-- matching engine.
+
 nasdaq_nomoptions_itto_itch_v3_2.cross_number = {}
 
 -- Size: Cross Number
@@ -1003,12 +1068,14 @@ nasdaq_nomoptions_itto_itch_v3_2.cross_number.dissect = function(buffer, offset,
   local value = nasdaq_nomoptions_itto_itch_v3_2.cross_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.cross_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.cross_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.cross_number, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: The Nasdaq auction session for which the message is being generated.
+
 nasdaq_nomoptions_itto_itch_v3_2.cross_type = {}
 
 -- Size: Cross Type
@@ -1034,12 +1101,15 @@ nasdaq_nomoptions_itto_itch_v3_2.cross_type.dissect = function(buffer, offset, p
   local value = nasdaq_nomoptions_itto_itch_v3_2.cross_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Current Trading State
+-- ***********************************************************************
+-- Current Trading State: Reflects the current trading state for the options security in the Nasdaq
+-- Options Market. The allowable values are:
+
 nasdaq_nomoptions_itto_itch_v3_2.current_trading_state = {}
 
 -- Size: Current Trading State
@@ -1067,12 +1137,14 @@ nasdaq_nomoptions_itto_itch_v3_2.current_trading_state.dissect = function(buffer
   local value = nasdaq_nomoptions_itto_itch_v3_2.current_trading_state.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.current_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.current_trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.current_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Firm Indicator
+-- ***********************************************************************
+-- Customer Firm Indicator: For Order Exposure (AuctionType=I) only. Indicates the order capacity:
+
 nasdaq_nomoptions_itto_itch_v3_2.customer_firm_indicator = {}
 
 -- Size: Customer Firm Indicator
@@ -1101,12 +1173,14 @@ nasdaq_nomoptions_itto_itch_v3_2.customer_firm_indicator.dissect = function(buff
   local value = nasdaq_nomoptions_itto_itch_v3_2.customer_firm_indicator.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.customer_firm_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.customer_firm_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.customer_firm_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_nomoptions_itto_itch_v3_2.debug_text = {}
 
 -- Display: Debug Text
@@ -1120,12 +1194,14 @@ nasdaq_nomoptions_itto_itch_v3_2.debug_text.dissect = function(buffer, offset, p
   local value = range:string()
   local display = nasdaq_nomoptions_itto_itch_v3_2.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Refer to System Event Codes below
+
 nasdaq_nomoptions_itto_itch_v3_2.event_code = {}
 
 -- Size: Event Code
@@ -1156,12 +1232,14 @@ nasdaq_nomoptions_itto_itch_v3_2.event_code.dissect = function(buffer, offset, p
   local value = nasdaq_nomoptions_itto_itch_v3_2.event_code.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Contracts
+-- ***********************************************************************
+-- Executed Contracts: The number of contracts executed.
+
 nasdaq_nomoptions_itto_itch_v3_2.executed_contracts = {}
 
 -- Size: Executed Contracts
@@ -1182,12 +1260,14 @@ nasdaq_nomoptions_itto_itch_v3_2.executed_contracts.dissect = function(buffer, o
   local value = nasdaq_nomoptions_itto_itch_v3_2.executed_contracts.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.executed_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.executed_contracts, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.executed_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Day of the Month of expiration (1- 31)
+
 nasdaq_nomoptions_itto_itch_v3_2.expiration_date = {}
 
 -- Size: Expiration Date
@@ -1208,12 +1288,14 @@ nasdaq_nomoptions_itto_itch_v3_2.expiration_date.dissect = function(buffer, offs
   local value = nasdaq_nomoptions_itto_itch_v3_2.expiration_date.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Month
+-- ***********************************************************************
+-- Expiration Month: Expiration Month (1-12)
+
 nasdaq_nomoptions_itto_itch_v3_2.expiration_month = {}
 
 -- Size: Expiration Month
@@ -1234,12 +1316,14 @@ nasdaq_nomoptions_itto_itch_v3_2.expiration_month.dissect = function(buffer, off
   local value = nasdaq_nomoptions_itto_itch_v3_2.expiration_month.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.expiration_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.expiration_month, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.expiration_month, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Year
+-- ***********************************************************************
+-- Expiration Year: Last two digits of the year of the option expiration
+
 nasdaq_nomoptions_itto_itch_v3_2.expiration_year = {}
 
 -- Size: Expiration Year
@@ -1260,12 +1344,14 @@ nasdaq_nomoptions_itto_itch_v3_2.expiration_year.dissect = function(buffer, offs
   local value = nasdaq_nomoptions_itto_itch_v3_2.expiration_year.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.expiration_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.expiration_year, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.expiration_year, range, value, display)
 
   return offset + length, value
 end
 
--- Explicit Strike Price
+-- ***********************************************************************
+-- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
+
 nasdaq_nomoptions_itto_itch_v3_2.explicit_strike_price = {}
 
 -- Size: Explicit Strike Price
@@ -1292,12 +1378,14 @@ nasdaq_nomoptions_itto_itch_v3_2.explicit_strike_price.dissect = function(buffer
   local value = nasdaq_nomoptions_itto_itch_v3_2.explicit_strike_price.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.explicit_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.explicit_strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.explicit_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: Indicates the market side of the imbalance
+
 nasdaq_nomoptions_itto_itch_v3_2.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -1323,12 +1411,14 @@ nasdaq_nomoptions_itto_itch_v3_2.imbalance_direction.dissect = function(buffer, 
   local value = nasdaq_nomoptions_itto_itch_v3_2.imbalance_direction.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.imbalance_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Price
+-- ***********************************************************************
+-- Imbalance Price: The imbalance price. 0 for Price Improvement (PRISM) Auction
+
 nasdaq_nomoptions_itto_itch_v3_2.imbalance_price = {}
 
 -- Size: Imbalance Price
@@ -1355,12 +1445,14 @@ nasdaq_nomoptions_itto_itch_v3_2.imbalance_price.dissect = function(buffer, offs
   local value = nasdaq_nomoptions_itto_itch_v3_2.imbalance_price.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.imbalance_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.imbalance_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.imbalance_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Volume
+-- ***********************************************************************
+-- Imbalance Volume: The imbalance volume.
+
 nasdaq_nomoptions_itto_itch_v3_2.imbalance_volume = {}
 
 -- Size: Imbalance Volume
@@ -1381,12 +1473,14 @@ nasdaq_nomoptions_itto_itch_v3_2.imbalance_volume.dissect = function(buffer, off
   local value = nasdaq_nomoptions_itto_itch_v3_2.imbalance_volume.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.imbalance_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.imbalance_volume, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.imbalance_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Market Side
+-- ***********************************************************************
+-- Market Side: The type of order being added.
+
 nasdaq_nomoptions_itto_itch_v3_2.market_side = {}
 
 -- Size: Market Side
@@ -1412,12 +1506,15 @@ nasdaq_nomoptions_itto_itch_v3_2.market_side.dissect = function(buffer, offset, 
   local value = nasdaq_nomoptions_itto_itch_v3_2.market_side.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.market_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.market_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.market_side, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Execution Id. Identifies the component of an execution. Unique for a given day. The
+-- match number is also referenced in the Trade Break Message.
+
 nasdaq_nomoptions_itto_itch_v3_2.match_number = {}
 
 -- Size: Match Number
@@ -1438,12 +1535,14 @@ nasdaq_nomoptions_itto_itch_v3_2.match_number.dissect = function(buffer, offset,
   local value = nasdaq_nomoptions_itto_itch_v3_2.match_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.match_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nomoptions_itto_itch_v3_2.message_count = {}
 
 -- Size: Message Count
@@ -1464,12 +1563,14 @@ nasdaq_nomoptions_itto_itch_v3_2.message_count.dissect = function(buffer, offset
   local value = nasdaq_nomoptions_itto_itch_v3_2.message_count.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nomoptions_itto_itch_v3_2.message_length = {}
 
 -- Size: Message Length
@@ -1490,12 +1591,14 @@ nasdaq_nomoptions_itto_itch_v3_2.message_length.dissect = function(buffer, offse
   local value = nasdaq_nomoptions_itto_itch_v3_2.message_length.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nomoptions_itto_itch_v3_2.message_type = {}
 
 -- Size: Message Type
@@ -1544,12 +1647,14 @@ nasdaq_nomoptions_itto_itch_v3_2.message_type.dissect = function(buffer, offset,
   local value = nasdaq_nomoptions_itto_itch_v3_2.message_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: Minimum Price Variation for this option. See Notes below for further explanation:
+
 nasdaq_nomoptions_itto_itch_v3_2.mpv = {}
 
 -- Size: Mpv
@@ -1576,12 +1681,14 @@ nasdaq_nomoptions_itto_itch_v3_2.mpv.dissect = function(buffer, offset, packet, 
   local value = nasdaq_nomoptions_itto_itch_v3_2.mpv.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.mpv, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds portion of timestamp
+
 nasdaq_nomoptions_itto_itch_v3_2.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1602,12 +1709,14 @@ nasdaq_nomoptions_itto_itch_v3_2.nanoseconds.dissect = function(buffer, offset, 
   local value = nasdaq_nomoptions_itto_itch_v3_2.nanoseconds.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Reference Number Delta
+-- ***********************************************************************
+-- New Reference Number Delta: The new reference number delta associated with the new order.
+
 nasdaq_nomoptions_itto_itch_v3_2.new_reference_number_delta = {}
 
 -- Size: New Reference Number Delta
@@ -1628,12 +1737,14 @@ nasdaq_nomoptions_itto_itch_v3_2.new_reference_number_delta.dissect = function(b
   local value = nasdaq_nomoptions_itto_itch_v3_2.new_reference_number_delta.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.new_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.new_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.new_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Open State
+-- ***********************************************************************
+-- Open State: The allowable values are:
+
 nasdaq_nomoptions_itto_itch_v3_2.open_state = {}
 
 -- Size: Open State
@@ -1659,12 +1770,14 @@ nasdaq_nomoptions_itto_itch_v3_2.open_state.dissect = function(buffer, offset, p
   local value = nasdaq_nomoptions_itto_itch_v3_2.open_state.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.open_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.open_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.open_state, range, value, display)
 
   return offset + length, value
 end
 
--- Option Id
+-- ***********************************************************************
+-- Option Id: Option ID assigned daily, valid for trading day.
+
 nasdaq_nomoptions_itto_itch_v3_2.option_id = {}
 
 -- Size: Option Id
@@ -1685,12 +1798,14 @@ nasdaq_nomoptions_itto_itch_v3_2.option_id.dissect = function(buffer, offset, pa
   local value = nasdaq_nomoptions_itto_itch_v3_2.option_id.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.option_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.option_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.option_id, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Call option Put option
+
 nasdaq_nomoptions_itto_itch_v3_2.option_type = {}
 
 -- Size: Option Type
@@ -1716,12 +1831,14 @@ nasdaq_nomoptions_itto_itch_v3_2.option_type.dissect = function(buffer, offset, 
   local value = nasdaq_nomoptions_itto_itch_v3_2.option_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.option_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Options Closing Type
+-- ***********************************************************************
+-- Options Closing Type: Denotes which System Event is used to trigger the option closing process.
+
 nasdaq_nomoptions_itto_itch_v3_2.options_closing_type = {}
 
 -- Size: Options Closing Type
@@ -1747,12 +1864,15 @@ nasdaq_nomoptions_itto_itch_v3_2.options_closing_type.dissect = function(buffer,
   local value = nasdaq_nomoptions_itto_itch_v3_2.options_closing_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.options_closing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_closing_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_closing_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reference Number Delta
+-- ***********************************************************************
+-- Order Reference Number Delta: The unique reference number delta assigned to the new order. The
+-- order reference number is Increasing, but not necessarily sequential.
+
 nasdaq_nomoptions_itto_itch_v3_2.order_reference_number_delta = {}
 
 -- Size: Order Reference Number Delta
@@ -1773,12 +1893,14 @@ nasdaq_nomoptions_itto_itch_v3_2.order_reference_number_delta.dissect = function
   local value = nasdaq_nomoptions_itto_itch_v3_2.order_reference_number_delta.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.order_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.order_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.order_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Original Ask Reference Number Delta
+-- ***********************************************************************
+-- Original Ask Reference Number Delta: The original ask reference number delta that is replaced
+
 nasdaq_nomoptions_itto_itch_v3_2.original_ask_reference_number_delta = {}
 
 -- Size: Original Ask Reference Number Delta
@@ -1799,12 +1921,14 @@ nasdaq_nomoptions_itto_itch_v3_2.original_ask_reference_number_delta.dissect = f
   local value = nasdaq_nomoptions_itto_itch_v3_2.original_ask_reference_number_delta.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.original_ask_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.original_ask_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.original_ask_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Original Bid Reference Number Delta
+-- ***********************************************************************
+-- Original Bid Reference Number Delta: The original bid reference number delta that is replaced
+
 nasdaq_nomoptions_itto_itch_v3_2.original_bid_reference_number_delta = {}
 
 -- Size: Original Bid Reference Number Delta
@@ -1825,12 +1949,15 @@ nasdaq_nomoptions_itto_itch_v3_2.original_bid_reference_number_delta.dissect = f
   local value = nasdaq_nomoptions_itto_itch_v3_2.original_bid_reference_number_delta.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.original_bid_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.original_bid_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.original_bid_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Original Reference Number Delta
+-- ***********************************************************************
+-- Original Reference Number Delta: The original reference number delta associated with the order
+-- being replaced.
+
 nasdaq_nomoptions_itto_itch_v3_2.original_reference_number_delta = {}
 
 -- Size: Original Reference Number Delta
@@ -1851,12 +1978,14 @@ nasdaq_nomoptions_itto_itch_v3_2.original_reference_number_delta.dissect = funct
   local value = nasdaq_nomoptions_itto_itch_v3_2.original_reference_number_delta.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.original_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.original_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.original_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_nomoptions_itto_itch_v3_2.packet_length = {}
 
 -- Size: Packet Length
@@ -1877,12 +2006,15 @@ nasdaq_nomoptions_itto_itch_v3_2.packet_length.dissect = function(buffer, offset
   local value = nasdaq_nomoptions_itto_itch_v3_2.packet_length.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Contracts
+-- ***********************************************************************
+-- Paired Contracts: The total number of contracts that are eligible to be matched at the Current
+-- Reference Price. 0 for Price Improvement (PRISM) Auction.
+
 nasdaq_nomoptions_itto_itch_v3_2.paired_contracts = {}
 
 -- Size: Paired Contracts
@@ -1903,12 +2035,14 @@ nasdaq_nomoptions_itto_itch_v3_2.paired_contracts.dissect = function(buffer, off
   local value = nasdaq_nomoptions_itto_itch_v3_2.paired_contracts.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.paired_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.paired_contracts, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.paired_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_nomoptions_itto_itch_v3_2.password = {}
 
 -- Size: Password
@@ -1926,12 +2060,16 @@ nasdaq_nomoptions_itto_itch_v3_2.password.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nomoptions_itto_itch_v3_2.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the new order being added to the book. NOTE: When converted to a
+-- decimal format, this price is in fixed point format with 3 whole number places followed by 2
+-- decimal digits.
+
 nasdaq_nomoptions_itto_itch_v3_2.price = {}
 
 -- Size: Price
@@ -1958,12 +2096,14 @@ nasdaq_nomoptions_itto_itch_v3_2.price.dissect = function(buffer, offset, packet
   local value = nasdaq_nomoptions_itto_itch_v3_2.price.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: The display price of the new order being added to the book.
+
 nasdaq_nomoptions_itto_itch_v3_2.price_long = {}
 
 -- Size: Price Long
@@ -1990,12 +2130,15 @@ nasdaq_nomoptions_itto_itch_v3_2.price_long.dissect = function(buffer, offset, p
   local value = nasdaq_nomoptions_itto_itch_v3_2.price_long.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v3_2.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if the execution should be reflected on time and sale displays and volume
+-- calculations.
+
 nasdaq_nomoptions_itto_itch_v3_2.printable = {}
 
 -- Size: Printable
@@ -2021,12 +2164,15 @@ nasdaq_nomoptions_itto_itch_v3_2.printable.dissect = function(buffer, offset, pa
   local value = nasdaq_nomoptions_itto_itch_v3_2.printable.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.printable, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Number Delta
+-- ***********************************************************************
+-- Reference Number Delta: The order/quote reference number delta associated with the executed
+-- order.
+
 nasdaq_nomoptions_itto_itch_v3_2.reference_number_delta = {}
 
 -- Size: Reference Number Delta
@@ -2047,12 +2193,14 @@ nasdaq_nomoptions_itto_itch_v3_2.reference_number_delta.dissect = function(buffe
   local value = nasdaq_nomoptions_itto_itch_v3_2.reference_number_delta.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_nomoptions_itto_itch_v3_2.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -2078,12 +2226,15 @@ nasdaq_nomoptions_itto_itch_v3_2.reject_reason_code.dissect = function(buffer, o
   local value = nasdaq_nomoptions_itto_itch_v3_2.reject_reason_code.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_nomoptions_itto_itch_v3_2.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -2103,25 +2254,28 @@ nasdaq_nomoptions_itto_itch_v3_2.requested_sequence_number.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nomoptions_itto_itch_v3_2.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nomoptions_itto_itch_v3_2.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_nomoptions_itto_itch_v3_2.requested_session = {}
 
 -- Size: Requested Session
@@ -2139,12 +2293,14 @@ nasdaq_nomoptions_itto_itch_v3_2.requested_session.dissect = function(buffer, of
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nomoptions_itto_itch_v3_2.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for future use
+
 nasdaq_nomoptions_itto_itch_v3_2.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -2165,12 +2321,14 @@ nasdaq_nomoptions_itto_itch_v3_2.reserved_3.dissect = function(buffer, offset, p
   local value = nasdaq_nomoptions_itto_itch_v3_2.reserved_3.parse(range):tohex(false, " ")
   local display = nasdaq_nomoptions_itto_itch_v3_2.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Number of seconds since midnight
+
 nasdaq_nomoptions_itto_itch_v3_2.second = {}
 
 -- Size: Second
@@ -2185,8 +2343,8 @@ nasdaq_nomoptions_itto_itch_v3_2.second.current = nil
 -- Generated: Second
 nasdaq_nomoptions_itto_itch_v3_2.second.generated = function(value, range, packet, parent)
   local display = nasdaq_nomoptions_itto_itch_v3_2.second.display(value)
-  local second = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.second, range, value, display)
-  second:set_generated()
+  local second = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.second, range, value, display)
+  tree.set_generated(second)
 end
 
 -- Display: Second
@@ -2201,12 +2359,14 @@ nasdaq_nomoptions_itto_itch_v3_2.second.dissect = function(buffer, offset, packe
   local value = nasdaq_nomoptions_itto_itch_v3_2.second.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.second, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Denotes the security symbol.
+
 nasdaq_nomoptions_itto_itch_v3_2.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2224,12 +2384,14 @@ nasdaq_nomoptions_itto_itch_v3_2.security_symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nomoptions_itto_itch_v3_2.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nomoptions_itto_itch_v3_2.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2250,12 +2412,14 @@ nasdaq_nomoptions_itto_itch_v3_2.sequence_number.dissect = function(buffer, offs
   local value = nasdaq_nomoptions_itto_itch_v3_2.sequence_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nasdaq_nomoptions_itto_itch_v3_2.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2304,12 +2468,14 @@ nasdaq_nomoptions_itto_itch_v3_2.sequenced_message_type.dissect = function(buffe
   local value = nasdaq_nomoptions_itto_itch_v3_2.sequenced_message_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_nomoptions_itto_itch_v3_2.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -2339,12 +2505,14 @@ nasdaq_nomoptions_itto_itch_v3_2.server_packet_type.dissect = function(buffer, o
   local value = nasdaq_nomoptions_itto_itch_v3_2.server_packet_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nomoptions_itto_itch_v3_2.session = {}
 
 -- Size: Session
@@ -2378,12 +2546,14 @@ nasdaq_nomoptions_itto_itch_v3_2.session.dissect = function(buffer, offset, pack
 
   local display = nasdaq_nomoptions_itto_itch_v3_2.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Source
+-- ***********************************************************************
+-- Source: Identifies the source of the Option, valid for the trading day
+
 nasdaq_nomoptions_itto_itch_v3_2.source = {}
 
 -- Size: Source
@@ -2404,12 +2574,15 @@ nasdaq_nomoptions_itto_itch_v3_2.source.dissect = function(buffer, offset, packe
   local value = nasdaq_nomoptions_itto_itch_v3_2.source.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.source, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Reference Number Deltas
+-- ***********************************************************************
+-- Total Number Of Reference Number Deltas: The number of single side deletes in this block. Max
+-- possible value = 360
+
 nasdaq_nomoptions_itto_itch_v3_2.total_number_of_reference_number_deltas = {}
 
 -- Size: Total Number Of Reference Number Deltas
@@ -2430,12 +2603,15 @@ nasdaq_nomoptions_itto_itch_v3_2.total_number_of_reference_number_deltas.dissect
   local value = nasdaq_nomoptions_itto_itch_v3_2.total_number_of_reference_number_deltas.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.total_number_of_reference_number_deltas.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.total_number_of_reference_number_deltas, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.total_number_of_reference_number_deltas, range, value, display)
 
   return offset + length, value
 end
 
--- Tradable
+-- ***********************************************************************
+-- Tradable: Denotes whether or not this option is tradable at the exchange. The allowable values
+-- are:
+
 nasdaq_nomoptions_itto_itch_v3_2.tradable = {}
 
 -- Size: Tradable
@@ -2461,12 +2637,14 @@ nasdaq_nomoptions_itto_itch_v3_2.tradable.dissect = function(buffer, offset, pac
   local value = nasdaq_nomoptions_itto_itch_v3_2.tradable.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.tradable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.tradable, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.tradable, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within exchange.
+
 nasdaq_nomoptions_itto_itch_v3_2.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -2484,12 +2662,15 @@ nasdaq_nomoptions_itto_itch_v3_2.underlying_symbol.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nomoptions_itto_itch_v3_2.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_nomoptions_itto_itch_v3_2.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -2503,12 +2684,14 @@ nasdaq_nomoptions_itto_itch_v3_2.unsequenced_message.dissect = function(buffer, 
   local value = range:bytes():tohex(false, " ")
   local display = nasdaq_nomoptions_itto_itch_v3_2.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_nomoptions_itto_itch_v3_2.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2529,12 +2712,14 @@ nasdaq_nomoptions_itto_itch_v3_2.unsequenced_message_type.dissect = function(buf
   local value = nasdaq_nomoptions_itto_itch_v3_2.unsequenced_message_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_nomoptions_itto_itch_v3_2.username = {}
 
 -- Size: Username
@@ -2552,12 +2737,14 @@ nasdaq_nomoptions_itto_itch_v3_2.username.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nomoptions_itto_itch_v3_2.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The total number of contracts of the new order being added to the book.
+
 nasdaq_nomoptions_itto_itch_v3_2.volume = {}
 
 -- Size: Volume
@@ -2578,12 +2765,14 @@ nasdaq_nomoptions_itto_itch_v3_2.volume.dissect = function(buffer, offset, packe
   local value = nasdaq_nomoptions_itto_itch_v3_2.volume.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.volume, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Long
+-- ***********************************************************************
+-- Volume Long: The total number of contracts of the new order being added to the book.
+
 nasdaq_nomoptions_itto_itch_v3_2.volume_long = {}
 
 -- Size: Volume Long
@@ -2604,12 +2793,14 @@ nasdaq_nomoptions_itto_itch_v3_2.volume_long.dissect = function(buffer, offset, 
   local value = nasdaq_nomoptions_itto_itch_v3_2.volume_long.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v3_2.volume_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.volume_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.volume_long, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nasdaq_nomoptions_itto_itch_v3_2.timestamp = {}
 
 -- Translate: Timestamp
@@ -2653,12 +2844,12 @@ nasdaq_nomoptions_itto_itch_v3_2.timestamp.composite = function(buffer, offset, 
   local nanoseconds = range:uint()
   local value = nasdaq_nomoptions_itto_itch_v3_2.timestamp.translate(nanoseconds, stored_second)
   local display = nasdaq_nomoptions_itto_itch_v3_2.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.timestamp, range, value, display)
 
   nasdaq_nomoptions_itto_itch_v3_2.second.generated(stored_second, range, packet, parent)
 
   display = nasdaq_nomoptions_itto_itch_v3_2.nanoseconds.display(nanoseconds)
-  parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2681,7 +2872,11 @@ end
 -- Dissect Nasdaq NomOptions Itto Itch 3.2
 -----------------------------------------------------------------------
 
--- Net Order Imbalance Indicator Message
+-- ***********************************************************************
+-- Net Order Imbalance Indicator Message: Nasdaq disseminates Net Order Imbalance Indicator data at
+-- five second intervals in the minutes leading up to the Nasdaq Opening Auction events, and for
+-- price improvement (PRISM) auctions.
+
 nasdaq_nomoptions_itto_itch_v3_2.net_order_imbalance_indicator_message = {}
 
 -- Size: Net Order Imbalance Indicator Message
@@ -2743,12 +2938,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.net_order_imbalance_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.net_order_imbalance_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.net_order_imbalance_indicator_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.net_order_imbalance_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.net_order_imbalance_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2757,7 +2952,11 @@ nasdaq_nomoptions_itto_itch_v3_2.net_order_imbalance_indicator_message.dissect =
   end
 end
 
--- Broken Trade Or Order Execution Message
+-- ***********************************************************************
+-- Broken Trade Or Order Execution Message: Sent whenever an execution on Nasdaq is broken, which
+-- may happen if it is found to be clearly erroneous pursuant to the Nasdaq Clearly Erroneous
+-- Policy. A trade break is final; once a trade is broken it cannot be reinstated.
+
 nasdaq_nomoptions_itto_itch_v3_2.broken_trade_or_order_execution_message = {}
 
 -- Size: Broken Trade Or Order Execution Message
@@ -2791,12 +2990,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.broken_trade_or_order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.broken_trade_or_order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.broken_trade_or_order_execution_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.broken_trade_or_order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.broken_trade_or_order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2805,7 +3004,12 @@ nasdaq_nomoptions_itto_itch_v3_2.broken_trade_or_order_execution_message.dissect
   end
 end
 
--- Options Cross Trade Message
+-- ***********************************************************************
+-- Options Cross Trade Message: Sent for every option when an auction in that option is completed,
+-- indicating the bulk volume associated with the auction event. Also used to report all executions
+-- within a price improvement (PRISM) auction. To avoid double counting of auction volume, firms
+-- should not include transactions marked as auction trades.
+
 nasdaq_nomoptions_itto_itch_v3_2.options_cross_trade_message = {}
 
 -- Size: Options Cross Trade Message
@@ -2855,12 +3059,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.options_cross_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_cross_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_cross_trade_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.options_cross_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.options_cross_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2869,7 +3073,11 @@ nasdaq_nomoptions_itto_itch_v3_2.options_cross_trade_message.dissect = function(
   end
 end
 
--- Options Trade Non Auction Message
+-- ***********************************************************************
+-- Options Trade Non Auction Message: Provides execution details for normal match events involving
+-- non displayable order types, for which no Add Order or Add Quote message is generated. Auction
+-- events are reported separately by the Options Cross Trade message.
+
 nasdaq_nomoptions_itto_itch_v3_2.options_trade_non_auction_message = {}
 
 -- Size: Options Trade Non Auction Message
@@ -2919,12 +3127,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.options_trade_non_auction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_trade_non_auction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_trade_non_auction_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.options_trade_non_auction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.options_trade_non_auction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2933,7 +3141,10 @@ nasdaq_nomoptions_itto_itch_v3_2.options_trade_non_auction_message.dissect = fun
   end
 end
 
--- Reference Number Deltas
+-- ***********************************************************************
+-- Reference Number Deltas: The block of single side deletes, one four byte reference number delta
+-- per entry at offset 4n + 7, repeated Total Number of Reference Number Deltas times.
+
 nasdaq_nomoptions_itto_itch_v3_2.reference_number_deltas = {}
 
 -- Size: Reference Number Deltas
@@ -2951,8 +3162,8 @@ nasdaq_nomoptions_itto_itch_v3_2.reference_number_deltas.fields = function(buffe
 
   -- Implicit Reference Number Deltas Index
   if reference_number_deltas_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reference_number_deltas_index, reference_number_deltas_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reference_number_deltas_index, reference_number_deltas_index)
+    tree.set_generated(iteration)
   end
 
   -- Reference Number Delta: Integer
@@ -2965,12 +3176,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.reference_number_deltas.dissect = function(buffer, offset, packet, parent, reference_number_deltas_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reference_number_deltas, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.reference_number_deltas, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.reference_number_deltas.fields(buffer, offset, packet, parent, reference_number_deltas_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.reference_number_deltas.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2979,7 +3190,11 @@ nasdaq_nomoptions_itto_itch_v3_2.reference_number_deltas.dissect = function(buff
   end
 end
 
--- Block Single Side Delete Message
+-- ***********************************************************************
+-- Block Single Side Delete Message: Contains a block of Single Side Deletes. Each reference number
+-- inside the block represents an order or a side of a quote that is being cancelled; all remaining
+-- contracts are no longer accessible so the side should be removed from the book.
+
 nasdaq_nomoptions_itto_itch_v3_2.block_single_side_delete_message = {}
 
 -- Calculate size of: Block Single Side Delete Message
@@ -3024,12 +3239,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.block_single_side_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.block_single_side_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.block_single_side_delete_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.block_single_side_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.block_single_side_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3038,7 +3253,10 @@ nasdaq_nomoptions_itto_itch_v3_2.block_single_side_delete_message.dissect = func
   end
 end
 
--- Quote Delete Message
+-- ***********************************************************************
+-- Quote Delete Message: Sent when a single quote is being cancelled. All remaining contracts are no
+-- longer accessible so the quote should be removed from the book.
+
 nasdaq_nomoptions_itto_itch_v3_2.quote_delete_message = {}
 
 -- Size: Quote Delete Message
@@ -3072,12 +3290,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.quote_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.quote_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.quote_delete_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.quote_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.quote_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3086,7 +3304,11 @@ nasdaq_nomoptions_itto_itch_v3_2.quote_delete_message.dissect = function(buffer,
   end
 end
 
--- Quote Replace Message Long Form
+-- ***********************************************************************
+-- Quote Replace Message Long Form: Sent whenever a quote on the book is replaced. The replaced
+-- quote has new sequence numbers on both sides, replacing the prior sequence numbers. The long form
+-- of the message, with four byte prices and sizes.
+
 nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_long_form = {}
 
 -- Size: Quote Replace Message Long Form
@@ -3144,12 +3366,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_long_form.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.quote_replace_message_long_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.quote_replace_message_long_form, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_long_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_long_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3158,7 +3380,11 @@ nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_long_form.dissect = funct
   end
 end
 
--- Quote Replace Message Short Form
+-- ***********************************************************************
+-- Quote Replace Message Short Form: Sent whenever a quote on the book is replaced. The replaced
+-- quote has new sequence numbers on both sides, replacing the prior sequence numbers. The short
+-- form of the message, published for bandwidth efficiency.
+
 nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_short_form = {}
 
 -- Size: Quote Replace Message Short Form
@@ -3216,12 +3442,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_short_form.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.quote_replace_message_short_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.quote_replace_message_short_form, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_short_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_short_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3230,7 +3456,11 @@ nasdaq_nomoptions_itto_itch_v3_2.quote_replace_message_short_form.dissect = func
   end
 end
 
--- Single Side Update Message
+-- ***********************************************************************
+-- Single Side Update Message: Sent whenever an order or a side of a quote is being updated for
+-- price and or contracts. The reference number associated with the order or quote is unchanged and
+-- it retains its priority on the book.
+
 nasdaq_nomoptions_itto_itch_v3_2.single_side_update_message = {}
 
 -- Size: Single Side Update Message
@@ -3272,12 +3502,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.single_side_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_update_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.single_side_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.single_side_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3286,7 +3516,10 @@ nasdaq_nomoptions_itto_itch_v3_2.single_side_update_message.dissect = function(b
   end
 end
 
--- Single Side Delete Message
+-- ***********************************************************************
+-- Single Side Delete Message: Sent when an order or a side of a quote is being cancelled. All
+-- remaining contracts are no longer accessible so the side should be removed from the book.
+
 nasdaq_nomoptions_itto_itch_v3_2.single_side_delete_message = {}
 
 -- Size: Single Side Delete Message
@@ -3316,12 +3549,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.single_side_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_delete_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.single_side_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.single_side_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3330,7 +3563,11 @@ nasdaq_nomoptions_itto_itch_v3_2.single_side_delete_message.dissect = function(b
   end
 end
 
--- Single Side Replace Message Long Form
+-- ***********************************************************************
+-- Single Side Replace Message Long Form: Sent whenever an order or one side of a quote on the book
+-- is replaced. The replacement has a new sequence number and replaces the prior sequence number.
+-- The long form of the message, with four byte price and volume.
+
 nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_long_form = {}
 
 -- Size: Single Side Replace Message Long Form
@@ -3372,12 +3609,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_long_form.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_replace_message_long_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_replace_message_long_form, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_long_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_long_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3386,7 +3623,11 @@ nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_long_form.dissect =
   end
 end
 
--- Single Side Replace Message Short Form
+-- ***********************************************************************
+-- Single Side Replace Message Short Form: Sent whenever an order or one side of a quote on the book
+-- is replaced. The replacement has a new sequence number and replaces the prior sequence number.
+-- The short form of the message, published for bandwidth efficiency.
+
 nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_short_form = {}
 
 -- Size: Single Side Replace Message Short Form
@@ -3428,12 +3669,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_short_form.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_replace_message_short_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_replace_message_short_form, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_short_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_short_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3442,7 +3683,10 @@ nasdaq_nomoptions_itto_itch_v3_2.single_side_replace_message_short_form.dissect 
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: Sent whenever an order on the book is modified as a result of a partial
+-- cancellation.
+
 nasdaq_nomoptions_itto_itch_v3_2.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -3476,12 +3720,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.order_cancel_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3490,7 +3734,11 @@ nasdaq_nomoptions_itto_itch_v3_2.order_cancel_message.dissect = function(buffer,
   end
 end
 
--- Single Side Executed With Price Message
+-- ***********************************************************************
+-- Single Side Executed With Price Message: Sent whenever an incoming Side order is executed against
+-- the book in whole or in part at a price different from the initial display price, so the
+-- execution price is carried in the message.
+
 nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_with_price_message = {}
 
 -- Size: Single Side Executed With Price Message
@@ -3540,12 +3788,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_executed_with_price_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3554,7 +3802,11 @@ nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_with_price_message.dissect
   end
 end
 
--- Single Side Executed Message
+-- ***********************************************************************
+-- Single Side Executed Message: Sent whenever a Side order, an order or one side of a quote, is
+-- executed in whole or in part. Several of these messages may be received for the same Side order
+-- when it is executed in several parts, and they are cumulative.
+
 nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_message = {}
 
 -- Size: Single Side Executed Message
@@ -3596,12 +3848,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.single_side_executed_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3610,7 +3862,11 @@ nasdaq_nomoptions_itto_itch_v3_2.single_side_executed_message.dissect = function
   end
 end
 
--- Add Quote Message Long Form
+-- ***********************************************************************
+-- Add Quote Message Long Form: Indicates that a new quote has been accepted by the Nasdaq Option
+-- system and was added to the displayable book, carrying unique Bid and Ask Reference Numbers. The
+-- long form of the message, with four byte prices and sizes.
+
 nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_long_form = {}
 
 -- Size: Add Quote Message Long Form
@@ -3664,12 +3920,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_long_form.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.add_quote_message_long_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.add_quote_message_long_form, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_long_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_long_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3678,7 +3934,11 @@ nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_long_form.dissect = function(
   end
 end
 
--- Add Quote Message Short Form
+-- ***********************************************************************
+-- Add Quote Message Short Form: Indicates that a new quote has been accepted by the Nasdaq Option
+-- system and was added to the displayable book, carrying unique Bid and Ask Reference Numbers. The
+-- short form of the message, published for bandwidth efficiency.
+
 nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_short_form = {}
 
 -- Size: Add Quote Message Short Form
@@ -3732,12 +3992,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_short_form.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.add_quote_message_short_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.add_quote_message_short_form, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_short_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_short_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3746,7 +4006,11 @@ nasdaq_nomoptions_itto_itch_v3_2.add_quote_message_short_form.dissect = function
   end
 end
 
--- Add Order Message Long Form
+-- ***********************************************************************
+-- Add Order Message Long Form: Indicates that a new order has been accepted by the Nasdaq Option
+-- system and was added to the displayable book, carrying a day unique Order Reference Number. The
+-- long form of the message, with four byte price and volume.
+
 nasdaq_nomoptions_itto_itch_v3_2.add_order_message_long_form = {}
 
 -- Size: Add Order Message Long Form
@@ -3792,12 +4056,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.add_order_message_long_form.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.add_order_message_long_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.add_order_message_long_form, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.add_order_message_long_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.add_order_message_long_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3806,7 +4070,11 @@ nasdaq_nomoptions_itto_itch_v3_2.add_order_message_long_form.dissect = function(
   end
 end
 
--- Add Order Message Short Form
+-- ***********************************************************************
+-- Add Order Message Short Form: Indicates that a new order has been accepted by the Nasdaq Option
+-- system and was added to the displayable book, carrying a day unique Order Reference Number. The
+-- short form of the message, published for bandwidth efficiency.
+
 nasdaq_nomoptions_itto_itch_v3_2.add_order_message_short_form = {}
 
 -- Size: Add Order Message Short Form
@@ -3852,12 +4120,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.add_order_message_short_form.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.add_order_message_short_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.add_order_message_short_form, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.add_order_message_short_form.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.add_order_message_short_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3866,7 +4134,12 @@ nasdaq_nomoptions_itto_itch_v3_2.add_order_message_short_form.dissect = function
   end
 end
 
--- Option Open Message
+-- ***********************************************************************
+-- Option Open Message: Disseminated for each option as soon as the opening is completed. On the
+-- open state the option is available for auto execution within the Nasdaq Options Market System; on
+-- the closed state it is no longer eligible. Recipients should continue to process the Trading
+-- Action spin, which this message does not override.
+
 nasdaq_nomoptions_itto_itch_v3_2.option_open_message = {}
 
 -- Size: Option Open Message
@@ -3900,12 +4173,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.option_open_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.option_open_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.option_open_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.option_open_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.option_open_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3914,7 +4187,12 @@ nasdaq_nomoptions_itto_itch_v3_2.option_open_message.dissect = function(buffer, 
   end
 end
 
--- Options Trading Action Message
+-- ***********************************************************************
+-- Options Trading Action Message: Nasdaq uses this administrative message to indicate the current
+-- trading status of an index or equity option within the Nasdaq Options Market. Prior to the start
+-- of system hours Nasdaq sends a Trading Action spin carrying T (Trading Resumption) for every
+-- contract eligible for trading; an option absent from the spin should be treated as halted.
+
 nasdaq_nomoptions_itto_itch_v3_2.options_trading_action_message = {}
 
 -- Size: Options Trading Action Message
@@ -3948,12 +4226,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.options_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_trading_action_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.options_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.options_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3962,7 +4240,11 @@ nasdaq_nomoptions_itto_itch_v3_2.options_trading_action_message.dissect = functi
   end
 end
 
--- Options Directory Message
+-- ***********************************************************************
+-- Options Directory Message: At the start of each trading day, Nasdaq disseminates options symbol
+-- directory messages for all active options symbols in the Nasdaq option system. Intra-day updates
+-- are sent as they occur; for a given Option Id the canonical information is invariant.
+
 nasdaq_nomoptions_itto_itch_v3_2.options_directory_message = {}
 
 -- Size: Options Directory Message
@@ -4036,12 +4318,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.options_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.options_directory_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.options_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.options_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4050,7 +4332,11 @@ nasdaq_nomoptions_itto_itch_v3_2.options_directory_message.dissect = function(bu
   end
 end
 
--- Base Reference Message
+-- ***********************************************************************
+-- Base Reference Message: Indicates the base reference number to which all the order, quote and
+-- trade reference number deltas must be added to obtain the absolute order or quote Nasdaq
+-- reference number. Sent prior to any order, quote and trade messages.
+
 nasdaq_nomoptions_itto_itch_v3_2.base_reference_message = {}
 
 -- Size: Base Reference Message
@@ -4080,12 +4366,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.base_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.base_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.base_reference_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.base_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.base_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4094,7 +4380,10 @@ nasdaq_nomoptions_itto_itch_v3_2.base_reference_message.dissect = function(buffe
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to signal a market or data feed
+-- handler event.
+
 nasdaq_nomoptions_itto_itch_v3_2.system_event_message = {}
 
 -- Size: System Event Message
@@ -4124,12 +4413,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4138,7 +4427,11 @@ nasdaq_nomoptions_itto_itch_v3_2.system_event_message.dissect = function(buffer,
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: Sent every second for which at least one ITTO message is being generated. For
+-- bandwidth efficiency the timestamp is separated into this standalone Seconds message and a
+-- Nanoseconds portion carried by every other message.
+
 nasdaq_nomoptions_itto_itch_v3_2.seconds_message = {}
 
 -- Size: Seconds Message
@@ -4171,12 +4464,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.seconds_message, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4185,7 +4478,9 @@ nasdaq_nomoptions_itto_itch_v3_2.seconds_message.dissect = function(buffer, offs
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nomoptions_itto_itch_v3_2.payload = {}
 
 -- Dispatch: Payload
@@ -4227,7 +4522,9 @@ nasdaq_nomoptions_itto_itch_v3_2.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_nomoptions_itto_itch_v3_2.message_header = {}
 
 -- Size: Message Header
@@ -4257,12 +4554,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4271,7 +4568,9 @@ nasdaq_nomoptions_itto_itch_v3_2.message_header.dissect = function(buffer, offse
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_nomoptions_itto_itch_v3_2.message = {}
 
 -- Read runtime size of: Message
@@ -4295,14 +4594,14 @@ nasdaq_nomoptions_itto_itch_v3_2.message.fields = function(buffer, offset, packe
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nomoptions_itto_itch_v3_2.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_sequence_number, UInt64.new(nasdaq_nomoptions_itto_itch_v3_2.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message_sequence_number, UInt64.new(nasdaq_nomoptions_itto_itch_v3_2.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -4324,11 +4623,11 @@ nasdaq_nomoptions_itto_itch_v3_2.message.dissect = function(buffer, offset, pack
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.message, buffer(offset, 0))
     local current = nasdaq_nomoptions_itto_itch_v3_2.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nomoptions_itto_itch_v3_2.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4339,7 +4638,9 @@ nasdaq_nomoptions_itto_itch_v3_2.message.dissect = function(buffer, offset, pack
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nomoptions_itto_itch_v3_2.end_of_session = {}
 
 -- Display: End Of Session
@@ -4356,7 +4657,9 @@ nasdaq_nomoptions_itto_itch_v3_2.end_of_session.dissect = function(buffer, offse
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nomoptions_itto_itch_v3_2.heartbeat = {}
 
 -- Display: Heartbeat
@@ -4373,7 +4676,9 @@ nasdaq_nomoptions_itto_itch_v3_2.heartbeat.dissect = function(buffer, offset, pa
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nomoptions_itto_itch_v3_2.messages = {}
 
 -- Dispatch: Messages
@@ -4403,7 +4708,9 @@ nasdaq_nomoptions_itto_itch_v3_2.messages.dissect = function(buffer, offset, pac
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nomoptions_itto_itch_v3_2.packet_header = {}
 
 -- Size: Packet Header
@@ -4440,12 +4747,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4454,7 +4761,9 @@ nasdaq_nomoptions_itto_itch_v3_2.packet_header.dissect = function(buffer, offset
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nomoptions_itto_itch_v3_2.packet = {}
 
 -- Verify required size of Udp packet
@@ -4486,7 +4795,10 @@ nasdaq_nomoptions_itto_itch_v3_2.packet.dissect = function(buffer, packet, paren
   return index
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nomoptions_itto_itch_v3_2.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -4503,7 +4815,10 @@ nasdaq_nomoptions_itto_itch_v3_2.server_heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_nomoptions_itto_itch_v3_2.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -4545,7 +4860,11 @@ nasdaq_nomoptions_itto_itch_v3_2.sequenced_message.dissect = function(buffer, of
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_nomoptions_itto_itch_v3_2.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -4584,8 +4903,8 @@ nasdaq_nomoptions_itto_itch_v3_2.sequenced_data_packet.fields = function(buffer,
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -4597,8 +4916,8 @@ nasdaq_nomoptions_itto_itch_v3_2.sequenced_data_packet.fields = function(buffer,
         nasdaq_nomoptions_itto_itch_v3_2.stream_occurrence = nasdaq_nomoptions_itto_itch_v3_2.stream_occurrence + 1
         local value = memo[nasdaq_nomoptions_itto_itch_v3_2.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -4620,11 +4939,11 @@ nasdaq_nomoptions_itto_itch_v3_2.sequenced_data_packet.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_nomoptions_itto_itch_v3_2.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_nomoptions_itto_itch_v3_2.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4635,7 +4954,10 @@ nasdaq_nomoptions_itto_itch_v3_2.sequenced_data_packet.dissect = function(buffer
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_nomoptions_itto_itch_v3_2.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -4661,12 +4983,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4675,7 +4997,10 @@ nasdaq_nomoptions_itto_itch_v3_2.login_rejected_packet.dissect = function(buffer
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_nomoptions_itto_itch_v3_2.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -4712,12 +5037,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4726,7 +5051,10 @@ nasdaq_nomoptions_itto_itch_v3_2.login_accepted_packet.dissect = function(buffer
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_nomoptions_itto_itch_v3_2.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -4765,12 +5093,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4779,7 +5107,9 @@ nasdaq_nomoptions_itto_itch_v3_2.debug_packet.dissect = function(buffer, offset,
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_nomoptions_itto_itch_v3_2.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -4802,7 +5132,9 @@ nasdaq_nomoptions_itto_itch_v3_2.server_payload.dissect = function(buffer, offse
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_nomoptions_itto_itch_v3_2.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -4832,12 +5164,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4846,7 +5178,9 @@ nasdaq_nomoptions_itto_itch_v3_2.server_packet_header.dissect = function(buffer,
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_nomoptions_itto_itch_v3_2.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -4879,16 +5213,16 @@ nasdaq_nomoptions_itto_itch_v3_2.server_soup_bin_tcp_packet.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nomoptions_itto_itch_v3_2.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nomoptions_itto_itch_v3_2.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nomoptions_itto_itch_v3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_nomoptions_itto_itch_v3_2.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4925,7 +5259,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nasdaq_nomoptions_itto_itch_v3_2.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4979,7 +5315,10 @@ nasdaq_nomoptions_itto_itch_v3_2.server_packet.dissect = function(buffer, packet
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_nomoptions_itto_itch_v3_2.logout_request = {}
 
 -- Display: Logout Request
@@ -4996,7 +5335,10 @@ nasdaq_nomoptions_itto_itch_v3_2.logout_request.dissect = function(buffer, offse
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nomoptions_itto_itch_v3_2.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -5013,7 +5355,10 @@ nasdaq_nomoptions_itto_itch_v3_2.client_heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_nomoptions_itto_itch_v3_2.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -5057,11 +5402,11 @@ nasdaq_nomoptions_itto_itch_v3_2.unsequenced_data_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_nomoptions_itto_itch_v3_2.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_nomoptions_itto_itch_v3_2.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5072,7 +5417,10 @@ nasdaq_nomoptions_itto_itch_v3_2.unsequenced_data_packet.dissect = function(buff
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_nomoptions_itto_itch_v3_2.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -5110,12 +5458,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5124,7 +5472,9 @@ nasdaq_nomoptions_itto_itch_v3_2.login_request_packet.dissect = function(buffer,
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_nomoptions_itto_itch_v3_2.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -5146,7 +5496,9 @@ nasdaq_nomoptions_itto_itch_v3_2.client_payload.dissect = function(buffer, offse
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_nomoptions_itto_itch_v3_2.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -5176,12 +5528,12 @@ end
 nasdaq_nomoptions_itto_itch_v3_2.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_nomoptions_itto_itch_v3_2.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nomoptions_itto_itch_v3_2.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5190,7 +5542,9 @@ nasdaq_nomoptions_itto_itch_v3_2.client_packet_header.dissect = function(buffer,
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_nomoptions_itto_itch_v3_2.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -5223,16 +5577,16 @@ nasdaq_nomoptions_itto_itch_v3_2.client_soup_bin_tcp_packet.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nomoptions_itto_itch_v3_2.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nomoptions_itto_itch_v3_2.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nomoptions_itto_itch_v3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_nomoptions_itto_itch_v3_2.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5269,7 +5623,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nasdaq_nomoptions_itto_itch_v3_2.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5414,18 +5770,18 @@ function omi_nasdaq_nomoptions_itto_itch_v3_2.dissector(buffer, packet, parent)
 
     if role == "initiator" then
       -- Dissect protocol
-      local protocol = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2, buffer(), omi_nasdaq_nomoptions_itto_itch_v3_2.description, "("..buffer:len().." Bytes)")
+      local protocol = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2, buffer(), omi_nasdaq_nomoptions_itto_itch_v3_2.description, "("..buffer:len().." Bytes)")
       return nasdaq_nomoptions_itto_itch_v3_2.client_packet.dissect(buffer, packet, protocol)
     end
 
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2, buffer(), omi_nasdaq_nomoptions_itto_itch_v3_2.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2, buffer(), omi_nasdaq_nomoptions_itto_itch_v3_2.description, "("..buffer:len().." Bytes)")
     return nasdaq_nomoptions_itto_itch_v3_2.server_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_nomoptions_itto_itch_v3_2, buffer(), omi_nasdaq_nomoptions_itto_itch_v3_2.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_nomoptions_itto_itch_v3_2, buffer(), omi_nasdaq_nomoptions_itto_itch_v3_2.description, "("..buffer:len().." Bytes)")
     return nasdaq_nomoptions_itto_itch_v3_2.packet.dissect(buffer, packet, protocol)
   end
 end

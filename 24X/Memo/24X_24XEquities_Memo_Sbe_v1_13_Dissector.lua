@@ -230,10 +230,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- 24X 24XEquities Memo Sbe 1.13 Fields
 -----------------------------------------------------------------------
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Memx Udp Message Type
+
 n24x_24xequities_memo_sbe_v1_13.block_length = {}
 
 -- Size: Block Length
@@ -254,12 +270,14 @@ n24x_24xequities_memo_sbe_v1_13.block_length.dissect = function(buffer, offset, 
   local value = n24x_24xequities_memo_sbe_v1_13.block_length.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.block_length, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length Short
+-- ***********************************************************************
+-- Block Length Short: blockLength
+
 n24x_24xequities_memo_sbe_v1_13.block_length_short = {}
 
 -- Size: Block Length Short
@@ -280,12 +298,14 @@ n24x_24xequities_memo_sbe_v1_13.block_length_short.dissect = function(buffer, of
   local value = n24x_24xequities_memo_sbe_v1_13.block_length_short.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.block_length_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.block_length_short, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.block_length_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Group Id
+
 n24x_24xequities_memo_sbe_v1_13.cancel_group_id = {}
 
 -- Size: Cancel Group Id
@@ -311,12 +331,14 @@ n24x_24xequities_memo_sbe_v1_13.cancel_group_id.dissect = function(buffer, offse
   local value = n24x_24xequities_memo_sbe_v1_13.cancel_group_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.cancel_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.cancel_group_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.cancel_group_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Reason
+
 n24x_24xequities_memo_sbe_v1_13.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -401,12 +423,14 @@ n24x_24xequities_memo_sbe_v1_13.cancel_reason.dissect = function(buffer, offset,
   local value = n24x_24xequities_memo_sbe_v1_13.cancel_reason.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- ClOrdId
+
 n24x_24xequities_memo_sbe_v1_13.clordid = {}
 
 -- Size: ClOrdId
@@ -440,12 +464,14 @@ n24x_24xequities_memo_sbe_v1_13.clordid.dissect = function(buffer, offset, packe
 
   local display = n24x_24xequities_memo_sbe_v1_13.clordid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.clordid, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.clordid, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Total number of messages to include in the replay
+
 n24x_24xequities_memo_sbe_v1_13.count = {}
 
 -- Size: Count
@@ -466,12 +492,14 @@ n24x_24xequities_memo_sbe_v1_13.count.dissect = function(buffer, offset, packet,
   local value = n24x_24xequities_memo_sbe_v1_13.count.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.count, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cum Qty
+
 n24x_24xequities_memo_sbe_v1_13.cum_qty = {}
 
 -- Size: Cum Qty
@@ -492,12 +520,14 @@ n24x_24xequities_memo_sbe_v1_13.cum_qty.dissect = function(buffer, offset, packe
   local value = n24x_24xequities_memo_sbe_v1_13.cum_qty.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cust Order Capacity
+
 n24x_24xequities_memo_sbe_v1_13.cust_order_capacity = {}
 
 -- Size: Cust Order Capacity
@@ -524,12 +554,14 @@ n24x_24xequities_memo_sbe_v1_13.cust_order_capacity.dissect = function(buffer, o
   local value = n24x_24xequities_memo_sbe_v1_13.cust_order_capacity.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.cust_order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.cust_order_capacity, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.cust_order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Cust Order Capacity Optional
+-- ***********************************************************************
+-- Cust Order Capacity Optional: CustOrderCapacity
+
 n24x_24xequities_memo_sbe_v1_13.cust_order_capacity_optional = {}
 
 -- Size: Cust Order Capacity Optional
@@ -563,12 +595,14 @@ n24x_24xequities_memo_sbe_v1_13.cust_order_capacity_optional.dissect = function(
   local value = n24x_24xequities_memo_sbe_v1_13.cust_order_capacity_optional.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.cust_order_capacity_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.cust_order_capacity_optional, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.cust_order_capacity_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cxl Rej Reason
+
 n24x_24xequities_memo_sbe_v1_13.cxl_rej_reason = {}
 
 -- Size: Cxl Rej Reason
@@ -631,12 +665,14 @@ n24x_24xequities_memo_sbe_v1_13.cxl_rej_reason.dissect = function(buffer, offset
   local value = n24x_24xequities_memo_sbe_v1_13.cxl_rej_reason.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.cxl_rej_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.cxl_rej_reason, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.cxl_rej_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cxl Rej Response To
+
 n24x_24xequities_memo_sbe_v1_13.cxl_rej_response_to = {}
 
 -- Size: Cxl Rej Response To
@@ -674,12 +710,14 @@ n24x_24xequities_memo_sbe_v1_13.cxl_rej_response_to.dissect = function(buffer, o
 
   local display = n24x_24xequities_memo_sbe_v1_13.cxl_rej_response_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.cxl_rej_response_to, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.cxl_rej_response_to, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Method
+
 n24x_24xequities_memo_sbe_v1_13.display_method = {}
 
 -- Size: Display Method
@@ -728,12 +766,14 @@ n24x_24xequities_memo_sbe_v1_13.display_method.dissect = function(buffer, offset
     display = "Display Method: No Value"
   end
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.display_method, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.display_method, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Min Incr
+
 n24x_24xequities_memo_sbe_v1_13.display_min_incr = {}
 
 -- Size: Display Min Incr
@@ -759,12 +799,14 @@ n24x_24xequities_memo_sbe_v1_13.display_min_incr.dissect = function(buffer, offs
   local value = n24x_24xequities_memo_sbe_v1_13.display_min_incr.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.display_min_incr.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.display_min_incr, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.display_min_incr, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Qty
+
 n24x_24xequities_memo_sbe_v1_13.display_qty = {}
 
 -- Size: Display Qty
@@ -790,12 +832,14 @@ n24x_24xequities_memo_sbe_v1_13.display_qty.dissect = function(buffer, offset, p
   local value = n24x_24xequities_memo_sbe_v1_13.display_qty.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.display_qty, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Id
+
 n24x_24xequities_memo_sbe_v1_13.exec_id = {}
 
 -- Size: Exec Id
@@ -816,12 +860,14 @@ n24x_24xequities_memo_sbe_v1_13.exec_id.dissect = function(buffer, offset, packe
   local value = n24x_24xequities_memo_sbe_v1_13.exec_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.exec_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Ref Id
+
 n24x_24xequities_memo_sbe_v1_13.exec_ref_id = {}
 
 -- Size: Exec Ref Id
@@ -842,12 +888,14 @@ n24x_24xequities_memo_sbe_v1_13.exec_ref_id.dissect = function(buffer, offset, p
   local value = n24x_24xequities_memo_sbe_v1_13.exec_ref_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.exec_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.exec_ref_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.exec_ref_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Restatement Reason
+
 n24x_24xequities_memo_sbe_v1_13.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
@@ -875,12 +923,14 @@ n24x_24xequities_memo_sbe_v1_13.exec_restatement_reason.dissect = function(buffe
   local value = n24x_24xequities_memo_sbe_v1_13.exec_restatement_reason.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.exec_restatement_reason, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.exec_restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expire Time
+
 n24x_24xequities_memo_sbe_v1_13.expire_time = {}
 
 -- Size: Expire Time
@@ -901,19 +951,21 @@ n24x_24xequities_memo_sbe_v1_13.expire_time.dissect = function(buffer, offset, p
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expire Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Extended Restatement Reason
+
 n24x_24xequities_memo_sbe_v1_13.extended_restatement_reason = {}
 
 -- Size: Extended Restatement Reason
@@ -965,12 +1017,14 @@ n24x_24xequities_memo_sbe_v1_13.extended_restatement_reason.dissect = function(b
   local value = n24x_24xequities_memo_sbe_v1_13.extended_restatement_reason.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.extended_restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.extended_restatement_reason, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.extended_restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Higher Than Price
+
 n24x_24xequities_memo_sbe_v1_13.higher_than_price = {}
 
 -- Size: Higher Than Price
@@ -1007,12 +1061,14 @@ n24x_24xequities_memo_sbe_v1_13.higher_than_price.dissect = function(buffer, off
   local value = n24x_24xequities_memo_sbe_v1_13.higher_than_price.translate(raw)
   local display = n24x_24xequities_memo_sbe_v1_13.higher_than_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.higher_than_price, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.higher_than_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Liquidity Ind
+
 n24x_24xequities_memo_sbe_v1_13.last_liquidity_ind = {}
 
 -- Size: Last Liquidity Ind
@@ -1060,12 +1116,14 @@ n24x_24xequities_memo_sbe_v1_13.last_liquidity_ind.dissect = function(buffer, of
   local value = n24x_24xequities_memo_sbe_v1_13.last_liquidity_ind.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.last_liquidity_ind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.last_liquidity_ind, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.last_liquidity_ind, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Mkt
+
 n24x_24xequities_memo_sbe_v1_13.last_mkt = {}
 
 -- Size: Last Mkt
@@ -1099,12 +1157,14 @@ n24x_24xequities_memo_sbe_v1_13.last_mkt.dissect = function(buffer, offset, pack
 
   local display = n24x_24xequities_memo_sbe_v1_13.last_mkt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.last_mkt, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.last_mkt, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Px
+
 n24x_24xequities_memo_sbe_v1_13.last_px = {}
 
 -- Size: Last Px
@@ -1131,12 +1191,14 @@ n24x_24xequities_memo_sbe_v1_13.last_px.dissect = function(buffer, offset, packe
   local value = n24x_24xequities_memo_sbe_v1_13.last_px.translate(raw)
   local display = n24x_24xequities_memo_sbe_v1_13.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.last_px, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px Optional
+-- ***********************************************************************
+-- Last Px Optional: LastPx
+
 n24x_24xequities_memo_sbe_v1_13.last_px_optional = {}
 
 -- Size: Last Px Optional
@@ -1173,12 +1235,14 @@ n24x_24xequities_memo_sbe_v1_13.last_px_optional.dissect = function(buffer, offs
   local value = n24x_24xequities_memo_sbe_v1_13.last_px_optional.translate(raw)
   local display = n24x_24xequities_memo_sbe_v1_13.last_px_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.last_px_optional, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.last_px_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Qty
+
 n24x_24xequities_memo_sbe_v1_13.last_qty = {}
 
 -- Size: Last Qty
@@ -1199,12 +1263,14 @@ n24x_24xequities_memo_sbe_v1_13.last_qty.dissect = function(buffer, offset, pack
   local value = n24x_24xequities_memo_sbe_v1_13.last_qty.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.last_qty, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty Optional
+-- ***********************************************************************
+-- Last Qty Optional: LastQty
+
 n24x_24xequities_memo_sbe_v1_13.last_qty_optional = {}
 
 -- Size: Last Qty Optional
@@ -1230,12 +1296,14 @@ n24x_24xequities_memo_sbe_v1_13.last_qty_optional.dissect = function(buffer, off
   local value = n24x_24xequities_memo_sbe_v1_13.last_qty_optional.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.last_qty_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.last_qty_optional, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.last_qty_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Shares
+
 n24x_24xequities_memo_sbe_v1_13.last_shares = {}
 
 -- Size: Last Shares
@@ -1261,12 +1329,14 @@ n24x_24xequities_memo_sbe_v1_13.last_shares.dissect = function(buffer, offset, p
   local value = n24x_24xequities_memo_sbe_v1_13.last_shares.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.last_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.last_shares, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.last_shares, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leaves Qty
+
 n24x_24xequities_memo_sbe_v1_13.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1287,12 +1357,14 @@ n24x_24xequities_memo_sbe_v1_13.leaves_qty.dissect = function(buffer, offset, pa
   local value = n24x_24xequities_memo_sbe_v1_13.leaves_qty.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Link Id Optional
+-- ***********************************************************************
+-- Link Id Optional: LnkId
+
 n24x_24xequities_memo_sbe_v1_13.link_id_optional = {}
 
 -- Size: Link Id Optional
@@ -1331,12 +1403,14 @@ n24x_24xequities_memo_sbe_v1_13.link_id_optional.dissect = function(buffer, offs
     display = "Link Id Optional: No Value"
   end
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.link_id_optional, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.link_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Locate Broker Optional
+-- ***********************************************************************
+-- Locate Broker Optional: LocateBroker
+
 n24x_24xequities_memo_sbe_v1_13.locate_broker_optional = {}
 
 -- Size: Locate Broker Optional
@@ -1375,12 +1449,14 @@ n24x_24xequities_memo_sbe_v1_13.locate_broker_optional.dissect = function(buffer
     display = "Locate Broker Optional: No Value"
   end
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.locate_broker_optional, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.locate_broker_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Locate Reqd
+
 n24x_24xequities_memo_sbe_v1_13.locate_reqd = {}
 
 -- Size: Locate Reqd
@@ -1416,12 +1492,14 @@ n24x_24xequities_memo_sbe_v1_13.locate_reqd.dissect = function(buffer, offset, p
     display = "Locate Reqd: No Value"
   end
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.locate_reqd, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.locate_reqd, range, value, display)
 
   return offset + length, value
 end
 
--- Login Reject Code
+-- ***********************************************************************
+-- Login Reject Code: The code for the rejection type
+
 n24x_24xequities_memo_sbe_v1_13.login_reject_code = {}
 
 -- Size: Login Reject Code
@@ -1449,12 +1527,14 @@ n24x_24xequities_memo_sbe_v1_13.login_reject_code.dissect = function(buffer, off
   local value = n24x_24xequities_memo_sbe_v1_13.login_reject_code.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.login_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.login_reject_code, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.login_reject_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lower Than Price
+
 n24x_24xequities_memo_sbe_v1_13.lower_than_price = {}
 
 -- Size: Lower Than Price
@@ -1491,12 +1571,14 @@ n24x_24xequities_memo_sbe_v1_13.lower_than_price.dissect = function(buffer, offs
   local value = n24x_24xequities_memo_sbe_v1_13.lower_than_price.translate(raw)
   local display = n24x_24xequities_memo_sbe_v1_13.lower_than_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.lower_than_price, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.lower_than_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Reject Reason
+-- ***********************************************************************
+-- Mass Cancel Reject Reason: RejectReason
+
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_reason = {}
 
 -- Size: Mass Cancel Reject Reason
@@ -1533,12 +1615,14 @@ n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_reason.dissect = function(buf
   local value = n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_reason.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.mass_cancel_reject_reason, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.mass_cancel_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Max Sequence Number
+-- ***********************************************************************
+-- Max Sequence Number: The maximum sequence number currently published on this stream
+
 n24x_24xequities_memo_sbe_v1_13.max_sequence_number = {}
 
 -- Size: Max Sequence Number
@@ -1559,12 +1643,14 @@ n24x_24xequities_memo_sbe_v1_13.max_sequence_number.dissect = function(buffer, o
   local value = n24x_24xequities_memo_sbe_v1_13.max_sequence_number.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.max_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.max_sequence_number, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.max_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages which were sent in the replay
+
 n24x_24xequities_memo_sbe_v1_13.message_count = {}
 
 -- Size: Message Count
@@ -1585,12 +1671,14 @@ n24x_24xequities_memo_sbe_v1_13.message_count.dissect = function(buffer, offset,
   local value = n24x_24xequities_memo_sbe_v1_13.message_count.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.message_count, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total bytes following the header (does not include this header)
+
 n24x_24xequities_memo_sbe_v1_13.message_length = {}
 
 -- Size: Message Length
@@ -1611,12 +1699,14 @@ n24x_24xequities_memo_sbe_v1_13.message_length.dissect = function(buffer, offset
   local value = n24x_24xequities_memo_sbe_v1_13.message_length.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.message_length, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 n24x_24xequities_memo_sbe_v1_13.message_type = {}
 
 -- Size: Message Type
@@ -1657,12 +1747,14 @@ n24x_24xequities_memo_sbe_v1_13.message_type.dissect = function(buffer, offset, 
   local value = n24x_24xequities_memo_sbe_v1_13.message_type.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.message_type, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Qty
+
 n24x_24xequities_memo_sbe_v1_13.min_qty = {}
 
 -- Size: Min Qty
@@ -1688,12 +1780,14 @@ n24x_24xequities_memo_sbe_v1_13.min_qty.dissect = function(buffer, offset, packe
   local value = n24x_24xequities_memo_sbe_v1_13.min_qty.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.min_qty, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: The first requested sequence number
+
 n24x_24xequities_memo_sbe_v1_13.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -1714,12 +1808,14 @@ n24x_24xequities_memo_sbe_v1_13.next_sequence_number.dissect = function(buffer, 
   local value = n24x_24xequities_memo_sbe_v1_13.next_sequence_number.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Num Groups
+-- ***********************************************************************
+-- Num Groups: A count of repeating groups at the root level of the message
+
 n24x_24xequities_memo_sbe_v1_13.num_groups = {}
 
 -- Size: Num Groups
@@ -1740,12 +1836,14 @@ n24x_24xequities_memo_sbe_v1_13.num_groups.dissect = function(buffer, offset, pa
   local value = n24x_24xequities_memo_sbe_v1_13.num_groups.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.num_groups.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.num_groups, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.num_groups, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 n24x_24xequities_memo_sbe_v1_13.num_in_group = {}
 
 -- Size: Num In Group
@@ -1766,12 +1864,14 @@ n24x_24xequities_memo_sbe_v1_13.num_in_group.dissect = function(buffer, offset, 
   local value = n24x_24xequities_memo_sbe_v1_13.num_in_group.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Status
+
 n24x_24xequities_memo_sbe_v1_13.ord_status = {}
 
 -- Size: Ord Status
@@ -1830,12 +1930,14 @@ n24x_24xequities_memo_sbe_v1_13.ord_status.dissect = function(buffer, offset, pa
 
   local display = n24x_24xequities_memo_sbe_v1_13.ord_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.ord_status, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.ord_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Type
+
 n24x_24xequities_memo_sbe_v1_13.ord_type = {}
 
 -- Size: Ord Type
@@ -1876,12 +1978,14 @@ n24x_24xequities_memo_sbe_v1_13.ord_type.dissect = function(buffer, offset, pack
 
   local display = n24x_24xequities_memo_sbe_v1_13.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.ord_type, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Capacity
+
 n24x_24xequities_memo_sbe_v1_13.order_capacity = {}
 
 -- Size: Order Capacity
@@ -1922,12 +2026,14 @@ n24x_24xequities_memo_sbe_v1_13.order_capacity.dissect = function(buffer, offset
 
   local display = n24x_24xequities_memo_sbe_v1_13.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 n24x_24xequities_memo_sbe_v1_13.order_id = {}
 
 -- Size: Order Id
@@ -1948,12 +2054,14 @@ n24x_24xequities_memo_sbe_v1_13.order_id.dissect = function(buffer, offset, pack
   local value = n24x_24xequities_memo_sbe_v1_13.order_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.order_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id Optional
+-- ***********************************************************************
+-- Order Id Optional: OrderID
+
 n24x_24xequities_memo_sbe_v1_13.order_id_optional = {}
 
 -- Size: Order Id Optional
@@ -1979,12 +2087,14 @@ n24x_24xequities_memo_sbe_v1_13.order_id_optional.dissect = function(buffer, off
   local value = n24x_24xequities_memo_sbe_v1_13.order_id_optional.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.order_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.order_id_optional, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.order_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Qty
+
 n24x_24xequities_memo_sbe_v1_13.order_qty = {}
 
 -- Size: Order Qty
@@ -2005,12 +2115,14 @@ n24x_24xequities_memo_sbe_v1_13.order_qty.dissect = function(buffer, offset, pac
   local value = n24x_24xequities_memo_sbe_v1_13.order_qty.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.order_qty, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reject Reason
+-- ***********************************************************************
+-- Order Reject Reason: RejectReason
+
 n24x_24xequities_memo_sbe_v1_13.order_reject_reason = {}
 
 -- Size: Order Reject Reason
@@ -2129,12 +2241,14 @@ n24x_24xequities_memo_sbe_v1_13.order_reject_reason.dissect = function(buffer, o
   local value = n24x_24xequities_memo_sbe_v1_13.order_reject_reason.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.order_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.order_reject_reason, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.order_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- OrigClOrdId
+
 n24x_24xequities_memo_sbe_v1_13.origclordid = {}
 
 -- Size: OrigClOrdId
@@ -2168,12 +2282,14 @@ n24x_24xequities_memo_sbe_v1_13.origclordid.dissect = function(buffer, offset, p
 
   local display = n24x_24xequities_memo_sbe_v1_13.origclordid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.origclordid, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.origclordid, range, value, display)
 
   return offset + length, value
 end
 
--- OrigClOrdId Optional
+-- ***********************************************************************
+-- OrigClOrdId Optional: OrigClOrdID
+
 n24x_24xequities_memo_sbe_v1_13.origclordid_optional = {}
 
 -- Size: OrigClOrdId Optional
@@ -2212,12 +2328,14 @@ n24x_24xequities_memo_sbe_v1_13.origclordid_optional.dissect = function(buffer, 
     display = "OrigClOrdId Optional: No Value"
   end
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.origclordid_optional, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.origclordid_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Party Id New Order Single Party Id
+-- ***********************************************************************
+-- Party Id New Order Single Party Id: PartyID
+
 n24x_24xequities_memo_sbe_v1_13.party_id_new_order_single_party_id = {}
 
 -- Size: Party Id New Order Single Party Id
@@ -2251,12 +2369,14 @@ n24x_24xequities_memo_sbe_v1_13.party_id_new_order_single_party_id.dissect = fun
 
   local display = n24x_24xequities_memo_sbe_v1_13.party_id_new_order_single_party_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.party_id_new_order_single_party_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.party_id_new_order_single_party_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Source
+
 n24x_24xequities_memo_sbe_v1_13.party_id_source = {}
 
 -- Size: Party Id Source
@@ -2287,12 +2407,14 @@ n24x_24xequities_memo_sbe_v1_13.party_id_source.dissect = function(buffer, offse
 
   local display = n24x_24xequities_memo_sbe_v1_13.party_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.party_id_source, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.party_id_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Role
+
 n24x_24xequities_memo_sbe_v1_13.party_role = {}
 
 -- Size: Party Role
@@ -2317,12 +2439,14 @@ n24x_24xequities_memo_sbe_v1_13.party_role.dissect = function(buffer, offset, pa
   local value = n24x_24xequities_memo_sbe_v1_13.party_role.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.party_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.party_role, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.party_role, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Peg Offset Value
+
 n24x_24xequities_memo_sbe_v1_13.peg_offset_value = {}
 
 -- Size: Peg Offset Value
@@ -2359,12 +2483,14 @@ n24x_24xequities_memo_sbe_v1_13.peg_offset_value.dissect = function(buffer, offs
   local value = n24x_24xequities_memo_sbe_v1_13.peg_offset_value.translate(raw)
   local display = n24x_24xequities_memo_sbe_v1_13.peg_offset_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.peg_offset_value, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.peg_offset_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Peg Price Type
+
 n24x_24xequities_memo_sbe_v1_13.peg_price_type = {}
 
 -- Size: Peg Price Type
@@ -2398,12 +2524,14 @@ n24x_24xequities_memo_sbe_v1_13.peg_price_type.dissect = function(buffer, offset
   local value = n24x_24xequities_memo_sbe_v1_13.peg_price_type.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.peg_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.peg_price_type, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.peg_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pending Message Count
+-- ***********************************************************************
+-- Pending Message Count: The number of messages to be delivered in this replay
+
 n24x_24xequities_memo_sbe_v1_13.pending_message_count = {}
 
 -- Size: Pending Message Count
@@ -2424,12 +2552,14 @@ n24x_24xequities_memo_sbe_v1_13.pending_message_count.dissect = function(buffer,
   local value = n24x_24xequities_memo_sbe_v1_13.pending_message_count.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.pending_message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.pending_message_count, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.pending_message_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 n24x_24xequities_memo_sbe_v1_13.price = {}
 
 -- Size: Price
@@ -2466,12 +2596,14 @@ n24x_24xequities_memo_sbe_v1_13.price.dissect = function(buffer, offset, packet,
   local value = n24x_24xequities_memo_sbe_v1_13.price.translate(raw)
   local display = n24x_24xequities_memo_sbe_v1_13.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.price, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Reject Code
+-- ***********************************************************************
+-- Replay Reject Code: The code for the rejection type
+
 n24x_24xequities_memo_sbe_v1_13.replay_reject_code = {}
 
 -- Size: Replay Reject Code
@@ -2499,12 +2631,14 @@ n24x_24xequities_memo_sbe_v1_13.replay_reject_code.dissect = function(buffer, of
   local value = n24x_24xequities_memo_sbe_v1_13.replay_reject_code.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.replay_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_reject_code, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_reject_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reprice Behavior
+
 n24x_24xequities_memo_sbe_v1_13.reprice_behavior = {}
 
 -- Size: Reprice Behavior
@@ -2538,12 +2672,14 @@ n24x_24xequities_memo_sbe_v1_13.reprice_behavior.dissect = function(buffer, offs
   local value = n24x_24xequities_memo_sbe_v1_13.reprice_behavior.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.reprice_behavior.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.reprice_behavior, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.reprice_behavior, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reprice Frequency
+
 n24x_24xequities_memo_sbe_v1_13.reprice_frequency = {}
 
 -- Size: Reprice Frequency
@@ -2580,12 +2716,14 @@ n24x_24xequities_memo_sbe_v1_13.reprice_frequency.dissect = function(buffer, off
   local value = n24x_24xequities_memo_sbe_v1_13.reprice_frequency.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.reprice_frequency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.reprice_frequency, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.reprice_frequency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reserve Replenish Timing
+
 n24x_24xequities_memo_sbe_v1_13.reserve_replenish_timing = {}
 
 -- Size: Reserve Replenish Timing
@@ -2619,12 +2757,14 @@ n24x_24xequities_memo_sbe_v1_13.reserve_replenish_timing.dissect = function(buff
   local value = n24x_24xequities_memo_sbe_v1_13.reserve_replenish_timing.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.reserve_replenish_timing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.reserve_replenish_timing, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.reserve_replenish_timing, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Group Id
+
 n24x_24xequities_memo_sbe_v1_13.risk_group_id = {}
 
 -- Size: Risk Group Id
@@ -2650,12 +2790,14 @@ n24x_24xequities_memo_sbe_v1_13.risk_group_id.dissect = function(buffer, offset,
   local value = n24x_24xequities_memo_sbe_v1_13.risk_group_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.risk_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.risk_group_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.risk_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: The identifier of a message schema
+
 n24x_24xequities_memo_sbe_v1_13.schema_id = {}
 
 -- Size: Schema Id
@@ -2680,12 +2822,14 @@ n24x_24xequities_memo_sbe_v1_13.schema_id.dissect = function(buffer, offset, pac
   local value = n24x_24xequities_memo_sbe_v1_13.schema_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.schema_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Group
+
 n24x_24xequities_memo_sbe_v1_13.security_group = {}
 
 -- Size: Security Group
@@ -2716,12 +2860,14 @@ n24x_24xequities_memo_sbe_v1_13.security_group.dissect = function(buffer, offset
 
   local display = n24x_24xequities_memo_sbe_v1_13.security_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.security_group, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.security_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Self Trade Prevention
+
 n24x_24xequities_memo_sbe_v1_13.self_trade_prevention = {}
 
 -- Size: Self Trade Prevention
@@ -2764,12 +2910,14 @@ n24x_24xequities_memo_sbe_v1_13.self_trade_prevention.dissect = function(buffer,
   local value = n24x_24xequities_memo_sbe_v1_13.self_trade_prevention.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.self_trade_prevention.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.self_trade_prevention, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.self_trade_prevention, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 n24x_24xequities_memo_sbe_v1_13.sending_time = {}
 
 -- Size: Sending Time
@@ -2790,12 +2938,14 @@ n24x_24xequities_memo_sbe_v1_13.sending_time.dissect = function(buffer, offset, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: The identifier for the session for which data is desired
+
 n24x_24xequities_memo_sbe_v1_13.session_id = {}
 
 -- Size: Session Id
@@ -2816,12 +2966,14 @@ n24x_24xequities_memo_sbe_v1_13.session_id.dissect = function(buffer, offset, pa
   local value = n24x_24xequities_memo_sbe_v1_13.session_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.session_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 n24x_24xequities_memo_sbe_v1_13.side = {}
 
 -- Size: Side
@@ -2865,12 +3017,14 @@ n24x_24xequities_memo_sbe_v1_13.side.dissect = function(buffer, offset, packet, 
 
   local display = n24x_24xequities_memo_sbe_v1_13.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.side, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Side Optional
+-- ***********************************************************************
+-- Side Optional: Side
+
 n24x_24xequities_memo_sbe_v1_13.side_optional = {}
 
 -- Size: Side Optional
@@ -2922,12 +3076,14 @@ n24x_24xequities_memo_sbe_v1_13.side_optional.dissect = function(buffer, offset,
     display = "Side Optional: No Value"
   end
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.side_optional, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.side_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stp Group Id
+
 n24x_24xequities_memo_sbe_v1_13.stp_group_id = {}
 
 -- Size: Stp Group Id
@@ -2953,12 +3109,14 @@ n24x_24xequities_memo_sbe_v1_13.stp_group_id.dissect = function(buffer, offset, 
   local value = n24x_24xequities_memo_sbe_v1_13.stp_group_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.stp_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.stp_group_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.stp_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Reject Code
+-- ***********************************************************************
+-- Stream Reject Code: The code for the rejection type
+
 n24x_24xequities_memo_sbe_v1_13.stream_reject_code = {}
 
 -- Size: Stream Reject Code
@@ -2985,12 +3143,14 @@ n24x_24xequities_memo_sbe_v1_13.stream_reject_code.dissect = function(buffer, of
   local value = n24x_24xequities_memo_sbe_v1_13.stream_reject_code.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.stream_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_reject_code, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Supported Request Mode
+-- ***********************************************************************
+-- Supported Request Mode: The request mode that this connection supports
+
 n24x_24xequities_memo_sbe_v1_13.supported_request_mode = {}
 
 -- Size: Supported Request Mode
@@ -3017,12 +3177,14 @@ n24x_24xequities_memo_sbe_v1_13.supported_request_mode.dissect = function(buffer
   local value = n24x_24xequities_memo_sbe_v1_13.supported_request_mode.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.supported_request_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.supported_request_mode, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.supported_request_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 n24x_24xequities_memo_sbe_v1_13.symbol = {}
 
 -- Size: Symbol
@@ -3056,12 +3218,14 @@ n24x_24xequities_memo_sbe_v1_13.symbol.dissect = function(buffer, offset, packet
 
   local display = n24x_24xequities_memo_sbe_v1_13.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.symbol, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol Sfx
+
 n24x_24xequities_memo_sbe_v1_13.symbol_sfx = {}
 
 -- Size: Symbol Sfx
@@ -3100,12 +3264,14 @@ n24x_24xequities_memo_sbe_v1_13.symbol_sfx.dissect = function(buffer, offset, pa
     display = "Symbol Sfx: No Value"
   end
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.symbol_sfx, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.symbol_sfx, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: T8 Identifier of the message template
+
 n24x_24xequities_memo_sbe_v1_13.template_id = {}
 
 -- Size: Template Id
@@ -3148,12 +3314,14 @@ n24x_24xequities_memo_sbe_v1_13.template_id.dissect = function(buffer, offset, p
   local value = n24x_24xequities_memo_sbe_v1_13.template_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.template_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 n24x_24xequities_memo_sbe_v1_13.time_in_force = {}
 
 -- Size: Time In Force
@@ -3200,12 +3368,14 @@ n24x_24xequities_memo_sbe_v1_13.time_in_force.dissect = function(buffer, offset,
 
   local display = n24x_24xequities_memo_sbe_v1_13.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Login Token
+
 n24x_24xequities_memo_sbe_v1_13.token = {}
 
 -- Size: Token
@@ -3226,12 +3396,14 @@ n24x_24xequities_memo_sbe_v1_13.token.dissect = function(buffer, offset, packet,
   local value = n24x_24xequities_memo_sbe_v1_13.token.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.token, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Token Type
+-- ***********************************************************************
+-- Token Type: Login Token type
+
 n24x_24xequities_memo_sbe_v1_13.token_type = {}
 
 -- Size: Token Type
@@ -3252,12 +3424,14 @@ n24x_24xequities_memo_sbe_v1_13.token_type.dissect = function(buffer, offset, pa
   local value = n24x_24xequities_memo_sbe_v1_13.token_type.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.token_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.token_type, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.token_type, range, value, display)
 
   return offset + length, value
 end
 
--- Total Sequence Count
+-- ***********************************************************************
+-- Total Sequence Count: The count of messages that were sent on this stream
+
 n24x_24xequities_memo_sbe_v1_13.total_sequence_count = {}
 
 -- Size: Total Sequence Count
@@ -3278,12 +3452,14 @@ n24x_24xequities_memo_sbe_v1_13.total_sequence_count.dissect = function(buffer, 
   local value = n24x_24xequities_memo_sbe_v1_13.total_sequence_count.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.total_sequence_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.total_sequence_count, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.total_sequence_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 n24x_24xequities_memo_sbe_v1_13.transact_time = {}
 
 -- Size: Transact Time
@@ -3304,12 +3480,14 @@ n24x_24xequities_memo_sbe_v1_13.transact_time.dissect = function(buffer, offset,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Match Id
+
 n24x_24xequities_memo_sbe_v1_13.trd_match_id = {}
 
 -- Size: Trd Match Id
@@ -3330,12 +3508,14 @@ n24x_24xequities_memo_sbe_v1_13.trd_match_id.dissect = function(buffer, offset, 
   local value = n24x_24xequities_memo_sbe_v1_13.trd_match_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.trd_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.trd_match_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.trd_match_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Matching Id
+
 n24x_24xequities_memo_sbe_v1_13.trd_matching_id = {}
 
 -- Size: Trd Matching Id
@@ -3356,12 +3536,14 @@ n24x_24xequities_memo_sbe_v1_13.trd_matching_id.dissect = function(buffer, offse
   local value = n24x_24xequities_memo_sbe_v1_13.trd_matching_id.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.trd_matching_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.trd_matching_id, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.trd_matching_id, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: The version number of the message schema that was used to encode a message
+
 n24x_24xequities_memo_sbe_v1_13.version = {}
 
 -- Size: Version
@@ -3386,7 +3568,7 @@ n24x_24xequities_memo_sbe_v1_13.version.dissect = function(buffer, offset, packe
   local value = n24x_24xequities_memo_sbe_v1_13.version.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.version, range, value, display)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -3396,7 +3578,9 @@ end
 -- Dissect 24X 24XEquities Memo Sbe 1.13
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Mass Cancel Reject Message
+
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_message = {}
 
 -- Size: Mass Cancel Reject Message
@@ -3454,12 +3638,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.mass_cancel_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.mass_cancel_reject_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3468,7 +3652,9 @@ n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Order Cancel Reject Message
+
 n24x_24xequities_memo_sbe_v1_13.order_cancel_reject_message = {}
 
 -- Size: Order Cancel Reject Message
@@ -3510,12 +3696,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.order_cancel_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.order_cancel_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.order_cancel_reject_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.order_cancel_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.order_cancel_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3524,7 +3710,9 @@ n24x_24xequities_memo_sbe_v1_13.order_cancel_reject_message.dissect = function(b
   end
 end
 
--- Parties Group
+-- ***********************************************************************
+-- Parties Group: Parties
+
 n24x_24xequities_memo_sbe_v1_13.parties_group = {}
 
 -- Size: Parties Group
@@ -3544,8 +3732,8 @@ n24x_24xequities_memo_sbe_v1_13.parties_group.fields = function(buffer, offset, 
 
   -- Implicit Parties Group Index
   if parties_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.parties_group_index, parties_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.parties_group_index, parties_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Party Id New Order Single Party Id: NewOrderSinglePartyID
@@ -3564,12 +3752,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.parties_group.dissect = function(buffer, offset, packet, parent, parties_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.parties_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.parties_group, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.parties_group.fields(buffer, offset, packet, parent, parties_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.parties_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3578,7 +3766,9 @@ n24x_24xequities_memo_sbe_v1_13.parties_group.dissect = function(buffer, offset,
   end
 end
 
+-- ***********************************************************************
 -- Repeating Group Dimensions
+
 n24x_24xequities_memo_sbe_v1_13.repeating_group_dimensions = {}
 
 -- Size: Repeating Group Dimensions
@@ -3608,12 +3798,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.repeating_group_dimensions.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.repeating_group_dimensions, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.repeating_group_dimensions, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.repeating_group_dimensions.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.repeating_group_dimensions.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3622,7 +3812,9 @@ n24x_24xequities_memo_sbe_v1_13.repeating_group_dimensions.dissect = function(bu
   end
 end
 
--- Parties Groups
+-- ***********************************************************************
+-- Parties Groups: Parties Block
+
 n24x_24xequities_memo_sbe_v1_13.parties_groups = {}
 
 -- Calculate size of: Parties Groups
@@ -3665,12 +3857,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.parties_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.parties_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.parties_groups, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.parties_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.parties_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3679,7 +3871,9 @@ n24x_24xequities_memo_sbe_v1_13.parties_groups.dissect = function(buffer, offset
   end
 end
 
--- Execution Report Restatement Message
+-- ***********************************************************************
+-- Execution Report Restatement Message: ExecutionReport_RestatementMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_restatement_message = {}
 
 -- Calculate size of: Execution Report Restatement Message
@@ -3775,12 +3969,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_restatement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_restatement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_restatement_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_restatement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_restatement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3789,7 +3983,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_restatement_message.dissect = f
   end
 end
 
--- Execution Report Trade Break Message
+-- ***********************************************************************
+-- Execution Report Trade Break Message: ExecutionReport_TradeBreakMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_trade_break_message = {}
 
 -- Calculate size of: Execution Report Trade Break Message
@@ -3875,12 +4071,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_trade_break_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3889,7 +4085,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_trade_break_message.dissect = f
   end
 end
 
--- Execution Report Trade Correction Message
+-- ***********************************************************************
+-- Execution Report Trade Correction Message: ExecutionReport_TradeCorrectionMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_trade_correction_message = {}
 
 -- Calculate size of: Execution Report Trade Correction Message
@@ -3985,12 +4183,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_trade_correction_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3999,7 +4197,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_trade_correction_message.dissec
   end
 end
 
--- Execution Report Replaced Message
+-- ***********************************************************************
+-- Execution Report Replaced Message: ExecutionReport_ReplacedMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_replaced_message = {}
 
 -- Calculate size of: Execution Report Replaced Message
@@ -4125,12 +4325,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_replaced_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4139,7 +4339,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_replaced_message.dissect = func
   end
 end
 
--- Execution Report Pending Replace Message
+-- ***********************************************************************
+-- Execution Report Pending Replace Message: ExecutionReport_PendingReplaceMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_pending_replace_message = {}
 
 -- Calculate size of: Execution Report Pending Replace Message
@@ -4260,12 +4462,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_pending_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_pending_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_pending_replace_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_pending_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_pending_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4274,7 +4476,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_pending_replace_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Mass Cancel Done Message
+
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_done_message = {}
 
 -- Size: Mass Cancel Done Message
@@ -4304,12 +4508,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_done_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.mass_cancel_done_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.mass_cancel_done_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.mass_cancel_done_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.mass_cancel_done_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4318,7 +4522,9 @@ n24x_24xequities_memo_sbe_v1_13.mass_cancel_done_message.dissect = function(buff
   end
 end
 
--- Execution Report Canceled Message
+-- ***********************************************************************
+-- Execution Report Canceled Message: ExecutionReport_CanceledMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_canceled_message = {}
 
 -- Calculate size of: Execution Report Canceled Message
@@ -4404,12 +4610,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_canceled_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4418,7 +4624,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_canceled_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Pending Mass Cancel Message
+
 n24x_24xequities_memo_sbe_v1_13.pending_mass_cancel_message = {}
 
 -- Size: Pending Mass Cancel Message
@@ -4472,12 +4680,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.pending_mass_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.pending_mass_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.pending_mass_cancel_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.pending_mass_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.pending_mass_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4486,7 +4694,9 @@ n24x_24xequities_memo_sbe_v1_13.pending_mass_cancel_message.dissect = function(b
   end
 end
 
--- Execution Report Pending Cancel Message
+-- ***********************************************************************
+-- Execution Report Pending Cancel Message: ExecutionReport_PendingCancelMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_pending_cancel_message = {}
 
 -- Calculate size of: Execution Report Pending Cancel Message
@@ -4572,12 +4782,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_pending_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_pending_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_pending_cancel_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_pending_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_pending_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4586,7 +4796,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_pending_cancel_message.dissect 
   end
 end
 
--- Execution Report Trade Message
+-- ***********************************************************************
+-- Execution Report Trade Message: ExecutionReport_TradeMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_trade_message = {}
 
 -- Calculate size of: Execution Report Trade Message
@@ -4692,12 +4904,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_trade_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4706,7 +4918,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_trade_message.dissect = functio
   end
 end
 
--- Execution Report Rejected Message
+-- ***********************************************************************
+-- Execution Report Rejected Message: ExecutionReport_RejectedMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_rejected_message = {}
 
 -- Calculate size of: Execution Report Rejected Message
@@ -4787,12 +5001,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_rejected_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4801,7 +5015,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_rejected_message.dissect = func
   end
 end
 
--- Exec Inst
+-- ***********************************************************************
+-- Exec Inst: ExecInstType bit set
+
 n24x_24xequities_memo_sbe_v1_13.exec_inst = {}
 
 -- Size: Exec Inst
@@ -4834,16 +5050,16 @@ end
 n24x_24xequities_memo_sbe_v1_13.exec_inst.bits = function(range, value, packet, parent)
 
   -- Participate Do Not Initiate: 1 Bit
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.participate_do_not_initiate, range, value)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.participate_do_not_initiate, range, value)
 
   -- Intermarket Sweep: 1 Bit
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.intermarket_sweep, range, value)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.intermarket_sweep, range, value)
 
   -- External Routing Not Allowed: 1 Bit
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.external_routing_not_allowed, range, value)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.external_routing_not_allowed, range, value)
 
   -- Reserved 4 To 16: 13 Bit
-  parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.reserved_4_to_16, range, value)
+  tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.reserved_4_to_16, range, value)
 end
 
 -- Dissect: Exec Inst
@@ -4852,7 +5068,7 @@ n24x_24xequities_memo_sbe_v1_13.exec_inst.dissect = function(buffer, offset, pac
   local range = buffer(offset, size)
   local value = n24x_24xequities_memo_sbe_v1_13.exec_inst.parse(range)
   local display = n24x_24xequities_memo_sbe_v1_13.exec_inst.display(range, value, packet, parent)
-  local element = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.exec_inst, range, display)
+  local element = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.exec_inst, range, display)
 
   if show.structs then
     n24x_24xequities_memo_sbe_v1_13.exec_inst.bits(range, value, packet, element)
@@ -4861,7 +5077,9 @@ n24x_24xequities_memo_sbe_v1_13.exec_inst.dissect = function(buffer, offset, pac
   return offset + size, value
 end
 
--- Execution Report New Message
+-- ***********************************************************************
+-- Execution Report New Message: ExecutionReport_NewMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_new_message = {}
 
 -- Calculate size of: Execution Report New Message
@@ -5067,12 +5285,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_new_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_new_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_new_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_new_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_new_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5081,7 +5299,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_new_message.dissect = function(
   end
 end
 
--- Execution Report Pending New Message
+-- ***********************************************************************
+-- Execution Report Pending New Message: ExecutionReport_PendingNewMessage
+
 n24x_24xequities_memo_sbe_v1_13.execution_report_pending_new_message = {}
 
 -- Calculate size of: Execution Report Pending New Message
@@ -5282,12 +5502,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.execution_report_pending_new_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_pending_new_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_pending_new_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.execution_report_pending_new_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.execution_report_pending_new_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5296,7 +5516,9 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_pending_new_message.dissect = f
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Memo message body sent by 24X to the firm
+
 n24x_24xequities_memo_sbe_v1_13.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -5328,7 +5550,9 @@ n24x_24xequities_memo_sbe_v1_13.server_payload.dissect = function(buffer, offset
   return offset
 end
 
+-- ***********************************************************************
 -- Sbe Header
+
 n24x_24xequities_memo_sbe_v1_13.sbe_header = {}
 
 -- Size: Sbe Header
@@ -5370,12 +5594,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.sbe_header, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5384,7 +5608,9 @@ n24x_24xequities_memo_sbe_v1_13.sbe_header.dissect = function(buffer, offset, pa
   end
 end
 
--- Server Sbe Message
+-- ***********************************************************************
+-- Server Sbe Message: Sbe message sent by 24X to the firm
+
 n24x_24xequities_memo_sbe_v1_13.server_sbe_message = {}
 
 -- Calculate size of: Server Sbe Message
@@ -5426,12 +5652,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.server_sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.server_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.server_sbe_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.server_sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.server_sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5440,7 +5666,9 @@ n24x_24xequities_memo_sbe_v1_13.server_sbe_message.dissect = function(buffer, of
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: 24X Tcp sequenced message
+
 n24x_24xequities_memo_sbe_v1_13.sequenced_message = {}
 
 -- Calculate size of: Sequenced Message
@@ -5471,12 +5699,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.sequenced_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.sequenced_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.sequenced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.sequenced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5485,7 +5713,9 @@ n24x_24xequities_memo_sbe_v1_13.sequenced_message.dissect = function(buffer, off
   end
 end
 
--- Stream Complete Message
+-- ***********************************************************************
+-- Stream Complete Message: 24X Tcp Stream Complete Message
+
 n24x_24xequities_memo_sbe_v1_13.stream_complete_message = {}
 
 -- Size: Stream Complete Message
@@ -5511,12 +5741,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.stream_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_complete_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.stream_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.stream_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5525,7 +5755,9 @@ n24x_24xequities_memo_sbe_v1_13.stream_complete_message.dissect = function(buffe
   end
 end
 
--- Stream Rejected Message
+-- ***********************************************************************
+-- Stream Rejected Message: 24X Tcp Stream Rejected Message
+
 n24x_24xequities_memo_sbe_v1_13.stream_rejected_message = {}
 
 -- Size: Stream Rejected Message
@@ -5551,12 +5783,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.stream_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_rejected_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.stream_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.stream_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5565,7 +5797,9 @@ n24x_24xequities_memo_sbe_v1_13.stream_rejected_message.dissect = function(buffe
   end
 end
 
--- Stream Begin Message
+-- ***********************************************************************
+-- Stream Begin Message: 24X Tcp Stream Begin Message
+
 n24x_24xequities_memo_sbe_v1_13.stream_begin_message = {}
 
 -- Size: Stream Begin Message
@@ -5595,12 +5829,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.stream_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_begin_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.stream_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.stream_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5609,7 +5843,9 @@ n24x_24xequities_memo_sbe_v1_13.stream_begin_message.dissect = function(buffer, 
   end
 end
 
--- Replay Complete Message
+-- ***********************************************************************
+-- Replay Complete Message: 24X Tcp Replay Complete Message
+
 n24x_24xequities_memo_sbe_v1_13.replay_complete_message = {}
 
 -- Size: Replay Complete Message
@@ -5635,12 +5871,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.replay_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_complete_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.replay_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.replay_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5649,7 +5885,9 @@ n24x_24xequities_memo_sbe_v1_13.replay_complete_message.dissect = function(buffe
   end
 end
 
--- Replay Rejected Message
+-- ***********************************************************************
+-- Replay Rejected Message: 24X Tcp Replay Rejected Message
+
 n24x_24xequities_memo_sbe_v1_13.replay_rejected_message = {}
 
 -- Size: Replay Rejected Message
@@ -5675,12 +5913,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.replay_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_rejected_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.replay_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.replay_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5689,7 +5927,9 @@ n24x_24xequities_memo_sbe_v1_13.replay_rejected_message.dissect = function(buffe
   end
 end
 
--- Replay Begin Message
+-- ***********************************************************************
+-- Replay Begin Message: 24X Tcp Replay Begin Message
+
 n24x_24xequities_memo_sbe_v1_13.replay_begin_message = {}
 
 -- Size: Replay Begin Message
@@ -5719,12 +5959,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.replay_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_begin_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.replay_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.replay_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5733,7 +5973,9 @@ n24x_24xequities_memo_sbe_v1_13.replay_begin_message.dissect = function(buffer, 
   end
 end
 
--- Start Of Session Message
+-- ***********************************************************************
+-- Start Of Session Message: 24X Tcp Start of Session Message
+
 n24x_24xequities_memo_sbe_v1_13.start_of_session_message = {}
 
 -- Size: Start Of Session Message
@@ -5759,12 +6001,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.start_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.start_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.start_of_session_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.start_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.start_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5773,7 +6015,9 @@ n24x_24xequities_memo_sbe_v1_13.start_of_session_message.dissect = function(buff
   end
 end
 
--- Login Rejected Message
+-- ***********************************************************************
+-- Login Rejected Message: 24X Tcp Login Rejected Message
+
 n24x_24xequities_memo_sbe_v1_13.login_rejected_message = {}
 
 -- Size: Login Rejected Message
@@ -5799,12 +6043,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.login_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.login_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.login_rejected_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.login_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.login_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5813,7 +6057,9 @@ n24x_24xequities_memo_sbe_v1_13.login_rejected_message.dissect = function(buffer
   end
 end
 
--- Login Accepted Message
+-- ***********************************************************************
+-- Login Accepted Message: 24X Tcp Login Accepted Message
+
 n24x_24xequities_memo_sbe_v1_13.login_accepted_message = {}
 
 -- Size: Login Accepted Message
@@ -5839,12 +6085,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.login_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.login_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.login_accepted_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.login_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.login_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5853,7 +6099,9 @@ n24x_24xequities_memo_sbe_v1_13.login_accepted_message.dissect = function(buffer
   end
 end
 
--- Server Data
+-- ***********************************************************************
+-- Server Data: Session message body sent by 24X to the firm, dispatched on the message type
+
 n24x_24xequities_memo_sbe_v1_13.server_data = {}
 
 -- Dispatch: Server Data
@@ -5880,7 +6128,9 @@ n24x_24xequities_memo_sbe_v1_13.server_data.dissect = function(buffer, offset, p
   return offset
 end
 
--- Common Header
+-- ***********************************************************************
+-- Common Header: Tcp Common Header
+
 n24x_24xequities_memo_sbe_v1_13.common_header = {}
 
 -- Size: Common Header
@@ -5910,12 +6160,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.common_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.common_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.common_header, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.common_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.common_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5924,7 +6174,9 @@ n24x_24xequities_memo_sbe_v1_13.common_header.dissect = function(buffer, offset,
   end
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: 24X Tcp packet sent by 24X to the firm
+
 n24x_24xequities_memo_sbe_v1_13.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5948,7 +6200,9 @@ n24x_24xequities_memo_sbe_v1_13.server_packet.dissect = function(buffer, packet,
   return index
 end
 
+-- ***********************************************************************
 -- Mass Cancel Request Message
+
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_request_message = {}
 
 -- Size: Mass Cancel Request Message
@@ -5998,12 +6252,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.mass_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.mass_cancel_request_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.mass_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.mass_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6012,7 +6266,9 @@ n24x_24xequities_memo_sbe_v1_13.mass_cancel_request_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Order Cancel Request Message
+
 n24x_24xequities_memo_sbe_v1_13.order_cancel_request_message = {}
 
 -- Size: Order Cancel Request Message
@@ -6054,12 +6310,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.order_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.order_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.order_cancel_request_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.order_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.order_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6068,7 +6324,9 @@ n24x_24xequities_memo_sbe_v1_13.order_cancel_request_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Order Cancel Replace Request Message
+
 n24x_24xequities_memo_sbe_v1_13.order_cancel_replace_request_message = {}
 
 -- Size: Order Cancel Replace Request Message
@@ -6138,12 +6396,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.order_cancel_replace_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.order_cancel_replace_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.order_cancel_replace_request_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.order_cancel_replace_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.order_cancel_replace_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6152,7 +6410,9 @@ n24x_24xequities_memo_sbe_v1_13.order_cancel_replace_request_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- New Order Single Message
+
 n24x_24xequities_memo_sbe_v1_13.new_order_single_message = {}
 
 -- Calculate size of: New Order Single Message
@@ -6323,12 +6583,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.new_order_single_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.new_order_single_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.new_order_single_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.new_order_single_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.new_order_single_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6337,7 +6597,9 @@ n24x_24xequities_memo_sbe_v1_13.new_order_single_message.dissect = function(buff
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Memo message body sent by the firm to 24X
+
 n24x_24xequities_memo_sbe_v1_13.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -6358,7 +6620,9 @@ n24x_24xequities_memo_sbe_v1_13.client_payload.dissect = function(buffer, offset
   return offset
 end
 
--- Client Sbe Message
+-- ***********************************************************************
+-- Client Sbe Message: Sbe message sent by the firm to 24X
+
 n24x_24xequities_memo_sbe_v1_13.client_sbe_message = {}
 
 -- Calculate size of: Client Sbe Message
@@ -6400,12 +6664,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.client_sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.client_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.client_sbe_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.client_sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.client_sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6414,7 +6678,9 @@ n24x_24xequities_memo_sbe_v1_13.client_sbe_message.dissect = function(buffer, of
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: 24X Tcp unsequenced message
+
 n24x_24xequities_memo_sbe_v1_13.unsequenced_message = {}
 
 -- Calculate size of: Unsequenced Message
@@ -6445,12 +6711,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.unsequenced_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.unsequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.unsequenced_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.unsequenced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.unsequenced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6459,7 +6725,9 @@ n24x_24xequities_memo_sbe_v1_13.unsequenced_message.dissect = function(buffer, o
   end
 end
 
--- Stream Request Message
+-- ***********************************************************************
+-- Stream Request Message: 24X Tcp Stream Request message
+
 n24x_24xequities_memo_sbe_v1_13.stream_request_message = {}
 
 -- Size: Stream Request Message
@@ -6489,12 +6757,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.stream_request_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.stream_request_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.stream_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.stream_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6503,7 +6771,9 @@ n24x_24xequities_memo_sbe_v1_13.stream_request_message.dissect = function(buffer
   end
 end
 
--- Replay All Request Message
+-- ***********************************************************************
+-- Replay All Request Message: 24X Tcp Replay All Request message
+
 n24x_24xequities_memo_sbe_v1_13.replay_all_request_message = {}
 
 -- Size: Replay All Request Message
@@ -6529,12 +6799,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.replay_all_request_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_all_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_all_request_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.replay_all_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.replay_all_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6543,7 +6813,9 @@ n24x_24xequities_memo_sbe_v1_13.replay_all_request_message.dissect = function(bu
   end
 end
 
--- Replay Request Message
+-- ***********************************************************************
+-- Replay Request Message: 24X Tcp Replay Request message
+
 n24x_24xequities_memo_sbe_v1_13.replay_request_message = {}
 
 -- Size: Replay Request Message
@@ -6577,12 +6849,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.replay_request_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6591,7 +6863,9 @@ n24x_24xequities_memo_sbe_v1_13.replay_request_message.dissect = function(buffer
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: 24X Tcp Login message
+
 n24x_24xequities_memo_sbe_v1_13.login_request_message = {}
 
 -- Size: Login Request Message
@@ -6621,12 +6895,12 @@ end
 n24x_24xequities_memo_sbe_v1_13.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_n24x_24xequities_memo_sbe_v1_13.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.login_request_message, buffer(offset, 0))
     local index = n24x_24xequities_memo_sbe_v1_13.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = n24x_24xequities_memo_sbe_v1_13.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6635,7 +6909,9 @@ n24x_24xequities_memo_sbe_v1_13.login_request_message.dissect = function(buffer,
   end
 end
 
--- Client Data
+-- ***********************************************************************
+-- Client Data: Session message body sent by the firm to 24X, dispatched on the message type
+
 n24x_24xequities_memo_sbe_v1_13.client_data = {}
 
 -- Dispatch: Client Data
@@ -6657,7 +6933,9 @@ n24x_24xequities_memo_sbe_v1_13.client_data.dissect = function(buffer, offset, p
   return offset
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: 24X Tcp packet sent by the firm to 24X
+
 n24x_24xequities_memo_sbe_v1_13.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -6804,9 +7082,9 @@ function omi_n24x_24xequities_memo_sbe_v1_13.dissector(buffer, packet, parent)
         return length
       end
 
-      local protocol = parent:add(omi_n24x_24xequities_memo_sbe_v1_13, buffer(index, size), omi_n24x_24xequities_memo_sbe_v1_13.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13, buffer(index, size), omi_n24x_24xequities_memo_sbe_v1_13.description, "("..size.." Bytes)")
       n24x_24xequities_memo_sbe_v1_13.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -6836,9 +7114,9 @@ function omi_n24x_24xequities_memo_sbe_v1_13.dissector(buffer, packet, parent)
       return length
     end
 
-    local protocol = parent:add(omi_n24x_24xequities_memo_sbe_v1_13, buffer(index, size), omi_n24x_24xequities_memo_sbe_v1_13.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13, buffer(index, size), omi_n24x_24xequities_memo_sbe_v1_13.description, "("..size.." Bytes)")
     n24x_24xequities_memo_sbe_v1_13.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

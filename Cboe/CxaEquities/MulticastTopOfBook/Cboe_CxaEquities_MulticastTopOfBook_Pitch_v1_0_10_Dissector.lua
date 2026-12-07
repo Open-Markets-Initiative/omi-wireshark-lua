@@ -142,6 +142,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -161,7 +175,9 @@ end
 -- Cboe CxaEquities MulticastTopOfBook Pitch 1.0.10 Fields
 -----------------------------------------------------------------------
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Ask price.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_price = {}
 
 -- Size: Ask Price
@@ -188,12 +204,15 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_price.dissect = function(b
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_price.translate(raw)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.ask_price, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quantity
+-- ***********************************************************************
+-- Ask Quantity: Number of shares on the ask side of the inside book. May be zero if only
+-- undisclosed orders exist on the inside book.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_quantity = {}
 
 -- Size: Ask Quantity
@@ -214,12 +233,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_quantity.dissect = functio
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_quantity.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.ask_quantity, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.ask_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction type.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_type = {}
 
 -- Size: Auction Type
@@ -246,12 +267,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_type.dissect = functio
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_type.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.auction_type, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Bid price.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_price = {}
 
 -- Size: Bid Price
@@ -278,12 +301,15 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_price.dissect = function(b
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_price.translate(raw)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.bid_price, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity
+-- ***********************************************************************
+-- Bid Quantity: Number of shares on the bid side of the inside book. May be zero if only
+-- undisclosed orders exist on the inside book.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_quantity = {}
 
 -- Size: Bid Quantity
@@ -304,12 +330,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_quantity.dissect = functio
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_quantity.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.bid_quantity, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Shares
+-- ***********************************************************************
+-- Buy Shares: Number of shares on buy side eligible to trade at the auction indicative price.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.buy_shares = {}
 
 -- Size: Buy Shares
@@ -330,12 +358,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.buy_shares.dissect = function(
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.buy_shares.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.buy_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.buy_shares, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.buy_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Pid
+-- ***********************************************************************
+-- Contra Pid: Contra Participant ID (right padded with spaces). Blank (spaces) if not attributed.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.contra_pid = {}
 
 -- Size: Contra Pid
@@ -363,12 +393,15 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.contra_pid.dissect = function(
     display = "Contra Pid: No Value"
   end
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.contra_pid, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.contra_pid, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: CXA generated day-unique execution identifier of this trade. Execution Id is also
+-- referenced in trade breaks.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.execution_id = {}
 
 -- Size: Execution Id
@@ -389,12 +422,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.execution_id.dissect = functio
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.execution_id.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Indicative Auction Price at which the continuous book would match.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.indicative_price = {}
 
 -- Size: Indicative Price
@@ -421,12 +456,15 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.indicative_price.dissect = fun
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.indicative_price.translate(raw)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.length = {}
 
 -- Size: Length
@@ -447,12 +485,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.length.dissect = function(buff
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.length.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id Code
+-- ***********************************************************************
+-- Market Id Code: Market Identifier Code (right padded with spaces).
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.market_id_code = {}
 
 -- Size: Market Id Code
@@ -478,12 +518,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.market_id_code.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.market_id_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.market_id_code, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.market_id_code, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_count = {}
 
 -- Size: Message Count
@@ -504,12 +546,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_count.dissect = functi
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_count.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_length = {}
 
 -- Size: Message Length
@@ -530,12 +574,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_length.dissect = funct
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_length.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_type = {}
 
 -- Size: Message Type
@@ -584,12 +630,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_type.dissect = functio
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_type.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pid
+-- ***********************************************************************
+-- Pid: Participant ID (right padded with spaces). Blank (spaces) if not attributed.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.pid = {}
 
 -- Size: Pid
@@ -617,12 +665,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.pid.dissect = function(buffer,
     display = "Pid: No Value"
   end
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.pid, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.pid, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the update.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.price = {}
 
 -- Size: Price
@@ -649,12 +699,15 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.price.dissect = function(buffe
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.price.translate(raw)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.price, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of shares on the inside book. May be zero if only undisclosed orders exist on
+-- the inside book.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.quantity = {}
 
 -- Size: Quantity
@@ -675,12 +728,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.quantity.dissect = function(bu
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.quantity.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.quantity, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved (undefined).
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -701,12 +756,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_1.dissect = function(
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_1.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved (undefined).
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -727,12 +784,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_4.dissect = function(
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_4.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.reserved_4, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.reserved_4, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved (undefined).
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -753,12 +812,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.second_reserved_1.dissect = fu
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.second_reserved_1.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.second_reserved_1, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.second_reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Shares
+-- ***********************************************************************
+-- Sell Shares: Number of shares on sell side eligible to trade at the auction indicative price.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sell_shares = {}
 
 -- Size: Sell Shares
@@ -779,12 +840,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sell_shares.dissect = function
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sell_shares.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sell_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.sell_shares, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.sell_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sequence = {}
 
 -- Size: Sequence
@@ -805,12 +868,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sequence.dissect = function(bu
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sequence.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: Cumulative number of shares executed during the auction.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.shares = {}
 
 -- Size: Shares
@@ -831,12 +896,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.shares.dissect = function(buff
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.shares.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.shares, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the update.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.side = {}
 
 -- Size: Side
@@ -862,12 +929,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.side.dissect = function(buffer
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.side.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.side, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol (right padded with spaces).
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.symbol = {}
 
 -- Size: Symbol
@@ -885,12 +954,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.symbol.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since epoch.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.timestamp = {}
 
 -- Size: Timestamp
@@ -911,12 +982,16 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.timestamp.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total number of shares executed on the CXA book, or off-exchange reported trades,
+-- for the symbol on the current business day (may decrease if the Flags field indicates a trade
+-- break).
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.total_volume = {}
 
 -- Size: Total Volume
@@ -937,12 +1012,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.total_volume.dissect = functio
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.total_volume.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.total_volume, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Designation
+-- ***********************************************************************
+-- Trade Designation: Trade designation. Valid only for on-exchange executions, space otherwise.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_designation = {}
 
 -- Size: Trade Designation
@@ -982,12 +1059,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_designation.dissect = fu
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_designation.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_designation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_designation, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_designation, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Type
+-- ***********************************************************************
+-- Trade Report Type: Trade report type. Valid only for off-exchange trade reports, space otherwise.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_report_type = {}
 
 -- Size: Trade Report Type
@@ -1036,12 +1115,16 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_report_type.dissect = fu
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_report_type.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_report_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_report_type, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_report_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Transaction Time
+-- ***********************************************************************
+-- Trade Transaction Time: Nanosecond timestamp of the off-exchange trade as specified in the Trade
+-- Report submitted by the trading participant. Valid only for off-exchange trade reports, zero
+-- otherwise.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_transaction_time = {}
 
 -- Size: Trade Transaction Time
@@ -1062,12 +1145,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_transaction_time.dissect
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Trade type.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_type = {}
 
 -- Size: Trade Type
@@ -1107,12 +1192,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_type.dissect = function(
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_type.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_type, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading status of the session for the symbol.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status = {}
 
 -- Size: Trading Status
@@ -1145,12 +1232,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status.dissect = funct
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trading_status, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit = {}
 
 -- Size: Unit
@@ -1171,12 +1260,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit.dissect = function(buffer
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Value
+-- ***********************************************************************
+-- Value: The calculated value.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value = {}
 
 -- Size: Value
@@ -1203,12 +1294,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value.dissect = function(buffe
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value.translate(raw)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.value, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.value, range, value, display)
 
   return offset + length, value
 end
 
--- Value Category
+-- ***********************************************************************
+-- Value Category: Category of the calculated value.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value_category = {}
 
 -- Size: Value Category
@@ -1236,12 +1329,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value_category.dissect = funct
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value_category.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.value_category, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.value_category, range, value, display)
 
   return offset + length, value
 end
 
--- Value Timestamp
+-- ***********************************************************************
+-- Value Timestamp: Timestamp when the calculated value was generated in nanoseconds since epoch.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value_timestamp = {}
 
 -- Size: Value Timestamp
@@ -1262,7 +1357,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value_timestamp.dissect = func
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1272,7 +1367,12 @@ end
 -- Dissect Cboe CxaEquities MulticastTopOfBook Pitch 1.0.10
 -----------------------------------------------------------------------
 
--- Auction Summary Message
+-- ***********************************************************************
+-- Auction Summary Message: Sent at the completion of the Auction per symbol and includes the
+-- Auction Price and Shares traded. If there is no overlapping order book at the time of the
+-- auction, no auction trades will result, however the Auction Summary message will still be
+-- disseminated and contain zeroes in the Price and Shares fields.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_summary_message = {}
 
 -- Size: Auction Summary Message
@@ -1318,12 +1418,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.auction_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.auction_summary_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1332,7 +1432,13 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_summary_message.dissec
   end
 end
 
--- Auction Update Message
+-- ***********************************************************************
+-- Auction Update Message: Sent during Pre-Open and Pre-Close trading states when a symbol has an
+-- order update which relates to an overlapping order book (where the best bid price is greater than
+-- or equal to the best ask price). Includes the potential number of shares and the indicative
+-- auction price if the symbol were to undergo an auction now. Only sent if there are updates to the
+-- Buy Shares, Sell Shares, or Indicative Price fields.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_update_message = {}
 
 -- Size: Auction Update Message
@@ -1382,12 +1488,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.auction_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.auction_update_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1396,7 +1502,10 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_update_message.dissect
   end
 end
 
--- End Of Session Message
+-- ***********************************************************************
+-- End Of Session Message: Sent for each unit when the unit shuts down. No more sequenced messages
+-- will be delivered for this unit, but heartbeats from the unit may be received.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.end_of_session_message = {}
 
 -- Size: End Of Session Message
@@ -1422,12 +1531,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.end_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.end_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.end_of_session_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.end_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.end_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1436,7 +1545,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.end_of_session_message.dissect
   end
 end
 
--- Calculated Value Message
+-- ***********************************************************************
+-- Calculated Value Message: Sent when CXA calculates market values for a specified symbol or when a
+-- calculated market value is reported to CXA. The specified symbol may not trade on CXA, but
+-- instead could represent index or iNAV values reported to CXA from third parties as indicated by
+-- the Value Category field. The index values will be reported on each of the unitised CXA TOP feeds
+-- and are not specific to an individual unit. Calculated Value messages will be included in a spin
+-- response.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.calculated_value_message = {}
 
 -- Size: Calculated Value Message
@@ -1478,12 +1594,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.calculated_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.calculated_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.calculated_value_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.calculated_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.calculated_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1492,7 +1608,9 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.calculated_value_message.disse
   end
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: Trade flags.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.flags = {}
 
 -- Size: Flags
@@ -1521,13 +1639,13 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.flags.bits = function(range, value, packet, parent)
 
   -- Trade Break: 1 Bit
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_break, range, value)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_break, range, value)
 
   -- Trade From Converted Order: 1 Bit
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_from_converted_order, range, value)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trade_from_converted_order, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.unused_6, range, value)
+  tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.unused_6, range, value)
 end
 
 -- Dissect: Flags
@@ -1536,7 +1654,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.flags.dissect = function(buffe
   local range = buffer(offset, size)
   local value = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.flags.parse(range)
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.flags, range, display)
+  local element = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.flags, range, display)
 
   if show.structs then
     cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.flags.bits(range, value, packet, element)
@@ -1545,7 +1663,13 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.flags.dissect = function(buffe
   return offset + size, value
 end
 
--- Top Trade Message
+-- ***********************************************************************
+-- Top Trade Message: Provides information about executions of orders on the CXA book or executions
+-- that occur off-exchange and reported to CXA. TOP Trade messages for on-exchange electronic
+-- executions are necessary to calculate CXA execution-based data. TOP Trade messages do not alter
+-- the book. A TOP Trade message is also sent whenever an execution or trade report is broken with
+-- the Flags field value indicating trade break.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.top_trade_message = {}
 
 -- Size: Top Trade Message
@@ -1619,12 +1743,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.top_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.top_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.top_trade_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.top_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.top_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1633,7 +1757,11 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.top_trade_message.dissect = fu
   end
 end
 
--- Two Side Update Message
+-- ***********************************************************************
+-- Two Side Update Message: Provides an updated price and size for both sides of a Symbol. One Two
+-- Side Update message may reflect one or more updates to the inside book that were processed at the
+-- same time but will only be done so in a way that can be arbitrated between A/B feeds.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.two_side_update_message = {}
 
 -- Size: Two Side Update Message
@@ -1687,12 +1815,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.two_side_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.two_side_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.two_side_update_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.two_side_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.two_side_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1701,7 +1829,12 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.two_side_update_message.dissec
   end
 end
 
--- Single Side Update Message
+-- ***********************************************************************
+-- Single Side Update Message: Provides an updated price and size for a single side of a Symbol. The
+-- side is denoted by the Side field. One Single Side Update message may reflect one or more updates
+-- to the inside book that were processed at the same time but will only be done so in a way that
+-- can be arbitrated between A/B feeds.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.single_side_update_message = {}
 
 -- Size: Single Side Update Message
@@ -1747,12 +1880,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.single_side_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.single_side_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.single_side_update_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.single_side_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.single_side_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1761,7 +1894,10 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.single_side_update_message.dis
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: Indicates the current trading status of a security. A Trading Status
+-- message will be sent whenever trading status changes for a security.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -1803,12 +1939,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1817,7 +1953,11 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status_message.dissect
   end
 end
 
--- Unit Clear Message
+-- ***********************************************************************
+-- Unit Clear Message: Instructs feed recipients to clear all data for the CXA book in the unit
+-- specified in the Sequenced Unit Header. Distributed in rare recovery events such as a datacentre
+-- fail-over.
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit_clear_message = {}
 
 -- Size: Unit Clear Message
@@ -1843,12 +1983,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.unit_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.unit_clear_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1857,7 +1997,9 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit_clear_message.dissect = f
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.payload = {}
 
 -- Dissect: Payload
@@ -1902,7 +2044,9 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.payload.dissect = function(buf
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_header = {}
 
 -- Size: Message Header
@@ -1932,12 +2076,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_header, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1946,7 +2090,9 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_header.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message = {}
 
 -- Read runtime size of: Message
@@ -1970,14 +2116,14 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message.fields = function(buff
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_sequence_number, UInt64.new(cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message_sequence_number, UInt64.new(cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1999,11 +2145,11 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.message, buffer(offset, 0))
     local current = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2014,7 +2160,9 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message.dissect = function(buf
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2031,7 +2179,9 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.heartbeat.dissect = function(b
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.messages = {}
 
 -- Dispatch: Messages
@@ -2057,7 +2207,9 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.messages.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_header = {}
 
 -- Size: Packet Header
@@ -2098,12 +2250,12 @@ end
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.packet_header, buffer(offset, 0))
     local index = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2112,7 +2264,9 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_header.dissect = functi
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet = {}
 
 -- Verify required size of Udp packet
@@ -2151,7 +2305,7 @@ function omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.dissector(buffer,
   packet.cols.protocol = omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10, buffer(), omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10, buffer(), omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.description, "("..buffer:len().." Bytes)")
   return cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet.dissect(buffer, packet, protocol)
 end
 

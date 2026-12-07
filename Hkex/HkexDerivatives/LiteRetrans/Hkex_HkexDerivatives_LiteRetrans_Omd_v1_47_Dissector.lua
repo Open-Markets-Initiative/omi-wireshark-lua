@@ -241,6 +241,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -278,7 +292,9 @@ end
 -- Hkex HkexDerivatives LiteRetrans Omd 1.47 Fields
 -----------------------------------------------------------------------
 
--- Actual Start Date
+-- ***********************************************************************
+-- Actual Start Date: UTC Start Date
+
 hkex_hkexderivatives_literetrans_omd_v1_47.actual_start_date = {}
 
 -- Size: Actual Start Date
@@ -296,12 +312,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.actual_start_date.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.actual_start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.actual_start_date, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.actual_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Actual Start Time
+-- ***********************************************************************
+-- Actual Start Time: UTC Start Time If specified it is a
+
 hkex_hkexderivatives_literetrans_omd_v1_47.actual_start_time = {}
 
 -- Size: Actual Start Time
@@ -319,12 +337,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.actual_start_time.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.actual_start_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.actual_start_time, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.actual_start_time, range, value, display)
 
   return offset + length, value
 end
 
--- Aggregate Quantity
+-- ***********************************************************************
+-- Aggregate Quantity: Aggregated number of shares
+
 hkex_hkexderivatives_literetrans_omd_v1_47.aggregate_quantity = {}
 
 -- Size: Aggregate Quantity
@@ -345,12 +365,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.aggregate_quantity.dissect = function
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.aggregate_quantity.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.aggregate_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.aggregate_quantity, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.aggregate_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Alert Id
+-- ***********************************************************************
+-- Alert Id: The reference ID for this alert,
+
 hkex_hkexderivatives_literetrans_omd_v1_47.alert_id = {}
 
 -- Size: Alert Id
@@ -371,12 +393,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.alert_id.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.alert_id.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.alert_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.alert_id, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.alert_id, range, value, display)
 
   return offset + length, value
 end
 
--- Base Currency
+-- ***********************************************************************
+-- Base Currency: underlying The representation of the
+
 hkex_hkexderivatives_literetrans_omd_v1_47.base_currency = {}
 
 -- Size: Base Currency
@@ -394,12 +418,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.base_currency.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.base_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.base_currency, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.base_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Begin Seq Num
+-- ***********************************************************************
+-- Begin Seq Num: Beginning of sequence
+
 hkex_hkexderivatives_literetrans_omd_v1_47.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -420,12 +446,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.begin_seq_num.dissect = function(buff
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.begin_seq_num.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Ask Flag
+-- ***********************************************************************
+-- Bid Ask Flag: Indicates if the quote request is for a Bid or Ask or both
+
 hkex_hkexderivatives_literetrans_omd_v1_47.bid_ask_flag = {}
 
 -- Size: Bid Ask Flag
@@ -452,12 +480,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.bid_ask_flag.dissect = function(buffe
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.bid_ask_flag.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.bid_ask_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.bid_ask_flag, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.bid_ask_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Calculated Opening Price
+
 hkex_hkexderivatives_literetrans_omd_v1_47.calculated_opening_price = {}
 
 -- Size: Calculated Opening Price
@@ -483,12 +513,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.calculated_opening_price.dissect = fu
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.calculated_opening_price.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.calculated_opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.calculated_opening_price, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.calculated_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Multicast Channel ID to which
+
 hkex_hkexderivatives_literetrans_omd_v1_47.channel_id = {}
 
 -- Size: Channel Id
@@ -509,12 +541,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.channel_id.dissect = function(buffer,
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.channel_id.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.channel_id, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Combo Orderbook Id
+-- ***********************************************************************
+-- Combo Orderbook Id: Numerical identifier of the
+
 hkex_hkexderivatives_literetrans_omd_v1_47.combo_orderbook_id = {}
 
 -- Size: Combo Orderbook Id
@@ -535,12 +569,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.combo_orderbook_id.dissect = function
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.combo_orderbook_id.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.combo_orderbook_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.combo_orderbook_id, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.combo_orderbook_id, range, value, display)
 
   return offset + length, value
 end
 
--- Commodity Code
+-- ***********************************************************************
+-- Commodity Code: Numerical identifier of the Underlying This
+
 hkex_hkexderivatives_literetrans_omd_v1_47.commodity_code = {}
 
 -- Size: Commodity Code
@@ -561,12 +597,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.commodity_code.dissect = function(buf
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.commodity_code.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.commodity_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_code, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_code, range, value, display)
 
   return offset + length, value
 end
 
--- Commodity Id
+-- ***********************************************************************
+-- Commodity Id: Commodity ID of the underlying
+
 hkex_hkexderivatives_literetrans_omd_v1_47.commodity_id = {}
 
 -- Size: Commodity Id
@@ -584,12 +622,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.commodity_id.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.commodity_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_id, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_id, range, value, display)
 
   return offset + length, value
 end
 
--- Commodity Name
+-- ***********************************************************************
+-- Commodity Name: Descriptive Name of the underlying
+
 hkex_hkexderivatives_literetrans_omd_v1_47.commodity_name = {}
 
 -- Size: Commodity Name
@@ -607,12 +647,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.commodity_name.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.commodity_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_name, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_name, range, value, display)
 
   return offset + length, value
 end
 
--- Compression Mode
+-- ***********************************************************************
+-- Compression Mode: Indicates if compression is applied on messages in the packet
+
 hkex_hkexderivatives_literetrans_omd_v1_47.compression_mode = {}
 
 -- Size: Compression Mode
@@ -638,12 +680,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.compression_mode.dissect = function(b
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.compression_mode.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.compression_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.compression_mode, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.compression_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Content
+-- ***********************************************************************
+-- Content: Market Alert Content
+
 hkex_hkexderivatives_literetrans_omd_v1_47.content = {}
 
 -- Size: Content
@@ -664,12 +708,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.content.dissect = function(buffer, of
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.content.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.content.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.content, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.content, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Contract Size
+-- ***********************************************************************
+-- Contract Size: Number of Underlying
+
 hkex_hkexderivatives_literetrans_omd_v1_47.contract_size = {}
 
 -- Size: Contract Size
@@ -690,12 +736,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.contract_size.dissect = function(buff
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.contract_size.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.contract_size, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Size Extended
+-- ***********************************************************************
+-- Contract Size Extended: Number of Underlying entities per contract
+
 hkex_hkexderivatives_literetrans_omd_v1_47.contract_size_extended = {}
 
 -- Size: Contract Size Extended
@@ -716,12 +764,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.contract_size_extended.dissect = func
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.contract_size_extended.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.contract_size_extended.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.contract_size_extended, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.contract_size_extended, range, value, display)
 
   return offset + length, value
 end
 
--- Country
+-- ***********************************************************************
+-- Country: Country Identifier
+
 hkex_hkexderivatives_literetrans_omd_v1_47.country = {}
 
 -- Size: Country
@@ -742,12 +792,15 @@ hkex_hkexderivatives_literetrans_omd_v1_47.country.dissect = function(buffer, of
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.country.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.country.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.country, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.country, range, value, display)
 
   return offset + length, value
 end
 
--- Date Time First Trading
+-- ***********************************************************************
+-- Date Time First Trading: The first trading date/time of the Series in UTC timestamp (nanoseconds
+-- since 1970), precision to the nearest second. 0 = Not Applicable.
+
 hkex_hkexderivatives_literetrans_omd_v1_47.date_time_first_trading = {}
 
 -- Size: Date Time First Trading
@@ -768,19 +821,22 @@ hkex_hkexderivatives_literetrans_omd_v1_47.date_time_first_trading.dissect = fun
 
   if value == Int64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Date Time First Trading: Not Applicable")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Date Time Last Trading
+-- ***********************************************************************
+-- Date Time Last Trading: The last trading date/time of the Series in UTC timestamp (nanoseconds
+-- since 1970), precision to the nearest second. 0 = Not Applicable.
+
 hkex_hkexderivatives_literetrans_omd_v1_47.date_time_last_trading = {}
 
 -- Size: Date Time Last Trading
@@ -801,12 +857,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.date_time_last_trading.dissect = func
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Day Indicator
+-- ***********************************************************************
+-- Day Indicator: Session indicator used to
+
 hkex_hkexderivatives_literetrans_omd_v1_47.day_indicator = {}
 
 -- Size: Day Indicator
@@ -832,12 +890,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.day_indicator.dissect = function(buff
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.day_indicator.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.day_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.day_indicator, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.day_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Deal Count
+-- ***********************************************************************
+-- Deal Count: Deal Count of the current business
+
 hkex_hkexderivatives_literetrans_omd_v1_47.deal_count = {}
 
 -- Size: Deal Count
@@ -858,12 +918,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.deal_count.dissect = function(buffer,
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.deal_count.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.deal_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.deal_count, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.deal_count, range, value, display)
 
   return offset + length, value
 end
 
--- Deal Source
+-- ***********************************************************************
+-- Deal Source: Deal Source of the last trade
+
 hkex_hkexderivatives_literetrans_omd_v1_47.deal_source = {}
 
 -- Size: Deal Source
@@ -884,12 +946,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.deal_source.dissect = function(buffer
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.deal_source.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.deal_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.deal_source, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.deal_source, range, value, display)
 
   return offset + length, value
 end
 
--- Decimal In Contract Size
+-- ***********************************************************************
+-- Decimal In Contract Size: in the Contract Size and the
+
 hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_contract_size = {}
 
 -- Size: Decimal In Contract Size
@@ -910,12 +974,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_contract_size.dissect = fu
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_contract_size.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.decimal_in_contract_size, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.decimal_in_contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Decimal In Premium
+-- ***********************************************************************
+-- Decimal In Premium: The number of decimals
+
 hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_premium = {}
 
 -- Size: Decimal In Premium
@@ -936,12 +1002,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_premium.dissect = function
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_premium.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_premium.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.decimal_in_premium, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.decimal_in_premium, range, value, display)
 
   return offset + length, value
 end
 
--- Decimal In Strike Price
+-- ***********************************************************************
+-- Decimal In Strike Price: Number of implicit decimals
+
 hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_strike_price = {}
 
 -- Size: Decimal In Strike Price
@@ -962,12 +1030,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_strike_price.dissect = fun
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_strike_price.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.decimal_in_strike_price, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.decimal_in_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Decimal In Underlying Price
+-- ***********************************************************************
+-- Decimal In Underlying Price: Number of implicit decimals in the underlying
+
 hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_underlying_price = {}
 
 -- Size: Decimal In Underlying Price
@@ -988,12 +1058,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_underlying_price.dissect =
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_underlying_price.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.decimal_in_underlying_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.decimal_in_underlying_price, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.decimal_in_underlying_price, range, value, display)
 
   return offset + length, value
 end
 
--- Dr Status
+-- ***********************************************************************
+-- Dr Status: Status during site failover
+
 hkex_hkexderivatives_literetrans_omd_v1_47.dr_status = {}
 
 -- Size: Dr Status
@@ -1019,12 +1091,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.dr_status.dissect = function(buffer, 
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.dr_status.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.dr_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.dr_status, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.dr_status, range, value, display)
 
   return offset + length, value
 end
 
--- Effective Exp Date
+-- ***********************************************************************
+-- Effective Exp Date: The effective expiration date is the
+
 hkex_hkexderivatives_literetrans_omd_v1_47.effective_exp_date = {}
 
 -- Size: Effective Exp Date
@@ -1056,12 +1130,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.effective_exp_date.dissect = function
     display = "Effective Exp Date: No Value"
   end
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.effective_exp_date, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.effective_exp_date, range, value, display)
 
   return offset + length, value
 end
 
--- Effective Tomorrow
+-- ***********************************************************************
+-- Effective Tomorrow: This declaration is for series to be traded the
+
 hkex_hkexderivatives_literetrans_omd_v1_47.effective_tomorrow = {}
 
 -- Size: Effective Tomorrow
@@ -1087,12 +1163,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.effective_tomorrow.dissect = function
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.effective_tomorrow.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.effective_tomorrow.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.effective_tomorrow, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.effective_tomorrow, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq Num
+-- ***********************************************************************
+-- End Seq Num: Message sequence number of
+
 hkex_hkexderivatives_literetrans_omd_v1_47.end_seq_num = {}
 
 -- Size: End Seq Num
@@ -1113,12 +1191,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.end_seq_num.dissect = function(buffer
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.end_seq_num.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.end_seq_num, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiry date of the series
+
 hkex_hkexderivatives_literetrans_omd_v1_47.expiration_date = {}
 
 -- Size: Expiration Date
@@ -1140,12 +1220,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.expiration_date.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Expiry date of the series
+
 hkex_hkexderivatives_literetrans_omd_v1_47.expiry_date = {}
 
 -- Size: Expiry Date
@@ -1166,12 +1248,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.expiry_date.dissect = function(buffer
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.expiry_date.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Filler 1
+-- ***********************************************************************
+-- Filler 1: Padding
+
 hkex_hkexderivatives_literetrans_omd_v1_47.filler_1 = {}
 
 -- Size: Filler 1
@@ -1192,12 +1276,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.filler_1.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.filler_1.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.filler_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_1, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 2
+-- ***********************************************************************
+-- Filler 2: Padding
+
 hkex_hkexderivatives_literetrans_omd_v1_47.filler_2 = {}
 
 -- Size: Filler 2
@@ -1218,12 +1304,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.filler_2.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.filler_2.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.filler_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_2, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 3
+-- ***********************************************************************
+-- Filler 3: Padding
+
 hkex_hkexderivatives_literetrans_omd_v1_47.filler_3 = {}
 
 -- Size: Filler 3
@@ -1244,12 +1332,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.filler_3.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.filler_3.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.filler_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_3, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 4
+-- ***********************************************************************
+-- Filler 4: Padding
+
 hkex_hkexderivatives_literetrans_omd_v1_47.filler_4 = {}
 
 -- Size: Filler 4
@@ -1270,12 +1360,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.filler_4.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.filler_4.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.filler_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_4, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 6
+-- ***********************************************************************
+-- Filler 6: Padding
+
 hkex_hkexderivatives_literetrans_omd_v1_47.filler_6 = {}
 
 -- Size: Filler 6
@@ -1296,12 +1388,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.filler_6.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.filler_6.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.filler_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_6, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.filler_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Financial Product
+
 hkex_hkexderivatives_literetrans_omd_v1_47.financial_product = {}
 
 -- Size: Financial Product
@@ -1340,12 +1434,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.financial_product.dissect = function(
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.financial_product.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.financial_product, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- Gross Oi
+-- ***********************************************************************
+-- Gross Oi: If DayIndicator = 1,
+
 hkex_hkexderivatives_literetrans_omd_v1_47.gross_oi = {}
 
 -- Size: Gross Oi
@@ -1371,12 +1467,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.gross_oi.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.gross_oi.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.gross_oi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.gross_oi, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.gross_oi, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Header
+
 hkex_hkexderivatives_literetrans_omd_v1_47.header = {}
 
 -- Size: Header
@@ -1397,12 +1495,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.header.dissect = function(buffer, off
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.header.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.header.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.header, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.header, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- High
+-- ***********************************************************************
+-- High: Highest price of normal trades in
+
 hkex_hkexderivatives_literetrans_omd_v1_47.high = {}
 
 -- Size: High
@@ -1428,12 +1528,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.high.dissect = function(buffer, offse
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.high.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.high, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.high, range, value, display)
 
   return offset + length, value
 end
 
--- Info Type
+-- ***********************************************************************
+-- Info Type: Information Type
+
 hkex_hkexderivatives_literetrans_omd_v1_47.info_type = {}
 
 -- Size: Info Type
@@ -1462,12 +1564,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.info_type.dissect = function(buffer, 
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.info_type.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.info_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.info_type, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.info_type, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: Instrument Group
+
 hkex_hkexderivatives_literetrans_omd_v1_47.instrument = {}
 
 -- Size: Instrument
@@ -1526,12 +1630,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.instrument.dissect = function(buffer,
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.instrument.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.instrument, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Class Id
+-- ***********************************************************************
+-- Instrument Class Id: The ASCII representation of
+
 hkex_hkexderivatives_literetrans_omd_v1_47.instrument_class_id = {}
 
 -- Size: Instrument Class Id
@@ -1549,12 +1655,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.instrument_class_id.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.instrument_class_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.instrument_class_id, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.instrument_class_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Class Name
+-- ***********************************************************************
+-- Instrument Class Name: The full ASCII representation
+
 hkex_hkexderivatives_literetrans_omd_v1_47.instrument_class_name = {}
 
 -- Size: Instrument Class Name
@@ -1572,12 +1680,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.instrument_class_name.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.instrument_class_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.instrument_class_name, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.instrument_class_name, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Group
+-- ***********************************************************************
+-- Instrument Group: Instrument Group This field
+
 hkex_hkexderivatives_literetrans_omd_v1_47.instrument_group = {}
 
 -- Size: Instrument Group
@@ -1635,12 +1745,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.instrument_group.dissect = function(b
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.instrument_group.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.instrument_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.instrument_group, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.instrument_group, range, value, display)
 
   return offset + length, value
 end
 
--- Is Fractions
+-- ***********************************************************************
+-- Is Fractions: Is the premium internally
+
 hkex_hkexderivatives_literetrans_omd_v1_47.is_fractions = {}
 
 -- Size: Is Fractions
@@ -1666,12 +1778,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.is_fractions.dissect = function(buffe
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.is_fractions.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.is_fractions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.is_fractions, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.is_fractions, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code
+-- ***********************************************************************
+-- Isin Code: A code which uniquely identifies a specific
+
 hkex_hkexderivatives_literetrans_omd_v1_47.isin_code = {}
 
 -- Size: Isin Code
@@ -1689,12 +1803,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.isin_code.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.isin_code, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Last Fragment
+-- ***********************************************************************
+-- Last Fragment: Indicates whether this message is
+
 hkex_hkexderivatives_literetrans_omd_v1_47.last_fragment = {}
 
 -- Size: Last Fragment
@@ -1720,12 +1836,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.last_fragment.dissect = function(buff
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.last_fragment.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.last_fragment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.last_fragment, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.last_fragment, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: Sequence number with which the refresh is synchronized
+
 hkex_hkexderivatives_literetrans_omd_v1_47.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -1746,12 +1864,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.last_seq_num.dissect = function(buffe
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.last_seq_num.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Orderbook Id
+-- ***********************************************************************
+-- Leg Orderbook Id: This is the orderbook identification
+
 hkex_hkexderivatives_literetrans_omd_v1_47.leg_orderbook_id = {}
 
 -- Size: Leg Orderbook Id
@@ -1772,12 +1892,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.leg_orderbook_id.dissect = function(b
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.leg_orderbook_id.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.leg_orderbook_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.leg_orderbook_id, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.leg_orderbook_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Relative numbers of bid and ask
+
 hkex_hkexderivatives_literetrans_omd_v1_47.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -1798,12 +1920,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.leg_ratio.dissect = function(buffer, 
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.leg_ratio.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Identifies whether the leg within
+
 hkex_hkexderivatives_literetrans_omd_v1_47.leg_side = {}
 
 -- Size: Leg Side
@@ -1829,12 +1953,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.leg_side.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.leg_side.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.leg_side, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Locked
+-- ***********************************************************************
+-- Locked: Specifics if the underlying is locked
+
 hkex_hkexderivatives_literetrans_omd_v1_47.locked = {}
 
 -- Size: Locked
@@ -1860,12 +1986,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.locked.dissect = function(buffer, off
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.locked.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.locked.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.locked, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.locked, range, value, display)
 
   return offset + length, value
 end
 
--- Low
+-- ***********************************************************************
+-- Low: Lowest price of normal trades in
+
 hkex_hkexderivatives_literetrans_omd_v1_47.low = {}
 
 -- Size: Low
@@ -1891,12 +2019,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.low.dissect = function(buffer, offset
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.low.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.low, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.low, range, value, display)
 
   return offset + length, value
 end
 
--- Market
+-- ***********************************************************************
+-- Market: Market Code
+
 hkex_hkexderivatives_literetrans_omd_v1_47.market = {}
 
 -- Size: Market
@@ -1966,12 +2096,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.market.dissect = function(buffer, off
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.market.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.market, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.market, range, value, display)
 
   return offset + length, value
 end
 
--- Modifier
+-- ***********************************************************************
+-- Modifier: Expiration date modified
+
 hkex_hkexderivatives_literetrans_omd_v1_47.modifier = {}
 
 -- Size: Modifier
@@ -1992,12 +2124,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.modifier.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.modifier.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.modifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.modifier, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.modifier, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of messages included in the packet
+
 hkex_hkexderivatives_literetrans_omd_v1_47.msg_count = {}
 
 -- Size: Msg Count
@@ -2018,12 +2152,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.msg_count.dissect = function(buffer, 
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.msg_count.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.msg_count, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: Length of the message
+
 hkex_hkexderivatives_literetrans_omd_v1_47.msg_size = {}
 
 -- Size: Msg Size
@@ -2044,12 +2180,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.msg_size.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.msg_size.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.msg_size, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Code identifying this message type
+
 hkex_hkexderivatives_literetrans_omd_v1_47.msg_type = {}
 
 -- Size: Msg Type
@@ -2094,12 +2232,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.msg_type.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.msg_type.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.msg_type, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Net Oi
+-- ***********************************************************************
+-- Net Oi: If DayIndicator =1,
+
 hkex_hkexderivatives_literetrans_omd_v1_47.net_oi = {}
 
 -- Size: Net Oi
@@ -2125,12 +2265,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.net_oi.dissect = function(buffer, off
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.net_oi.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.net_oi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.net_oi, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.net_oi, range, value, display)
 
   return offset + length, value
 end
 
--- New Seq No
+-- ***********************************************************************
+-- New Seq No: New sequence number
+
 hkex_hkexderivatives_literetrans_omd_v1_47.new_seq_no = {}
 
 -- Size: New Seq No
@@ -2151,12 +2293,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.new_seq_no.dissect = function(buffer,
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.new_seq_no.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- No Entries
+-- ***********************************************************************
+-- No Entries: Number of book entries within
+
 hkex_hkexderivatives_literetrans_omd_v1_47.no_entries = {}
 
 -- Size: No Entries
@@ -2177,12 +2321,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.no_entries.dissect = function(buffer,
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.no_entries.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.no_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.no_entries, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.no_entries, range, value, display)
 
   return offset + length, value
 end
 
--- No Lines
+-- ***********************************************************************
+-- No Lines: Maximum 3 lines
+
 hkex_hkexderivatives_literetrans_omd_v1_47.no_lines = {}
 
 -- Size: No Lines
@@ -2203,12 +2349,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.no_lines.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.no_lines.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.no_lines.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.no_lines, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.no_lines, range, value, display)
 
   return offset + length, value
 end
 
--- Nominal Value
+-- ***********************************************************************
+-- Nominal Value: Nominal Value of the Commodity
+
 hkex_hkexderivatives_literetrans_omd_v1_47.nominal_value = {}
 
 -- Size: Nominal Value
@@ -2229,12 +2377,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.nominal_value.dissect = function(buff
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.nominal_value.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals Price
+-- ***********************************************************************
+-- Number Of Decimals Price: The number of decimals used in
+
 hkex_hkexderivatives_literetrans_omd_v1_47.number_of_decimals_price = {}
 
 -- Size: Number Of Decimals Price
@@ -2255,12 +2405,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.number_of_decimals_price.dissect = fu
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.number_of_decimals_price.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.number_of_decimals_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.number_of_decimals_price, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.number_of_decimals_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of legs in the series
+
 hkex_hkexderivatives_literetrans_omd_v1_47.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -2281,12 +2433,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.number_of_legs.dissect = function(buf
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.number_of_legs.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Lots
+
 hkex_hkexderivatives_literetrans_omd_v1_47.number_of_lots = {}
 
 -- Size: Number Of Lots
@@ -2307,12 +2461,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.number_of_lots.dissect = function(buf
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.number_of_lots.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.number_of_lots.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.number_of_lots, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.number_of_lots, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Orders
+
 hkex_hkexderivatives_literetrans_omd_v1_47.number_of_orders = {}
 
 -- Size: Number Of Orders
@@ -2333,12 +2489,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.number_of_orders.dissect = function(b
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.number_of_orders.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.number_of_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.number_of_orders, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.number_of_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Open
+-- ***********************************************************************
+-- Open: Price of the first committed
+
 hkex_hkexderivatives_literetrans_omd_v1_47.open = {}
 
 -- Size: Open
@@ -2364,12 +2522,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.open.dissect = function(buffer, offse
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.open.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.open.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.open, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.open, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Id
+-- ***********************************************************************
+-- Orderbook Id: Uniquely identifies a series
+
 hkex_hkexderivatives_literetrans_omd_v1_47.orderbook_id = {}
 
 -- Size: Orderbook Id
@@ -2390,12 +2550,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.orderbook_id.dissect = function(buffe
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.orderbook_id.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.orderbook_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.orderbook_id, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.orderbook_id, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: Size of the packet including this field
+
 hkex_hkexderivatives_literetrans_omd_v1_47.pkt_size = {}
 
 -- Size: Pkt Size
@@ -2416,12 +2578,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.pkt_size.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.pkt_size.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Planned Start Date
+-- ***********************************************************************
+-- Planned Start Date: UTC next planned Date
+
 hkex_hkexderivatives_literetrans_omd_v1_47.planned_start_date = {}
 
 -- Size: Planned Start Date
@@ -2439,12 +2603,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.planned_start_date.dissect = function
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.planned_start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.planned_start_date, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.planned_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Planned Start Time
+-- ***********************************************************************
+-- Planned Start Time: UTC next planned time
+
 hkex_hkexderivatives_literetrans_omd_v1_47.planned_start_time = {}
 
 -- Size: Planned Start Time
@@ -2462,12 +2628,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.planned_start_time.dissect = function
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.planned_start_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.planned_start_time, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.planned_start_time, range, value, display)
 
   return offset + length, value
 end
 
--- Premium Unit 4 Price
+-- ***********************************************************************
+-- Premium Unit 4 Price: The premium unit that describes the price unit in the order
+
 hkex_hkexderivatives_literetrans_omd_v1_47.premium_unit_4_price = {}
 
 -- Size: Premium Unit 4 Price
@@ -2500,12 +2668,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.premium_unit_4_price.dissect = functi
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.premium_unit_4_price.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.premium_unit_4_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.premium_unit_4_price, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.premium_unit_4_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Last Traded Price
+
 hkex_hkexderivatives_literetrans_omd_v1_47.price = {}
 
 -- Size: Price
@@ -2531,12 +2701,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.price.dissect = function(buffer, offs
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.price.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.price, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Level
+-- ***********************************************************************
+-- Price Level: Indicates the price level (within
+
 hkex_hkexderivatives_literetrans_omd_v1_47.price_level = {}
 
 -- Size: Price Level
@@ -2557,12 +2729,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.price_level.dissect = function(buffer
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.price_level.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.price_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.price_level, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.price_level, range, value, display)
 
   return offset + length, value
 end
 
--- Price Method
+-- ***********************************************************************
+-- Price Method: Specifics the pricing method used for the combo series
+
 hkex_hkexderivatives_literetrans_omd_v1_47.price_method = {}
 
 -- Size: Price Method
@@ -2589,12 +2763,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.price_method.dissect = function(buffe
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.price_method.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.price_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.price_method, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.price_method, range, value, display)
 
   return offset + length, value
 end
 
--- Price Quotation Factor
+-- ***********************************************************************
+-- Price Quotation Factor: Implies the contracted value
+
 hkex_hkexderivatives_literetrans_omd_v1_47.price_quotation_factor = {}
 
 -- Size: Price Quotation Factor
@@ -2615,12 +2791,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.price_quotation_factor.dissect = func
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.price_quotation_factor.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.price_quotation_factor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.price_quotation_factor, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.price_quotation_factor, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Priority
+
 hkex_hkexderivatives_literetrans_omd_v1_47.priority = {}
 
 -- Size: Priority
@@ -2649,12 +2827,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.priority.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.priority.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.priority, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.priority, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Identifies whether the series is a put or call type
+
 hkex_hkexderivatives_literetrans_omd_v1_47.put_or_call = {}
 
 -- Size: Put Or Call
@@ -2681,12 +2861,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.put_or_call.dissect = function(buffer
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.put_or_call.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Shows the quantity available at Calculated Opening Price
+
 hkex_hkexderivatives_literetrans_omd_v1_47.quantity = {}
 
 -- Size: Quantity
@@ -2707,12 +2889,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.quantity.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.quantity.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.quantity, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Ranking Type
+-- ***********************************************************************
+-- Ranking Type: This identifies how the instrument is ranked
+
 hkex_hkexderivatives_literetrans_omd_v1_47.ranking_type = {}
 
 -- Size: Ranking Type
@@ -2746,12 +2930,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.ranking_type.dissect = function(buffe
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.ranking_type.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.ranking_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.ranking_type, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.ranking_type, range, value, display)
 
   return offset + length, value
 end
 
--- Retrans Status
+-- ***********************************************************************
+-- Retrans Status: Status of the Retransmission response
+
 hkex_hkexderivatives_literetrans_omd_v1_47.retrans_status = {}
 
 -- Size: Retrans Status
@@ -2780,12 +2966,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.retrans_status.dissect = function(buf
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.retrans_status.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.retrans_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.retrans_status, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.retrans_status, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds To State Change
+-- ***********************************************************************
+-- Seconds To State Change: Number of seconds to the next
+
 hkex_hkexderivatives_literetrans_omd_v1_47.seconds_to_state_change = {}
 
 -- Size: Seconds To State Change
@@ -2806,12 +2994,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.seconds_to_state_change.dissect = fun
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.seconds_to_state_change.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.seconds_to_state_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.seconds_to_state_change, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.seconds_to_state_change, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Send time field — set to 0 on Tcp retrans per §3.5
+
 hkex_hkexderivatives_literetrans_omd_v1_47.send_time = {}
 
 -- Size: Send Time
@@ -2832,12 +3022,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.send_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number field — set to 0 on Tcp retrans per §3.5
+
 hkex_hkexderivatives_literetrans_omd_v1_47.seq_num = {}
 
 -- Size: Seq Num
@@ -2858,12 +3050,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.seq_num.dissect = function(buffer, of
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.seq_num.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.seq_num, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Series Status
+-- ***********************************************************************
+-- Series Status: The actual status of the series
+
 hkex_hkexderivatives_literetrans_omd_v1_47.series_status = {}
 
 -- Size: Series Status
@@ -2893,12 +3087,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.series_status.dissect = function(buff
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.series_status.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.series_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.series_status, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.series_status, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Session indicator used to
+
 hkex_hkexderivatives_literetrans_omd_v1_47.session = {}
 
 -- Size: Session
@@ -2924,12 +3120,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.session.dissect = function(buffer, of
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.session.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.session, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Session Status
+-- ***********************************************************************
+-- Session Status: Status of the session
+
 hkex_hkexderivatives_literetrans_omd_v1_47.session_status = {}
 
 -- Size: Session Status
@@ -2956,12 +3154,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.session_status.dissect = function(buf
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.session_status.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.session_status, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.session_status, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement
+-- ***********************************************************************
+-- Settlement: ‘DecimalInPremium’
+
 hkex_hkexderivatives_literetrans_omd_v1_47.settlement = {}
 
 -- Size: Settlement
@@ -2987,12 +3187,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.settlement.dissect = function(buffer,
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.settlement.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.settlement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.settlement, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.settlement, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Currency Id
+-- ***********************************************************************
+-- Settlement Currency Id: Full descriptive name of the
+
 hkex_hkexderivatives_literetrans_omd_v1_47.settlement_currency_id = {}
 
 -- Size: Settlement Currency Id
@@ -3010,12 +3212,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.settlement_currency_id.dissect = func
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.settlement_currency_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.settlement_currency_id, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.settlement_currency_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order
+
 hkex_hkexderivatives_literetrans_omd_v1_47.side = {}
 
 -- Size: Side
@@ -3041,12 +3245,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.side.dissect = function(buffer, offse
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.side.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.side, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source
+-- ***********************************************************************
+-- Source: Source ID for this alert message
+
 hkex_hkexderivatives_literetrans_omd_v1_47.source = {}
 
 -- Size: Source
@@ -3072,12 +3278,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.source.dissect = function(buffer, off
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.source.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.source, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- State
+-- ***********************************************************************
+-- State: Numeric identification of the State Type
+
 hkex_hkexderivatives_literetrans_omd_v1_47.state = {}
 
 -- Size: State
@@ -3132,12 +3340,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.state.dissect = function(buffer, offs
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.state.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.state, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.state, range, value, display)
 
   return offset + length, value
 end
 
--- State Level
+-- ***********************************************************************
+-- State Level: Indicates the level which a state applies
+
 hkex_hkexderivatives_literetrans_omd_v1_47.state_level = {}
 
 -- Size: State Level
@@ -3167,12 +3377,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.state_level.dissect = function(buffer
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.state_level.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.state_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.state_level, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.state_level, range, value, display)
 
   return offset + length, value
 end
 
--- Statistics Aggregate Quantity
+-- ***********************************************************************
+-- Statistics Aggregate Quantity: Volume – total within the latest
+
 hkex_hkexderivatives_literetrans_omd_v1_47.statistics_aggregate_quantity = {}
 
 -- Size: Statistics Aggregate Quantity
@@ -3193,12 +3405,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.statistics_aggregate_quantity.dissect
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.statistics_aggregate_quantity.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.statistics_aggregate_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.statistics_aggregate_quantity, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.statistics_aggregate_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: In general, it is the price at which a
+
 hkex_hkexderivatives_literetrans_omd_v1_47.strike_price = {}
 
 -- Size: Strike Price
@@ -3219,12 +3433,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.strike_price.dissect = function(buffe
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.strike_price.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.strike_price, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Suspended
+-- ***********************************************************************
+-- Suspended: Defines if the commodity is
+
 hkex_hkexderivatives_literetrans_omd_v1_47.suspended = {}
 
 -- Size: Suspended
@@ -3250,12 +3466,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.suspended.dissect = function(buffer, 
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.suspended.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.suspended.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.suspended, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.suspended, range, value, display)
 
   return offset + length, value
 end
 
--- Suspension Indicator
+-- ***********************************************************************
+-- Suspension Indicator: Indicates if the series is suspended
+
 hkex_hkexderivatives_literetrans_omd_v1_47.suspension_indicator = {}
 
 -- Size: Suspension Indicator
@@ -3282,12 +3500,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.suspension_indicator.dissect = functi
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.suspension_indicator.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.suspension_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.suspension_indicator, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.suspension_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Short Name
+
 hkex_hkexderivatives_literetrans_omd_v1_47.symbol = {}
 
 -- Size: Symbol
@@ -3305,12 +3525,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.symbol.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.symbol, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Step Size
+-- ***********************************************************************
+-- Tick Step Size: Minimum Fluctuation of the
+
 hkex_hkexderivatives_literetrans_omd_v1_47.tick_step_size = {}
 
 -- Size: Tick Step Size
@@ -3331,12 +3553,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.tick_step_size.dissect = function(buf
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.tick_step_size.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.tick_step_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.tick_step_size, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.tick_step_size, range, value, display)
 
   return offset + length, value
 end
 
--- Tradable
+-- ***********************************************************************
+-- Tradable: Defines if the instrument is a
+
 hkex_hkexderivatives_literetrans_omd_v1_47.tradable = {}
 
 -- Size: Tradable
@@ -3362,12 +3586,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.tradable.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.tradable.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.tradable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.tradable, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.tradable, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Volume
+-- ***********************************************************************
+-- Trade Report Volume: Total volume of reported trades
+
 hkex_hkexderivatives_literetrans_omd_v1_47.trade_report_volume = {}
 
 -- Size: Trade Report Volume
@@ -3388,12 +3614,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.trade_report_volume.dissect = functio
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.trade_report_volume.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.trade_report_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.trade_report_volume, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.trade_report_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: Turnover of the current business day up to the close of the session
+
 hkex_hkexderivatives_literetrans_omd_v1_47.turnover = {}
 
 -- Size: Turnover
@@ -3414,12 +3642,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.turnover.dissect = function(buffer, o
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.turnover.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.turnover, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Code
+-- ***********************************************************************
+-- Underlying Code: Underlying Code of the Commodity
+
 hkex_hkexderivatives_literetrans_omd_v1_47.underlying_code = {}
 
 -- Size: Underlying Code
@@ -3437,12 +3667,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.underlying_code.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.underlying_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.underlying_code, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.underlying_code, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Price Unit
+-- ***********************************************************************
+-- Underlying Price Unit: The price unit for the underlying
+
 hkex_hkexderivatives_literetrans_omd_v1_47.underlying_price_unit = {}
 
 -- Size: Underlying Price Unit
@@ -3475,12 +3707,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.underlying_price_unit.dissect = funct
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.underlying_price_unit.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.underlying_price_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.underlying_price_unit, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.underlying_price_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Type
+-- ***********************************************************************
+-- Underlying Type: Type of the underlying
+
 hkex_hkexderivatives_literetrans_omd_v1_47.underlying_type = {}
 
 -- Size: Underlying Type
@@ -3516,12 +3750,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.underlying_type.dissect = function(bu
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.underlying_type.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.underlying_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.underlying_type, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.underlying_type, range, value, display)
 
   return offset + length, value
 end
 
--- Update Action
+-- ***********************************************************************
+-- Update Action: Type of market data update action
+
 hkex_hkexderivatives_literetrans_omd_v1_47.update_action = {}
 
 -- Size: Update Action
@@ -3549,12 +3785,14 @@ hkex_hkexderivatives_literetrans_omd_v1_47.update_action.dissect = function(buff
   local value = hkex_hkexderivatives_literetrans_omd_v1_47.update_action.parse(range)
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.update_action, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username to log on, padded
+
 hkex_hkexderivatives_literetrans_omd_v1_47.username = {}
 
 -- Size: Username
@@ -3588,7 +3826,7 @@ hkex_hkexderivatives_literetrans_omd_v1_47.username.dissect = function(buffer, o
 
   local display = hkex_hkexderivatives_literetrans_omd_v1_47.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.username, range, value, display)
+  tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -3598,7 +3836,9 @@ end
 -- Dissect Hkex HkexDerivatives LiteRetrans Omd 1.47
 -----------------------------------------------------------------------
 
--- Trade Statistics Message
+-- ***********************************************************************
+-- Trade Statistics Message: Trade information for completed deals
+
 hkex_hkexderivatives_literetrans_omd_v1_47.trade_statistics_message = {}
 
 -- Size: Trade Statistics Message
@@ -3680,12 +3920,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.trade_statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.trade_statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.trade_statistics_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.trade_statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.trade_statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3694,7 +3934,10 @@ hkex_hkexderivatives_literetrans_omd_v1_47.trade_statistics_message.dissect = fu
   end
 end
 
--- Commodity Status Message
+-- ***********************************************************************
+-- Commodity Status Message: The Commodity Status message is generated whenever a commodity status
+-- changes
+
 hkex_hkexderivatives_literetrans_omd_v1_47.commodity_status_message = {}
 
 -- Size: Commodity Status Message
@@ -3728,12 +3971,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.commodity_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_status_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.commodity_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.commodity_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3742,7 +3985,10 @@ hkex_hkexderivatives_literetrans_omd_v1_47.commodity_status_message.dissect = fu
   end
 end
 
--- Series Status Message
+-- ***********************************************************************
+-- Series Status Message: The Series Status message is generated whenever there is a change to
+-- suspension indicator or series status, or when the date/time of last trading is changed
+
 hkex_hkexderivatives_literetrans_omd_v1_47.series_status_message = {}
 
 -- Size: Series Status Message
@@ -3784,12 +4030,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.series_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.series_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.series_status_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.series_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.series_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3798,7 +4044,10 @@ hkex_hkexderivatives_literetrans_omd_v1_47.series_status_message.dissect = funct
   end
 end
 
--- Market Status Message
+-- ***********************************************************************
+-- Market Status Message: The Market Status message can be used to derive the active state of a
+-- series
+
 hkex_hkexderivatives_literetrans_omd_v1_47.market_status_message = {}
 
 -- Size: Market Status Message
@@ -3884,12 +4133,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.market_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.market_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.market_status_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.market_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.market_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3898,7 +4147,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.market_status_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Retransmission Response
+
 hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_response = {}
 
 -- Size: Retransmission Response
@@ -3944,12 +4195,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.retransmission_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.retransmission_response, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3958,7 +4209,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_response.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Retransmission Request
+
 hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -4000,12 +4253,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.retransmission_request, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4014,7 +4267,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.retransmission_request.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Logon Response
+
 hkex_hkexderivatives_literetrans_omd_v1_47.logon_response = {}
 
 -- Size: Logon Response
@@ -4048,12 +4303,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.logon_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.logon_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.logon_response, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.logon_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.logon_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4062,7 +4317,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.logon_response.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Logon
+
 hkex_hkexderivatives_literetrans_omd_v1_47.logon = {}
 
 -- Size: Logon
@@ -4088,12 +4345,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.logon.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.logon, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.logon, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.logon.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.logon.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4102,7 +4359,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.logon.dissect = function(buffer, offs
   end
 end
 
--- Refresh Complete
+-- ***********************************************************************
+-- Refresh Complete: This message is published to mark the end of a refresh cycle
+
 hkex_hkexderivatives_literetrans_omd_v1_47.refresh_complete = {}
 
 -- Size: Refresh Complete
@@ -4128,12 +4387,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.refresh_complete.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.refresh_complete, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.refresh_complete, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.refresh_complete.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.refresh_complete.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4142,7 +4401,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.refresh_complete.dissect = function(b
   end
 end
 
--- Combination Definition Message
+-- ***********************************************************************
+-- Combination Definition Message: Describes a combination orderbook
+
 hkex_hkexderivatives_literetrans_omd_v1_47.combination_definition_message = {}
 
 -- Size: Combination Definition Message
@@ -4188,12 +4449,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.combination_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.combination_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.combination_definition_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.combination_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.combination_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4202,7 +4463,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.combination_definition_message.dissec
   end
 end
 
--- Series Definition Extended Message
+-- ***********************************************************************
+-- Series Definition Extended Message: Describes series static data
+
 hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_extended_message = {}
 
 -- Size: Series Definition Extended Message
@@ -4304,12 +4567,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.series_definition_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.series_definition_extended_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4318,7 +4581,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_extended_message.di
   end
 end
 
--- Series Definition Base Message
+-- ***********************************************************************
+-- Series Definition Base Message: Describes basic series information
+
 hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_base_message = {}
 
 -- Size: Series Definition Base Message
@@ -4384,12 +4649,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_base_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.series_definition_base_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.series_definition_base_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_base_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_base_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4398,7 +4663,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.series_definition_base_message.dissec
   end
 end
 
--- Class Definition Message
+-- ***********************************************************************
+-- Class Definition Message: Describes individual instrument classes available from the OMD-D system
+
 hkex_hkexderivatives_literetrans_omd_v1_47.class_definition_message = {}
 
 -- Size: Class Definition Message
@@ -4516,12 +4783,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.class_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.class_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.class_definition_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.class_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.class_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4530,7 +4797,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.class_definition_message.dissect = fu
   end
 end
 
--- Commodity Definition Message
+-- ***********************************************************************
+-- Commodity Definition Message: Describes individual commodities available from the OMD-D system
+
 hkex_hkexderivatives_literetrans_omd_v1_47.commodity_definition_message = {}
 
 -- Size: Commodity Definition Message
@@ -4604,12 +4873,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.commodity_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.commodity_definition_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.commodity_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.commodity_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4618,7 +4887,10 @@ hkex_hkexderivatives_literetrans_omd_v1_47.commodity_definition_message.dissect 
   end
 end
 
--- Quote Request
+-- ***********************************************************************
+-- Quote Request: The Quote Request message is generated whenever market participants request a new
+-- quotation
+
 hkex_hkexderivatives_literetrans_omd_v1_47.quote_request = {}
 
 -- Size: Quote Request
@@ -4660,12 +4932,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.quote_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.quote_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.quote_request, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.quote_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.quote_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4674,7 +4946,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.quote_request.dissect = function(buff
   end
 end
 
--- Open Interest Message
+-- ***********************************************************************
+-- Open Interest Message: Issued to show the Previous Day settlement price and open interest
+
 hkex_hkexderivatives_literetrans_omd_v1_47.open_interest_message = {}
 
 -- Size: Open Interest Message
@@ -4732,12 +5006,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.open_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.open_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.open_interest_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.open_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.open_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4746,7 +5020,10 @@ hkex_hkexderivatives_literetrans_omd_v1_47.open_interest_message.dissect = funct
   end
 end
 
--- Market Alert Message
+-- ***********************************************************************
+-- Market Alert Message: The Market Alert message is generated periodically to relay market
+-- announcements and alerts
+
 hkex_hkexderivatives_literetrans_omd_v1_47.market_alert_message = {}
 
 -- Calculate size of: Market Alert Message
@@ -4825,12 +5102,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.market_alert_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.market_alert_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.market_alert_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.market_alert_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.market_alert_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4839,7 +5116,10 @@ hkex_hkexderivatives_literetrans_omd_v1_47.market_alert_message.dissect = functi
   end
 end
 
--- Disaster Recovery Signal Message
+-- ***********************************************************************
+-- Disaster Recovery Signal Message: The Disaster Recovery Signal message is sent on a dedicated
+-- multicast channel whenever a site failover scenario is triggered
+
 hkex_hkexderivatives_literetrans_omd_v1_47.disaster_recovery_signal_message = {}
 
 -- Size: Disaster Recovery Signal Message
@@ -4865,12 +5145,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.disaster_recovery_signal_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.disaster_recovery_signal_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.disaster_recovery_signal_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.disaster_recovery_signal_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.disaster_recovery_signal_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4879,7 +5159,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.disaster_recovery_signal_message.diss
   end
 end
 
--- Sequence Reset
+-- ***********************************************************************
+-- Sequence Reset: The Sequence Reset message is sent on each multicast channel at start of day
+
 hkex_hkexderivatives_literetrans_omd_v1_47.sequence_reset = {}
 
 -- Size: Sequence Reset
@@ -4905,12 +5187,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.sequence_reset.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.sequence_reset, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.sequence_reset, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.sequence_reset.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.sequence_reset.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4919,7 +5201,11 @@ hkex_hkexderivatives_literetrans_omd_v1_47.sequence_reset.dissect = function(buf
   end
 end
 
--- Calculated Opening Price Message
+-- ***********************************************************************
+-- Calculated Opening Price Message: The Calculated Opening Price (COP) message indicates an
+-- instrument's theoretical opening price during the pre-opening phases of the market prior to an
+-- auction
+
 hkex_hkexderivatives_literetrans_omd_v1_47.calculated_opening_price_message = {}
 
 -- Size: Calculated Opening Price Message
@@ -4961,12 +5247,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.calculated_opening_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.calculated_opening_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.calculated_opening_price_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.calculated_opening_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.calculated_opening_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4975,7 +5261,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.calculated_opening_price_message.diss
   end
 end
 
--- Book Entry
+-- ***********************************************************************
+-- Book Entry: The aggregate order book is sent whenever there is a orderbook change
+
 hkex_hkexderivatives_literetrans_omd_v1_47.book_entry = {}
 
 -- Size: Book Entry
@@ -5000,8 +5288,8 @@ hkex_hkexderivatives_literetrans_omd_v1_47.book_entry.fields = function(buffer, 
 
   -- Implicit Book Entry Index
   if book_entry_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.book_entry_index, book_entry_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.book_entry_index, book_entry_index)
+    tree.set_generated(iteration)
   end
 
   -- Aggregate Quantity: Uint64
@@ -5043,12 +5331,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.book_entry.dissect = function(buffer, offset, packet, parent, book_entry_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.book_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.book_entry, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.book_entry.fields(buffer, offset, packet, parent, book_entry_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.book_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5057,7 +5345,10 @@ hkex_hkexderivatives_literetrans_omd_v1_47.book_entry.dissect = function(buffer,
   end
 end
 
--- Aggregate Order Book Update Message
+-- ***********************************************************************
+-- Aggregate Order Book Update Message: The aggregate order book is sent whenever there is a
+-- orderbook change
+
 hkex_hkexderivatives_literetrans_omd_v1_47.aggregate_order_book_update_message = {}
 
 -- Calculate size of: Aggregate Order Book Update Message
@@ -5111,12 +5402,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.aggregate_order_book_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.aggregate_order_book_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.aggregate_order_book_update_message, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.aggregate_order_book_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.aggregate_order_book_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5125,7 +5416,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.aggregate_order_book_update_message.d
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 hkex_hkexderivatives_literetrans_omd_v1_47.payload = {}
 
 -- Dispatch: Payload
@@ -5163,7 +5456,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.payload.dissect = function(buffer, of
   return offset
 end
 
--- Msg Header
+-- ***********************************************************************
+-- Msg Header: Omd message header
+
 hkex_hkexderivatives_literetrans_omd_v1_47.msg_header = {}
 
 -- Size: Msg Header
@@ -5193,12 +5488,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.msg_header, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5207,7 +5502,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.msg_header.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 hkex_hkexderivatives_literetrans_omd_v1_47.message = {}
 
 -- Display: Message
@@ -5221,8 +5518,8 @@ hkex_hkexderivatives_literetrans_omd_v1_47.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Msg Header: Struct of 2 fields
@@ -5246,16 +5543,16 @@ hkex_hkexderivatives_literetrans_omd_v1_47.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_hkexderivatives_literetrans_omd_v1_47.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_hkex_hkexderivatives_literetrans_omd_v1_47.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5271,7 +5568,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.message.dissect = function(buffer, of
   end
 end
 
--- Message Buffer
+-- ***********************************************************************
+-- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
+
 hkex_hkexderivatives_literetrans_omd_v1_47.message_buffer = {}
 
 -- Size of Message Buffer: not written, it needs Msg Count passed down from Packet
@@ -5302,12 +5601,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.message_buffer.dissect = function(buffer, offset, packet, parent, msg_count)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.message_buffer, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.message_buffer, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.message_buffer.fields(buffer, offset, packet, parent, msg_count)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.message_buffer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5316,7 +5615,10 @@ hkex_hkexderivatives_literetrans_omd_v1_47.message_buffer.dissect = function(buf
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Omd packet header (byte-identical to the Udp form; SeqNum and SendTime set to 0 on
+-- Tcp per §3.5)
+
 hkex_hkexderivatives_literetrans_omd_v1_47.packet_header = {}
 
 -- Size: Packet Header
@@ -5358,12 +5660,12 @@ end
 hkex_hkexderivatives_literetrans_omd_v1_47.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47.fields.packet_header, buffer(offset, 0))
     local index = hkex_hkexderivatives_literetrans_omd_v1_47.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexderivatives_literetrans_omd_v1_47.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5372,7 +5674,9 @@ hkex_hkexderivatives_literetrans_omd_v1_47.packet_header.dissect = function(buff
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Omd Tcp Packet
+
 hkex_hkexderivatives_literetrans_omd_v1_47.packet = {}
 
 -- Verify required size of Tcp packet
@@ -5456,9 +5760,9 @@ function omi_hkex_hkexderivatives_literetrans_omd_v1_47.dissector(buffer, packet
       return length
     end
 
-    local protocol = parent:add(omi_hkex_hkexderivatives_literetrans_omd_v1_47, buffer(index, size), omi_hkex_hkexderivatives_literetrans_omd_v1_47.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v1_47, buffer(index, size), omi_hkex_hkexderivatives_literetrans_omd_v1_47.description, "("..size.." Bytes)")
     hkex_hkexderivatives_literetrans_omd_v1_47.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

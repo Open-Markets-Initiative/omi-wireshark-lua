@@ -145,6 +145,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -254,7 +268,10 @@ end
 -- Cboe ByxEquities TcpDepthOfBook AsciiPitch 1.15.13 Fields
 -----------------------------------------------------------------------
 
--- Auction Only Price Long
+-- ***********************************************************************
+-- Auction Only Price Long: Price at which the auction book would match using only Eligible Auction
+-- Orders.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_long = {}
 
 -- Size: Auction Only Price Long
@@ -280,13 +297,13 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_long.diss
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_long, range, value, "Auction Only Price Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_long, range, value, "Auction Only Price Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_long, range, value, "Auction Only Price Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_long, range, value, "Auction Only Price Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Auction Only Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -294,12 +311,15 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_long.diss
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Only Price Short
+-- ***********************************************************************
+-- Auction Only Price Short: Price at which the auction book would match using only Eligible Auction
+-- Orders.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_short = {}
 
 -- Size: Auction Only Price Short
@@ -325,13 +345,13 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_short.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_short, range, value, "Auction Only Price Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_short, range, value, "Auction Only Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_short, range, value, "Auction Only Price Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_short, range, value, "Auction Only Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Auction Only Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -339,12 +359,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_short.dis
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auction Type
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_type = {}
 
 -- Size: Auction Type
@@ -374,12 +396,15 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_type.dissect = funct
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_type.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_type, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Shares
+-- ***********************************************************************
+-- Buy Shares: Number of shares on buy side at the Reference Price. Shares matched for Cboe Market
+-- Close.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.buy_shares = {}
 
 -- Size: Buy Shares
@@ -399,25 +424,27 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.buy_shares.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.buy_shares, range, value, "Buy Shares: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.buy_shares, range, value, "Buy Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.buy_shares, range, value, "Buy Shares: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.buy_shares, range, value, "Buy Shares: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Buy Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.buy_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.buy_shares, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.buy_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Shares
+-- ***********************************************************************
+-- Canceled Shares: Number of shares canceled
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.canceled_shares = {}
 
 -- Size: Canceled Shares
@@ -437,25 +464,27 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.canceled_shares.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.canceled_shares, range, value, "Canceled Shares: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.canceled_shares, range, value, "Canceled Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.canceled_shares, range, value, "Canceled Shares: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.canceled_shares, range, value, "Canceled Shares: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Canceled Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.canceled_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.canceled_shares, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.canceled_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Indicator
+-- ***********************************************************************
+-- Customer Indicator: (EDGX Only), space filled on other Cboe Equities Exchanges.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.customer_indicator = {}
 
 -- Size: Customer Indicator
@@ -490,12 +519,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.customer_indicator.dissect =
     display = "Customer Indicator: No Value"
   end
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.customer_indicator, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.customer_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Display
+-- ***********************************************************************
+-- Display: Y = The order is aggregated in the Cboe SIP quote.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.display = {}
 
 -- Size: Display
@@ -516,12 +547,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.display.dissect = function(b
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.display.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.display.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.display, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.display, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Shares
+-- ***********************************************************************
+-- Executed Shares: Number of shares executed
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.executed_shares = {}
 
 -- Size: Executed Shares
@@ -541,25 +574,28 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.executed_shares.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.executed_shares, range, value, "Executed Shares: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.executed_shares, range, value, "Executed Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.executed_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.executed_shares, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.executed_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution ID is
+-- also referenced in the Trade Break message.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.execution_id = {}
 
 -- Size: Execution Id
@@ -580,12 +616,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.execution_id.dissect = funct
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.execution_id.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Status
+-- ***********************************************************************
+-- Halt Status: Trading Status
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.halt_status = {}
 
 -- Size: Halt Status
@@ -614,12 +652,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.halt_status.dissect = functi
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.halt_status.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.halt_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.halt_status, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.halt_status, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price Long
+-- ***********************************************************************
+-- Indicative Price Long: Price at which the auction book and the continuous book would match.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_long = {}
 
 -- Size: Indicative Price Long
@@ -645,13 +685,13 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_long.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_long, range, value, "Indicative Price Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_long, range, value, "Indicative Price Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_long, range, value, "Indicative Price Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_long, range, value, "Indicative Price Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Indicative Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -659,12 +699,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_long.dissec
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price Short
+-- ***********************************************************************
+-- Indicative Price Short: Price at which the auction book and the continuous book would match.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_short = {}
 
 -- Size: Indicative Price Short
@@ -690,13 +732,13 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_short.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_short, range, value, "Indicative Price Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_short, range, value, "Indicative Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_short, range, value, "Indicative Price Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_short, range, value, "Indicative Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Indicative Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -704,12 +746,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_short.disse
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day-specific identifier assigned to this order
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_id = {}
 
 -- Size: Order Id
@@ -730,12 +774,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_id.dissect = function(
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_id.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.order_id, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Code identifying this packet type
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.packet_type = {}
 
 -- Size: Packet Type
@@ -768,12 +814,15 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.packet_type.dissect = functi
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.packet_type.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.packet_type, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id
+-- ***********************************************************************
+-- Participant Id: Optionally specified. If specified, MPID or 'RTAL' for retail specified orders
+-- (equities) of firm attributed to this quote. Space filled otherwise.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.participant_id = {}
 
 -- Size: Participant Id
@@ -801,12 +850,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.participant_id.dissect = fun
     display = "Participant Id: No Value"
   end
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.participant_id, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.password = {}
 
 -- Size: Password
@@ -824,12 +875,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.password.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: The limit order price
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.price_long = {}
 
 -- Size: Price Long
@@ -855,13 +908,13 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.price_long.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_long, range, value, "Price Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_long, range, value, "Price Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_long, range, value, "Price Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_long, range, value, "Price Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -869,12 +922,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.price_long.dissect = functio
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: The limit order price
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.price_short = {}
 
 -- Size: Price Short
@@ -900,13 +955,13 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.price_short.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_short, range, value, "Price Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_short, range, value, "Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_short, range, value, "Price Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_short, range, value, "Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -914,12 +969,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.price_short.dissect = functi
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price Long
+-- ***********************************************************************
+-- Reference Price Long: BBO Collared auction price.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_long = {}
 
 -- Size: Reference Price Long
@@ -945,13 +1002,13 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_long.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_long, range, value, "Reference Price Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_long, range, value, "Reference Price Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_long, range, value, "Reference Price Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_long, range, value, "Reference Price Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Reference Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -959,12 +1016,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_long.dissect
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price Short
+-- ***********************************************************************
+-- Reference Price Short: BBO Collared auction price.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_short = {}
 
 -- Size: Reference Price Short
@@ -990,13 +1049,13 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_short.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_short, range, value, "Reference Price Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_short, range, value, "Reference Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_short, range, value, "Reference Price Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_short, range, value, "Reference Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Reference Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1004,12 +1063,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_short.dissec
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reg Sho Action
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reg_sho_action = {}
 
 -- Size: Reg Sho Action
@@ -1034,25 +1095,27 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reg_sho_action.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reg_sho_action, range, value, "Reg Sho Action: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reg_sho_action, range, value, "Reg Sho Action: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reg_sho_action, range, value, "Reg Sho Action: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reg_sho_action, range, value, "Reg Sho Action: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Reg Sho Action is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reg_sho_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reg_sho_action, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reg_sho_action, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1073,12 +1136,15 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reject_reason_code.dissect =
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reject_reason_code.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1096,12 +1162,15 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.requested_sequence_number.di
   local value = trim_left_spaces(range:string())
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.requested_session = {}
 
 -- Size: Requested Session
@@ -1119,12 +1188,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.requested_session.dissect = 
   local value = trim_left_spaces(range:string())
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.requested_session, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Set to 'Y'
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved = {}
 
 -- Size: Reserved
@@ -1145,12 +1216,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved.dissect = function(
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reserved, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reserved, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1171,12 +1244,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved_1.dissect = functio
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved_1.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1197,12 +1272,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved_2.dissect = functio
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved_2.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reserved_2, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reserved_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Retail Price Improvement
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.retail_price_improvement = {}
 
 -- Size: Retail Price Improvement
@@ -1230,12 +1307,15 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.retail_price_improvement.dis
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.retail_price_improvement.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.retail_price_improvement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.retail_price_improvement, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.retail_price_improvement, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Shares
+-- ***********************************************************************
+-- Sell Shares: Number of shares on sell side at the Reference Price. Shares matched for Cboe Market
+-- Close.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sell_shares = {}
 
 -- Size: Sell Shares
@@ -1255,25 +1335,28 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sell_shares.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sell_shares, range, value, "Sell Shares: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sell_shares, range, value, "Sell Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sell_shares, range, value, "Sell Shares: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sell_shares, range, value, "Sell Shares: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Sell Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sell_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sell_shares, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sell_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent. Left
+-- padded with spaces.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1291,12 +1374,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequence_number.dissect = fu
   local value = trim_left_spaces(range:string())
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sequenced Message Type
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1336,12 +1421,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message_type.disse
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message_type.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.session = {}
 
 -- Size: Session
@@ -1359,12 +1446,15 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.session.dissect = function(b
   local value = trim_left_spaces(range:string())
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.session, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Shares Long
+-- ***********************************************************************
+-- Shares Long: Cumulative number of shares executed during the auction. Shares executed in the CMC
+-- match.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.shares_long = {}
 
 -- Size: Shares Long
@@ -1384,25 +1474,28 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.shares_long.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long, range, value, "Shares Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long, range, value, "Shares Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long, range, value, "Shares Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long, range, value, "Shares Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Shares Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.shares_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long, range, value, display)
 
   return offset + length, value
 end
 
--- Shares Short
+-- ***********************************************************************
+-- Shares Short: Number of shares being added to the book (may be less than the number of shares
+-- entered).
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.shares_short = {}
 
 -- Size: Shares Short
@@ -1422,25 +1515,27 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.shares_short.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_short, range, value, "Shares Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_short, range, value, "Shares Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_short, range, value, "Shares Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_short, range, value, "Shares Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Shares Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.shares_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side Indicator
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.side_indicator = {}
 
 -- Size: Side Indicator
@@ -1466,12 +1561,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.side_indicator.dissect = fun
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.side_indicator.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.side_indicator, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Soup Lf
+-- ***********************************************************************
+-- Soup Lf: Terminating line feed character
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.soup_lf = {}
 
 -- Size: Soup Lf
@@ -1496,12 +1593,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.soup_lf.dissect = function(b
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.soup_lf.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.soup_lf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.soup_lf, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.soup_lf, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Symbol Long
+-- ***********************************************************************
+-- Stock Symbol Long: Stock symbol right padded with spaces.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.stock_symbol_long = {}
 
 -- Size: Stock Symbol Long
@@ -1519,12 +1618,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.stock_symbol_long.dissect = 
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.stock_symbol_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.stock_symbol_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.stock_symbol_long, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Symbol Short
+-- ***********************************************************************
+-- Stock Symbol Short: Stock symbol right padded with spaces.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.stock_symbol_short = {}
 
 -- Size: Stock Symbol Short
@@ -1542,12 +1643,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.stock_symbol_short.dissect =
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.stock_symbol_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.stock_symbol_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.stock_symbol_short, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Free form human readable text
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.text = {}
 
 -- Size: Text
@@ -1568,12 +1671,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.text.dissect = function(buff
   local value = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.text.parse(range)
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.text, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.timestamp = {}
 
 -- Size: Timestamp
@@ -1631,25 +1736,27 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.timestamp.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.timestamp, range, value, "Timestamp: No Value")
+    tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.timestamp, range, value, "Timestamp: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.timestamp, range, value, "Timestamp: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.timestamp, range, value, "Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.timestamp, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Raw unsequenced message bytes
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -1663,12 +1770,14 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.unsequenced_message.dissect 
   local value = range:bytes():tohex(false, " ")
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.username = {}
 
 -- Size: Username
@@ -1686,7 +1795,7 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.username.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -1696,7 +1805,11 @@ end
 -- Dissect Cboe ByxEquities TcpDepthOfBook AsciiPitch 1.15.13
 -----------------------------------------------------------------------
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server. These messages are not sequenced and
+-- may be lost in the event of a socket failure.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.unsequenced_data_packet = {}
 
 -- Calculate size of: Unsequenced Data Packet
@@ -1731,12 +1844,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.unsequenced_data_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.unsequenced_data_packet, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.unsequenced_data_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.unsequenced_data_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1745,7 +1858,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.unsequenced_data_packet.diss
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The Soup 2.0 client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -1783,12 +1899,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.login_request_packet, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1797,7 +1913,11 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_request_packet.dissect
   end
 end
 
--- Retail Price Improvement Message
+-- ***********************************************************************
+-- Retail Price Improvement Message: The Retail Price Improvement message is only available on the
+-- BYX Exchange. This message is a Retail Liquidity Indicator (RLI) that includes symbol and side,
+-- but not price and size.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.retail_price_improvement_message = {}
 
 -- Size: Retail Price Improvement Message
@@ -1827,12 +1947,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.retail_price_improvement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.retail_price_improvement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.retail_price_improvement_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.retail_price_improvement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.retail_price_improvement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1841,7 +1961,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.retail_price_improvement_mes
   end
 end
 
--- Extended Auction Summary Message
+-- ***********************************************************************
+-- Extended Auction Summary Message: The extended version of the Auction Summary message
+-- accommodates larger prices.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_summary_message = {}
 
 -- Size: Extended Auction Summary Message
@@ -1879,12 +2002,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.extended_auction_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.extended_auction_summary_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1893,7 +2016,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_summary_mes
   end
 end
 
--- Auction Summary Message
+-- ***********************************************************************
+-- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
+-- auction of a Cboe listed security on BZX, and for Periodic Auctions on BYX.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_summary_message = {}
 
 -- Size: Auction Summary Message
@@ -1931,12 +2057,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_summary_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1945,7 +2071,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_summary_message.diss
   end
 end
 
--- Extended Auction Update Message
+-- ***********************************************************************
+-- Extended Auction Update Message: The extended version of the BZX Auction Update message
+-- accommodates larger prices.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_update_message = {}
 
 -- Size: Extended Auction Update Message
@@ -1995,12 +2124,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.extended_auction_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.extended_auction_update_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2009,7 +2138,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.extended_auction_update_mess
   end
 end
 
--- Auction Update Message
+-- ***********************************************************************
+-- Auction Update Message: Auction Update messages are used to disseminate Cboe price and size
+-- information during auctions for Cboe listed securities on BZX, and for Periodic Auctions on BYX.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_update_message = {}
 
 -- Size: Auction Update Message
@@ -2059,12 +2191,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_update_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2073,7 +2205,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.auction_update_message.disse
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status message is used to indicate the current trading status
+-- of a security.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -2115,12 +2250,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2129,7 +2264,9 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trading_status_message.disse
   end
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: The Trade Break message is sent whenever an execution on Cboe is broken.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -2155,12 +2292,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_break_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2169,7 +2306,9 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_break_message.dissect 
   end
 end
 
--- Trade Extended Message
+-- ***********************************************************************
+-- Trade Extended Message: The extended version of the Trade message accommodates larger prices.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_extended_message = {}
 
 -- Size: Trade Extended Message
@@ -2215,12 +2354,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_extended_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2229,7 +2368,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_extended_message.disse
   end
 end
 
--- Trade Long Message
+-- ***********************************************************************
+-- Trade Long Message: The long version of the Trade message accommodates larger symbol sizes
+-- possible through the ISRA plan.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_long_message = {}
 
 -- Size: Trade Long Message
@@ -2275,12 +2417,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_long_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2289,7 +2431,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_long_message.dissect =
   end
 end
 
--- Trade Short Message
+-- ***********************************************************************
+-- Trade Short Message: The Trade message provides information about executions of non-displayed
+-- orders or shares on the Cboe book and routed orders.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_short_message = {}
 
 -- Size: Trade Short Message
@@ -2335,12 +2480,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_short_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2349,7 +2494,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.trade_short_message.dissect 
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: Order Cancel messages are sent when a visible order on the Cboe book is
+-- canceled in whole or in part.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -2379,12 +2527,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.order_cancel_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2393,7 +2541,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_cancel_message.dissect
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Order Executed messages are sent when a visible order on the Cboe book is
+-- executed in whole or in part.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2427,12 +2578,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.order_executed_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2441,7 +2592,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.order_executed_message.disse
   end
 end
 
--- Add Order Extended Message
+-- ***********************************************************************
+-- Add Order Extended Message: The extended version of the Add Order message accommodates larger
+-- prices.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_extended_message = {}
 
 -- Size: Add Order Extended Message
@@ -2495,12 +2649,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.add_order_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.add_order_extended_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2509,7 +2663,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_extended_message.d
   end
 end
 
--- Add Order Long Message
+-- ***********************************************************************
+-- Add Order Long Message: The long version of the Add Order message accommodates larger symbol
+-- sizes possible through the ISRA plan.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_long_message = {}
 
 -- Size: Add Order Long Message
@@ -2563,12 +2720,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.add_order_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.add_order_long_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2577,7 +2734,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_long_message.disse
   end
 end
 
--- Add Order Short Message
+-- ***********************************************************************
+-- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
+-- Cboe book.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_short_message = {}
 
 -- Size: Add Order Short Message
@@ -2623,12 +2783,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.add_order_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.add_order_short_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2637,7 +2797,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.add_order_short_message.diss
   end
 end
 
--- Symbol Clear Message
+-- ***********************************************************************
+-- Symbol Clear Message: The Symbol Clear message instructs feed recipients to clear all orders for
+-- the Cboe book in the specified symbol.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.symbol_clear_message = {}
 
 -- Size: Symbol Clear Message
@@ -2663,12 +2826,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.symbol_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.symbol_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.symbol_clear_message, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.symbol_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.symbol_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2677,7 +2840,9 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.symbol_clear_message.dissect
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2710,7 +2875,9 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message.dissect = 
   return offset
 end
 
+-- ***********************************************************************
 -- Sequenced Message Header
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message_header = {}
 
 -- Size: Sequenced Message Header
@@ -2740,12 +2907,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sequenced_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sequenced_message_header, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2754,7 +2921,11 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_message_header.dis
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_data_packet = {}
 
 -- Calculate size of: Sequenced Data Packet
@@ -2796,12 +2967,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_data_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sequenced_data_packet, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_data_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_data_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2810,7 +2981,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.sequenced_data_packet.dissec
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The Soup 2.0 server sends this packet in response to an invalid Login
+-- Request Packet from the client.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2836,12 +3010,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.login_rejected_packet, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2850,7 +3024,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_rejected_packet.dissec
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The Soup 2.0 server sends a Login Accepted Packet in response to receiving
+-- a valid Login Request from the client.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2880,12 +3057,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.login_accepted_packet, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2894,7 +3071,10 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.login_accepted_packet.dissec
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems.
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.debug_packet = {}
 
 -- Size: Debug Packet
@@ -2920,12 +3100,12 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.debug_packet, buffer(offset, 0))
     local index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2934,7 +3114,9 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.debug_packet.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.payload = {}
 
 -- Dispatch: Payload
@@ -2957,7 +3139,9 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.payload.dissect = function(b
   return offset
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Soup 2.0 Lf terminated record
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.frame = {}
 
 -- Display: Frame
@@ -2990,16 +3174,16 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.frame.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
-    parent:set_len(size_of_frame)
+    tree.set_len(parent, size_of_frame)
     local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3038,7 +3222,9 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Soup 2.0 Packet
+
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.packet = {}
 
 -- Verify required size of Tcp packet
@@ -3091,7 +3277,7 @@ function omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.dissector(buffe
   packet.cols.protocol = omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13, buffer(), omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13, buffer(), omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.description, "("..buffer:len().." Bytes)")
   return cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.packet.dissect(buffer, packet, protocol)
 end
 

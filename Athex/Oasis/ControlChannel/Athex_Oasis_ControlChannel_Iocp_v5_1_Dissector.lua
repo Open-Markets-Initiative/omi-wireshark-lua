@@ -107,10 +107,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Athex Oasis ControlChannel Iocp 5.1 Fields
 -----------------------------------------------------------------------
 
--- Channel
+-- ***********************************************************************
+-- Channel: The channel to close or to check
+
 athex_oasis_controlchannel_iocp_v5_1.channel = {}
 
 -- Size: Channel
@@ -136,12 +152,15 @@ athex_oasis_controlchannel_iocp_v5_1.channel.dissect = function(buffer, offset, 
   local value = athex_oasis_controlchannel_iocp_v5_1.channel.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.channel.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.channel, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.channel, range, value, display)
 
   return offset + length, value
 end
 
--- Client Message Type
+-- ***********************************************************************
+-- Client Message Type: Header 1 and Header 2 of a message sent by the client, which together name
+-- it
+
 athex_oasis_controlchannel_iocp_v5_1.client_message_type = {}
 
 -- Size: Client Message Type
@@ -170,12 +189,15 @@ athex_oasis_controlchannel_iocp_v5_1.client_message_type.dissect = function(buff
   local value = athex_oasis_controlchannel_iocp_v5_1.client_message_type.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.client_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_message_type, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Dtype
+-- ***********************************************************************
+-- Dtype: Data feed type to start or stop: all real time data feed for a time-sensitive account,
+-- Other feeds for a relaxed one
+
 athex_oasis_controlchannel_iocp_v5_1.dtype = {}
 
 -- Size: Dtype
@@ -201,12 +223,14 @@ athex_oasis_controlchannel_iocp_v5_1.dtype.dissect = function(buffer, offset, pa
   local value = athex_oasis_controlchannel_iocp_v5_1.dtype.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.dtype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.dtype, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.dtype, range, value, display)
 
   return offset + length, value
 end
 
--- Errorid
+-- ***********************************************************************
+-- Errorid: The error ID
+
 athex_oasis_controlchannel_iocp_v5_1.errorid = {}
 
 -- Size: Errorid
@@ -235,12 +259,14 @@ athex_oasis_controlchannel_iocp_v5_1.errorid.dissect = function(buffer, offset, 
   local value = athex_oasis_controlchannel_iocp_v5_1.errorid.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.errorid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.errorid, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.errorid, range, value, display)
 
   return offset + length, value
 end
 
--- Errortype
+-- ***********************************************************************
+-- Errortype: The error type
+
 athex_oasis_controlchannel_iocp_v5_1.errortype = {}
 
 -- Size: Errortype
@@ -266,12 +292,15 @@ athex_oasis_controlchannel_iocp_v5_1.errortype.dissect = function(buffer, offset
   local value = athex_oasis_controlchannel_iocp_v5_1.errortype.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.errortype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.errortype, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.errortype, range, value, display)
 
   return offset + length, value
 end
 
--- Itype
+-- ***********************************************************************
+-- Itype: Instrument type to retransmit: all real time data feed for a time-sensitive account, Other
+-- feeds for a relaxed one
+
 athex_oasis_controlchannel_iocp_v5_1.itype = {}
 
 -- Size: Itype
@@ -297,12 +326,15 @@ athex_oasis_controlchannel_iocp_v5_1.itype.dissect = function(buffer, offset, pa
   local value = athex_oasis_controlchannel_iocp_v5_1.itype.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.itype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.itype, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.itype, range, value, display)
 
   return offset + length, value
 end
 
--- Lstpacksent
+-- ***********************************************************************
+-- Lstpacksent: Transmission's initial point: below -1 the next message after the last one the
+-- client received, -1 the last message in the client's list, 0 or more the given serial number
+
 athex_oasis_controlchannel_iocp_v5_1.lstpacksent = {}
 
 -- Size: Lstpacksent
@@ -323,12 +355,14 @@ athex_oasis_controlchannel_iocp_v5_1.lstpacksent.dissect = function(buffer, offs
   local value = athex_oasis_controlchannel_iocp_v5_1.lstpacksent.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.lstpacksent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.lstpacksent, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.lstpacksent, range, value, display)
 
   return offset + length, value
 end
 
--- Notifid
+-- ***********************************************************************
+-- Notifid: The notification ID
+
 athex_oasis_controlchannel_iocp_v5_1.notifid = {}
 
 -- Size: Notifid
@@ -353,12 +387,14 @@ athex_oasis_controlchannel_iocp_v5_1.notifid.dissect = function(buffer, offset, 
   local value = athex_oasis_controlchannel_iocp_v5_1.notifid.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.notifid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.notifid, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.notifid, range, value, display)
 
   return offset + length, value
 end
 
--- Notiftype
+-- ***********************************************************************
+-- Notiftype: The notification type
+
 athex_oasis_controlchannel_iocp_v5_1.notiftype = {}
 
 -- Size: Notiftype
@@ -384,12 +420,14 @@ athex_oasis_controlchannel_iocp_v5_1.notiftype.dissect = function(buffer, offset
   local value = athex_oasis_controlchannel_iocp_v5_1.notiftype.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.notiftype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.notiftype, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.notiftype, range, value, display)
 
   return offset + length, value
 end
 
--- Randnum
+-- ***********************************************************************
+-- Randnum: The signed random number to challenge with
+
 athex_oasis_controlchannel_iocp_v5_1.randnum = {}
 
 -- Size: Randnum
@@ -410,12 +448,14 @@ athex_oasis_controlchannel_iocp_v5_1.randnum.dissect = function(buffer, offset, 
   local value = athex_oasis_controlchannel_iocp_v5_1.randnum.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.randnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.randnum, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.randnum, range, value, display)
 
   return offset + length, value
 end
 
--- Randomnum
+-- ***********************************************************************
+-- Randomnum: The random number sent by the Iocp in the authentication challenge 'AC' message
+
 athex_oasis_controlchannel_iocp_v5_1.randomnum = {}
 
 -- Size: Randomnum
@@ -436,12 +476,14 @@ athex_oasis_controlchannel_iocp_v5_1.randomnum.dissect = function(buffer, offset
   local value = athex_oasis_controlchannel_iocp_v5_1.randomnum.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.randomnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.randomnum, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.randomnum, range, value, display)
 
   return offset + length, value
 end
 
--- Rcateg
+-- ***********************************************************************
+-- Rcateg: Retransmission category
+
 athex_oasis_controlchannel_iocp_v5_1.rcateg = {}
 
 -- Size: Rcateg
@@ -467,12 +509,14 @@ athex_oasis_controlchannel_iocp_v5_1.rcateg.dissect = function(buffer, offset, p
   local value = athex_oasis_controlchannel_iocp_v5_1.rcateg.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.rcateg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.rcateg, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.rcateg, range, value, display)
 
   return offset + length, value
 end
 
--- Result
+-- ***********************************************************************
+-- Result: The result of the server's reply: 0 for success, otherwise an error code of Appendix II
+
 athex_oasis_controlchannel_iocp_v5_1.result = {}
 
 -- Size: Result
@@ -518,12 +562,14 @@ athex_oasis_controlchannel_iocp_v5_1.result.dissect = function(buffer, offset, p
   local value = athex_oasis_controlchannel_iocp_v5_1.result.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.result.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.result, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.result, range, value, display)
 
   return offset + length, value
 end
 
--- Retrid
+-- ***********************************************************************
+-- Retrid: The retransmission ID if notifID is 6, otherwise -1
+
 athex_oasis_controlchannel_iocp_v5_1.retrid = {}
 
 -- Size: Retrid
@@ -544,12 +590,14 @@ athex_oasis_controlchannel_iocp_v5_1.retrid.dissect = function(buffer, offset, p
   local value = athex_oasis_controlchannel_iocp_v5_1.retrid.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.retrid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.retrid, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.retrid, range, value, display)
 
   return offset + length, value
 end
 
--- Rid
+-- ***********************************************************************
+-- Rid: Retransmission ID
+
 athex_oasis_controlchannel_iocp_v5_1.rid = {}
 
 -- Size: Rid
@@ -570,12 +618,14 @@ athex_oasis_controlchannel_iocp_v5_1.rid.dissect = function(buffer, offset, pack
   local value = athex_oasis_controlchannel_iocp_v5_1.rid.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.rid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.rid, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.rid, range, value, display)
 
   return offset + length, value
 end
 
--- Rrangeb
+-- ***********************************************************************
+-- Rrangeb: The beginning of the retransmission range: 0 or less starts from the beginning
+
 athex_oasis_controlchannel_iocp_v5_1.rrangeb = {}
 
 -- Size: Rrangeb
@@ -596,12 +646,15 @@ athex_oasis_controlchannel_iocp_v5_1.rrangeb.dissect = function(buffer, offset, 
   local value = athex_oasis_controlchannel_iocp_v5_1.rrangeb.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.rrangeb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.rrangeb, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.rrangeb, range, value, display)
 
   return offset + length, value
 end
 
--- Rrangee
+-- ***********************************************************************
+-- Rrangee: The ending of the retransmission range: 0 or less retransmits to the end of the client's
+-- list
+
 athex_oasis_controlchannel_iocp_v5_1.rrangee = {}
 
 -- Size: Rrangee
@@ -622,12 +675,15 @@ athex_oasis_controlchannel_iocp_v5_1.rrangee.dissect = function(buffer, offset, 
   local value = athex_oasis_controlchannel_iocp_v5_1.rrangee.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.rrangee.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.rrangee, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.rrangee, range, value, display)
 
   return offset + length, value
 end
 
--- Server Message Type
+-- ***********************************************************************
+-- Server Message Type: Header 1 and Header 2 of a message sent by the server, which together name
+-- it
+
 athex_oasis_controlchannel_iocp_v5_1.server_message_type = {}
 
 -- Size: Server Message Type
@@ -659,12 +715,14 @@ athex_oasis_controlchannel_iocp_v5_1.server_message_type.dissect = function(buff
   local value = athex_oasis_controlchannel_iocp_v5_1.server_message_type.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.server_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_message_type, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Snum
+-- ***********************************************************************
+-- Snum: Packet's Serial number, for future use
+
 athex_oasis_controlchannel_iocp_v5_1.snum = {}
 
 -- Size: Snum
@@ -685,12 +743,14 @@ athex_oasis_controlchannel_iocp_v5_1.snum.dissect = function(buffer, offset, pac
   local value = athex_oasis_controlchannel_iocp_v5_1.snum.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.snum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.snum, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.snum, range, value, display)
 
   return offset + length, value
 end
 
--- State
+-- ***********************************************************************
+-- State: Transmission or retransmission state
+
 athex_oasis_controlchannel_iocp_v5_1.state = {}
 
 -- Size: State
@@ -716,12 +776,14 @@ athex_oasis_controlchannel_iocp_v5_1.state.dissect = function(buffer, offset, pa
   local value = athex_oasis_controlchannel_iocp_v5_1.state.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.state, range, value, display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.state, range, value, display)
 
   return offset + length, value
 end
 
--- Usernamehash
+-- ***********************************************************************
+-- Usernamehash: User name + IP address SHA1 hash
+
 athex_oasis_controlchannel_iocp_v5_1.usernamehash = {}
 
 -- Size: Usernamehash
@@ -742,12 +804,14 @@ athex_oasis_controlchannel_iocp_v5_1.usernamehash.dissect = function(buffer, off
   local value = athex_oasis_controlchannel_iocp_v5_1.usernamehash.parse(range):tohex(false, " ")
   local display = athex_oasis_controlchannel_iocp_v5_1.usernamehash.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.usernamehash, range, range:raw(), display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.usernamehash, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Userpasswordhash
+-- ***********************************************************************
+-- Userpasswordhash: User password + random number + user name + IP address SHA1 hash
+
 athex_oasis_controlchannel_iocp_v5_1.userpasswordhash = {}
 
 -- Size: Userpasswordhash
@@ -768,7 +832,7 @@ athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.dissect = function(buffer,
   local value = athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.parse(range):tohex(false, " ")
   local display = athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.userpasswordhash, range, range:raw(), display)
+  tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.userpasswordhash, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -778,7 +842,10 @@ end
 -- Dissect Athex Oasis ControlChannel Iocp 5.1
 -----------------------------------------------------------------------
 
--- Server General Notification Message
+-- ***********************************************************************
+-- Server General Notification Message: Sent by the Iocp when a systemic or transaction notification
+-- occurs
+
 athex_oasis_controlchannel_iocp_v5_1.server_general_notification_message = {}
 
 -- Size: Server General Notification Message
@@ -816,12 +883,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_general_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_general_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_general_notification_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.server_general_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.server_general_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -830,7 +897,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_general_notification_message.dissect
   end
 end
 
--- Server General Error Message
+-- ***********************************************************************
+-- Server General Error Message: Sent by the Iocp when a systemic or transaction error occurs
+
 athex_oasis_controlchannel_iocp_v5_1.server_general_error_message = {}
 
 -- Size: Server General Error Message
@@ -864,12 +933,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_general_error_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_general_error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_general_error_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.server_general_error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.server_general_error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -878,7 +947,10 @@ athex_oasis_controlchannel_iocp_v5_1.server_general_error_message.dissect = func
   end
 end
 
--- Server Authentication Challenge Message
+-- ***********************************************************************
+-- Server Authentication Challenge Message: First message of the authentication phase, carrying the
+-- random number the client computes its password hash with
+
 athex_oasis_controlchannel_iocp_v5_1.server_authentication_challenge_message = {}
 
 -- Size: Server Authentication Challenge Message
@@ -908,12 +980,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_authentication_challenge_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_authentication_challenge_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_authentication_challenge_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.server_authentication_challenge_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.server_authentication_challenge_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -922,7 +994,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_authentication_challenge_message.dis
   end
 end
 
--- Server Retransmission Message
+-- ***********************************************************************
+-- Server Retransmission Message: Sent by the Iocp in reply to a client's 'CR' request
+
 athex_oasis_controlchannel_iocp_v5_1.server_retransmission_message = {}
 
 -- Size: Server Retransmission Message
@@ -968,12 +1042,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_retransmission_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_retransmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_retransmission_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.server_retransmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.server_retransmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -982,7 +1056,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_retransmission_message.dissect = fun
   end
 end
 
--- Server Transmission Message
+-- ***********************************************************************
+-- Server Transmission Message: Sent by the Iocp in reply to a client's 'CT' request
+
 athex_oasis_controlchannel_iocp_v5_1.server_transmission_message = {}
 
 -- Size: Server Transmission Message
@@ -1020,12 +1096,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_transmission_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_transmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_transmission_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.server_transmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.server_transmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1034,7 +1110,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_transmission_message.dissect = funct
   end
 end
 
--- Server Channel Status Message
+-- ***********************************************************************
+-- Server Channel Status Message: Sent by the Iocp in reply to a client's 'CS' request
+
 athex_oasis_controlchannel_iocp_v5_1.server_channel_status_message = {}
 
 -- Size: Server Channel Status Message
@@ -1068,12 +1146,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_channel_status_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_channel_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_channel_status_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.server_channel_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.server_channel_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1082,7 +1160,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_channel_status_message.dissect = fun
   end
 end
 
--- Server Close Connection Message
+-- ***********************************************************************
+-- Server Close Connection Message: Sent by the Iocp in reply to a client's 'CC' request
+
 athex_oasis_controlchannel_iocp_v5_1.server_close_connection_message = {}
 
 -- Size: Server Close Connection Message
@@ -1116,12 +1196,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_close_connection_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_close_connection_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_close_connection_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.server_close_connection_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.server_close_connection_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1130,7 +1210,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_close_connection_message.dissect = f
   end
 end
 
--- Server Login Message
+-- ***********************************************************************
+-- Server Login Message: Sent by the Iocp in reply to a client's 'CL' request
+
 athex_oasis_controlchannel_iocp_v5_1.server_login_message = {}
 
 -- Size: Server Login Message
@@ -1160,12 +1242,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_login_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_login_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.server_login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.server_login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1174,7 +1256,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_login_message.dissect = function(buf
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 athex_oasis_controlchannel_iocp_v5_1.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -1199,7 +1283,10 @@ athex_oasis_controlchannel_iocp_v5_1.server_payload.dissect = function(buffer, o
   return offset
 end
 
--- Server Message Header
+-- ***********************************************************************
+-- Server Message Header: Two characters opening every control message sent by the server, naming
+-- the message
+
 athex_oasis_controlchannel_iocp_v5_1.server_message_header = {}
 
 -- Size: Server Message Header
@@ -1225,12 +1312,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_message_header, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.server_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.server_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1239,7 +1326,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_message_header.dissect = function(bu
   end
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Iocp control message sent by the server over the control channel
+
 athex_oasis_controlchannel_iocp_v5_1.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1263,7 +1352,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_packet.dissect = function(buffer, pa
   return index
 end
 
--- Client Retransmission Message
+-- ***********************************************************************
+-- Client Retransmission Message: Sent by a client to begin, or to stop and purge, a retransmission
+
 athex_oasis_controlchannel_iocp_v5_1.client_retransmission_message = {}
 
 -- Size: Client Retransmission Message
@@ -1313,12 +1404,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.client_retransmission_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_retransmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_retransmission_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.client_retransmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.client_retransmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1327,7 +1418,10 @@ athex_oasis_controlchannel_iocp_v5_1.client_retransmission_message.dissect = fun
   end
 end
 
--- Client Transmission Message
+-- ***********************************************************************
+-- Client Transmission Message: Sent by a client to begin or stop the dissemination of
+-- time-sensitive or relaxed data feed
+
 athex_oasis_controlchannel_iocp_v5_1.client_transmission_message = {}
 
 -- Size: Client Transmission Message
@@ -1365,12 +1459,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.client_transmission_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_transmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_transmission_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.client_transmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.client_transmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1379,7 +1473,10 @@ athex_oasis_controlchannel_iocp_v5_1.client_transmission_message.dissect = funct
   end
 end
 
--- Client Channel Status Message
+-- ***********************************************************************
+-- Client Channel Status Message: Sent by a client to query the status of its control or data
+-- connection, also usable as a session keep alive
+
 athex_oasis_controlchannel_iocp_v5_1.client_channel_status_message = {}
 
 -- Size: Client Channel Status Message
@@ -1409,12 +1506,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.client_channel_status_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_channel_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_channel_status_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.client_channel_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.client_channel_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1423,7 +1520,9 @@ athex_oasis_controlchannel_iocp_v5_1.client_channel_status_message.dissect = fun
   end
 end
 
--- Client Close Connection Message
+-- ***********************************************************************
+-- Client Close Connection Message: Sent by a client to terminate its control and/or data connection
+
 athex_oasis_controlchannel_iocp_v5_1.client_close_connection_message = {}
 
 -- Size: Client Close Connection Message
@@ -1453,12 +1552,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.client_close_connection_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_close_connection_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_close_connection_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.client_close_connection_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.client_close_connection_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1467,7 +1566,10 @@ athex_oasis_controlchannel_iocp_v5_1.client_close_connection_message.dissect = f
   end
 end
 
--- Client Login Message
+-- ***********************************************************************
+-- Client Login Message: Sent by a client to authenticate itself immediately after establishing its
+-- control channel and receiving the 'AC' message
+
 athex_oasis_controlchannel_iocp_v5_1.client_login_message = {}
 
 -- Size: Client Login Message
@@ -1505,12 +1607,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.client_login_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_login_message, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.client_login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.client_login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1519,7 +1621,9 @@ athex_oasis_controlchannel_iocp_v5_1.client_login_message.dissect = function(buf
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 athex_oasis_controlchannel_iocp_v5_1.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -1541,7 +1645,10 @@ athex_oasis_controlchannel_iocp_v5_1.client_payload.dissect = function(buffer, o
   return offset
 end
 
--- Client Message Header
+-- ***********************************************************************
+-- Client Message Header: Two characters opening every control message sent by the client, naming
+-- the message
+
 athex_oasis_controlchannel_iocp_v5_1.client_message_header = {}
 
 -- Size: Client Message Header
@@ -1567,12 +1674,12 @@ end
 athex_oasis_controlchannel_iocp_v5_1.client_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_message_header, buffer(offset, 0))
     local index = athex_oasis_controlchannel_iocp_v5_1.client_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_oasis_controlchannel_iocp_v5_1.client_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1581,7 +1688,9 @@ athex_oasis_controlchannel_iocp_v5_1.client_message_header.dissect = function(bu
   end
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Iocp control message sent by the client over the control channel
+
 athex_oasis_controlchannel_iocp_v5_1.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1710,14 +1819,14 @@ function omi_athex_oasis_controlchannel_iocp_v5_1.dissector(buffer, packet, pare
 
     -- Dissect each message the segment carries
     while offset < length do
-      local protocol = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1, buffer(offset), omi_athex_oasis_controlchannel_iocp_v5_1.description, "("..(length - offset).." Bytes)")
+      local protocol = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1, buffer(offset), omi_athex_oasis_controlchannel_iocp_v5_1.description, "("..(length - offset).." Bytes)")
       local consumed = athex_oasis_controlchannel_iocp_v5_1.client_packet.dissect(buffer(offset):tvb(), packet, protocol)
 
       if consumed == nil or consumed <= 0 then
         return offset
       end
 
-      protocol:set_len(consumed)
+      tree.set_len(protocol, consumed)
       offset = offset + consumed
     end
 
@@ -1729,14 +1838,14 @@ function omi_athex_oasis_controlchannel_iocp_v5_1.dissector(buffer, packet, pare
 
   -- Dissect each message the segment carries
   while offset < length do
-    local protocol = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1, buffer(offset), omi_athex_oasis_controlchannel_iocp_v5_1.description, "("..(length - offset).." Bytes)")
+    local protocol = tree.add(parent, omi_athex_oasis_controlchannel_iocp_v5_1, buffer(offset), omi_athex_oasis_controlchannel_iocp_v5_1.description, "("..(length - offset).." Bytes)")
     local consumed = athex_oasis_controlchannel_iocp_v5_1.server_packet.dissect(buffer(offset):tvb(), packet, protocol)
 
     if consumed == nil or consumed <= 0 then
       return offset
     end
 
-    protocol:set_len(consumed)
+    tree.set_len(protocol, consumed)
     offset = offset + consumed
   end
 
