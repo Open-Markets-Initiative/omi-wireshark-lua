@@ -266,6 +266,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Ctf Functions
 -----------------------------------------------------------------------
 
@@ -1231,11 +1245,11 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_token = function(buffer, param
   local text = ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_text(buffer(param.value, param.size), tag.where)
   local label = tag.name.." ("..param.token.."): "
   if text == "" and tag.nullable then
-    return parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_null, range, tag.name, label.."null"), text
+    return tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_null, range, tag.name, label.."null"), text
   end
   local value, shown = tag.read(text)
   if value == nil then
-    local item = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_raw, range, text, label..text)
+    local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_raw, range, text, label..text)
     item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2019_12_02.experts.invalid_value, tag.name.." does not read as its type: "..text)
     return item, text
   end
@@ -1261,7 +1275,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_token = function(buffer, param
       shown = reply.shown.." ("..text..")"
     end
   end
-  local item = parent:add(tag.field, range, value, label..shown)
+  local item = tree.add(parent, tag.field, range, value, label..shown)
   if unknown then
     item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2019_12_02.experts.unknown_value, tag.name.." value "..text.." is not one the model names")
   end
@@ -1326,13 +1340,13 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields = function(buffer, pack
     local range = buffer(param.offset, param.length)
     if param.token == nil then
       local text = ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_text(range, nil)
-      local item = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_raw, range, text, "Param: "..text)
+      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_raw, range, text, "Param: "..text)
       item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2019_12_02.experts.malformed_param, "Not a token number, separator and value: "..text)
     else
       local tag = ice_icedataservices_brazilbmf_ctf_v2019_12_02.tags[param.token]
       if tag == nil then
         local text = ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_text(buffer(param.value, param.size), nil)
-        local item = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_raw, range, text, "Token "..param.token..": "..text)
+        local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_raw, range, text, "Token "..param.token..": "..text)
         item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2019_12_02.experts.unknown_token, "Unknown ctf token: "..param.token)
       else
         local item = ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_token(buffer, param, packet, parent, tag, message.errors)
@@ -1367,7 +1381,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_conflation_interval_message.ma
 
 -- Dissect: Get Conflation Interval Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_conflation_interval_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.get_conflation_interval_message, buffer(offset, size), "GetConflationInterval")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.get_conflation_interval_message, buffer(offset, size), "GetConflationInterval")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_conflation_interval_message)
   return offset + size
 end
@@ -1378,7 +1392,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_conflation_interval_message.re
 
 -- Answer: Get Conflation Interval Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_conflation_interval_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.get_conflation_interval_response, buffer(offset, size), "GetConflationInterval")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.get_conflation_interval_response, buffer(offset, size), "GetConflationInterval")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_conflation_interval_message.response)
   return offset + size
 end
@@ -1398,7 +1412,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_port_message.mandatory = { "50
 
 -- Dissect: Get Port Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_port_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.get_port_message, buffer(offset, size), "GetPort")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.get_port_message, buffer(offset, size), "GetPort")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_port_message)
   return offset + size
 end
@@ -1409,7 +1423,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_port_message.response = { name
 
 -- Answer: Get Port Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_port_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.get_port_response, buffer(offset, size), "GetPort")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.get_port_response, buffer(offset, size), "GetPort")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.get_port_message.response)
   return offset + size
 end
@@ -1429,7 +1443,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_administration_info_message.m
 
 -- Dissect: List Administration Info Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_administration_info_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_administration_info_message, buffer(offset, size), "ListAdministrationInfo")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_administration_info_message, buffer(offset, size), "ListAdministrationInfo")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_administration_info_message)
   return offset + size
 end
@@ -1440,7 +1454,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_administration_info_message.r
 
 -- Answer: List Administration Info Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_administration_info_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_administration_info_response, buffer(offset, size), "ListAdministrationInfo")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_administration_info_response, buffer(offset, size), "ListAdministrationInfo")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_administration_info_message.response)
   return offset + size
 end
@@ -1460,7 +1474,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_available_tokens_message.mand
 
 -- Dissect: List Available Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_available_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_available_tokens_message, buffer(offset, size), "ListAvailableTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_available_tokens_message, buffer(offset, size), "ListAvailableTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_available_tokens_message)
   return offset + size
 end
@@ -1471,7 +1485,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_available_tokens_message.resp
 
 -- Answer: List Available Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_available_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_available_tokens_response, buffer(offset, size), "ListAvailableTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_available_tokens_response, buffer(offset, size), "ListAvailableTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_available_tokens_message.response)
   return offset + size
 end
@@ -1491,7 +1505,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_enumeration_message.mandatory
 
 -- Dissect: List Enumeration Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_enumeration_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_enumeration_message, buffer(offset, size), "ListEnumeration")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_enumeration_message, buffer(offset, size), "ListEnumeration")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_enumeration_message)
   return offset + size
 end
@@ -1507,7 +1521,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_enumeration_message.response.
 
 -- Answer: List Enumeration Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_enumeration_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_enumeration_response, buffer(offset, size), "ListEnumeration")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_enumeration_response, buffer(offset, size), "ListEnumeration")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_enumeration_message.response)
   return offset + size
 end
@@ -1527,7 +1541,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_exchange_tokens_message.manda
 
 -- Dissect: List Exchange Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_exchange_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_exchange_tokens_message, buffer(offset, size), "ListExchangeTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_exchange_tokens_message, buffer(offset, size), "ListExchangeTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_exchange_tokens_message)
   return offset + size
 end
@@ -1538,7 +1552,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_exchange_tokens_message.respo
 
 -- Answer: List Exchange Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_exchange_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_exchange_tokens_response, buffer(offset, size), "ListExchangeTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_exchange_tokens_response, buffer(offset, size), "ListExchangeTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_exchange_tokens_message.response)
   return offset + size
 end
@@ -1558,7 +1572,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_extended_exchange_info_messag
 
 -- Dissect: List Extended Exchange Info Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_extended_exchange_info_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_extended_exchange_info_message, buffer(offset, size), "ListExtendedExchangeInfo")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_extended_exchange_info_message, buffer(offset, size), "ListExtendedExchangeInfo")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_extended_exchange_info_message)
   return offset + size
 end
@@ -1569,7 +1583,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_extended_exchange_info_messag
 
 -- Answer: List Extended Exchange Info Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_extended_exchange_info_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_extended_exchange_info_response, buffer(offset, size), "ListExtendedExchangeInfo")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_extended_exchange_info_response, buffer(offset, size), "ListExtendedExchangeInfo")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_extended_exchange_info_message.response)
   return offset + size
 end
@@ -1589,7 +1603,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_internal_tokens_message.manda
 
 -- Dissect: List Internal Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_internal_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_internal_tokens_message, buffer(offset, size), "ListInternalTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_internal_tokens_message, buffer(offset, size), "ListInternalTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_internal_tokens_message)
   return offset + size
 end
@@ -1600,7 +1614,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_internal_tokens_message.respo
 
 -- Answer: List Internal Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_internal_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_internal_tokens_response, buffer(offset, size), "ListInternalTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_internal_tokens_response, buffer(offset, size), "ListInternalTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_internal_tokens_message.response)
   return offset + size
 end
@@ -1620,7 +1634,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_split_exchanges_message.manda
 
 -- Dissect: List Split Exchanges Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_split_exchanges_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_split_exchanges_message, buffer(offset, size), "ListSplitExchanges")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_split_exchanges_message, buffer(offset, size), "ListSplitExchanges")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_split_exchanges_message)
   return offset + size
 end
@@ -1631,7 +1645,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_split_exchanges_message.respo
 
 -- Answer: List Split Exchanges Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_split_exchanges_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_split_exchanges_response, buffer(offset, size), "ListSplitExchanges")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_split_exchanges_response, buffer(offset, size), "ListSplitExchanges")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_split_exchanges_message.response)
   return offset + size
 end
@@ -1651,7 +1665,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_exchanges_message.
 
 -- Dissect: List Subscribed Exchanges Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_exchanges_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_exchanges_message, buffer(offset, size), "ListSubscribedExchanges")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_exchanges_message, buffer(offset, size), "ListSubscribedExchanges")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_exchanges_message)
   return offset + size
 end
@@ -1662,7 +1676,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_exchanges_message.
 
 -- Answer: List Subscribed Exchanges Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_exchanges_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_exchanges_response, buffer(offset, size), "ListSubscribedExchanges")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_exchanges_response, buffer(offset, size), "ListSubscribedExchanges")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_exchanges_message.response)
   return offset + size
 end
@@ -1682,7 +1696,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_news_message.manda
 
 -- Dissect: List Subscribed News Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_news_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_news_message, buffer(offset, size), "ListSubscribedNews")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_news_message, buffer(offset, size), "ListSubscribedNews")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_news_message)
   return offset + size
 end
@@ -1693,7 +1707,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_news_message.respo
 
 -- Answer: List Subscribed News Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_news_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_news_response, buffer(offset, size), "ListSubscribedNews")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_news_response, buffer(offset, size), "ListSubscribedNews")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_news_message.response)
   return offset + size
 end
@@ -1713,7 +1727,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_symbols_message.ma
 
 -- Dissect: List Subscribed Symbols Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_symbols_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_symbols_message, buffer(offset, size), "ListSubscribedSymbols")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_symbols_message, buffer(offset, size), "ListSubscribedSymbols")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_symbols_message)
   return offset + size
 end
@@ -1724,7 +1738,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_symbols_message.re
 
 -- Answer: List Subscribed Symbols Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_symbols_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_symbols_response, buffer(offset, size), "ListSubscribedSymbols")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_subscribed_symbols_response, buffer(offset, size), "ListSubscribedSymbols")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_subscribed_symbols_message.response)
   return offset + size
 end
@@ -1744,7 +1758,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_system_permission_message.man
 
 -- Dissect: List System Permission Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_system_permission_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_system_permission_message, buffer(offset, size), "ListSystemPermission")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_system_permission_message, buffer(offset, size), "ListSystemPermission")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_system_permission_message)
   return offset + size
 end
@@ -1755,7 +1769,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_system_permission_message.res
 
 -- Answer: List System Permission Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_system_permission_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_system_permission_response, buffer(offset, size), "ListSystemPermission")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_system_permission_response, buffer(offset, size), "ListSystemPermission")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_system_permission_message.response)
   return offset + size
 end
@@ -1775,7 +1789,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_permission_message.manda
 
 -- Dissect: List User Permission Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_permission_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_user_permission_message, buffer(offset, size), "ListUserPermission")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_user_permission_message, buffer(offset, size), "ListUserPermission")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_permission_message)
   return offset + size
 end
@@ -1786,7 +1800,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_permission_message.respo
 
 -- Answer: List User Permission Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_permission_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_user_permission_response, buffer(offset, size), "ListUserPermission")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_user_permission_response, buffer(offset, size), "ListUserPermission")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_permission_message.response)
   return offset + size
 end
@@ -1806,7 +1820,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_tokens_message.mandatory
 
 -- Dissect: List User Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_user_tokens_message, buffer(offset, size), "ListUserTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_user_tokens_message, buffer(offset, size), "ListUserTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_tokens_message)
   return offset + size
 end
@@ -1817,7 +1831,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_tokens_message.response 
 
 -- Answer: List User Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_user_tokens_response, buffer(offset, size), "ListUserTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.list_user_tokens_response, buffer(offset, size), "ListUserTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.list_user_tokens_message.response)
   return offset + size
 end
@@ -1837,7 +1851,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.login_user_message.mandatory = { "
 
 -- Dissect: Login User Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.login_user_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.login_user_message, buffer(offset, size), "LoginUser")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.login_user_message, buffer(offset, size), "LoginUser")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.login_user_message)
   return offset + size
 end
@@ -1856,7 +1870,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.login_user_message.response.errors
 
 -- Answer: Login User Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.login_user_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.login_user_response, buffer(offset, size), "LoginUser")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.login_user_response, buffer(offset, size), "LoginUser")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.login_user_message.response)
   return offset + size
 end
@@ -1876,7 +1890,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_and_subscribe_message.
 
 -- Dissect: Query Depth And Subscribe Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_and_subscribe_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_depth_and_subscribe_message, buffer(offset, size), "QueryDepthAndSubscribe")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_depth_and_subscribe_message, buffer(offset, size), "QueryDepthAndSubscribe")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_and_subscribe_message)
   return offset + size
 end
@@ -1891,7 +1905,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_and_subscribe_message.
 
 -- Answer: Query Depth And Subscribe Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_and_subscribe_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_depth_and_subscribe_response, buffer(offset, size), "QueryDepthAndSubscribe")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_depth_and_subscribe_response, buffer(offset, size), "QueryDepthAndSubscribe")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_and_subscribe_message.response)
   return offset + size
 end
@@ -1911,7 +1925,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_message.mandatory = { 
 
 -- Dissect: Query Depth Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_depth_message, buffer(offset, size), "QueryDepth")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_depth_message, buffer(offset, size), "QueryDepth")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_message)
   return offset + size
 end
@@ -1926,7 +1940,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_message.response.error
 
 -- Answer: Query Depth Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_depth_response, buffer(offset, size), "QueryDepth")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_depth_response, buffer(offset, size), "QueryDepth")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_depth_message.response)
   return offset + size
 end
@@ -1946,7 +1960,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_and_subscribe_message.m
 
 -- Dissect: Query Snap And Subscribe Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_and_subscribe_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_snap_and_subscribe_message, buffer(offset, size), "QuerySnapAndSubscribe")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_snap_and_subscribe_message, buffer(offset, size), "QuerySnapAndSubscribe")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_and_subscribe_message)
   return offset + size
 end
@@ -1964,7 +1978,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_and_subscribe_message.r
 
 -- Answer: Query Snap And Subscribe Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_and_subscribe_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_snap_and_subscribe_response, buffer(offset, size), "QuerySnapAndSubscribe")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_snap_and_subscribe_response, buffer(offset, size), "QuerySnapAndSubscribe")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_and_subscribe_message.response)
   return offset + size
 end
@@ -1984,7 +1998,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_message.mandatory = { "
 
 -- Dissect: Query Snap Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_snap_message, buffer(offset, size), "QuerySnap")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_snap_message, buffer(offset, size), "QuerySnap")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_message)
   return offset + size
 end
@@ -2001,7 +2015,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_message.response.errors
 
 -- Answer: Query Snap Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_snap_response, buffer(offset, size), "QuerySnap")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_snap_response, buffer(offset, size), "QuerySnap")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_snap_message.response)
   return offset + size
 end
@@ -2021,7 +2035,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_exchanges_message
 
 -- Dissect: Query Subscribed Exchanges Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_exchanges_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_subscribed_exchanges_message, buffer(offset, size), "QuerySubscribedExchanges")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_subscribed_exchanges_message, buffer(offset, size), "QuerySubscribedExchanges")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_exchanges_message)
   return offset + size
 end
@@ -2032,7 +2046,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_exchanges_message
 
 -- Answer: Query Subscribed Exchanges Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_exchanges_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_subscribed_exchanges_response, buffer(offset, size), "QuerySubscribedExchanges")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_subscribed_exchanges_response, buffer(offset, size), "QuerySubscribedExchanges")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_exchanges_message.response)
   return offset + size
 end
@@ -2052,7 +2066,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_symbols_message.m
 
 -- Dissect: Query Subscribed Symbols Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_symbols_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_subscribed_symbols_message, buffer(offset, size), "QuerySubscribedSymbols")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_subscribed_symbols_message, buffer(offset, size), "QuerySubscribedSymbols")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_symbols_message)
   return offset + size
 end
@@ -2063,7 +2077,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_symbols_message.r
 
 -- Answer: Query Subscribed Symbols Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_symbols_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_subscribed_symbols_response, buffer(offset, size), "QuerySubscribedSymbols")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_subscribed_symbols_response, buffer(offset, size), "QuerySubscribedSymbols")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_subscribed_symbols_message.response)
   return offset + size
 end
@@ -2083,7 +2097,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_wild_card_message.mandatory 
 
 -- Dissect: Query Wild Card Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_wild_card_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_wild_card_message, buffer(offset, size), "QueryWildCard")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_wild_card_message, buffer(offset, size), "QueryWildCard")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_wild_card_message)
   return offset + size
 end
@@ -2100,7 +2114,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_wild_card_message.response.e
 
 -- Answer: Query Wild Card Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_wild_card_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_wild_card_response, buffer(offset, size), "QueryWildCard")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_wild_card_response, buffer(offset, size), "QueryWildCard")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_wild_card_message.response)
   return offset + size
 end
@@ -2120,7 +2134,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_xref_message.mandatory = { "
 
 -- Dissect: Query Xref Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_xref_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_xref_message, buffer(offset, size), "QueryXref")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_xref_message, buffer(offset, size), "QueryXref")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_xref_message)
   return offset + size
 end
@@ -2136,7 +2150,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_xref_message.response.errors
 
 -- Answer: Query Xref Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_xref_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_xref_response, buffer(offset, size), "QueryXref")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.query_xref_response, buffer(offset, size), "QueryXref")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.query_xref_message.response)
   return offset + size
 end
@@ -2156,7 +2170,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_available_tokens_message.ma
 
 -- Dissect: Select Available Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_available_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_available_tokens_message, buffer(offset, size), "SelectAvailableTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_available_tokens_message, buffer(offset, size), "SelectAvailableTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_available_tokens_message)
   return offset + size
 end
@@ -2167,7 +2181,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_available_tokens_message.re
 
 -- Answer: Select Available Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_available_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_available_tokens_response, buffer(offset, size), "SelectAvailableTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_available_tokens_response, buffer(offset, size), "SelectAvailableTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_available_tokens_message.response)
   return offset + size
 end
@@ -2187,7 +2201,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_output_message.mandatory = 
 
 -- Dissect: Select Output Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_output_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_output_message, buffer(offset, size), "SelectOutput")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_output_message, buffer(offset, size), "SelectOutput")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_output_message)
   return offset + size
 end
@@ -2198,7 +2212,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_output_message.response = {
 
 -- Answer: Select Output Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_output_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_output_response, buffer(offset, size), "SelectOutput")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_output_response, buffer(offset, size), "SelectOutput")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_output_message.response)
   return offset + size
 end
@@ -2218,7 +2232,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_filter_tokens_message.
 
 -- Dissect: Select User Filter Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_filter_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_user_filter_tokens_message, buffer(offset, size), "SelectUserFilterTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_user_filter_tokens_message, buffer(offset, size), "SelectUserFilterTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_filter_tokens_message)
   return offset + size
 end
@@ -2229,7 +2243,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_filter_tokens_message.
 
 -- Answer: Select User Filter Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_filter_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_user_filter_tokens_response, buffer(offset, size), "SelectUserFilterTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_user_filter_tokens_response, buffer(offset, size), "SelectUserFilterTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_filter_tokens_message.response)
   return offset + size
 end
@@ -2249,7 +2263,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_tokens_message.mandato
 
 -- Dissect: Select User Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_user_tokens_message, buffer(offset, size), "SelectUserTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_user_tokens_message, buffer(offset, size), "SelectUserTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_tokens_message)
   return offset + size
 end
@@ -2266,7 +2280,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_tokens_message.respons
 
 -- Answer: Select User Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_user_tokens_response, buffer(offset, size), "SelectUserTokens")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.select_user_tokens_response, buffer(offset, size), "SelectUserTokens")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.select_user_tokens_message.response)
   return offset + size
 end
@@ -2286,7 +2300,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.set_conflation_interval_message.ma
 
 -- Dissect: Set Conflation Interval Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.set_conflation_interval_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.set_conflation_interval_message, buffer(offset, size), "SetConflationInterval")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.set_conflation_interval_message, buffer(offset, size), "SetConflationInterval")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.set_conflation_interval_message)
   return offset + size
 end
@@ -2297,7 +2311,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.set_conflation_interval_message.re
 
 -- Answer: Set Conflation Interval Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.set_conflation_interval_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.set_conflation_interval_response, buffer(offset, size), "SetConflationInterval")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.set_conflation_interval_response, buffer(offset, size), "SetConflationInterval")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.set_conflation_interval_message.response)
   return offset + size
 end
@@ -2317,7 +2331,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.subscribe_message.mandatory = { "5
 
 -- Dissect: Subscribe Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.subscribe_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.subscribe_message, buffer(offset, size), "Subscribe")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.subscribe_message, buffer(offset, size), "Subscribe")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.subscribe_message)
   return offset + size
 end
@@ -2336,7 +2350,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.subscribe_message.response.errors 
 
 -- Answer: Subscribe Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.subscribe_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.subscribe_response, buffer(offset, size), "Subscribe")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.subscribe_response, buffer(offset, size), "Subscribe")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.subscribe_message.response)
   return offset + size
 end
@@ -2356,7 +2370,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.unsubscribe_message.mandatory = { 
 
 -- Dissect: Unsubscribe Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.unsubscribe_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.unsubscribe_message, buffer(offset, size), "Unsubscribe")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.unsubscribe_message, buffer(offset, size), "Unsubscribe")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.unsubscribe_message)
   return offset + size
 end
@@ -2372,7 +2386,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.unsubscribe_message.response.error
 
 -- Answer: Unsubscribe Response
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.unsubscribe_message.answer = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.unsubscribe_response, buffer(offset, size), "Unsubscribe")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.unsubscribe_response, buffer(offset, size), "Unsubscribe")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.unsubscribe_message.response)
   return offset + size
 end
@@ -2391,7 +2405,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.update_message.mandatory = {  }
 
 -- Dissect: Update Message
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.update_message.dissect = function(buffer, offset, size, packet, parent, params)
-  parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.update_message, buffer(offset, size), "Update")
+  parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.update_message, buffer(offset, size), "Update")
   ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2019_12_02.update_message)
   return offset + size
 end
@@ -2436,11 +2450,16 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.messages = {
 -- Ice IceDataServices BrazilBmf Ctf 2019.12.02 Fields
 -----------------------------------------------------------------------
 
--- Frame End
+-----------------------------------------------------------------------
+-- Frame End: Marks the end of the frame, 0x03 (2.2.6)
+
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_end = {}
 
 -- Size: Frame End
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_end.size = 1
+
+-- Parse: Frame End
+ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_end.parse = TvbRange.uint
 
 -- Display: Frame End
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_end.display = function(value)
@@ -2455,19 +2474,24 @@ end
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_end.dissect = function(buffer, offset, packet, parent)
   local length = ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_end.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_end.parse(range)
   local display = ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_end.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.frame_end, range, value, display)
+  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.frame_end, range, value, display)
 
   return offset + length, value
 end
 
--- Frame Start
+-----------------------------------------------------------------------
+-- Frame Start: Marks the beginning of any frame, fixed at 0x04 (2.2.1)
+
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_start = {}
 
 -- Size: Frame Start
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_start.size = 1
+
+-- Parse: Frame Start
+ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_start.parse = TvbRange.uint
 
 -- Display: Frame Start
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_start.display = function(value)
@@ -2482,19 +2506,24 @@ end
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_start.dissect = function(buffer, offset, packet, parent)
   local length = ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_start.parse(range)
   local display = ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.frame_start, range, value, display)
+  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.frame_start, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-----------------------------------------------------------------------
+-- Length: Total number of bytes in the payload, excluding the header and framing characters (2.2.3)
+
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.length = {}
 
 -- Size: Length
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.length.size = 4
+
+-- Parse: Length
+ice_icedataservices_brazilbmf_ctf_v2019_12_02.length.parse = TvbRange.uint
 
 -- Display: Length
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.length.display = function(value)
@@ -2505,10 +2534,10 @@ end
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icedataservices_brazilbmf_ctf_v2019_12_02.length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icedataservices_brazilbmf_ctf_v2019_12_02.length.parse(range)
   local display = ice_icedataservices_brazilbmf_ctf_v2019_12_02.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.length, range, value, display)
+  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.length, range, value, display)
 
   return offset + length, value
 end
@@ -2533,7 +2562,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.payload.dissect = function(buffer,
   if command ~= nil then
     local message = ice_icedataservices_brazilbmf_ctf_v2019_12_02.messages[command]
     if message == nil then
-      local item = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.payload, buffer(offset, size))
+      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.payload, buffer(offset, size))
       item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2019_12_02.experts.unknown_command, "Unknown ctf command: "..command)
       ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_fields(buffer, packet, item, params, { name = command })
     else
@@ -2553,7 +2582,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.payload.dissect = function(buffer,
       message = ice_icedataservices_brazilbmf_ctf_v2019_12_02.messages[asked]
     end
     if message == nil then
-      local item = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_response, buffer(offset, size), "")
+      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.ctf_response, buffer(offset, size), "")
       if query ~= nil then
         item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2019_12_02.experts.unanswered, "No command seen asks query tag "..query)
       end
@@ -2588,11 +2617,17 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.payload.dissect = function(buffer,
   return offset + size, name
 end
 
--- Protocol Signature
+-----------------------------------------------------------------------
+-- Protocol Signature: Indicates what processing rules apply to the payload; its current value is
+-- 0x20 (2.2.2)
+
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.protocol_signature = {}
 
 -- Size: Protocol Signature
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.protocol_signature.size = 1
+
+-- Parse: Protocol Signature
+ice_icedataservices_brazilbmf_ctf_v2019_12_02.protocol_signature.parse = TvbRange.uint
 
 -- Display: Protocol Signature
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.protocol_signature.display = function(value)
@@ -2607,10 +2642,10 @@ end
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.protocol_signature.dissect = function(buffer, offset, packet, parent)
   local length = ice_icedataservices_brazilbmf_ctf_v2019_12_02.protocol_signature.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icedataservices_brazilbmf_ctf_v2019_12_02.protocol_signature.parse(range)
   local display = ice_icedataservices_brazilbmf_ctf_v2019_12_02.protocol_signature.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.protocol_signature, range, value, display)
+  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.protocol_signature, range, value, display)
 
   return offset + length, value
 end
@@ -2620,7 +2655,10 @@ end
 -- Dissect Ice IceDataServices BrazilBmf Ctf 2019.12.02
 -----------------------------------------------------------------------
 
--- Frame Header
+-----------------------------------------------------------------------
+-- Frame Header: The Protocol Signature and Length fields, which together form the header of the
+-- frame (section 2)
+
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_header = {}
 
 -- Size: Frame Header
@@ -2650,12 +2688,12 @@ end
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.frame_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.fields.frame_header, buffer(offset, 0))
     local index = ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2664,7 +2702,10 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.frame_header.dissect = function(bu
   end
 end
 
--- Ctf Frame
+-----------------------------------------------------------------------
+-- Ctf Frame: A CTF frame: the framing characters around the frame header and one token=value
+-- payload
+
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_frame = {}
 
 -- Verify required size of Tcp packet
@@ -2723,6 +2764,7 @@ function omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.dissector(buffer, pac
     end
 
     local size = buffer(index + 2, 4):uint() + 7
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -2730,9 +2772,9 @@ function omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.dissector(buffer, pac
       return length
     end
 
-    local protocol = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02, buffer(index, size), omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02, buffer(index, size), omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02.description, "("..size.." Bytes)")
     ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_frame.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 
@@ -2841,15 +2883,15 @@ end
 
 -- Dissect a line of name=value fields: "|" between fields, "=" between name and value; a field its record does not name is flagged
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.lines_named = function(buffer, text, offset, packet, parent, record)
-  parent = parent:add(record.field, buffer(), record.kind)
+  parent = tree.add(parent, record.field, buffer(), record.kind)
   for _, pair in ipairs(ice_icedataservices_brazilbmf_ctf_v2019_12_02.ctf_pairs(text, offset + 1, "|", "=")) do
     local range = buffer(pair.offset, pair.length)
     local named = pair.name and record.fields[pair.name]
     local marker = pair.name == nil and record.fields[range:string()]
     if marker and marker.marker then
-      parent:add(marker.field, range, range:string())
+      tree.add(parent, marker.field, range, range:string())
     elseif not named then
-      local item = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02_lines.fields.lines_line, range, range:string())
+      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02_lines.fields.lines_line, range, range:string())
       item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2019_12_02.experts.unknown_field, "Not a field of "..record.name..": "..range:string())
     else
       local value = text:sub(pair.value + 1, pair.value + pair.size)
@@ -2860,7 +2902,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.lines_named = function(buffer, tex
           shown = string.format("%04d-%02d-%02d (%s)", year, month, date, value)
         end
       end
-      parent:add(named.field, range, value, pair.name..": "..shown)
+      tree.add(parent, named.field, range, value, pair.name..": "..shown)
     end
   end
   packet.cols.info:append(record.name.." ")
@@ -2885,7 +2927,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.lines_data_record = { name = "Data
 
 -- Dissect: Data, its payload as a frame's
 ice_icedataservices_brazilbmf_ctf_v2019_12_02.lines_data_record.dissect = function(buffer, text, offset, packet, parent, record)
-  parent = parent:add(record.field, buffer(), record.kind)
+  parent = tree.add(parent, record.field, buffer(), record.kind)
   if ice_icedataservices_brazilbmf_ctf_v2019_12_02.lines_time(text) == nil then
     parent:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2019_12_02.experts.untimed, "No ACTIVITY.DATETIME (16): the frame's time is the header's day")
   end
@@ -2903,7 +2945,7 @@ ice_icedataservices_brazilbmf_ctf_v2019_12_02.lines_records = {
 function omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02_lines.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02_lines.name
   local text = buffer:raw()
-  local tree = parent:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02_lines, buffer())
+  local protocol = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02_lines, buffer())
   local at = text:find("|", 1, true)
   local kind = text
   local offset = #text
@@ -2913,11 +2955,11 @@ function omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02_lines.dissector(buffe
   end
   local record = ice_icedataservices_brazilbmf_ctf_v2019_12_02.lines_records[kind]
   if record == nil then
-    local item = tree:add(omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02_lines.fields.lines_line, buffer(), text)
+    local item = tree.add(protocol, omi_ice_icedataservices_brazilbmf_ctf_v2019_12_02_lines.fields.lines_line, buffer(), text)
     item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2019_12_02.experts.unknown_kind, "No record is of kind "..kind)
     packet.cols.info:append(kind.." ")
   else
-    record.dissect(buffer, text, offset, packet, tree, record)
+    record.dissect(buffer, text, offset, packet, protocol, record)
   end
   return buffer:len()
 end
